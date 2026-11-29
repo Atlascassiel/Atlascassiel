@@ -4,6 +4,8 @@ I proved in Lean that one family of arithmetic estimates would imply the exact C
 
 For one noncyclic target I obtained an unconditional lower bound over the actual quadratic fields. For sufficiently large $X$, at least $cX^{1/3}$ imaginary quadratic fields of absolute discriminant at most $X$ have a quotient $C_9\times C_3$, for some $c>0$. The construction still works with all four primes $2,3,7,17$ required to ramify. It combines an explicit genus-two curve with published specialization and squarefree-value theorems. The field count is a written proof. The polynomial identities have Lean proofs, and PARI independently checked the elliptic maps, torsion orders, local conditions and examples. The conjecture still requires a linear asymptotic for the weighted quotient count. [Arithmetic proof, credits and checks](MixedQuadraticFields.md)
 
+I also obtained a bound of $cX^{1/3}$ for fields with a $C_5\times C_5$ quotient and any fixed finite set of primes required to ramify. This uses the genus-two curve of Bartz, Levin and Thamminana. For the cyclic 3-power targets, I reduced the missing mean to cancellation in an explicit sum of cubic splitting tests. The tests recover 9-, 27- and 81-torsion throughout the sample of 30,392 fields. [Fields with two independent 5-classes](FiveRankFields.md) · [Cubic splitting and higher 3-power quotients](CubicSplitting.md)
+
 ## What I proved
 
 For an imaginary quadratic field, the class number $h$ is the order of its ideal class group. At a prime $p$, the Sylow subgroup consists of all ideal classes whose order is a power of $p$. Write $v_p(h)=r$ when $p^r$ is the largest power of $p$ dividing $h$. The Sylow subgroup then has order $p^r$.
@@ -152,6 +154,8 @@ Run `gp -qf check-cyclic-powers.gp` to compare reduced forms and class-group inv
 
 Run `gp -qf check-mixed-moments.gp` for the mixed-quotient census and the three degree-nine fields at discriminant $-3299$ of the quadratic base. Run `gp -qf check-mixed-bielliptic.gp` for the genus-two construction and `gp -qf check-mixed-curve.gp` for the independent genus-three construction.
 
+Run `gp -qf check-cubic-lifts.gp` to recover the first three higher layers of 3-torsion using the cubic fields. Run `gp -qf check-five-rank-fields.gp` to verify the quintic, the four local conditions and three examples with two independent factors divisible by five.
+
 To check the standalone H2 proof, set `src` to the absolute path of this directory and run the following in the pinned formal-conjectures checkout. It builds the accepted parent source under the import name used by the site's step checker, checks `OMA.solution` against that parent's H2, and prints the axioms it uses. My run reported `propext`, `Classical.choice`, and `Quot.sound`. The site's separate check for a step requires its parent reduction on upstream main.
 
 ```sh
@@ -174,7 +178,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation PGroupPresentation ClassifiedExtensions ExtensionMarks ExtensionMarkEquiv ExtensionCount SylowQuotients OrdinaryKernelAverage FiniteLinearStatistics FiniteOrdinaryBounds ExactOrdinaryCriterion HomImageCounts HomFieldMoments MixedTorsionMoments MixedMomentCriterion MixedQuotientPairs MixedCurveIdentities MixedBielliptic; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation PGroupPresentation ClassifiedExtensions ExtensionMarks ExtensionMarkEquiv ExtensionCount SylowQuotients OrdinaryKernelAverage FiniteLinearStatistics FiniteOrdinaryBounds ExactOrdinaryCriterion HomImageCounts HomFieldMoments MixedTorsionMoments MixedMomentCriterion MixedQuotientPairs MixedCurveIdentities MixedBielliptic CharacterLifts ArtinCorrelation PrimeEvaluationCriterion; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
