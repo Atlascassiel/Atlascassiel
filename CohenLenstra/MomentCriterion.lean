@@ -18,10 +18,10 @@ open scoped BigOperators Classical NumberField
 
 private abbrev Sample (X : ℕ) := ↥(imagQuadRadicandsUpTo X)
 
-local instance {X : ℕ} (d : Sample X) : Fact (Squarefree (d : ℤ)) :=
+local instance criterionSquarefree {X : ℕ} (d : Sample X) : Fact (Squarefree (d : ℤ)) :=
   ⟨(Finset.mem_filter.mp d.property).2.1⟩
 
-local instance {X : ℕ} (d : Sample X) : Fact ((d : ℤ) ≠ 1) := by
+local instance criterionNeOne {X : ℕ} (d : Sample X) : Fact ((d : ℤ) ≠ 1) := by
   have hd := (Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1).2
   exact ⟨by omega⟩
 
@@ -31,7 +31,7 @@ private noncomputable abbrev fieldSylow (p : ℕ) {X : ℕ} (d : Sample X) :
 private abbrev Epi (A G : Type*) [Group A] [Group G] :=
   {f : A →* G // Function.Surjective f}
 
-local instance {A G : Type*} [Group A] [Group G] [Finite A] [Finite G] :
+local instance criterionFiniteHom {A G : Type*} [Group A] [Group G] [Finite A] [Finite G] :
     Finite (A →* G) :=
   Finite.of_injective (fun f : A →* G => (f : A → G)) DFunLike.coe_injective
 
@@ -51,6 +51,17 @@ private noncomputable def kernelT (p : ℕ) {G : Type*} [CommGroup G] {X : ℕ}
 noncomputable def quadraticMarkedMoment (p : ℕ) (G : Type*) [CommGroup G] [Finite G]
     (k X : ℕ) : ℝ :=
   (∑ mark : Mark p G X, momentFactor p k (kernelT p mark)) / (imagQuadRadicandsUpTo X).card
+
+/-- At degree zero the field average counts every surjection once. -/
+theorem quadraticMarkedMoment_zero (p : ℕ) (G : Type*) [CommGroup G] [Finite G] (X : ℕ) :
+    quadraticMarkedMoment p G 0 X =
+      (∑ d : ↥(imagQuadRadicandsUpTo X),
+        (Nat.card {f : fieldSylow p d →* G // Function.Surjective f} : ℝ)) /
+      (imagQuadRadicandsUpTo X).card := by
+  classical
+  unfold quadraticMarkedMoment
+  rw [Fintype.sum_sigma]
+  simp [momentFactor, Nat.card_eq_fintype_card]
 
 private lemma card_iso {A G : Type*} [Group A] [Group G] :
     (Nat.card (A ≃* G) : ℝ) =

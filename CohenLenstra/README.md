@@ -68,9 +68,15 @@ $$\sum_{k=0}^{\infty}\frac{(-1)^k}{\prod_{j=1}^{k}(p^j-1)}=\prod_{j=1}^{\infty}(
 
 I proved the implication for the site's exact set of radicands, its Sylow-isomorphism test and its stated weight. Each field with subgroup isomorphic to $G$ contributes exactly $|\operatorname{Aut}(G)|$ isomorphisms. Dividing the limiting count by this number gives $C_p/|\operatorname{Aut}(G)|$. The remaining input consists entirely of arithmetic limits over the actual quadratic fields. [Exact field-moment implication](MomentCriterion.lean)
 
+Sawin's Lemma 3.4 connects this input to the standard arithmetic question. Let $E=(\mathbb Z/p)^k$. A kernel with $p^r$ elements killed by $p$ has $\prod_{i=0}^{k-1}(p^r-p^i)$ surjections onto $E$, by choosing $k$ independent linear functionals. For each such map on the kernel of $f$, quotient the source by the kernel of that map. The resulting group $H$ is an abelian extension $0\to E\to H\to G\to0$. Sawin's count expresses the marked sum as a sum of ordinary surjection counts onto these $H$, divided by $|\operatorname{Hom}(G,E)|$.
+
+Here those weights sum to one. Write $G$ as a product of $s$ nontrivial cyclic groups of orders $p^{a_i}$. An extension with fixed end groups is specified by the $s$ elements $p^{a_i}x_i\in E$, where $x_i$ lifts a generator of the $i$th factor. Changing a lift by an element of $E$ preserves these data, and the corresponding generator relations construct every extension. There are $|E|^s=|\operatorname{Hom}(G,E)|$ choices. Thus for each fixed $G,k$ the marked sum is a finite average of ordinary surjection counts. Proving mean one over the actual quadratic fields for every fixed finite abelian $p$-group would give all the arithmetic inputs in my Lean proof. This deduction uses Sawin's published counting result. [Sawin, Lemma 3.4](https://arxiv.org/html/2006.04934) · [Wood on ordinary surjection moments, Proposition 5.6](https://people.math.harvard.edu/~mmwood/Publications/ArithStats.pdf)
+
+I checked this conversion by enumerating the groups and maps in eleven finite examples. For source $C_9\times C_3$, target $C_3\times C_3$ and $k=1$, the marked sum is 96. The nine extensions contribute 864 ordinary maps in total, giving the same average. [Direct enumeration in Python](check-extension-count.py)
+
 The finite bounds use only moments up to their own degree. For $p=3$ and the trivial target, the known first moment gives a lower limiting bound of $1/2$. A proof that the second moment $M_{1,2}$ tends to one would give an upper limiting bound of $9/16$. Proving the third as well would give a lower limiting bound of $233/416$. The predicted density is about $0.56012608$. The second and higher arithmetic limits remain open here. The use of surjection moments follows the work of Melanie Matchett Wood and Will Sawin. [Moment expansion and limit proof](SurjectionMoments.lean) · [Formal Euler identity](EulerMass.lean) · [Wood's account of the moment method](https://people.math.harvard.edu/~mmwood/Publications/ICM3.pdf) · [Euler's product expansion](https://dlmf.nist.gov/17.5)
 
-For a cyclic target of prime order, I proved in Lean that the number of surjections from a finite abelian group $A$ is $|A[p]|-1$. The proof uses finite abelian duality, formalized in Mathlib by Michael Stoll. At $p=3$, Davenport–Heilbronn therefore supplies the degree-zero moment for the nontrivial target $C_3$. [Cyclic quotient counts](CyclicQuotients.lean)
+For a cyclic target of prime order, I proved in Lean that the number of surjections from a finite abelian group $A$ is $|A[p]|-1$. The proof uses finite abelian duality, formalized in Mathlib by Michael Stoll. At $p=3$, Davenport–Heilbronn therefore supplies the degree-zero moment for the nontrivial target $C_3$. I checked this implication on the exact radicands, with the published mean as an explicit hypothesis. Only the positive-degree marked moments remain in this case. [Cyclic quotient counts](CyclicQuotients.lean) · [Exact order-three field theorem](PrimeTargetMoment.lean)
 
 I worked out the next moment for that target as well. Write $s(H)$ for the number of surjections $A\to H$. Then
 
@@ -96,6 +102,8 @@ The pairs come in sets of six. By class field theory a cubic field at $D$ specif
 
 I also checked what is known about the size of the repeat count. A 3-rank of at least two gives $T_D\ge9$, hence at least four cubic fields and at least three repeats. Lee, Lee and Yoo prove a lower bound of a positive constant times $X^{2/3}$ for the number of such imaginary quadratic fields. Their theorem therefore gives the same order of lower bound for repeats. The missing limit requires a linear asymptotic with a specified coefficient. [Lee, Lee and Yoo](https://doi.org/10.1142/S1793042123500306)
 
+For the unordered pair count, these same fields contribute at least six pairs apiece. On the upper side, Heath-Brown and Pierce bound the sum of $T_D^2$ by $O_\epsilon(X^{23/18+\epsilon})$. Since $8\binom{b_D}{2}\le T_D^2$, their bound applies to the pair count as well. These two estimates allow a wide range around the required asymptotic $N(X)/8$. [Heath-Brown and Pierce, Corollary 1.4](https://arxiv.org/pdf/1409.3177)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -106,6 +114,8 @@ tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sy
 
 From this directory, run `gp -qf check-order-shape.gp` for the independent quadratic-form comparison and `gp -qf check-cubic-moments.gp` for the four-million census. I used PARI/GP 2.17.3. The scripts check the displayed identities and use `bnfcertify` for the stated class-group certificates.
 
+Run `python3 check-extension-count.py` for the eleven finite extension counts. It uses the Python standard library.
+
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
 ```sh
@@ -114,7 +124,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
