@@ -53,3 +53,19 @@ I computed the four successive quotient counts at each prime through $|D|=10{,}0
 For example, the 1,674 maps onto $C_9$ have 279 distinct kernels because $C_9$ has six automorphisms. These kernels occur in 275 fields. The mean of $|\mathrm{Cl}_D[9]|$ in this sample is $(3{,}043+2{,}124+1{,}674)/3{,}043=6{,}841/3{,}043$. The finite calculation establishes neither convergence nor a rate. [Reproduction script](check-cyclic-powers.gp)
 
 Two explicit fields show what a count of degree-nine extensions must distinguish. At $D=-199$ the certified class group is $C_9$. At $D=-4027$ it is $C_3\times C_3$. In both cases I constructed the Hilbert class field and found nine conjugate degree-nine subfields of a single isomorphism type. Their discriminants are $199^4=1{,}568{,}239{,}201$ and $4027^4=262{,}982{,}299{,}459{,}441$. The first degree-nine field has one cubic subfield. The second has four. Both examples have the same fourth-power discriminant pattern. The cyclic group contributes to the $C_9$ moment and the product group contributes to the $C_3\times C_3$ moment. [Polynomials and field checks](check-cyclic-powers.gp)
+
+## What the first mixed target counts
+
+For $B=\prod_i C_{p^{j_i}}$, a homomorphism into $B$ consists of one character into each cyclic factor. Finite abelian duality gives exactly $\prod_i|\mathrm{Cl}_D[p^{j_i}]|$ such maps. Every map has a unique image subgroup $S\le B$ and is onto $S$. Summing the surjections over subgroups counts all the maps. Conversely, subtracting the contributions of all proper subgroups and inducting on $|B|$ recovers the surjection count. I formalized both directions after averaging on the site's exact sample. The resulting mixed-moment statement is equivalent to `R2.H1` and implies the original conjecture. [Counting maps by image](HomImageCounts.lean) · [Induction on subgroup order](HomFieldMoments.lean) · [Arithmetic mixed moments](MixedTorsionMoments.lean)
+
+Write $T=|\mathrm{Cl}_D[p]|$, $U=|\mathrm{Cl}_D[p^2]|$. For $C_{p^2}\times C_p$, the number of surjections is $(U-T)(T-p)$. If $T=1$, the first factor vanishes. For $p=3$, divide by $6$ to count cyclic degree-nine quotients from the first factor, and divide the second factor by $2$ to count independent cubic quotients for each of them. Through discriminant 100,000 I counted 522 such pairs over 30,392 fields. There were 58 kernels with quotient $C_9\times C_3$. Each kernel accounts for 9 pairs. The predicted number of pairs is asymptotic to the number of quadratic fields divided by 12. [Counting identity at every prime power](MixedQuotientPairs.lean) · [Independent subgroup enumeration](check-mixed-moments.gp)
+
+At $D=-3299$, the certified class group is $C_9\times C_3$. The three cyclic degree-nine quotients produce three distinct degree-nine fields over the rationals. All three contain the same cubic field, defined by $x^3+2x-11$. There are four cubic fields in total at this discriminant, as verified by independent enumeration. Each nonic therefore contributes three pairs. [Fields and polynomials](check-mixed-moments.gp)
+
+| $p$ | Sum of $T$ | Sum of $U$ | Sum of $T^2$ | Sum of $TU$ | Kernels with quotient $C_{p^2}\times C_p$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 54,676 | 76,954 | 137,800 | 210,898 | 58 |
+| 5 | 58,072 | 78,112 | 215,192 | 319,392 | 2 |
+| 7 | 57,458 | 70,814 | 248,936 | 342,428 | 0 |
+
+Each row includes all 30,392 fields. The four predicted limiting means are $2,3,p+3,2p+4$, the numbers of subgroups of the corresponding targets. For the mixed target at 3, I also produced an unconditional lower bound of $cX^{1/3}$ for the number of contributing fields. It uses two rational elliptic torsion points and a squarefree-value theorem for a binary sextic. [Arithmetic lower bound and remaining gap](MixedQuadraticFields.md)

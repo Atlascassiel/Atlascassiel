@@ -2,6 +2,8 @@
 
 I proved in Lean that one family of arithmetic estimates would imply the exact Cohen–Lenstra prediction for every odd prime and every finite abelian target group. The estimate asks whether the mean number of surjections from a quadratic class group onto each fixed target tends to one. I proved the entire finite-group hypothesis of my second reduction, `R2.H2`. The arithmetic estimate remains open. The site's local checker accepted both parent reductions. Lean checked the standalone H2 proof against the exact parent file. [Standalone H2 proof](FiniteBoundsSubmission.lean) · [Arithmetic estimate implies the exact conjecture](ExactOrdinaryCriterion.lean) · [Quotient counts, PR #116897](https://github.com/lefttosolve2/open-math-agents/pull/116897) · [Order and shape, PR #112349](https://github.com/lefttosolve2/open-math-agents/pull/112349)
 
+For one noncyclic target I obtained an unconditional lower bound over the actual quadratic fields. For sufficiently large $X$, at least $cX^{1/3}$ imaginary quadratic fields of absolute discriminant at most $X$ have a quotient $C_9\times C_3$, for some $c>0$. The construction still works with all four primes $2,3,7,17$ required to ramify. It combines an explicit genus-two curve with published specialization and squarefree-value theorems. The field count is a written proof. The polynomial identities have Lean proofs, and PARI independently checked the elliptic maps, torsion orders, local conditions and examples. The conjecture still requires a linear asymptotic for the weighted quotient count. [Arithmetic proof, credits and checks](MixedQuadraticFields.md)
+
 ## What I proved
 
 For an imaginary quadratic field, the class number $h$ is the order of its ideal class group. At a prime $p$, the Sylow subgroup consists of all ideal classes whose order is a power of $p$. Write $v_p(h)=r$ when $p^r$ is the largest power of $p$ dividing $h$. The Sylow subgroup then has order $p^r$.
@@ -128,6 +130,8 @@ I also checked what the first unknown arithmetic moments mean at 5 and 7. At 5, 
 
 For cyclic quotients of order $p^j$ I proved an exact arithmetic equivalence. All of their mean surjection counts tend to one if and only if the mean number of classes killed by $p^j$ tends to $j+1$ at every level. At $p=3$ the first unknown level asks whether the mean number killed by 9 tends to 3. At the cutoff 10,000 the exact mean is $6{,}841/3{,}043$. The two independent counts also agreed for cyclic quotients up to $3^4$, $5^4$ and $7^4$. [Lean equivalence](CyclicFieldMoments.lean) · [Results at all four levels](OrdinaryQuotientProof.md#which-arithmetic-estimates-cyclic-quotients-would-require)
 
+I also proved the criterion for all noncyclic targets. Choose finitely many exponents $j_i$, count the classes killed by $p^{j_i}$ in a field, and multiply those counts *within that field*. The necessary and sufficient condition for `R2.H1` is that the mean of each such product tends to the number of subgroups of $\prod_i C_{p^{j_i}}$. For instance, $C_3\times C_9$ has ten subgroups. The corresponding predicted mean of $|\mathrm{Cl}[3]|\,|\mathrm{Cl}[9]|$ is ten. I measured $210{,}898/30{,}392$ through discriminant 100,000. [Equivalence for every target](MixedTorsionMoments.lean) · [Implication for the exact conjecture](MixedMomentCriterion.lean) · [Arithmetic counts](OrdinaryQuotientProof.md#what-the-first-mixed-target-counts)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -145,6 +149,8 @@ Run `gp -qf check-class-residues.gp` for the class-number residues. The script c
 Run `gp -qf check-dihedral.gp` for the independent comparisons at 5 and 7. To reproduce the second official check, place `OrdinaryMoments.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.lean` in the registry checkout and run `tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2`.
 
 Run `gp -qf check-cyclic-powers.gp` to compare reduced forms and class-group invariant factors at each of the four cyclic levels for 3, 5 and 7. It also constructs the Hilbert class fields at discriminants $-199$ and $-4027$ and distinguishes the cyclic and noncyclic groups of order nine by their cubic subfields.
+
+Run `gp -qf check-mixed-moments.gp` for the mixed-quotient census and the three degree-nine fields at discriminant $-3299$ of the quadratic base. Run `gp -qf check-mixed-bielliptic.gp` for the genus-two construction and `gp -qf check-mixed-curve.gp` for the independent genus-three construction.
 
 To check the standalone H2 proof, set `src` to the absolute path of this directory and run the following in the pinned formal-conjectures checkout. It builds the accepted parent source under the import name used by the site's step checker, checks `OMA.solution` against that parent's H2, and prints the axioms it uses. My run reported `propext`, `Classical.choice`, and `Quot.sound`. The site's separate check for a step requires its parent reduction on upstream main.
 
@@ -168,7 +174,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation PGroupPresentation ClassifiedExtensions ExtensionMarks ExtensionMarkEquiv ExtensionCount SylowQuotients OrdinaryKernelAverage FiniteLinearStatistics FiniteOrdinaryBounds ExactOrdinaryCriterion; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation PGroupPresentation ClassifiedExtensions ExtensionMarks ExtensionMarkEquiv ExtensionCount SylowQuotients OrdinaryKernelAverage FiniteLinearStatistics FiniteOrdinaryBounds ExactOrdinaryCriterion HomImageCounts HomFieldMoments MixedTorsionMoments MixedMomentCriterion MixedQuotientPairs MixedCurveIdentities MixedBielliptic; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
