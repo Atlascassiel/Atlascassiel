@@ -46,6 +46,21 @@ cyclic_power_sample(bound,levels) = {
   )
 }
 
+nonic_example(D) = {
+  my(K=bnfinit(quadpoly(D,y)));
+  if(bnfcertify(K)!=1 || K.no!=9,error("uncertified quadratic class group"));
+  my(P=bnrclassfield(K,,2), nine=nfsubfields(nfinit(P),9,1));
+  my(types=Set(vector(#nine,j,polredabs(nine[j]))));
+  if(#types!=1 || #nine!=9,error("unexpected nonic decomposition"));
+  my(B=types[1], cubics=nfsubfields(B,3,1));
+  my(ct=Set(vector(#cubics,j,polredabs(cubics[j]))));
+  if(nfdisc(B)!=D^4 || nfdisc(P)!=D^9 || #ct!=if(K.cyc==[9],1,4),
+    error("nonic discriminant or cubic subfield count disagrees"));
+  print("D=",D," invariants=",K.cyc," nonic_disc=",nfdisc(B)," nonic=",B," cubic_types=",#ct)
+}
+
 default(parisizemax,256000000);
 cyclic_power_sample(10000,4);
+nonic_example(-199);
+nonic_example(-4027);
 quit

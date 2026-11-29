@@ -1,6 +1,6 @@
 # How often does a quadratic class group have a given shape?
 
-I submitted two Lean reductions of the exact conjecture for every odd prime. The official local checker accepted both. The first uses the order and shape of the Sylow subgroup. The second counts quotient maps from the class group. For the trivial subgroup, I proved that estimates for one family of quotient groups would suffice. I also tested the prime 3 on 1,215,854 imaginary quadratic fields with absolute discriminant at most four million. The full conjecture remains open. [Order and shape, PR #112349](https://github.com/lefttosolve2/open-math-agents/pull/112349) · [Quotient counts, PR #116897](https://github.com/lefttosolve2/open-math-agents/pull/116897)
+I proved in Lean that one family of arithmetic estimates would imply the exact Cohen–Lenstra prediction for every odd prime and every finite abelian target group. The estimate asks whether the mean number of surjections from a quadratic class group onto each fixed target tends to one. I proved the entire finite-group hypothesis of my second reduction, `R2.H2`. The arithmetic estimate remains open. The site's local checker accepted both parent reductions. Lean checked the standalone H2 proof against the exact parent file. [Standalone H2 proof](FiniteBoundsSubmission.lean) · [Arithmetic estimate implies the exact conjecture](ExactOrdinaryCriterion.lean) · [Quotient counts, PR #116897](https://github.com/lefttosolve2/open-math-agents/pull/116897) · [Order and shape, PR #112349](https://github.com/lefttosolve2/open-math-agents/pull/112349)
 
 ## What I proved
 
@@ -120,7 +120,7 @@ I obtained a second arithmetic test for the trivial group at three, using sums o
 
 ## A second route through ordinary quotient counts
 
-The official local checker accepted my second reduction of the exact statement. Its arithmetic hypothesis asks for the mean number of surjections to each fixed finite abelian $p$-group to tend to one. Its other hypothesis asks for finite linear combinations of quotient counts that bound an isomorphism-type indicator for every finite abelian group. I give an explicit construction of the bounds and identify where general abelian extensions enter the proof. [Checked second reduction](OrdinaryMoments.lean) · [Construction and source credits](OrdinaryQuotientProof.md)
+For a target $G$, write down a 1 for each field whose Sylow subgroup is isomorphic to $G$ and a 0 for every other field. I proved that finite weighted sums of quotient counts bound this indicator above and below for every finite abelian source group. The same upper and lower sums work for all source groups. Their coefficients have sums as close as desired to the predicted frequency. If each quotient count has mean one in the limit over quadratic fields, the indicator's mean must converge to that frequency. This proves `R2.H2` and leaves `R2.H1` as the sole assumption on this route. [Checked second reduction](OrdinaryMoments.lean) · [Finite bounds](FiniteOrdinaryBounds.lean) · [Construction and source credits](OrdinaryQuotientProof.md)
 
 For the trivial group at every odd prime, I proved more in Lean. The arithmetic hypothesis alone suffices, and the proof uses only targets of the form $(C_p)^k$. This works because the number of maps onto $(C_p)^k$ is exactly the product of the $k$ factors in the sieve. The finite formula also works when the source has too few independent elements of order $p$, in which case the product vanishes. For general targets I also proved how many automorphisms of an abelian extension fix its kernel and quotient. This supplies the denominator in the conversion to ordinary quotient counts. [Elementary quotient count](ElementaryQuotients.lean) · [Exact implication for the trivial group](TrivialOrdinary.lean) · [Extension automorphisms](ExtensionAutomorphisms.lean)
 
@@ -144,7 +144,21 @@ Run `gp -qf check-class-residues.gp` for the class-number residues. The script c
 
 Run `gp -qf check-dihedral.gp` for the independent comparisons at 5 and 7. To reproduce the second official check, place `OrdinaryMoments.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.lean` in the registry checkout and run `tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2`.
 
-Run `gp -qf check-cyclic-powers.gp` to compare reduced forms and class-group invariant factors at each of the four cyclic levels for 3, 5 and 7.
+Run `gp -qf check-cyclic-powers.gp` to compare reduced forms and class-group invariant factors at each of the four cyclic levels for 3, 5 and 7. It also constructs the Hilbert class fields at discriminants $-199$ and $-4027$ and distinguishes the cyclic and noncyclic groups of order nine by their cubic subfields.
+
+To check the standalone H2 proof, set `src` to the absolute path of this directory and run the following in the pinned formal-conjectures checkout. It builds the accepted parent source under the import name used by the site's step checker, checks `OMA.solution` against that parent's H2, and prints the axioms it uses. My run reported `propext`, `Classical.choice`, and `Quot.sound`. The site's separate check for a step requires its parent reduction on upstream main.
+
+```sh
+src=/absolute/path/to/CohenLenstra
+out=$(mktemp -d)
+rid=R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R2
+mkdir -p "$out/OMAReductions"
+cp "$src/OrdinaryMoments.lean" "$out/OMAReductions/$rid.lean"
+lake env lean -R "$out" -o "$out/OMAReductions/$rid.olean" "$out/OMAReductions/$rid.lean" || exit 1
+cp "$src/FiniteBoundsSubmission.lean" "$out/Check.lean"
+printf '\nexample : _root_.OMA.%s.H2 := _root_.OMA.solution\n#print axioms OMA.solution\n' "$rid" >> "$out/Check.lean"
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$1/Check.lean"' sh "$out"
+```
 
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
@@ -154,7 +168,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation PGroupPresentation ClassifiedExtensions ExtensionMarks ExtensionMarkEquiv ExtensionCount SylowQuotients OrdinaryKernelAverage FiniteLinearStatistics FiniteOrdinaryBounds ExactOrdinaryCriterion; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
