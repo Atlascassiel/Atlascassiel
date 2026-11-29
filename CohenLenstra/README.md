@@ -104,6 +104,20 @@ I also checked what is known about the size of the repeat count. A 3-rank of at 
 
 For the unordered pair count, these same fields contribute at least six pairs apiece. On the upper side, Heath-Brown and Pierce bound the sum of $T_D^2$ by $O_\epsilon(X^{23/18+\epsilon})$. Since $8\binom{b_D}{2}\le T_D^2$, their bound applies to the pair count as well. These two estimates allow a wide range around the required asymptotic $N(X)/8$. [Heath-Brown and Pierce, Corollary 1.4](https://arxiv.org/pdf/1409.3177)
 
+## What relative counts would prove
+
+The conjecture predicts that $C_3\times C_3$ occurs once for every 48 trivial 3-Sylow groups in the limit. The number 48 counts the ordered bases of a two-dimensional space over three elements, $(9-1)(9-3)$. I proved a consequence of this one open prediction. If its frequency minus one forty-eighth of the trivial-group frequency tends to zero, then the trivial-group frequency has lower limit at least $8/15$. The arithmetic mean supplied by Davenport–Heilbronn is an explicit input to the Lean proof. [Exact field bound](ThreeRankBounds.lean)
+
+Each occurrence of the split group contributes six to the excess above three. At $X=100{,}000$, its 156 occurrences account for 936 of the 1,284 units of excess. The resulting finite inequality gives $N_0\ge(3\cdot30{,}392-54{,}676+936)/2=18{,}718$. I counted $18{,}892$. The argument for the limiting bound uses the relative-frequency assumption only after this finite count.
+
+I also verified a general way to recover the absolute scale from relative counts. Suppose $P_X(G)-s_X w_G\to0$ for each fixed type, with bounded nonnegative $s_X$. Suppose the proposed weights have total mass one and mean score $\mu$, the empirical mean has upper limit at most $\mu$, and types outside each finite cutoff have score at least $a>\mu$. Then $s_X\to1$. For a finite set $S$ containing the trivial group, the two inequalities are $\sum_{G\in S}P_X(G)\le1$ and $a-E_X\le\sum_{G\in S}(a-b_G)P_X(G)$, where $b_G$ is the score and $E_X$ its sample mean. On passing to subsequences and increasing $S$, any limiting scale $s$ satisfies $s\le1$ and $a-\mu\le s(a-\mu)$. [Lean proof for finite samples and the normalization factor](RelativeFrequencies.lean)
+
+For the Cohen–Lenstra model take $w_G=C_p/|\operatorname{Aut}G|$ and $b_G=|G[p]|$. The model mean is two because $|G[p]|-1$ counts surjections to the cyclic group of order $p$, with model mean one. Every nontrivial $p$-group has score at least $p>2$. At $p=3$, the requisite field mean is known. The relative frequencies of all the group types remain an arithmetic assumption. [Model moments, Proposition 5.6](https://people.math.harvard.edu/~mmwood/Publications/ArithStats.pdf) · [Davenport–Heilbronn mean, Theorem 2](https://www.math.toronto.edu/~ila/BST.pdf)
+
+## Class numbers modulo three
+
+I obtained a second arithmetic test for the trivial group at three, using sums over ordinary integers. The test uses the three-square formula for even discriminants and those congruent to 5 modulo 8. It uses Dirichlet's class number formula for the remaining odd discriminants. It reproduced the exact class-number residues for all 30,392 fields through absolute discriminant 100,000. Of these, 11,500 class numbers had residue zero, 9,473 had residue one and 9,419 had residue two. A proof still has to determine the limiting frequency of the nonzero residues. [Derivation, examples and the remaining character average](ClassNumberResidues.md) · [Independent PARI check](check-class-residues.gp)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -116,6 +130,8 @@ From this directory, run `gp -qf check-order-shape.gp` for the independent quadr
 
 Run `python3 check-extension-count.py` for the eleven finite extension counts. It uses the Python standard library.
 
+Run `gp -qf check-class-residues.gp` for the class-number residues. The script checks all 100,000 positive coefficients of the theta cube through the stated cutoff and compares the residues against PARI's quadratic-form class numbers.
+
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
 ```sh
@@ -124,7 +140,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
