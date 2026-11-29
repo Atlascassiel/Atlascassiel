@@ -4,7 +4,7 @@
 
 order_shape_table(bound) = {
   my(fund = vector(bound, t, isfundamental(-t)));
-  my(h = vector(bound), killed_by_three = vector(bound));
+  my(h = vector(bound), killed_by_three = vector(bound), killed_by_nine = vector(bound));
   my(from_radicands = vector(bound));
   for(n = 1, bound,
     if(issquarefree(n),
@@ -26,7 +26,9 @@ order_shape_table(bound) = {
             h[t]++,
             if(h[t] % 3 == 0,
               my(identity = Qfb(1, t%4 != 0, (t + (t%4 != 0)) \ 4));
-              if(qfbpow(Qfb(a,b,c),3) == identity, killed_by_three[t]++)
+              my(cube = qfbpow(Qfb(a,b,c),3));
+              if(cube == identity, killed_by_three[t]++);
+              if(h[t] % 9 == 0 && qfbpow(cube,3) == identity, killed_by_nine[t]++)
             )
           )
         )
@@ -43,14 +45,23 @@ order_shape_table(bound) = {
     if(fund[-d], cubic_count[-d]++)
   );
   my(cubic_fields = 0, occupied = 0, repeats = 0, weighted_pairs = 0);
+  my(cyclic_nine_surjections = 0, cyclic_three_marked = 0);
   print("cutoff fields v3=0 v3=1 C9 C3xC3 v3>=3 sumT excess rank>=2");
   for(t = 1, bound,
     if(fund[t],
       if(!h[t], error("missing principal form"));
       total++;
       my(v = valuation(h[t],3), torsion = if(v, killed_by_three[t], 1));
+      my(torsion9 = if(v >= 2, killed_by_nine[t], torsion));
       if(torsion < 1 || torsion != 3^valuation(torsion,3) || h[t] % torsion,
         error("invalid kernel size"));
+      if(torsion9 % torsion || h[t] % torsion9 || torsion9 > torsion^2,
+        error("invalid 9-torsion size"));
+      cyclic_nine_surjections += torsion9 - torsion;
+      if(torsion > 1,
+        my(U = torsion9/torsion);
+        cyclic_three_marked += (U-1)*(torsion-1) + (torsion-U)*(torsion/3-1)
+      );
       if(2*cubic_count[t]+1 != torsion, error("Hasse count disagrees at ", -t));
       cubic_fields += cubic_count[t];
       occupied += (cubic_count[t] > 0);
@@ -76,8 +87,12 @@ order_shape_table(bound) = {
   );
   if(cubic_fields-occupied != repeats || 2*repeats != excess,
     error("repeated cubic discriminants disagree with torsion excess"));
+  if(3*cyclic_three_marked != weighted_pairs + 2*cyclic_nine_surjections,
+    error("marked maps to C3 disagree with the two ordinary quotient counts"));
   print("fundamental cubic fields=", cubic_fields, " distinct discriminants=", occupied,
-    " repeats beyond the first=", repeats, " sum((T-1)*(T-3))=", weighted_pairs)
+    " repeats beyond the first=", repeats, " sum((T-1)*(T-3))=", weighted_pairs);
+  print("surjections_to_C9=", cyclic_nine_surjections,
+    " first_marked_sum_for_C3=", cyclic_three_marked)
 }
 
 certified_example(t) = {

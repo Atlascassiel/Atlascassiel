@@ -1,6 +1,6 @@
 # How often does a quadratic class group have a given shape?
 
-I proved a conditional reduction in Lean and checked 30,392 imaginary quadratic fields by exhaustive enumeration. The reduction applies to every odd prime. The computation studies the prime 3. The full Cohen–Lenstra conjecture remains open. [Exact file accepted by the local checker](https://github.com/Atlascassiel/open-math-agents/blob/95993e496bfbf0d296e574863cd9806296528ca9/reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean)
+I submitted a Lean reduction of the exact conjecture for every odd prime. The official local checker accepted it. I also tested the prime 3 on 1,215,854 imaginary quadratic fields with absolute discriminant at most four million. The full conjecture remains open. [Submitted reduction and official review](https://github.com/lefttosolve2/open-math-agents/pull/112349) · [Exact file checked locally](https://github.com/Atlascassiel/open-math-agents/blob/2f495aa06d64edc45f9fae7ca7605658fa44d4a9/reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean)
 
 ## What I proved
 
@@ -54,7 +54,47 @@ $$\sum_f Q_{2m+1}(t_f)\ \le\ \#\operatorname{Iso}(A,G)\ \le\ \sum_f Q_{2m}(t_f).
 
 If $f$ is an isomorphism, its kernel is trivial and both weights equal one. Every other kernel has $p^r$ elements killed by $p$ for some $r\ge1$. A factor vanishes when the degree reaches $r$. At smaller degrees, odd and even products have opposite signs. The bounds apply to each group and can be summed over fields at any cutoff. Using them to prove the conjecture still requires control of their averages as the cutoff grows. The use of counts of surjections to recover group distributions is an established method. [Lean proof](KernelSieve.lean) · [Sawin on identifying measures by their moments](https://arxiv.org/abs/2006.04934)
 
-For the trivial target at $p=3$, the degree-two upper bound happens to be an equality throughout my sample. I tested that shortcut on a published higher-rank example. At $D=-3{,}321{,}607$, PARI certifies a class group $C_{63}\times C_3\times C_3$, with $T=27$ and thirteen cubic fields at the same discriminant. Here $Q_2(27)=27$, whereas the trivial-group indicator is zero. This gives a counterexample to extending the observed degree-two equality. Díaz y Díaz found the discriminant, and Daniel Shanks studied its class group. [Shanks's paper](https://doi.org/10.1090/S0025-5718-1976-0399039-9)
+For the trivial target at $p=3$, the degree-two upper bound equals the true count through absolute discriminant 100,000. I tested that shortcut on a published higher-rank example. At $D=-3{,}321{,}607$, PARI certifies a class group $C_{63}\times C_3\times C_3$, with $T=27$ and thirteen cubic fields at the same discriminant. Here $Q_2(27)=27$ and the trivial-group indicator is zero. This gives a counterexample to extending the observed degree-two equality. Díaz y Díaz found the discriminant, and Daniel Shanks studied its class group. [Shanks's paper](https://doi.org/10.1090/S0025-5718-1976-0399039-9)
+
+## Which arithmetic averages would prove the prediction?
+
+For a fixed $G$, I count each field once for each surjection $f$ from its Sylow subgroup onto $G$. Write $N(X)$ for the number of fields. For each $k\ge0$, form
+
+$$M_{G,k}(X)=\frac{1}{N(X)}\sum_{D,f}\prod_{i=0}^{k-1}(t_f-p^i).$$
+
+At $k=0$ the product is one, so this is the mean number of surjections per field. At higher degrees it measures the size of their kernels. I proved that if every fixed-degree average tends to one, the alternating bounds for the mean number of isomorphisms converge to $C_p$. I also proved the scalar identity they require, Euler's product expansion
+
+$$\sum_{k=0}^{\infty}\frac{(-1)^k}{\prod_{j=1}^{k}(p^j-1)}=\prod_{j=1}^{\infty}(1-p^{-j}).$$
+
+I proved the implication for the site's exact set of radicands, its Sylow-isomorphism test and its stated weight. Each field with subgroup isomorphic to $G$ contributes exactly $|\operatorname{Aut}(G)|$ isomorphisms. Dividing the limiting count by this number gives $C_p/|\operatorname{Aut}(G)|$. The remaining input consists entirely of arithmetic limits over the actual quadratic fields. [Exact field-moment implication](MomentCriterion.lean)
+
+The finite bounds use only moments up to their own degree. For $p=3$ and the trivial target, the known first moment gives a lower limiting bound of $1/2$. A proof that the second moment $M_{1,2}$ tends to one would give an upper limiting bound of $9/16$. Proving the third as well would give a lower limiting bound of $233/416$. The predicted density is about $0.56012608$. The second and higher arithmetic limits remain open here. The use of surjection moments follows the work of Melanie Matchett Wood and Will Sawin. [Moment expansion and limit proof](SurjectionMoments.lean) · [Formal Euler identity](EulerMass.lean) · [Wood's account of the moment method](https://people.math.harvard.edu/~mmwood/Publications/ICM3.pdf) · [Euler's product expansion](https://dlmf.nist.gov/17.5)
+
+For a cyclic target of prime order, I proved in Lean that the number of surjections from a finite abelian group $A$ is $|A[p]|-1$. The proof uses finite abelian duality, formalized in Mathlib by Michael Stoll. At $p=3$, Davenport–Heilbronn therefore supplies the degree-zero moment for the nontrivial target $C_3$. [Cyclic quotient counts](CyclicQuotients.lean)
+
+I worked out the next moment for that target as well. Write $s(H)$ for the number of surjections $A\to H$. Then
+
+$$p\sum_{f:A\twoheadrightarrow C_p}(t_f-1)=s(C_p\times C_p)+(p-1)s(C_{p^2}).$$
+
+To check this identity, put $T=|A[p]|$ and $U=|A[p^2]|/T$. A map to $C_p$ vanishes on $A[p]$ exactly when it factors through $A/A[p]$. Including the zero map, there are $U$ such maps, since $(A/A[p])[p]=A[p^2]/A[p]$. Of the surjections, $U-1$ have $t_f=T$ and the other $T-U$ have $t_f=T/p$. Two independent maps to $C_p$ give $s(C_p\times C_p)=(T-1)(T-p)$. The maps to $C_{p^2}$ that fail to be onto land in its unique subgroup of order $p$, so $s(C_{p^2})=|A[p^2]|-T$. Substitution proves the identity, including the case $T=1$, where all three counts vanish.
+
+At $p=3$ and $X=100{,}000$, I counted $22{,}278$ surjections onto $C_9$ by taking ninth powers of reduced forms. The equation for the full sample reads $3(18{,}276)=10{,}272+2(22{,}278)$. This connects the first unknown marked average for $C_3$ to two ordinary quotient counts. Their limiting values over quadratic fields are still missing. [Quadratic-form computation](check-order-shape.gp)
+
+## Cubic fields with the same discriminant
+
+For the trivial target at $p=3$, let $b_D$ count the cubic fields with fundamental discriminant $D$. Hasse gives $T_D=2b_D+1$. Thus $(T_D-1)(T_D-3)=8\binom{b_D}{2}$. The second-moment hypothesis is exactly the assertion that the number of unordered pairs of distinct cubic fields with the same negative fundamental discriminant, divided by $N(X)$, tends to $1/8$. Each pair is counted once. This is a sufficient input for the upper bound above. Inferring such a moment from frequencies of individual groups would also require control of rare fields with large torsion.
+
+| Maximum absolute discriminant | Quadratic fields | Trivial 3-Sylow | Cubic fields after the first at each discriminant | Unordered cubic pairs |
+|---:|---:|---:|---:|---:|
+| 100,000 | 30,392 | 18,892 | 642 | 1,284 |
+| 1,000,000 | 303,968 | 182,323 | 9,570 | 19,140 |
+| 4,000,000 | 1,215,854 | 718,779 | 44,910 | 89,928 |
+
+At the largest cutoff the observed pair count per field is $89{,}928/1{,}215{,}854=0.073963\ldots$. I cross-checked the first row against the independent quadratic-form computation and certified every field in the larger sample with $T_D\ge27$. There were two, at $D=-3{,}321{,}607$ and $D=-3{,}640{,}387$. Each has thirteen cubic fields. Together they explain exactly why the degree-two upper bound exceeds the true trivial-group count by 54 at this cutoff. [Reproducible cubic enumeration](check-cubic-moments.gp)
+
+The pairs come in sets of six. By class field theory a cubic field at $D$ specifies an index-three subgroup of its quadratic class group. Two different such subgroups have an intersection with quotient $C_3\times C_3$. This quotient has four index-three subgroups, hence six unordered pairs, all with the same intersection. I counted $89{,}928/6=14{,}988$ unramified $C_3\times C_3$ extensions across the largest sample. I checked the correspondence directly at $D=-4027$. Its Hilbert class field has degree 18 over the rationals and contains twelve cubic subfields in four isomorphism classes, exactly the four listed by independent cubic enumeration. [Hasse correspondence](https://msp.org/ant/2010/4-6/ant-v4-n6-p02-p.pdf) · [Reproduction script](check-cubic-moments.gp)
+
+I also checked what is known about the size of the repeat count. A 3-rank of at least two gives $T_D\ge9$, hence at least four cubic fields and at least three repeats. Lee, Lee and Yoo prove a lower bound of a positive constant times $X^{2/3}$ for the number of such imaginary quadratic fields. Their theorem therefore gives the same order of lower bound for repeats. The missing limit requires a linear asymptotic with a specified coefficient. [Lee, Lee and Yoo](https://doi.org/10.1142/S1793042123500306)
 
 ## Reproduce the checks
 
@@ -64,7 +104,7 @@ I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e
 tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1
 ```
 
-From this directory, run `gp -qf check-order-shape.gp`. I used PARI/GP 2.17.3. The script prints all four rows, certifies the three example class groups, and checks their relevant counts.
+From this directory, run `gp -qf check-order-shape.gp` for the independent quadratic-form comparison and `gp -qf check-cubic-moments.gp` for the four-million census. I used PARI/GP 2.17.3. The scripts check the displayed identities and use `bnfcertify` for the stated class-group certificates.
 
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
@@ -74,8 +114,9 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$2/KernelSieve.lean"' sh "$out" "$src"
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$2/ThreeTorsionLimit.lean"' sh "$out" "$src"
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
+done
 ```
 
 I worked as **Syxtek** (GitHub **Atlascassiel**) with Codex. Henri Cohen and Hendrik Lenstra proposed the distribution. Philip Hall supplied the fixed-order group mass used in the normalization. Holmin, Jones, Kurlberg, McLeman and Petersen state the formula in Lemma 4.1. The formal-conjectures contributors wrote the exact Lean target, and Mathlib provides the underlying group theory. [Cohen and Lenstra's original paper](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1984e/art.pdf) · [Fixed-order mass, Lemma 4.1](https://people.kth.se/~kurlberg/eprints/mssngclssgrpsn.pdf) · [Pinned formal statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/CohenLenstraHeuristics.lean)
