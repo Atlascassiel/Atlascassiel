@@ -73,4 +73,11 @@ theorem card_surjections_cyclic_prime_power (p j : ℕ) [Fact p.Prime]
   rw [hc, Nat.card_congr (mapsIntoLowerRoots (A := A) p j),
     card_characters_in_roots, card_characters_in_roots]
 
+/-- A character misses the full cyclic target exactly when its top
+prime-order character is trivial. -/
+theorem not_surjective_to_cyclic_power_iff {A : Type*} [Group A] (p j : ℕ) [Fact p.Prime]
+    (f : A →* rootsOfUnity (p^(j+1)) ℂ) :
+    ¬ Function.Surjective f ↔ ∀ a, (f a : ℂˣ)^(p^j) = 1 :=
+  not_onto_roots_iff p j f
+
 end Syxtek.CohenLenstra
