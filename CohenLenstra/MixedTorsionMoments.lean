@@ -80,6 +80,23 @@ def QuadraticMixedTorsionMoments : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2
   ∀ (ι : Type) [Fintype ι] (j : ι → ℕ), Tendsto (quadraticMixedTorsionMean p j) atTop
     (nhds (Nat.card (Subgroup (CyclicFactors p j)) : ℝ))
 
+theorem exists_equiv_cyclic_factors (p : ℕ) [Fact p.Prime] (B : Type*) [CommGroup B]
+    [Finite B] (hg : IsPGroup p B) :
+    ∃ (ι : Type) (_ : Fintype ι) (j : ι → ℕ), Nonempty (B ≃* CyclicFactors p j) := by
+  classical
+  obtain ⟨ι,_,n,hn,⟨e⟩⟩ := CommGroup.equiv_prod_multiplicative_zmod_of_finite B
+  have powers (i : ι) : ∃ k, n i = p ^ k := by
+    let C (i : ι) := Multiplicative (ZMod (n i))
+    let q := Pi.evalMonoidHom C i
+    have hq : Function.Surjective q := fun a => ⟨Pi.mulSingle i a, Pi.mulSingle_eq_same i a⟩
+    let : NeZero (n i) := ⟨(Nat.zero_lt_of_lt (hn i)).ne'⟩
+    obtain ⟨k,hk⟩ := (hg.of_surjective (q.comp e.toMonoidHom) (hq.comp e.surjective)).exists_card_eq
+    exact ⟨k,(card_cyclic_factor (n i)).symm.trans hk⟩
+  choose j hj using powers
+  let ef (i : ι) : Multiplicative (ZMod (n i)) ≃* Multiplicative (ZMod (p ^ j i)) := by
+    rw [← hj i]
+  exact ⟨ι,inferInstance,j,⟨e.trans (MulEquiv.piCongrRight ef)⟩⟩
+
 theorem arithmetic_H1_iff_mixed_torsion_moments :
     OMA.R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R2.H1 ↔
       QuadraticMixedTorsionMoments := by
@@ -98,18 +115,7 @@ theorem arithmetic_H1_iff_mixed_torsion_moments :
     classical
     let : Finite B := hB
     let : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-    obtain ⟨ι,_,n,hn,⟨e⟩⟩ := CommGroup.equiv_prod_multiplicative_zmod_of_finite B
-    have powers (i : ι) : ∃ k, n i = p ^ k := by
-      let C (i : ι) := Multiplicative (ZMod (n i))
-      let q := Pi.evalMonoidHom C i
-      have hq : Function.Surjective q := fun a => ⟨Pi.mulSingle i a, Pi.mulSingle_eq_same i a⟩
-      let : NeZero (n i) := ⟨(Nat.zero_lt_of_lt (hn i)).ne'⟩
-      obtain ⟨k,hk⟩ := (hg.of_surjective (q.comp e.toMonoidHom) (hq.comp e.surjective)).exists_card_eq
-      exact ⟨k,(card_cyclic_factor (n i)).symm.trans hk⟩
-    choose j hj using powers
-    let ef (i : ι) : Multiplicative (ZMod (n i)) ≃* Multiplicative (ZMod (p ^ j i)) := by
-      rw [← hj i]
-    let ea : B ≃* CyclicFactors p j := e.trans (MulEquiv.piCongrRight ef)
+    obtain ⟨ι,_,j,⟨ea⟩⟩ := exists_equiv_cyclic_factors p B hg
     rw [hom_mean_congr ea,quadratic_hom_mean_cyclic_factors,Nat.card_congr ea.mapSubgroup.toEquiv]
     exact h p hp ι j
 

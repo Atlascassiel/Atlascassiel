@@ -67,7 +67,7 @@ check_nine_field() = {
 }
 
 nine_square_census(bound) = {
-  my(count=0,hits=0,maps=0,kernels=0,first=0);
+  my(count=0,hits=0,maps=0,kernels=0,first=0,shapes=List());
   for(t=1,bound,
     my(D=-t);
     if(!isfundamental(D),next);count++;
@@ -75,11 +75,15 @@ nine_square_census(bound) = {
     my(A=quadclassunit(D)[2],n=marked_maps(3,A,[9,9]),sub=subgrouplist(A,[81],1));
     my(k=sum(i=1,#sub,select(x->x>1,Vec(matsnf(sub[i])))==[9,9]));
     if(n!=3888*k,error("9 by 9 kernel census mismatch at ",D));
-    if(k,hits++;if(!first,first=D));
+    if(k,
+      hits++;if(!first,first=D);
+      listput(shapes,[D,select(x->x>1,apply(c->3^valuation(c,3),A))])
+    );
     maps+=n;kernels+=k
   );
   print("bound=",bound," fields=",count," fields_with_C9xC9=",hits," first_D=",first,
-    " kernels=",kernels," marked_maps=",maps)
+    " kernels=",kernels," marked_maps=",maps);
+  print("discriminants_and_3_primary_factors=",Vec(shapes))
 }
 
 default(parisizemax,512000000);
