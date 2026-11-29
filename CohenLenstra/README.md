@@ -36,7 +36,11 @@ $$\sum T + 2N_0 = 3N + \sum \max(T-3,0).$$
 
 For the last row, the two sides give $54{,}676+2(18{,}892)=3(30{,}392)+1{,}284=92{,}460$. Only 214 fields contribute to the excess on the right. Davenport and Heilbronn proved that the mean of $T$ tends to 2 in this family. Dividing the identity by $N$ therefore gives a precise remaining question for the trivial group at $p=3$. Its predicted frequency $C_3$ holds if and only if the mean of $\max(T-3,0)$ tends to $2C_3-1$, approximately $0.120252$. I do not know how to prove this limit. [Davenport–Heilbronn theorem, as proved by Bhargava, Shankar and Tsimerman, Theorem 2](https://www.math.toronto.edu/~ila/BST.pdf)
 
+I formalized this equivalence for the exact finite sets of radicands in the site statement. The Lean theorem takes the published mean as an explicit hypothesis. It proves both directions for any proposed frequency $c$, so setting $c=C_3$ gives the case above. [Exact discriminant identity and limit equivalence](ThreeTorsionLimit.lean)
+
 I checked the same quantity a second way. Hasse proved that a negative fundamental discriminant $D$ occurs for exactly $(T_D-1)/2$ isomorphism classes of cubic fields. I enumerated the cubic fields with PARI and compared this formula at every discriminant in the table. There were 12,142 cubic fields with negative fundamental discriminant, spread over 11,500 distinct discriminants. Counting each field after the first occurrence of its discriminant gives 642 repeats. Twice 642 recovers the excess of 1,284. One concrete route to the trivial-group prediction is to prove that the number of repeats divided by the number of imaginary quadratic fields tends to $C_3-1/2$. [Hasse's correspondence, Proposition 4.1](https://msp.org/ant/2010/4-6/ant-v4-n6-p02-p.pdf)
+
+The rate of convergence matters in this example. Write $R$ for the number of repeats and $S$ for the number of cubic fields with negative fundamental discriminant. Then $N_0-R=N-S$. Bhargava, Taniguchi and Thorne give a second term for $S$. Substituting their formula gives $(N_0-R)/N=1/2+\kappa X^{-1/6}+O_\epsilon(X^{-1/3+\epsilon})$, with $\kappa\approx0.682$. At $X=100{,}000$, the first two terms give about $0.6001$. I counted $18{,}250/30{,}392=0.600487\ldots$. The estimate controls this difference. The density of the repeats remains the unknown term. [Bhargava, Taniguchi and Thorne, Theorem 1.2 and equation (3)](https://www.math.kobe-u.ac.jp/HOME/tani/dh-improved-public.pdf)
 
 ## A finite bound for every target group
 
@@ -50,6 +54,8 @@ $$\sum_f Q_{2m+1}(t_f)\ \le\ \#\operatorname{Iso}(A,G)\ \le\ \sum_f Q_{2m}(t_f).
 
 If $f$ is an isomorphism, its kernel is trivial and both weights equal one. Every other kernel has $p^r$ elements killed by $p$ for some $r\ge1$. A factor vanishes when the degree reaches $r$. At smaller degrees, odd and even products have opposite signs. The bounds apply to each group and can be summed over fields at any cutoff. Using them to prove the conjecture still requires control of their averages as the cutoff grows. The use of counts of surjections to recover group distributions is an established method. [Lean proof](KernelSieve.lean) · [Sawin on identifying measures by their moments](https://arxiv.org/abs/2006.04934)
 
+For the trivial target at $p=3$, the degree-two upper bound happens to be an equality throughout my sample. I tested that shortcut on a published higher-rank example. At $D=-3{,}321{,}607$, PARI certifies a class group $C_{63}\times C_3\times C_3$, with $T=27$ and thirteen cubic fields at the same discriminant. Here $Q_2(27)=27$, whereas the trivial-group indicator is zero. This gives a counterexample to extending the observed degree-two equality. Díaz y Díaz found the discriminant, and Daniel Shanks studied its class group. [Shanks's paper](https://doi.org/10.1090/S0025-5718-1976-0399039-9)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -58,16 +64,18 @@ I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e
 tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1
 ```
 
-From this directory, run `gp -qf check-order-shape.gp`. I used PARI/GP 2.17.3. The script prints all four rows and certifies the two example class groups.
+From this directory, run `gp -qf check-order-shape.gp`. I used PARI/GP 2.17.3. The script prints all four rows, certifies the three example class groups, and checks their relevant counts.
 
-To check the surjection bound, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion module.
+To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
 ```sh
 src=/absolute/path/to/CohenLenstra
 out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
+lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
 lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$2/KernelSieve.lean"' sh "$out" "$src"
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$2/ThreeTorsionLimit.lean"' sh "$out" "$src"
 ```
 
 I worked as **Syxtek** (GitHub **Atlascassiel**) with Codex. Henri Cohen and Hendrik Lenstra proposed the distribution. Philip Hall supplied the fixed-order group mass used in the normalization. Holmin, Jones, Kurlberg, McLeman and Petersen state the formula in Lemma 4.1. The formal-conjectures contributors wrote the exact Lean target, and Mathlib provides the underlying group theory. [Cohen and Lenstra's original paper](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1984e/art.pdf) · [Fixed-order mass, Lemma 4.1](https://people.kth.se/~kurlberg/eprints/mssngclssgrpsn.pdf) · [Pinned formal statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/CohenLenstraHeuristics.lean)

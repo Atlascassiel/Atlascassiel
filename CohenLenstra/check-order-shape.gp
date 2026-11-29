@@ -86,8 +86,20 @@ certified_example(t) = {
   print("D=", -t, " class number=", K.no, " invariant factors=", K.cyc)
 }
 
+rank_three_example() = {
+  my(d = -3321607, K = bnfinit(x^2 - x + (1-d)/4));
+  if(K.disc != d || bnfcertify(K) != 1, error("rank-three field certification failed"));
+  my(T = prod(i=1, #K.cyc, gcd(3,K.cyc[i])));
+  my(cubics = nflist("S3", abs(d), 1));
+  if(T != 27 || K.no != 567 || #cubics != 13, error("rank-three example disagrees"));
+  for(i=1, #cubics, if(nfdisc(cubics[i]) != d, error("wrong cubic discriminant")));
+  print("D=", d, " class number=", K.no, " invariant factors=", K.cyc,
+    " T=", T, " cubic fields=", #cubics, " Q2(T)=", (3-T)*(9-T)/16)
+}
+
 default(parisizemax, 256000000);
 order_shape_table(100000);
 certified_example(199);
 certified_example(4027);
+rank_three_example();
 quit
