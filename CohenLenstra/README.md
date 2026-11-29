@@ -14,6 +14,8 @@ At $p=3$ I also obtained a secondary term by pairing each imaginary field with i
 
 ## What I proved
 
+For half the imaginary quadratic discriminants I identified the size of the 3-torsion with the square root of the size of a full elliptic-curve 3-Selmer group. I implemented an independent descent and checked all 457 eligible twists through $|d|=500$. At $d=-3{,}321{,}607$ it gave a group of order 729. I derived secondary terms for both root-number classes. The missing mean on the positive-sign side counts pairs of cubic fields of the same discriminant. [Pointwise proof, sources and checks](TwistSelmer.md)
+
 For an imaginary quadratic field, the class number $h$ is the order of its ideal class group. At a prime $p$, the Sylow subgroup consists of all ideal classes whose order is a power of $p$. Write $v_p(h)=r$ when $p^r$ is the largest power of $p$ dividing $h$. The Sylow subgroup then has order $p^r$.
 
 I split the original prediction into two arithmetic limits. Set $C_p=\prod_{j\ge1}(1-p^{-j})$ and $T_{p,r}=\prod_{i=0}^{r-1}(p-p^{-i})$, with $T_{p,0}=1$.
@@ -165,6 +167,8 @@ Run `gp -qf check-cubic-lifts.gp` to recover the first three higher layers of 3-
 Run `gp -qf check-nine-rank-fields.gp` for the explicit ideals of order nine. Run `gp -qf check-ordered-quotients.gp` for the independent enumeration of subgroup kernels and the field census for $C_9\times C_9$.
 
 Run `python3 check-torsion-profiles.py` to reproduce the first ambiguity between separate torsion-size distributions. Run `gp -qf check-reflection-weights.gp` to compare quadratic class groups against the independent cubic-field counts, check the sign and size of the secondary term, and certify the two examples at the ninth-power layer.
+
+Use `gp -qf check-twist-descent.gp` for the direct full 3-descent and `gp -qf check-twist-census.gp` for the independent cubic census. For the larger table use `census_twists(400000)` in the last function call. The parity, tangent and cubic-pair identities compile with `lake env lean /path/to/CohenLenstra/TwistRankIdentities.lean` from the pinned checkout.
 
 To check the standalone H2 proof, set `src` to the absolute path of this directory and run the following in the pinned formal-conjectures checkout. It builds the accepted parent source under the import name used by the site's step checker, checks `OMA.solution` against that parent's H2, and prints the axioms it uses. My run reported `propext`, `Classical.choice`, and `Quot.sound`. The site's separate check for a step requires its parent reduction on upstream main.
 
