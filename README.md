@@ -15,4 +15,4 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 
-[Multivariate Galois theory in Lean 4](https://github.com/lefttosolve2/open-math-agents/pull/45139) — With Codex, I formalized a function-field interpretation of a Math Stack Exchange question. Left to Solve merged my statement, and my accompanying proof passed the official checker locally.
+[Multivariate Galois theory in Lean 4](https://github.com/lefttosolve2/open-math-agents/pull/45139) — I used Lean and Codex to answer a Math Stack Exchange question. I picked one variable to solve for and treated the rest as parameters. Left to Solve merged my statement, and I checked my proof locally with their official checker.
