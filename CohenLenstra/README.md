@@ -126,6 +126,8 @@ For the trivial group at every odd prime, I proved more in Lean. The arithmetic 
 
 I also checked what the first unknown arithmetic moments mean at 5 and 7. At 5, separate enumerations of quadratic forms and quintic fields agreed for all 3,043 quadratic fields through absolute discriminant 10,000. They gave 2,468 surjections and 617 corresponding fields with dihedral Galois closure. At 7 the counts were 78 surjections and 13 corresponding fields through absolute discriminant 500. [Field counts and the rank-two example](OrdinaryQuotientProof.md) · [PARI computation](check-dihedral.gp)
 
+For cyclic quotients of order $p^j$ I proved an exact arithmetic equivalence. All of their mean surjection counts tend to one if and only if the mean number of classes killed by $p^j$ tends to $j+1$ at every level. At $p=3$ the first unknown level asks whether the mean number killed by 9 tends to 3. At the cutoff 10,000 the exact mean is $6{,}841/3{,}043$. The two independent counts also agreed for cyclic quotients up to $3^4$, $5^4$ and $7^4$. [Lean equivalence](CyclicFieldMoments.lean) · [Results at all four levels](OrdinaryQuotientProof.md#which-arithmetic-estimates-cyclic-quotients-would-require)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -142,6 +144,8 @@ Run `gp -qf check-class-residues.gp` for the class-number residues. The script c
 
 Run `gp -qf check-dihedral.gp` for the independent comparisons at 5 and 7. To reproduce the second official check, place `OrdinaryMoments.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.lean` in the registry checkout and run `tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2`.
 
+Run `gp -qf check-cyclic-powers.gp` to compare reduced forms and class-group invariant factors at each of the four cyclic levels for 3, 5 and 7.
+
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
 ```sh
@@ -150,7 +154,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms CyclicPowers CyclicFieldMoments ExtensionFibers ExtensionRealization ExtensionPresentation ExtensionClassification IntegerPresentation; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```

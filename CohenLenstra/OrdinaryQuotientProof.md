@@ -17,7 +17,7 @@ Fix an odd prime $p$, a target $G$, and an error allowance $\epsilon>0$. Let $A$
 
 5. The coefficients of the ordinary counts in a degree-$m$ bound now sum to $\sum_{k=0}^m c_k/|\operatorname{Aut}G|$. Euler's product gives the limit $C_p/|\operatorname{Aut}G|$. Choose an even and an odd cutoff large enough to put both sums within $\epsilon$ of that weight. Combine both finite lists of target groups, giving unused entries coefficient zero. The bounds hold pointwise for every $A$. Since the arithmetic hypothesis gives mean one for each ordinary count in either finite list, their limiting means are just the sums of the coefficients. Squeezing proves the asserted frequency. [Lean verification of Euler's limit](EulerMass.lean)
 
-This argument constructs the finite bounds in ordinary mathematics. Lean verifies the kernel sieve, its expansion, the Euler limit, the elementary quotient count and the automorphism formula. For general $G$, the classification by relation vectors and the count of quotient maps realizing each pair still need Lean proofs. The arithmetic moment estimates also remain open.
+I have also checked three parts of the extension argument in Lean. First, every marked pair gives a quotient by the kernel of its second map, with the prescribed identifications on both ends. Second, once one surjection realizes the pair in a fixed extension, the other such surjections correspond exactly to the automorphisms fixing both ends. Third, an integer presentation gives representatives for extensions by an elementary group. The relation values determine the extension up to an isomorphism fixing both ends, and equivalent extensions have the same relation values. I am assembling these results into the uniform finite bounds required by R2. The arithmetic estimates for the actual class groups remain open. [Quotient realizing a pair](ExtensionRealization.lean) · [Fiber of the quotient-map count](ExtensionFibers.lean) · [Model from relations](ExtensionPresentation.lean) · [Classification](ExtensionClassification.lean) · [Integer generators](IntegerPresentation.lean)
 
 ## What the arithmetic input means for groups of prime order
 
@@ -33,3 +33,19 @@ I counted elements killed by $p$ through binary quadratic forms and separately e
 The two counts satisfy $2{,}468=4\cdot617$ and $78=6\cdot13$. At $D=-11{,}199$, PARI certifies the class group $C_{20}\times C_5$. It has 24 surjections to $C_5$, with six distinct kernels. Independent quintic enumeration gives six distinct isomorphism types of discriminant $125{,}417{,}601$. The desired asymptotic remains unproved for these primes. [Reproduction script](check-dihedral.gp)
 
 Kohnen and Ono proved an unconditional lower bound for the opposite event, a trivial $p$-Sylow subgroup. For every fixed prime $p>3$ and every $\epsilon>0$, their count for $-X<D<0$ is at least $[2(p-2)/(\sqrt{3}(p-1))-\epsilon]\sqrt X/\log X$ for sufficiently large $X$. Beckwith also proves a lower bound of this order with specified local conditions. The site asks for a count proportional to the total number of quadratic fields, which grows linearly with $X$. The published bound gives infinitely many examples but leaves the requested proportion undetermined. [Kohnen and Ono, Theorem 1](https://uva.theopenscholar.com/files/ken-ono/files/042_8.pdf) · [Beckwith, Corollary 1.2](https://link.springer.com/article/10.1186/s40687-017-0109-x)
+
+## Which arithmetic estimates cyclic quotients would require
+
+Write $T_j(D)=|\mathrm{Cl}_D[p^j]|$. This counts the elements killed by $p^j$, so $T_0(D)=1$. I proved that the number of surjections onto a cyclic group of order $p^j$ is exactly $T_j(D)-T_{j-1}(D)$ for $j\ge1$. A homomorphism that misses part of the cyclic group has image in its unique subgroup of index $p$. Finite abelian duality counts all maps into each of these two cyclic groups. Subtracting gives the formula. [Lean proof at every prime power](CyclicPowers.lean)
+
+It follows that the mean number of surjections tends to one at every cyclic level if and only if the mean of $T_j(D)$ tends to $j+1$ for every $j$. I proved both directions on the exact discriminant sample. For $p=3$, Davenport and Heilbronn supply the first value, 2. The next required mean is 3 for $|\mathrm{Cl}_D[9]|$. Reaching every cyclic target would still leave the arithmetic moments for noncyclic targets. [Exact equivalence in Lean](CyclicFieldMoments.lean) · [Davenport and Heilbronn's mean, Theorem 2](https://www.math.toronto.edu/~ila/BST.pdf)
+
+I computed the four successive quotient counts at each prime through $|D|=10{,}000$. Reduced forms and invariant factors agreed at every field and every level. Each entry below is a total over 3,043 fields.
+
+| Prime | Maps onto $C_p$ | Maps onto $C_{p^2}$ | Maps onto $C_{p^3}$ | Maps onto $C_{p^4}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 2,124 | 1,674 | 756 | 378 |
+| 5 | 2,468 | 980 | 0 | 0 |
+| 7 | 2,466 | 504 | 0 | 0 |
+
+For example, the 1,674 maps onto $C_9$ have 279 distinct kernels because $C_9$ has six automorphisms. These kernels occur in 275 fields. The mean of $|\mathrm{Cl}_D[9]|$ in this sample is $(3{,}043+2{,}124+1{,}674)/3{,}043=6{,}841/3{,}043$. The finite calculation establishes neither convergence nor a rate. [Reproduction script](check-cyclic-powers.gp)
