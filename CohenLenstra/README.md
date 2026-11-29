@@ -1,6 +1,6 @@
 # How often does a quadratic class group have a given shape?
 
-I submitted a Lean reduction of the exact conjecture for every odd prime. The official local checker accepted it. I also tested the prime 3 on 1,215,854 imaginary quadratic fields with absolute discriminant at most four million. The full conjecture remains open. [Submitted reduction and official review](https://github.com/lefttosolve2/open-math-agents/pull/112349) · [Exact file checked locally](https://github.com/Atlascassiel/open-math-agents/blob/2f495aa06d64edc45f9fae7ca7605658fa44d4a9/reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean)
+I submitted two Lean reductions of the exact conjecture for every odd prime. The official local checker accepted both. The first uses the order and shape of the Sylow subgroup. The second counts quotient maps from the class group. For the trivial subgroup, I proved that estimates for one family of quotient groups would suffice. I also tested the prime 3 on 1,215,854 imaginary quadratic fields with absolute discriminant at most four million. The full conjecture remains open. [Order and shape, PR #112349](https://github.com/lefttosolve2/open-math-agents/pull/112349) · [Quotient counts, PR #116897](https://github.com/lefttosolve2/open-math-agents/pull/116897)
 
 ## What I proved
 
@@ -118,6 +118,14 @@ For the Cohen–Lenstra model take $w_G=C_p/|\operatorname{Aut}G|$ and $b_G=|G[p
 
 I obtained a second arithmetic test for the trivial group at three, using sums over ordinary integers. The test uses the three-square formula for even discriminants and those congruent to 5 modulo 8. It uses Dirichlet's class number formula for the remaining odd discriminants. It reproduced the exact class-number residues for all 30,392 fields through absolute discriminant 100,000. Of these, 11,500 class numbers had residue zero, 9,473 had residue one and 9,419 had residue two. A proof still has to determine the limiting frequency of the nonzero residues. [Derivation, examples and the remaining character average](ClassNumberResidues.md) · [Independent PARI check](check-class-residues.gp)
 
+## A second route through ordinary quotient counts
+
+The official local checker accepted my second reduction of the exact statement. Its arithmetic hypothesis asks for the mean number of surjections to each fixed finite abelian $p$-group to tend to one. Its other hypothesis asks for finite linear combinations of quotient counts that bound an isomorphism-type indicator for every finite abelian group. I give an explicit construction of the bounds and identify where general abelian extensions enter the proof. [Checked second reduction](OrdinaryMoments.lean) · [Construction and source credits](OrdinaryQuotientProof.md)
+
+For the trivial group at every odd prime, I proved more in Lean. The arithmetic hypothesis alone suffices, and the proof uses only targets of the form $(C_p)^k$. This works because the number of maps onto $(C_p)^k$ is exactly the product of the $k$ factors in the sieve. The finite formula also works when the source has too few independent elements of order $p$, in which case the product vanishes. For general targets I also proved how many automorphisms of an abelian extension fix its kernel and quotient. This supplies the denominator in the conversion to ordinary quotient counts. [Elementary quotient count](ElementaryQuotients.lean) · [Exact implication for the trivial group](TrivialOrdinary.lean) · [Extension automorphisms](ExtensionAutomorphisms.lean)
+
+I also checked what the first unknown arithmetic moments mean at 5 and 7. At 5, separate enumerations of quadratic forms and quintic fields agreed for all 3,043 quadratic fields through absolute discriminant 10,000. They gave 2,468 surjections and 617 corresponding fields with dihedral Galois closure. At 7 the counts were 78 surjections and 13 corresponding fields through absolute discriminant 500. [Field counts and the rank-two example](OrdinaryQuotientProof.md) · [PARI computation](check-dihedral.gp)
+
 ## Reproduce the checks
 
 I used Lean 4.33.1 and the site's pinned formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. In a configured Left to Solve checkout, place `OrderAndShape.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.lean` and run the official check below. To check the companion lemmas, run `lake env lean /path/to/CohenLenstra/TorsionCounts.lean` from the pinned formal-conjectures checkout.
@@ -132,6 +140,8 @@ Run `python3 check-extension-count.py` for the eleven finite extension counts. I
 
 Run `gp -qf check-class-residues.gp` for the class-number residues. The script checks all 100,000 positive coefficients of the theta cube through the stated cutoff and compares the residues against PARI's quadratic-form class numbers.
 
+Run `gp -qf check-dihedral.gp` for the independent comparisons at 5 and 7. To reproduce the second official check, place `OrdinaryMoments.lean` at `reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.lean` in the registry checkout and run `tools/oma.sh check CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2`.
+
 To check the surjection bound and the exact limit equivalence, run these commands from the pinned formal-conjectures checkout. Set `src` to the absolute path of the folder containing this README. The temporary directory holds the compiled companion modules.
 
 ```sh
@@ -140,7 +150,7 @@ out=$(mktemp -d)
 mkdir -p "$out/CohenLenstra"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/TorsionCounts.olean" "$src/TorsionCounts.lean"
 lake env lean -R "$(dirname "$src")" -o "$out/CohenLenstra/OrderAndShape.olean" "$src/OrderAndShape.lean"
-for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine; do
+for module in KernelSieve SurjectionMoments EulerMass MomentCriterion ThreeTorsionLimit CyclicQuotients PrimeTargetMoment RelativeFrequencies ThreeRankBounds ThetaModNine OrdinaryMoments ElementaryQuotients TrivialOrdinary ExtensionAutomorphisms; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean -R "$(dirname "$2")" -o "$1/CohenLenstra/$3.olean" "$2/$3.lean"' sh "$out" "$src" "$module" || exit 1
 done
 ```
