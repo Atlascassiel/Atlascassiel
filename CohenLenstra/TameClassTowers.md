@@ -1,0 +1,46 @@
+# Minimal class-number growth in a tame cyclotomic tower
+
+At $D=-419$ the cubic subfield of conductor 7 takes the original 3-class group $C_9$ to $C_{27}$ in a degree-six field. At $D=-4027$ the cubic subfield of conductor 13 takes $C_3^2$ to $C_9^2$. I verified both class groups independently. The finite character sum predicts which kind of growth occurs at **every layer** above a given prime. The fixed-prime frequency estimates concern actual varying quadratic fields. [Character formula](TameClassDerivatives.md) · [Independent norm and class group calculations](check-tame-class-derivative.gp)
+
+Let $K$ be imaginary quadratic of fundamental discriminant $D<-4$, $p$ an odd prime and $t=v_p(h(K))$. Exclude $K=\mathbf Q(\mu_3)$ at three. Choose a split rational prime $\ell\equiv1\bmod p^{1+v_p(D)}$. For $1\le s\le v_p(\ell-1)$ let $L_s$ be the unique real cyclic subfield of $\mathbf Q(\mu_\ell)$ of degree $p^s$, and put $E_s=KL_s$. Write $\delta_\ell$ for the character derivative modulo $p$ from the linked proof.
+
+* If $\delta_\ell\ne0$, then $\mathrm{Cl}(E_s)_p\simeq C_{p^{t+s}}$ at every one of these layers.
+* If $\delta_\ell=0$, then $v_p(h(E_s))\ge t+2s$ at every layer. Its Sylow group is noncyclic.
+
+Here **minimal growth** means that each extension of degree $p$ in this tower adds one to the exponent of $p$ in the class number. These alternatives apply even if $t=0$. For $t>0$ a nontrivial cyclic base group has minimal growth at a fraction $(1-1/p)^2$ of eligible primes. A noncyclic base group never has minimal growth. Conditioning the primes on the stronger congruence needed for a specified number of layers gives the same fractions.
+
+## Computing the class-number increments
+
+For a generator character $\psi_s$ of $\operatorname{Gal}(L_s/\mathbf Q)^\vee$, the odd characters of $E_s$ are $\chi_D\psi_s^a$. The relative class number formula for abelian CM fields gives
+\[
+ v_p(h(E_s))=t+\sum_{i=1}^s
+ v_p\!\left(N_{\mathbf Q(\mu_{p^i})/\mathbf Q}
+                       L(0,\chi_D\psi_i)\right).
+\]
+To check the factors, $p$ does not divide the class number of $L_s$. The ambiguous class number formula for its cyclic extension of $\mathbf Q$ gives invariant class number one, since precisely one finite prime ramifies and it is totally ramified. Both rational units are norms because the degree is odd. A nontrivial finite $p$-group acted on by a $p$-group has nontrivial invariants. The CM unit index and powers of two are $p$-units. There are no $p$th roots of unity in $E_s$: $p-1$ would have to divide $2p^s$, forcing $p=3$, in which case the unique quadratic subfield would be $\mathbf Q(\mu_3)$. This proves the valuation formula. [Lemmermeyer, relative class number formula (3)](https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7245.pdf) · [Chevalley's ambiguous class number formula](https://arxiv.org/abs/1309.1071)
+
+Set $\pi_i=\psi_i(g)-1$, a uniformizer of $\mathbf Q_p(\mu_{p^i})$. The coefficient polynomial $H(Z)=\sum_b c_b Z^{\operatorname{ind}_g(b)}$ has integral coefficients and $H(1)=0$. It satisfies $H(1+\pi_i)=L(0,\chi_D\psi_i)$ and $H'(1)\equiv\delta_\ell\bmod p$. Hence the $\pi_i$-valuation is exactly one if $\delta_\ell\ne0$, and at least two otherwise. The valuation of its rational norm at $p$ equals its $\pi_i$-valuation because the residue degree is one. The two class-number assertions follow for every $s$.
+
+## Verifying the shape at minimal growth
+
+Write $A=\mathrm{Cl}(K)_p$. Extension of ideals $A\to\mathrm{Cl}(E_s)_p$ is injective. Indeed complex conjugation acts by inversion on $A$. The kernel of extension embeds in $H^1(\operatorname{Gal}(E_s/K),\mathcal O_{E_s}^\times)$. Its minus part at $p$ is zero: the units modulo real units and roots of unity have order at most two, and the roots of unity have order prime to $p$. These facts follow from the CM unit index. Norm on the class groups is surjective since $E_s/K$ is totally ramified at a split prime and hence disjoint from the Hilbert class field over $K$. Equivalently, each ideal class of $K$ has a representative prime which splits completely in $E_s$.
+
+When $t>0$ and $\delta_\ell\ne0$, the prime $\mathfrak l$ generates $A$ on its $p$-part. This follows from the factor $h/n$ in the derivative formula, where $n$ is its class order. Its unique prime upstairs raised to $p^s$ is $\mathfrak l\mathcal O_{E_s}$. Injectivity therefore gives an element of order at least $p^{t+s}$ in the Sylow group, and the class-number equality proves cyclicity.
+
+When $t=0$, the ambiguous class number formula for $E_s/K$ gives a fixed $p$-part of order $p^s$. Both primes over $\ell$ are totally ramified, and the units of $K$ have order prime to $p$. Every invariant minus class at $p$ has an invariant ideal representative. In the cohomology sequence for principal ideals the obstruction injects into $H^2(\operatorname{Gal}(E_s/K),\mathcal O_{E_s}^\times)$ by Hilbert 90, and its minus part at $p$ vanishes by the same unit argument. Invariant ideals are generated by ideals extended from $K$ and primes above the two ramified primes. The two latter classes are inverses in the $p$-part since the real subfield has $p$-class number one. Thus the fixed $p$-part is cyclic. If the total group has the minimal order $p^s$, this proves that the whole group is cyclic.
+
+Conversely, if the whole Sylow group is cyclic of order $p^b$, the norm followed by extension acts on it by $1+v+\dots+v^{p^s-1}$ for some unit $v\equiv1\bmod p$ giving the action of a generator. This scalar has valuation $s$ by the lifting-the-exponent identity for odd $p$, using $p^s$ itself for the trivial action. Its image has order $p^{\max(b-s,0)}$. Surjectivity of norm and injectivity of extension therefore give $t=\max(b-s,0)$. If $t>0$ this forces $b=t+s$; if $t=0$ the ambiguous lower bound $b\ge s$ forces $b=s$. This excludes cyclicity in the second alternative.
+
+## Numerical examples
+
+| $D$ | $p$ | $\ell$ | Degree checked directly | Class number in that extension | Sylow group |
+|---:|---:|---:|---:|---:|:---|
+| $-23$ | 3 | 13 | 6 | 9 | $C_9$ |
+| $-31$ | 3 | 19 | 6 | 36 | $C_9$ |
+| $-419$ | 3 | 7 | 6 | 756 | $C_{27}$ |
+| $-4027$ | 3 | 13 | 6 | 16,119 | $C_9^2$ |
+| $-47$ | 5 | 61 | 10 | 4,400 | $C_{25}$ |
+
+All five rows passed independent PARI class group certification. At $D=-31,\ell=163$, exact cyclotomic resultants showed four successive increments $1,1,1,1$. At $D=-4027,\ell=379$, they showed increments $2,2,2$. Those larger-layer checks use exact special-value norms and the class number formula. The default script also computes the two increments at $D=-31,\ell=19$. Its optional extended setting requests the much slower independent degree-18 class group computation.
+
+Syxtek (GitHub **Atlascassiel**), with Codex. I used the classical ambiguous and relative class number formulas to interpret the character derivative in ordinary class numbers and groups. Counting the Sylow types at the original quadratic level remains open.
