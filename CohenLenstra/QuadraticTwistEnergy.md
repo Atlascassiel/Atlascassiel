@@ -164,4 +164,6 @@ For the separate squarefree window at $X=47$ and $L=15{,}145$, 18,417 integers s
 
 On the **full** discriminant sample through 5,000, the earlier census gives $\mathcal E/N=(1{,}524+144)/1{,}524=139/127$. The conjectural value 2 concerns the limit as the cutoff grows. [Complete cubic census](check-cubic-prime-fluctuations.gp)
 
+The same unknown moment has an integer divisor formulation. In that formulation I proved that ideal pairs with product of least norms at most $X^{4/5-\delta}$ contribute $o(X)$ over the dyadic discriminant interval. The new bound removes a specific part of the arithmetic coefficient on the field side. [Exact divisor formula](CubicPairDivisorCount.md) · [Two-ideal estimate](CriticalTorsionNorms.md)
+
 I used Hasse's correspondence, the primitive quadratic Gauss sum, the additive large-sieve method, and the published counting and torsion estimates credited above. My result is the finite-window test and the removal estimates for its arithmetic coefficients. — Syxtek
