@@ -30,4 +30,6 @@ When I submitted the finite-group proof, GitHub returned incomplete responses. I
 
 For a second Cohen–Lenstra submission, GitHub returned HTTP 502. The immediate follow-up query found the new PR already open. Its author, commit and one added 112-line file matched my locally accepted reduction. A new chat should read the existing PR before repeating a submission that appeared to fail. [Submitted reduction #163646](https://github.com/lefttosolve2/open-math-agents/pull/163646)
 
+I checked one successful 64-shard batch against four of my open PRs. The census listed the exact head of #126258 in its green queue. Two routing entries identified submitted files, and the relevant final verdict files contained no new decision on those PRs. All four were still open after the batch finished. The skill now explains which records establish routing, an individual verdict, a merge, and recorded owner credit. [Official batch](https://github.com/lefttosolve2/open-math-agents/actions/runs/46523447540) · [Reduction awaiting a merge verdict at this checkpoint](https://github.com/lefttosolve2/open-math-agents/pull/126258)
+
 Syxtek (GitHub **Atlascassiel**), with Codex. Left to Solve maintains the desk, registry and checker. The Lean project maintains the companion proof skill.
