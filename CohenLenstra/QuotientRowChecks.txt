@@ -1,0 +1,134 @@
+Syxtek (Atlascassiel), November 30, 2026. All field cutoffs use fundamental discriminants.
+Run PARI/GP in this directory. The output below comes from exact group operations, prime decompositions, and certified quadratic class groups in the two main censuses. Finite checks verify the identities at the listed inputs.
+
+read("check-quotient-rows.gp");
+qr_signed_census(120000);
+qr_mixed_checks(120000);
+
+read("check-mirror-trace-powers.gp");
+read("check-trace-form-classes.gp");
+read("check-eisenstein-class-symbol.gp");
+read("check-simplest-cubic-characters.gp");
+read("check-prime-norm-conductors.gp");
+read("check-sextic-quotient-moments.gp");
+sq_census(120000,3);
+sq_ray_checks();
+sq_deep_ray_checks();
+sq_fermat_digit_checks(55);
+sq_fermat_field_interval(24,40000,3,3,1);
+sq_fermat_field_interval(7,40000,5,5,1);
+sq_fermat_field_interval(5,12000,3,9,1);
+sq_fermat_field_interval(8,13000,7,7,1);
+sq_fermat_field_interval(500,30000000,3,3);
+
+
+Signed counts for appending a coordinate
+
+exact field sample including D=3,4, D <= 120000, certified fields = 36474, field-target tests = 401214
+p, target = [3, [3]], [prior maps, full maps, signed sum] = [36474, 29374, -7100]
+p, target = [3, [9]], [prior maps, full maps, signed sum] = [36474, 26964, -9510]
+p, target = [3, [3, 3]], [prior maps, full maps, signed sum] = [29374, 13248, -16126]
+p, target = [3, [9, 3]], [prior maps, full maps, signed sum] = [26964, 8100, -18864]
+p, target = [3, [9, 9]], [prior maps, full maps, signed sum] = [26964, 0, -26964]
+p, target = [3, [27]], [prior maps, full maps, signed sum] = [36474, 20916, -15558]
+p, target = [3, [9, 3, 3]], [prior maps, full maps, signed sum] = [8100, 0, -8100]
+p, target = [5, [5]], [prior maps, full maps, signed sum] = [36474, 33376, -3098]
+p, target = [5, [25]], [prior maps, full maps, signed sum] = [36474, 25120, -11354]
+p, target = [5, [5, 5]], [prior maps, full maps, signed sum] = [33376, 23040, -10336]
+p, target = [7, [7]], [prior maps, full maps, signed sum] = [36474, 32712, -3762]
+PASS signed quotient rows
+
+Order-p lines for increasing a coordinate
+
+D <= 120000, fields = 36474, mixed field-target tests = 364740
+[p,target,coordinate] = [3, [3], 1], [maps, marked lines, zero evaluations, signed sum] = [29374, 35998, 11196, -2410]
+[p,target,coordinate] = [3, [9], 1], [maps, marked lines, zero evaluations, signed sum] = [26964, 31014, 8322, -6048]
+[p,target,coordinate] = [3, [27], 1], [maps, marked lines, zero evaluations, signed sum] = [20916, 22860, 3870, -11250]
+[p,target,coordinate] = [3, [3, 3], 1], [maps, marked lines, zero evaluations, signed sum] = [13248, 52992, 15948, -5148]
+[p,target,coordinate] = [3, [9, 3], 1], [maps, marked lines, zero evaluations, signed sum] = [8100, 32400, 9396, -4212]
+[p,target,coordinate] = [3, [9, 3], 2], [maps, marked lines, zero evaluations, signed sum] = [8100, 32400, 8100, -8100]
+[p,target,coordinate] = [3, [3, 3, 3], 2], [maps, marked lines, zero evaluations, signed sum] = [0, 0, 0, 0]
+[p,target,coordinate] = [5, [5], 1], [maps, marked lines, zero evaluations, signed sum] = [33376, 39136, 6176, -8256]
+[p,target,coordinate] = [5, [5, 5], 2], [maps, marked lines, zero evaluations, signed sum] = [23040, 138240, 23840, -19040]
+[p,target,coordinate] = [7, [7], 1], [maps, marked lines, zero evaluations, signed sum] = [32712, 33384, 2574, -15366]
+finite mixed test [[27, 9, 3], [3, 3, 3], 3, 2] = [11232, 146016, 76032, 82080]
+finite mixed test [[27, 9, 3], [9, 3], 3, 2] = [5184, 67392, 32400, 29808]
+finite mixed test [[25, 5], [5, 5], 5, 2] = [480, 2880, 880, 1520]
+PASS order-p lines for mixed quotient lifts
+
+All cyclic depths at p=3 using inverse-pair marks
+
+D <= 120000, certified fields = 36474, fields of positive 3-rank = 13859
+independent prime decompositions = 85215, largest first witness = 135431, [D,row,exact depth] = [119063, 1, 3]
+rows by depth [marked pairs, residues +/-1, signed sum, maps to C3, maps to next cyclic group] = [17999, 5598, -1205, 29374, 26964; 33506, 9759, -4229, 29374, 20916; 44936, 11694, -9854, 29374, 9666]
+examples [D,successive torsion sizes,signed sums] = [[335, [3, 9, 9, 9], [2, -1, -1]], [671, [3, 3, 3, 3], [-1, -1, -1]], [3299, [9, 27, 27, 27], [5, -4, -4]]]
+PASS fixed-nine cyclic moments
+
+Ray class fields, including ramification and higher group exponent
+
+p = 3, D = 335, cyclic invariants = [18], degree = 6, signed field discriminant = -246663255375
+prime decompositions = 32, counts with [0,3,6] degree-one primes = [21, 9, 2], first witness for marked order-p class = 19
+p = 5, D = 47, cyclic invariants = [5], degree = 10, signed field discriminant = -34995270843505859375
+prime decompositions = 33, counts with [0,5,10] degree-one primes = [25, 8, 0], first witness for marked order-p class = 59
+p = 7, D = 71, cyclic invariants = [7], degree = 14, signed field discriminant = -1742454319498760026546118063388791
+prime decompositions = 33, counts with [0,7,14] degree-one primes = [29, 4, 0], first witness for marked order-p class = 101
+p = 5, D = 415, cyclic invariants = [10], degree = 10, signed field discriminant = -3005249514007568359375
+prime decompositions = 33, counts with [0,5,10] degree-one primes = [24, 9, 0], first witness for marked order-p class = 29
+p = 5, D = 479, cyclic invariants = [25], degree = 10, signed field discriminant = -3847668398803558349609375
+prime decompositions = 92, counts with [0,5,10] degree-one primes = [78, 13, 1], first witness for marked order-p class = 499
+p = 7, D = 287, cyclic invariants = [14], degree = 14, signed field discriminant = -261178845247250442478137475921967
+prime decompositions = 76, counts with [0,7,14] degree-one primes = [65, 9, 2], first witness for marked order-p class = 401
+p = 7, D = 1511, cyclic invariants = [49], degree = 14, signed field discriminant = -3445118864958469633800929345269142798490071
+prime decompositions = 95, counts with [0,7,14] degree-one primes = [76, 17, 2], first witness for marked order-p class = 509
+PASS odd-prime ray fields
+
+Characters of order nine for the mixed-coordinate test
+
+p = 3, D = 199, cyclic invariants = [9], degree = 18, signed field discriminant = -138225382677782585761423835489319
+prime decompositions = 18, counts with [0,9,18] degree-one primes = [16, 2, 0], first witness for marked order-p class = 7
+p = 3, D = 983, cyclic invariants = [27], degree = 18, signed field discriminant = -242042580116431163682150379542894101943
+prime decompositions = 49, counts with [0,9,18] degree-one primes = [44, 4, 1], first witness for marked order-p class = 233
+PASS deeper ray fields
+
+Fixed Fermat quotient with true prime ideal order
+
+local moduli through 55, [modulus,prime,exponent] profiles = 330, weighted unit residues = 595632
+PASS equal local Fermat digit masses
+p = 3, k = 3, Y = 24, X = 40000, prime counts by digit = [1, 3, 2]
+prime-field pairs = [191, 394, 322], fields by least interval prime = [172, 353, 284], independent tests = 72960
+p = 5, k = 5, Y = 7, X = 40000, prime counts by digit = [0, 0, 1, 1, 0]
+prime-field pairs = [0, 0, 153, 127, 0], fields by least interval prime = [0, 0, 143, 127, 0], independent tests = 24320
+p = 3, k = 9, Y = 5, X = 12000, prime counts by digit = [0, 1, 0]
+prime-field pairs = [0, 26, 0], fields by least interval prime = [0, 26, 0], independent tests = 3650
+p = 7, k = 7, Y = 8, X = 13000, prime counts by digit = [0, 0, 2, 0, 0, 0, 0]
+prime-field pairs = [0, 0, 114, 0, 0, 0, 0], fields by least interval prime = [0, 0, 112, 0, 0, 0, 0], independent tests = 7906
+p = 3, k = 3, Y = 500, X = 30000000, prime counts by digit = [28, 22, 23]
+prime-field pairs = [140565, 106380, 107865], fields by least interval prime = [128549, 97563, 98977], independent tests = 0
+
+Official registry checker on the merged R2 parent
+
+Base 3b5916ba0ad6509a688723cacdd801d2929c6833
+CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.H1.R1
+reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.H1.R1.lean
+reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.lean
+OMA.R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R2_H1_R1.main
+accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+'OMA.R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R2_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Native Lean audit of the finite-group child against the exact proposed parent
+
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Native Lean audit of the mixed-coordinate lifting results
+
+'Syxtek.CohenLenstra.mixed_coordinate_lift_onto_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.card_mixed_coordinate_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Official child check against proposed parent 807837960e5b742e943a7d11398343134d9e7795
+
+proofs/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.H1.R1.H2.lean
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
