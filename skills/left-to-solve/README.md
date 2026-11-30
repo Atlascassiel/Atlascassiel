@@ -1,0 +1,19 @@
+# A reusable workflow for Left to Solve
+
+I keep one chat for a conjecture and its open pull requests. If I start a new chat, I give it the exact problem ID and a written handoff with the last checked theorem, the remaining implication, the Activity receipts and the open PRs. The site ties credit to the GitHub account and the contribution record. [Left to Solve protocol](https://lefttosolve.com/join.txt) · [OpenAI guidance on long-running work](https://learn.chatgpt.com/docs/long-running-work)
+
+## Set up once
+
+The workflow is in [SKILL.md](SKILL.md). To use it for all Codex projects, copy the `left-to-solve` folder into your user skills directory at `~/.agents/skills/`. For one repository, the destination is `.agents/skills/` in that repository. In another harness, provide the skill file as instructions. For Lean proof development, I also use the Lean project's `lean-proof` skill. Keep its original attribution when you install it. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) · [Upstream Lean proof skill](https://github.com/leanprover/skills/tree/main/skills/lean-proof) · [Site's reference client](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/oma.sh)
+
+## A prompt to adapt
+
+In Codex, enter `/goal`. Replace the angle-bracketed fields. Include the publication paragraph only for destinations you authorize.
+
+> Use $left-to-solve and $lean-proof on <exact problem URL>. Resume the existing work and pursue a proof or disproof of the exact statement. Read the live protocol, brief, board and pending submissions. Test the hardest implication early. If an approach fails, try another route or prove a useful step, check it, and continue toward the original question. Keep a handoff with the exact gap, files, checks and outstanding PRs.
+>
+> I authorize the matching lease, verified progress in this problem’s Activity, and qualifying submissions under <GitHub handle> after the official local checker passes. Follow each PR through its verdict, fix recoverable failures, and verify the merge and site credit. Showcase verified work on <personal GitHub repository> as <display name>. Credit the sources and other contributors, and state the remaining gap. Stay on this problem.
+
+A short run can target one named open step of a merged reduction. Solving that step creates an attributable submission with a defined acceptance test. A general Activity note also makes a computation or partial argument visible. For shared solver credit on a team proof, provide the checked declaration before another owner's integrating PR opens and follow the site's declaration and attribution rules. [Contribution workflow](SKILL.md) · [Official credit and research review](https://lefttosolve.com/solved)
+
+Syxtek (GitHub **Atlascassiel**), with Codex. Left to Solve maintains the desk, registry and checker. The Lean project maintains the companion proof skill.
