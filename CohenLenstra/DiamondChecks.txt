@@ -1,0 +1,118 @@
+Cyclic Sylow groups at seven, eleven and thirteen
+Syxtek (Atlascassiel), with Codex, 30 November 2026
+
+The proof is in DiamondCyclicSylows.md. Its finite calculations use exact
+integer and cyclotomic arithmetic. The finite period proof is on paper.
+The construction of the modular curves and their Galois representations
+uses the referenced literature. The package contains no full Lean
+formalization of these inputs or of the original density conjecture.
+
+Independent integer verification
+
+With Python 3.10 or later run
+
+  python verify-diamond-certificates.py
+
+The script reads the adjacent DiamondRecurrences.json. It verifies the
+polynomial identity sufficient for each residual Frobenius period, every
+necessary nonzero mass digit, and one additional complete period. The
+coefficients of the characteristic polynomial are in increasing powers.
+The initial values are the twisted fixed-point counts in exponents
+n=0,1,...,degree-1, before division by the size of the diamond group.
+
+  p=7,  q=13, level=29, degree=46,  period=2, s=2, digits=[3,2,3,2,3]
+  p=11, q=7,  level=23, degree=26,  period=2, s=1, digits=[9,1,9]
+  p=13, q=11, level=53, degree=186, period=4, s=2, digits=[5,10,11,12,1,10,11]
+
+Rebuilding from modular forms
+
+Run gp -qf -s 512M in the same directory. The file uses the PARI modular
+forms package. For each row, the two calculations below must agree exactly.
+The first reads the Hecke matrix. The second reconstructs its characteristic
+polynomial using the trace form at prime powers and Newton identities.
+
+  read("check-diamond-traces.gp");
+  foreach([[13,7,29],[7,11,23],[11,13,53]],v,my(a=cdt_data(v[1],v[2],v[3]),b=cdt_data(v[1],v[2],v[3],1));if(a!=b,error("trace form mismatch"));print([v,a[5],a[6],cdt_linear(a)]));
+
+Each printed row contains [base prime, primary prime, level], the period,
+s, and [polynomial coefficients, initial counts]. These are the entries
+in the JSON file. The full data from both GP methods agreed in all three
+rows. The separate Python calculation reproduced every digit.
+
+Direct quadratic class-number checks
+
+  foreach([[5,7,29],[7,7,29],[13,7,29],[23,7,29],[7,11,23],[7,13,53]],v,my(a=cdt_direct(v[1],v[2],1,v[3]),b=cdt_modular(v[1],v[2],1,v[3]));if(a[1]!=b,error("class sum mismatch"));print([v,a]));
+
+Each direct run enumerates all admissible positive traces, verifies every
+marked maximal-order class by composition of forms, and recomputes all
+order class numbers. The columns below are base q, primary p, level,
+weighted count, number of selected fields, number of orders, and fields
+with whole p-Sylow of exact order p.
+
+   5   7  29          5572     31     44     30
+   7   7  29         58590    108    170     96
+  13   7  29       4481316   1009   1767    837
+  23   7  29     243160799   7698  10433   6405
+   7  11  23     179770646   6629  10516   5964
+   7  13  53    3726646352  20136  31955  18526
+
+The two calculations also agreed in four level-11 control runs.
+At p=7 and base q=5 the digits alternate 5,0. At p=13 and base q=7 a
+period contains zero. The all-exponent argument uses the base primes
+in its own table. Vanishing at one base is inconclusive for that exponent.
+
+Individual fields
+
+  foreach([[13,7,29,3],[7,11,23,2],[11,13,53,2]],v,for(e=1,v[4],print([v,e,cdt_find(v[1],v[2],e,v[3],1500000)])));
+
+The routine also counts every primitive reduced form of the highlighted
+fundamental discriminant. It checks both the norm representation and
+the exact order of the indicated prime-ideal class. Here are the full
+class groups in invariant factors, with absolute discriminants.
+
+  p=7    4404 [14,2]     36884 [98]       315527 [343]
+  p=11   1459 [11]      161971 [121]
+  p=13   4003 [13]      187043 [169]
+
+Odd trace and pairwise coprime discriminants
+
+  python verify-diamond-certificates.py --odd
+
+The second data file stores coefficients and initial values modulo
+p^(last_exponent+2). The three blocks per prime have extra levels 1,2,4.
+This precision suffices for the finite period checks and one extra period.
+The Python verifier passed all four combined tests.
+
+  p=5    q=47  degrees 4,14,34        period 2, s=2    1,1,1,1,1
+  p=7    q=13  degrees 46,158,340     period 2, s=3    3,4,3,4,3,4,3
+  p=11   q=7   degrees 26,92,202      period 2, s=2    3,10,3,10,3
+  p=13   q=11  degrees 186,602,1252   period 4, s=2    5,3,7,8,5,3,7
+
+Rebuild the precise bounded integer records in GP with
+
+  foreach([[47,5,11],[13,7,29],[7,11,23],[11,13,53]],v,print(cdt_odd_linear(v[1],v[2],v[3])));
+
+Each record contains [q,p,level], period, s, last exponent, and the
+three [polynomial, initial counts] blocks from DiamondOddRecurrences.json.
+The second trace-form reconstruction above applies to the original levels
+23, 29 and 53 in the three recorded certificate rows. The mixed-level calculation uses the
+full cusp-form spaces at the larger levels and the independent direct
+arithmetic comparison below.
+
+  foreach([[47,5,11],[13,7,29],[7,11,23],[7,13,53],[11,13,53]],v,my(a=cdt_direct(v[1],v[2],1,v[3],1),b=cdt_odd_exact(v[1],v[2],1,v[3]));if(a[1]!=b,error("odd-trace sum mismatch"));print([v,a]));
+
+All five direct sums matched the combination of three modular-curve
+counts. The columns have the same order as the earlier direct table.
+
+  47   5  11       15293080     2695     2762     2088
+  13   7  29        1495550      504      638      416
+   7  11  23       59910400     3315     4206     2990
+   7  13  53     1242100080    10068    12767     9269
+  11  13  53   442597705511   201563   229969   184599
+
+For explicit odd-discriminant witnesses, pass 1 as the last argument
+to cdt_find. At exponent two the four base primes in the certificate
+rows gave absolute discriminants 11131, 41843, 431947 and 187043.
+Their full cyclic groups have orders 25, 49, 121 and 169. Each negative
+discriminant is 5 modulo 8. All four class numbers agreed with direct
+reduced-form enumeration.

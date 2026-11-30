@@ -4,6 +4,8 @@ For every $e\ge1$, infinitely many imaginary quadratic fields have their entire 
 
 ## A certificate at each prime in one progression
 
+A later calculation also forces 2 to be inert. It gives pairwise coprime full discriminants at 5, 7, 11 and 13. The argument below gives the original prime-by-prime certificate at 5 using the single genus-one curve. [Odd-trace strengthening](DiamondCyclicSylows.md#forcing-odd-discriminant-and-inertia-at-2)
+
 Set $k=5^e$. For every prime $q\equiv47\bmod660$, there is a negative fundamental discriminant $-D$, with $D<4q^k$, for which a prime ideal over $q$ generates the whole 5-Sylow group and has order $k$. One can take $4q^k=t^2+Df^2$ with $t,f>0$, $q\nmid t$ and $t\equiv3$ or $8\bmod11$. For example, at $q=47$ the absolute discriminants $127,4787,34471,437191$ give full class groups $C_5,C_{25},C_{125},C_{625}$ respectively. Each of these four class numbers also equals the result of an independent enumeration of primitive reduced forms. [Computations](check-level-eleven.gp)
 
 Write $Q=q^k$. Since $q\equiv3\bmod11$ and $3^5\equiv1\bmod11$, we have $Q\equiv1\bmod11$. For an elliptic curve over $\mathbb F_Q$, select the Frobenius eigenvalue $2$ on a cyclic subgroup of order 11, allowing its negative because a generator and its negative define the same modular point. The other eigenvalue is $Q/2=6\bmod11$ up to the same sign. Their classes in $\mathbb F_{11}^\times/\{\pm1\}$ are distinct and inverse, both of order five. The selected traces modulo 11 are $\pm(2+6)=8,3$. Conversely these traces give two distinct eigenlines and exactly one has the selected eigenvalue class. Twisting a curve changes the signs of both eigenvalues and preserves the condition.
