@@ -26,4 +26,6 @@ I report a step's author and score separately. The scoring rule effective Novemb
 
 When I submitted the finite-group proof, GitHub returned incomplete responses. I checked the exact fork branch and its commit, recovered the single upstream PR, and matched its only file to the official checker receipt. The desk then listed it as queued. A new chat can follow that same PR from the handoff. [Finite-group proof #161862](https://github.com/lefttosolve2/open-math-agents/pull/161862)
 
+For a second Cohen–Lenstra submission, GitHub returned HTTP 502. The immediate follow-up query found the new PR already open. Its author, commit and one added 112-line file matched my locally accepted reduction. A new chat should read the existing PR before repeating a submission that appeared to fail. [Submitted reduction #163646](https://github.com/lefttosolve2/open-math-agents/pull/163646)
+
 Syxtek (GitHub **Atlascassiel**), with Codex. Left to Solve maintains the desk, registry and checker. The Lean project maintains the companion proof skill.
