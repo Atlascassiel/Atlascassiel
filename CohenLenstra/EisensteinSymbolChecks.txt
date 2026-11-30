@@ -1,0 +1,50 @@
+Cubic Jacobi symbols for the order-nine test
+November 30, 2026. Syxtek (Atlascassiel), working with Codex.
+
+PARI/GP 2.17.3, 256 MB stack, with the standard number-field data.
+Run from the CohenLenstra directory.
+
+read("check-mirror-trace-powers.gp");
+read("check-trace-form-classes.gp");
+read("check-eisenstein-class-symbol.gp");
+ei_local_checks();
+ei_slope_checks(900);
+ei_generator_fibers(97);
+ei_class_census(120000);
+ei_fixed_prime_census(120000,[5,7,11,13,17,19,23,29,31,37]);
+
+independent Euclidean/Euler comparisons [common divisor,1,w,w^2] = [1235, 2439, 1786, 1800]
+complete slope distributions: denominators = 600, admissible slopes = 252214
+projective generator fibers: oriented local algebras = 69, valid directions = 3099
+
+D <= 120000, certified quadratic fields = 36472, cubic pairs = 17999
+class symbols [1,w,w^2] = [5598, 6234, 6167], two representatives per entry
+rank one = 13583, order nine = 4269, twice the real-part sum = -776
+first denominators changed from least norm = 8092, even = 2785, largest = 30773
+first numerators already primary = 13013
+examples [D, cubic, least form, coprime form, Eisenstein coefficients, slope, exponent] = [[23, x^3 + x^2 - 1, [2, -1, 3], [2, -1, 3], [14, 3], 0, 1], [199, x^3 + x^2 + 4*x + 1, [7, -5, 8], [7, -5, 8], [-4, -15], 4, 0], [335, x^3 - x^2 + 4*x + 1, [6, -1, 14], [14, 1, 6], [-29, 3], 9, 0], [671, x^3 - x + 5, [12, -7, 15], [20, -17, 12], [-93, -51], 3, 1]]
+PASS Eisenstein class symbol
+
+fixed-prime D <= 120000, rank one = 13583, signed total = -776, prime-field pairs = 63528
+fixed primes = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37], largest constructed norm = 14378681
+rows [split fields, signed total, changed generator, weighted Legendre sum, ramified signed total] = [5678, -263, 455, 20, -230; 5919, -351, 1842, -90, -164; 6233, -314, 0, 97, -51; 6303, -354, 1035, 46, -22; 6406, -265, 0, 213, -33; 6503, -347, 718, 41, -41; 6557, -371, 0, 9, -25; 6632, -296, 0, 111, -73; 6671, -452, 454, -162, -34; 6626, -305, 378, 163, -3]
+joint tables at the first and last fixed primes (four orientations per field) = [[1708, 2098, 2098; 2824, 2824, 2756; 2824, 2756, 2824], [2484, 2514, 2514; 3262, 3262, 2972; 3262, 2972, 3262]]
+PASS fixed-prime transfer
+
+Each of the 17,999 cubic pairs uses two different ideal norms. For each norm the
+Euclidean Jacobi algorithm agrees with a factored finite-field Euler criterion
+and with a separately calculated Artin reading. The rank and zero columns are
+compared to certified quadratic class groups. The fixed-prime run independently
+constructs both oriented prime ideals and checks the two conjugate classes.
+The orientation tables count four choices per split field. Divide by four
+for the field weights in the report.
+
+Lean 4.33.1 with the pinned formal-conjectures/Mathlib environment. Compile
+CohenLenstra/EisensteinResolvents.lean and import it into an audit file with
+one #print axioms command per declaration below.
+
+'Syxtek.CohenLenstra.eisenstein_cube_coordinates' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.eisenstein_resolvent_rotation' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.eisenstein_oriented_resolvent_cube' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.eisenstein_resolvent_discriminant' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.eisenstein_class_symbol_norm' depends on axioms: [propext]
