@@ -1,5 +1,7 @@
 # What can be counted at every discriminant cutoff?
 
+I subsequently obtained an unconditional lower bound of order $\log X/\log\log X$ for distinct qualifying fields at every sufficiently large cutoff, including the exact cyclic cases through 17. The pairwise coprime sequence below has its own bound. [Later count and proof](AllCutoffLowerBound.md)
+
 Fix an odd prime $p\le13$, $e\ge1$, and $k=p^e$. Let $N(X)$ count imaginary quadratic fields of absolute discriminant $D\le X$ with whole $p$-Sylow $C_k$, with 2 inert, and with an arbitrary fixed finite set of primes unramified. The cyclic occurrence proof gives two further conclusions about the ordering in the original conjecture.
 
 1. At **every** sufficiently large $X$, a single sequence of pairwise coprime qualifying discriminants supplies at least $c\log\log X$ fields through $X$. Its least prime divisor exceeds $c_2\log D$ for each discriminant $D$.
