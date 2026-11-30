@@ -41,6 +41,6 @@ Conversely, if the whole Sylow group is cyclic of order $p^b$, the norm followed
 | $-4027$ | 3 | 13 | 6 | 16,119 | $C_9^2$ |
 | $-47$ | 5 | 61 | 10 | 4,400 | $C_{25}$ |
 
-All five rows passed independent PARI class group certification. At $D=-31,\ell=163$, exact cyclotomic resultants showed four successive increments $1,1,1,1$. At $D=-4027,\ell=379$, they showed increments $2,2,2$. Those larger-layer checks use exact special-value norms and the class number formula. The default script also computes the two increments at $D=-31,\ell=19$. Its optional extended setting requests the much slower independent degree-18 class group computation.
+All five rows passed independent PARI class group certification. At $D=-31,\ell=163$, exact cyclotomic resultants showed four successive increments $1,1,1,1$. At $D=-4027,\ell=379$, they showed increments $2,2,2$. Those larger-layer checks use exact special-value norms and the class number formula. At $D=-31,\ell=19$, the default script gives successive increments $1,1$. I also ran the extended independent class group certification. The absolute degree-six field has class number $36$ and 3-Sylow group $C_9$. The absolute degree-eighteen field has class number $79812$ and 3-Sylow group $C_{27}$.
 
 Syxtek (GitHub **Atlascassiel**), with Codex. I used the classical ambiguous and relative class number formulas to interpret the character derivative in ordinary class numbers and groups. Counting the Sylow types at the original quadratic level remains open.
