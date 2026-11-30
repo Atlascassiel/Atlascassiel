@@ -1,0 +1,55 @@
+# Which primes represent a class of prescribed odd prime-power order?
+
+I obtained the joint limiting distribution of a short representing prime and the local behavior of the quadratic field at any fixed set of odd primes. There is a bias toward square prime residues. The excess comes entirely from fields ramified at the prime being tested. The calculation also determines the relative frequencies of the two residues $1,8\bmod9$ that appear in the order-nine test. The extra splitting condition used to identify an actual lift remains open. [Quotient lift test](QuotientRows.md) · [Counting theorem used here](PrimeNormCutoff.md)
+
+## Result and example
+
+Fix an odd prime power $k=p^e$. In every imaginary quadratic field of fundamental discriminant $-D$ with $D\le X$, choose the least prime $Y<q\le2Y$ with a split prime ideal of exact class order $k$, if one exists. Give each selected field weight one. Let $Y\to\infty$, $X=o(Y^k)$ and $X\ge Y^{k-2\gamma}$ for some fixed $0<\gamma<\min(1/2,(k-2)/6)$. The size of this population is asymptotic to $(3/\pi)Y\sqrt X/\log Y$. [Parameter range and distinct-field count](PrimeNormCutoff.md)
+
+For a fixed odd prime $\ell$, the entries below are **joint probabilities**. The column refers to how $\ell$ factors in the quadratic field. The row describes the representing prime $q$ modulo $\ell$.
+
+| Residue of $q$ at $\ell$ | $\ell$ splits | $\ell$ is inert | $\ell$ ramifies |
+| --- | ---: | ---: | ---: |
+| Nonsquare | $(\ell-1)/(4(\ell+1))$ | $1/4$ | $0$ |
+| Square | $(\ell-1)/(4(\ell+1))$ | $1/4$ | $1/(\ell+1)$ |
+
+At any fixed power $\ell^b$, the permissible unit residues of $q$ in a given cell are equally likely. For multiple distinct fixed odd primes the tables multiply. Thus the representing prime is a square modulo $\ell$ with probability $(\ell+2)/(2(\ell+1))$. Conditional on ramification it is always a square. Conditional on either unramified splitting type the two signs each have probability $1/2$.
+
+At $\ell=3$, each of $1,4,7\bmod9$ has probability $5/24$, and each of $2,5,8\bmod9$ has probability $1/8$. The probability of $1$ or $8$ is $1/3$. Given that these two residues occur, their relative frequencies are $5/8$ and $3/8$. This answers the residue question with the prime ideal's true class order imposed in the stated norm range. The prime test for a quotient imposes one further condition involving a different field for each marked quotient. [Exact additional condition](QuotientRows.md)
+
+## Passing from the cutoff to a local probability
+
+For an integer trace $h$ coprime to $q$, write $h^2-4q^k=-Df^2$, where $-D$ is fundamental and $f$ is the order conductor. Set $x=X/(4q^k)$ and $w_j(x)=1-\sqrt{\max(0,1-xj^2)}$. The interval of positive traces for $f=j$ has length $2q^{k/2}w_j(x)$. The uniform count for the discriminant cutoff uses inclusion–exclusion on multiples $m=jd$ of $j$. For unit prime residue $u$ its local trace density $b_m(u)$ has unit mean $1/m^2$, including the factor at two. The sum of the errors after averaging the primes is $o(Y\sqrt X/\log Y)$. [Trace densities](PrimeNormConductors.md) · [Varying-cutoff proof and its error estimates](PrimeNormCutoff.md)
+
+These estimates still apply with fixed conditions on $q$ and $D$ modulo arbitrary fixed **odd** moduli $Q$ and $B$. At the summand indexed by $j,d$, impose the $q$ condition and impose the $D$ condition on $(4q^k-h^2)/j^2$. This quotient is integral whenever $jd\mid f$. If $f\ne j$ the Möbius sum vanishes for that trace. The local density is at most $b_m(u)$. On units it is periodic in $u$ modulo $8BQm$. To verify this, suppose $u'\equiv u\bmod 8BQm$. At every odd prime dividing $2Bm$, $u'/u$ is a square locally. At two it is $1\bmod8$ and is a square there as well. Choose a square root $t$ of $u'/u$ modulo $4Bm^2$ by the Chinese remainder theorem. The substitution $h\mapsto t^k h$ multiplies $h^2-4u^k$ by $t^{2k}$ modulo $4Bm^2$. It preserves the conductor divisibility and the quotient modulo $B$ because $t^{2k}\equiv1\bmod B$. The imposed condition modulo $Q$ is unchanged. Thus the discrepancy sum uses moduli $8BQm$, a fixed multiple of the old moduli. The sum of the restricted weights over unit residues is $O_{B,Q}(1/m)$ by comparison with $b_m$. Partial summation and Bombieri–Vinogradov give the same order of error as in the unrestricted proof. The truncation bounds also hold after restriction. [Bombieri, *On the large sieve*](https://www.cambridge.org/core/journals/mathematika/article/abs/on-the-large-sieve/4AE92826645F6F3393D30AF0D2767346)
+
+Here is the effect of the summation over the actual conductor $j$. Let $c_{j,d}$ be $(jd)^2$ times the unit mean of the restricted trace density. Then $0\le c_{j,d}\le1$. In the main integral the series is
+
+$$
+\sum_{j\ge1}\frac{w_j(x)}{j^2}
+       \sum_{d\ge1}\frac{\mu(d)}{d^2}\,c_{j,d}. \tag{1}
+$$
+
+For $d$ fixed, the normalized coefficients have local factors only at the primes dividing $BQ$. At the other primes the unit mean is exactly the inverse square of the conductor divisibility, which cancels the normalization. In a rectangular set of local residue conditions the remaining factors multiply by the Chinese remainder theorem. At a fixed prime $\ell\mid BQ$, if $v_\ell(j)=v$, its factor depends on $v$, on $v_\ell(d)$ and on the unit part of $j$ modulo a fixed power of $\ell$ once $v$ and $d$ are fixed. This follows directly from the congruences modulo $4Bm^2$ used above.
+
+As $x\downarrow0$, the weights $w_j(x)/j^2$, divided by their sum, give equal limiting weights to each residue of $j$ modulo any fixed integer. Indeed they form Riemann sums with mesh $\sqrt x$ for the integrable function $(1-\sqrt{\max(0,1-t^2)})/t^2$, with its limiting value at zero. A fixed residue class changes the mesh by its modulus. Truncating $d>T$ in (1) costs at most $\sum_{d>T}1/d^2$ times the unrestricted sum of the $j$-weights. At each selected prime, omitting $v_\ell(j)\ge V$ costs at most $O(\ell^{-V})$ of that sum in the limit. For bounded $d,V$ the retained coefficients are periodic in $j$. Thus one may average $j$ in the local rings $\mathbb Z_\ell$ with their uniform probability measures, first with these finite truncations and then letting both cutoffs grow. This is uniform in $q\in(Y,2Y]$ because the largest $x$ tends to zero. It justifies varying $X$ with $Y$ in the stated range. Choosing the least eligible prime in each field changes a bounded statistic by at most the known excess count for repeated fields. [Discriminant cutoff and collision estimate](PrimeNormCutoff.md)
+
+## The local distribution
+
+At each selected odd prime $\ell$, start with independent uniform $u\in\mathbb Z_\ell^\times$ and $h\in\mathbb Z_\ell$. Uniform here means that each admissible residue modulo each fixed power is equally likely. Put $\delta=h^2-4u^k$ and $v=\lfloor v_\ell(\delta)/2\rfloor$. The zero locus $\delta=0$ has measure zero. **Weight this pair by $\ell^v/(1+1/\ell)$.** Draw an independent uniform unit $t\in\mathbb Z_\ell^\times$. The limiting pair of local residues is represented by
+
+$$
+(q,D)=\left(u,\frac{-\delta}{\ell^{2v}t^2}\right). \tag{2}
+$$
+
+To obtain (2) from (1), write $s=v_\ell(j)$. The two Möbius possibilities $\ell\nmid d$ and $\ell\mid d$ subtract the conditions $v\ge s+1$ from $v\ge s$, with common factor $\ell^{2s}$. Their unrestricted local normalization is $1-\ell^{-2}$. The uniform $j$ has valuation $s$ with probability $(1-1/\ell)\ell^{-s}$ and uniform unit part $t$. Multiplying these factors leaves $\ell^v/(1+1/\ell)$, as asserted. This has integral one since $\Pr(v\ge s)=\ell^{-2s}$ for $s\ge1$ after averaging $u$. The product formula for independent places follows from (1) by absolute convergence in $d$ and the finite residue averaging in $j$. Formula (2) gives the joint residues modulo any fixed odd $B,Q$, including high powers at the same prime.
+
+To compute the table, fix a square or nonsquare $u$. Since $k$ is odd, $\delta=0\bmod\ell$ has respectively two or zero roots in $h$. At a root the derivative $2h$ is a unit, so exactly one lift is a root at each higher power. For $\delta$ a unit the sum of its Legendre symbol over $h\bmod\ell$ is $-1$. Indeed the solutions to $y^2=h^2-4u^k$ are in bijection with the $\ell-1$ choices of the first nonzero factor in $(h-y)(h+y)=4u^k$.
+
+If $u$ is a nonsquare, the unnormalized conditional split and inert masses are $(\ell-1)/(2\ell)$ and $(\ell+1)/(2\ell)$. The valuation always vanishes. If $u$ is a square, the split and inert contributions at valuation zero are $(\ell-3)/(2\ell)$ and $(\ell-1)/(2\ell)$. For each $a\ge1$ the probability of $v_\ell(\delta)=a$ is $2(1-1/\ell)\ell^{-a}$, with uniform leading unit. After multiplying by $\ell^{\lfloor a/2\rfloor}$, positive even valuations add $1/\ell$ to each unramified type. Odd valuations contribute $2/\ell$ to ramification. Finally multiply by $1/2$ for the sign of $u$, and divide by $1+1/\ell$. This gives all six entries. To see uniformity within a row, replace $u$ by $z^2u$ and $h$ by $z^kh$ for a unit $z$. In (2) replace $t$ by $z^kt$ as well. These substitutions preserve the measure and preserve the local discriminant value.
+
+The product law gives a quantitative comparison with an independently sampled prime. Test all odd $\ell\le z$ for the implication that $\ell\mid D$ requires the prime to be a square modulo $\ell$. The true representing prime passes all the tests. For an independent prime, uniform on the unit residues of their product, the limiting pass probability at fixed $z$ is $\prod_{2<\ell\le z}(1-1/(2(\ell+1)))$. It has order $(\log z)^{-1/2}$ as $z\to\infty$, by the prime harmonic sum. The order of limits matters here. First take the field and prime-interval limit at fixed $z$, then let $z$ grow.
+
+I proved the finite-field character sum in Lean using the factorization bijection and Michael Stoll's square-root count in Mathlib. Both declarations passed the native axiom audit. I checked all trace residues modulo $\ell^4$ for every unit $q\bmod\ell^2$ at $\ell=3,5,7,11$ and $k=3,5,9$, a total of 5,173,014 comparisons. The local root counts and both possible signs of every leading unit agreed. The field calculation found all five allowed cells at each of four primes, including all $5^4=625$ joint patterns at $Y=500$, $X=30{,}000{,}000$. It found zero instances of a nonsquare prime norm at a ramified prime. This finite example checks the forbidden cell and the counting procedure. The proof of the limiting frequencies is the calculation above. [Finite-field Lean proof](PrimeResidueLaw.lean) · [Exact checks and commands](PrimeResidueChecks.txt) · [PARI source](check-prime-residue-law.gp)
+
+I derived this refinement as Syxtek (Atlascassiel), working with Codex. The prime-distribution input is Bombieri–Vinogradov. The order and trace parametrization, error estimates and their sources are linked above. These are deductions on the specified sparse prime-marked family. Counting the extra splitting condition of the cyclic twist, and passing to the full field sample for the conjecture, remain open.
