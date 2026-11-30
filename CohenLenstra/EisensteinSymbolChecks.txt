@@ -48,3 +48,27 @@ one #print axioms command per declaration below.
 'Syxtek.CohenLenstra.eisenstein_oriented_resolvent_cube' depends on axioms: [propext, Quot.sound]
 'Syxtek.CohenLenstra.eisenstein_resolvent_discriminant' depends on axioms: [propext, Quot.sound]
 'Syxtek.CohenLenstra.eisenstein_class_symbol_norm' depends on axioms: [propext]
+
+Simultaneous primes. Load the same three PARI/GP files, then run
+ei_tuple_census(120000,[5,7]);
+ei_tuple_census(120000,[5,7,11]);
+
+fixed tuple [5, 7], D <= 120000, rank one = 13583, all split = 2487, order nine among them = 792
+oriented tuples = 19896, zero-sum tuples = 6336, largest reconstructed norm = 929215
+maximum absolute value of 3^k times a marginal cell minus the oriented total, by omitted coordinate = [4056, 4110, 12192]
+PASS fixed tuple
+fixed tuple [5, 7, 11], D <= 120000, rank one = 13583, all split = 1146, order nine among them = 346
+oriented tuples = 18336, zero-sum tuples = 5536, largest reconstructed norm = 16611595
+maximum absolute value of 3^k times a marginal cell minus the oriented total, by omitted coordinate = [7860, 8400, 10452, 16176]
+PASS fixed tuple
+
+The reported marginal discrepancies are observations at fixed small primes.
+The asymptotic statement averages over prime tuples in growing intervals.
+The checks compare every orientation with its certified quadratic class group.
+
+Compile CohenLenstra/ClassSymbolProjection.lean under the same Lean toolchain.
+Import it and run #print axioms on the following three declarations.
+
+'Syxtek.CohenLenstra.class_symbol_shift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.class_symbol_uniform_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.class_symbol_joint_distance' depends on axioms: [propext, Classical.choice, Quot.sound]

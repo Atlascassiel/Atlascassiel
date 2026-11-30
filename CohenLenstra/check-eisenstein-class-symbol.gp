@@ -277,3 +277,71 @@ ei_fixed_prime_census(bound,primes) = {
   print("joint tables at the first and last fixed primes (four orientations per field) = ",[tables[1],tables[#primes]]);
   print("PASS fixed-prime transfer")
 };
+
+\\ Independent multi-prime construction. First divide the class by the specified
+\\ prime ideals. Represent the remaining class at a coprime norm, then combine
+\\ the middle coefficients by CRT to reconstruct a single primitive ideal.
+ei_tuple_census(bound,primes) = {
+  my(k=#primes,w=Mod(x,x^2+x+1),P=vecprod(primes),neg=vector(bound,i,List()));
+  if(k<1 || #Set(primes)!=k || !prod(j=1,k,isprime(primes[j]) && primes[j]>3),error("distinct test primes required"));
+  my(pol=nflist("S3",[1,bound],1));
+  for(i=1,#pol,my(D=-nfdisc(pol[i]));if(D>4 && isfundamental(-D),listput(neg[D],pol[i])));
+  my(rankOne=0,eligible=0,lifts=0,hist=vector(3^(k+1)),maxNorm=0);
+  for(D=5,bound,if(#neg[D]==1,
+    rankOne++;if(!prod(j=1,k,kronecker(-D,primes[j])==1),next);
+    my(E=nfinit(neg[D][1]),original=cubic_orientation_data(E),basis=matid(3));
+    my(choices=vector(k,j,ei_fixed_generator(E,primes[j])[4]));
+    if(sum(j=1,k,choices[j]==primes[j]),error("missing finite good generator direction"));
+    my(h=lift(chinese(vector(k,j,Mod(choices[j],primes[j])))),theta=basis[,2]+h*basis[,3]);
+    my(s=nfelttrace(E,theta),sq=nfeltmul(E,theta,theta),p=(s^2-nfelttrace(E,sq))/2);
+    my(u=s^2-3*p,v=2*s^3-9*s*p+27*nfeltnorm(E,theta),idx=matdet(matconcat([basis[,1],theta,sq])));
+    if(gcd(P,u*idx)!=1 || v^2-27*D*idx^2!=4*u^3,error("simultaneous generator"));
+    my(K=bnfinit(quadpoly(-D)),classdata=quadclassunit(-D));
+    if(!bnfcertify(K) || K.no!=classdata.no,error("quadratic group"));
+    my(unit=Qfb(1,D%2,(D+D%2)/4),Q=unit);
+    for(j=1,#classdata.cyc,if(classdata.cyc[j]%3==0,Q=qfbpow(classdata.gen[j],classdata.cyc[j]/3)));
+    if(Q==unit || qfbpow(Q,3)!=unit,error("wrong cubic line"));
+    my(target=cubic_form_reading(original,D,Vec(Q)[1],Vec(Q)[2])[1]);
+    if((target==0)!=(K.no%9==0),error("order nine comparison"));
+    eligible++;lifts+=(target==0);
+    my(mark=vector(k,j,Vec(qfbprimeform(-D,primes[j]))),exclude=abs(3*D*u*idx)*P);
+    for(mask=0,2^k-1,
+      my(remClass=Q,bs=vector(k));
+      for(j=1,k,
+        bs[j]=if(bittest(mask,j-1),-mark[j][2],mark[j][2]);
+        remClass=qfbcomp(remClass,Qfb(primes[j],-bs[j],mark[j][3]))
+      );
+      my(rem=ei_coprime_form(qfbred(remClass),exclude),m=rem[1],a=P*m);
+      my(roots=vector(k,j,Mod((bs[j]-D%2)/2,primes[j])));
+      my(b=D%2+2*lift(chinese(concat(roots,[Mod((rem[2]-D%2)/2,m)]))));
+      my(c=(b^2+D)/(4*a));
+      if(denominator(c)!=1 || qfbred(Qfb(a,b,c))!=Q,error("joint ideal reconstruction"));
+      maxNorm=max(maxNorm,a);
+      for(orient=0,1,
+        my(B=if(orient,-b,b),tau=lift(Mod((v+3*idx*B)/2,a)/Mod(3*idx*B,a)));
+        my(z=vector(k+1,j,ei_jacobi(tau+w,if(j<=k,primes[j],m))));
+        for(j=1,k,if(z[j]!=(2*cubic_prime_sign(original,D,B,primes[j]))%3,error("wrong local rotation")));
+        if(vecmin(z)<0 || vecsum(z)%3!=(if(orient,-2,2)*target)%3 || vecsum(z)%3!=ei_factored(tau+w,a),
+          error("joint cofactor ",[D,primes,z,orient,target]));
+        hist[1+sum(j=1,k+1,z[j]*3^(j-1))]++
+      )
+    )
+  ));
+  my(N=2^(k+1)*eligible,hits=0,maxDev=vector(k+1));
+  for(i=0,#hist-1,
+    my(sumDigits=sum(j=0,k,(i\3^j)%3));
+    if(sumDigits%3==0,hits+=hist[i+1])
+  );
+  if(vecsum(hist)!=N || hits!=2^(k+1)*lifts,error("total or zero cells"));
+  for(drop=0,k,
+    my(margin=vector(3^k));
+    for(i=0,#hist-1,
+      my(project=(i%3^drop)+(i\3^(drop+1))*3^drop);margin[project+1]+=hist[i+1]
+    );
+    maxDev[drop+1]=vecmax(apply(t->abs(3^k*t-N),margin))
+  );
+  print("fixed tuple ",primes,", D <= ",bound,", rank one = ",rankOne,", all split = ",eligible,", order nine among them = ",lifts);
+  print("oriented tuples = ",N,", zero-sum tuples = ",hits,", largest reconstructed norm = ",maxNorm);
+  print("maximum absolute value of 3^k times a marginal cell minus the oriented total, by omitted coordinate = ",maxDev);
+  print("PASS fixed tuple")
+};

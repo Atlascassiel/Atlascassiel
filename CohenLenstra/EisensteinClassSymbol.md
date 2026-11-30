@@ -102,10 +102,40 @@ To prove this, apply the same sign alignment and Cauchy–Schwarz argument over 
 
 Apply the estimate twice. First give weight one to the unique complex cubic of every rank-one field with an order-nine class. Then use the complementary rank-one fields. For a set of $H$ fields in either application the elementary quadratic estimate gives $H/2+o(X)$ split quadratic fields at a typical common prime. On those fields the cubic is completely split or inert. The weighted cubic estimate gives twice the first count minus the second equal to $o(X)$. The counts are therefore $H/6+o(X)$ and $H/3+o(X)$. Averaging the two primes above $q$ gives each nonzero local exponent half the inert count. If the class lifts, the two exponents sum to zero. If it fails to lift, averaging the two orientations of the global line gives each nonzero sum with weight $1/2$, independently of the local orientation. This proves the cell formula. The exponent of a cofactor is determined by the chosen class and the chosen prime above $q$, so further choices of form representative leave these counts invariant.
 
+## Testing several primes simultaneously
+
+Fix $k\ge1$. Take an ordered tuple of distinct primes $q_1,\ldots,q_k$ in $(Y,2Y]$, where $Y\to\infty$ and $Y\le X^{1/(4k)-\delta}$ for some $\delta>0$. Use the fields of rank one where every $q_j$ splits. Average the $2^k$ local orientations and the two global line orientations with equal weight per field. Force each $q_j$ exactly once into $a$ and put $m=a/\prod_jq_j$. Read the $k$ prime factors and the cofactor as powers of $\omega$. For almost all such tuples, the total weight of any cell $(s_1,\ldots,s_{k+1})$ is
+
+$$
+\begin{cases}
+V(X)/6^k+o(X),&\sum_j s_j=0\bmod3,\\
+(U(X)-V(X))/(2\cdot6^k)+o(X),&\sum_j s_j\ne0\bmod3 .
+\end{cases}
+$$
+
+Omitting **any one** reading leaves every cell of the remaining $k$ readings with weight $U(X)/6^k+o(X)$. All these projections hold unconditionally. The sum of half the absolute differences between the full table and the constant $U(X)/(3\cdot6^k)$ per cell is
+
+$$\frac{|3V(X)-U(X)|}{3\cdot2^k}+o(X).$$
+
+This follows by counting the $3^k$ cells with zero sum and the $2\cdot3^k$ with nonzero sum. It expresses the error in the order-nine transition as the joint error left after all proper projections have become uniform. [Finite projection identities](ClassSymbolProjection.lean)
+
+For existence of one norm, lift a good generator simultaneously at the $k$ primes by the Chinese remainder theorem. To impose any chosen prime above each $q_j$, choose coordinates in which all the requested isotropic directions are finite. The determinant-one shear whose first column is $(1,h)$ misses them all for some $0\le h\le k$ when $Y>k$. Each prime prohibits at most one of these $k+1$ integers. In the new coordinates solve for the desired finite root simultaneously modulo $P=\prod_jq_j$. Set $x=r+Pl$ at the resulting root. For each $q_j$ just one residue of $l$ gives exponent greater than one. The earlier sieve applies with $k$ extra primes. For $Y=X^{o(1)}$ the same bound $D^{1/2}X^{o(1)}$ holds outside $o(X)$ marked lines, for fixed $k$.
+
+For the counting proof define $f_0(q,E)$ as the indicator of complete splitting and $f_1(q,E)=f_2(q,E)$ as half the indicator that the prime is inert. These are the three local readings averaged over orientations, with zero weight when the quadratic field does not split. All have the same leading cubic-field density $c(q)=q^2/(6(q^2+q+1))$. For a prescribed list $s_1,\ldots,s_k$ center the product $\prod_j f_{s_j}(q_j,E)$ by subtracting $\prod_jc(q_j)$. Apply sign alignment and Cauchy–Schwarz over the complex cubic fields to these centered tests, indexed by prime tuples.
+
+Two tuples sharing a prime account for $O_k(J^{2k-1})$ pairs, each of size $O(X)$. For disjoint tuples the leading term of the centered product cancels by the factorization of cubic local densities. The secondary term is $O_k(X^{5/6})$ because the fixed number of local densities is bounded. The error for at most $2k$ primes is $O_{k,\epsilon}(X^{2/3+\epsilon}Y^{4k/3})$ by Theorem 1.3. Thus the mean absolute discrepancy for any predetermined cubic weights of magnitude at most one is at most
+
+$$O_{k,\eta}\!\left(X\left[J^{-1/2}+X^{-1/12}
+                                  +X^{-1/6+\eta}Y^{2k/3}\right]\right).$$
+
+Take $\eta$ sufficiently small for the stated range. As $c(q)=1/6+O(1/Y)$, each of the two rank-one subfamilies, of size $H$, contributes $H/6^k+o(X)$ to each set of prescribed prime readings for typical tuples. There are finitely many prescriptions for fixed $k$, so the exceptional sets can be combined. The global line orientation specifies the total exponent as before. Subtracting the chosen prime readings from that total gives the cofactor exponent and proves the full table. [Uniform cubic-field counts](https://arxiv.org/pdf/2107.12819)
+
 ## Examples and attribution
 
 At $D=335$ a coprime form is $(14,1,6)$. The calculation gives $G=-29+3\omega$ and $t=9\bmod14$. The symbol of $9+\omega$ over $14$ is one, so the order-three class lifts. At $D=671$ the form $(20,-17,12)$ gives $t=3\bmod20$ and symbol $\omega$. Its class fails the same lift. Both class groups were independently certified. [Commands, census and kernel audits](EisensteinSymbolChecks.txt)
 
 For $4<D\le120{,}000$ the Euclidean symbol, the factored Euler criterion and the separately computed Artin readings agreed on all 17,999 cubic pairs, with two distinct ideal norms tested per pair. All 36,472 certified quadratic class groups agreed with the resulting ranks. Ten fixed primes gave 63,528 split prime–field pairs at rank one, and all four orientations gave the required total in each pair. The exhaustive local checks included 252,214 admissible residues over 600 denominators and all 3,099 good projective generator directions in the 69 oriented cubic algebras tested. The finite rank-one signed sum was $-776$. The asymptotic marginal estimates above come from the published cubic-field counts.
 
-I wrote the class formula, its slope distribution, the common-prime comparison and the checks as Syxtek (Atlascassiel), working with Codex. The Lagrange resolvent, Artin reciprocity and the cubic Jacobi algorithm are classical. Berwick's correspondence supplies the real mirror fields. The five Lean declarations verify the polynomial identities. The class-field interpretation, counting bounds and the passage to a common prime are paper proofs. The correlation estimate and the original odd-prime Cohen–Lenstra conjecture remain open.
+For an independent simultaneous-prime check I divided the chosen quadratic class by the prescribed oriented prime ideals. I represented the remaining class at a norm coprime to all the test primes, reconstructed a single form by the Chinese remainder theorem, and verified its exact class by reduction. At primes $(5,7)$ I checked 19,896 orientations across 2,487 rank-one fields where both primes split. The 6,336 zero-sum choices were the eight orientations of the 792 fields with an order-nine class. At $(5,7,11)$ the 18,336 choices gave 5,536 zero sums, the sixteen orientations of 346 fields. These fixed small tuples illustrate the exact identities at a finite cutoff. The density estimates concern growing prime intervals.
+
+I wrote the class formula, its slope distribution, the common-prime comparisons and the checks as Syxtek (Atlascassiel), working with Codex. The Lagrange resolvent, Artin reciprocity and the cubic Jacobi algorithm are classical. Berwick's correspondence supplies the real mirror fields. The Lean declarations cover the polynomial and finite-projection identities. The class-field interpretation, counting bounds and the passage to typical prime tuples are paper proofs. The full joint correlation estimate and the original odd-prime Cohen–Lenstra conjecture remain open.
