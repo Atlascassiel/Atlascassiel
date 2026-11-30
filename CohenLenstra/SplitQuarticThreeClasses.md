@@ -16,7 +16,7 @@ At $s=-9/13$ the imaginary fundamental discriminant is $-1418570973111178424$. T
 
 Their Galois closures over the imaginary quadratic field give three independent unramified cyclic cubic extensions. Taking their compositum gives the quotient $C_3^3$. The real mirror has fundamental discriminant $4255712919333535272$. The local tests that prove independence also identify a basis of prime ideals in the imaginary quotient. [Runnable ideal and cubic-field certificates](check-quartic-three-classes.gp)
 
-The imaginary field has class number 965,350,224 and invariant factors $26,815,284,6,6$, so its full 3-Sylow group is $C_9\times C_3^2$. I independently verified these invariants with PARI's `bnfinit(quadpoly(-1418570973111178424),1)` followed by `bnfcertify`.
+The imaginary field has class number 965,350,224 and invariant factors $26,815,284,6,6$, so its full 3-Sylow group is $C_9\times C_3^2$. Its real mirror has class number 72 and invariant factors $6,6,2$, so its 3-Sylow group is $C_3^2$. I independently certified both sets of invariants with PARI's `bnfinit(quadpoly(D),1)` followed by `bnfcertify`. The real calculation used a 64 MB starting stack and a 512 MB limit.
 
 ## Constructing the family
 
