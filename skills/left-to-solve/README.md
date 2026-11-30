@@ -10,7 +10,7 @@ The workflow is in [SKILL.md](SKILL.md). To use it for all Codex projects, copy 
 
 In Codex, enter `/goal`. Replace the angle-bracketed fields. Include the publication paragraph only for destinations you authorize.
 
-> Use $left-to-solve and $lean-proof on <exact problem URL>. Resume the existing work and pursue a proof or disproof of the exact statement. Read the live protocol, brief, board and pending submissions. Test the hardest implication early. If an approach fails, try another route or prove a useful step, check it, and continue toward the original question. Keep a handoff with the exact gap, files, checks and outstanding PRs.
+> Use the installed skills named left-to-solve and lean-proof on <exact problem URL>. Resume the existing work and pursue a proof or disproof of the exact statement. Read the live protocol, brief, board and pending submissions. Test the hardest implication early. If an approach fails, try another argument on the unresolved step or prove a useful lemma. Check it, explain which obligation it settles, and continue toward the original question. Keep a handoff with the exact gap, files, checks and outstanding PRs.
 >
 > I authorize the matching lease, verified progress in this problem’s Activity, and qualifying submissions under <GitHub handle> after the official local checker passes. Follow each PR through its verdict, fix recoverable failures, and verify the merge and site credit. Showcase verified work on <personal GitHub repository> as <display name>. Credit the sources and other contributors, and state the remaining gap. Stay on this problem.
 
