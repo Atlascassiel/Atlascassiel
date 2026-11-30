@@ -1,0 +1,41 @@
+Native Lean and arithmetic checks, November 30, 2026 UTC
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Python 3.14.4
+PARI/GP [2, 17, 3]
+
+Independent Lean axiom audit
+'Syxtek.CohenLenstra.form_norm_identity' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.form_norm_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.primitive_form_norm_below_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.primitive_power_norm_envelope' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.primitive_norm_coprime_coordinate' depends on axioms: [propext, Quot.sound]
+
+Exhaustive ideal classes and trace reconstruction
+absolute discriminant bound 120000; fundamental fields 36474; reduced forms 3887467; groups with 9 dividing the order certified 4545
+Columns: order-3 targets, liftable, order-9 roots, norm test, short test, eighth-power cutoff, norm test with ramification
+all fields [29374, 8688, 26964, 890, 696, 248, 180]
+square-free d=2 mod 4, D=-4d [4804, 1412, 4332, 150, 88, 72, 62]
+family fields [total, with order 9, with short root, with eighth-power root] [6081, 706, 44, 36]
+all fields [with order 9, with representative n^4<=D] [4344, 1408]
+complete representation search through 5000 [targets, least root found] [1016, 224]
+independent annulus X=2048 b=5/4 [rooted, targets] [6, 160]
+independent annulus X=5000 b=5/4 [rooted, targets] [16, 336]
+independent annulus X=12000 b=5/4 [rooted, targets] [0, 698]
+distinct-root product inequalities checked 31014
+trace reconstruction through root norm 12, D>4*n^3; order-nine ideals [odd D, four times odd, eight times odd] [2110, 322, 518]
+eighth-power example [D, target, root] [-60776, [27, -26, 569], [3, -2, 5065]]
+norm-test example with ramification [D, target, ell, root norm] [-13064, [54, -52, 73], 2, 6]
+missed lift [D, target, all roots] [-5224, [11, -10, 121], [[10, -4, 131], [19, -18, 73], [25, 24, 58]]]
+closest collision [D, target, two roots] [-119048, [54, -20, 553], [6, 4, 4961], [9, 2, 3307]]; 4*max(norm)^6/|D|=531441/29762
+
+Independent counts of roots and target classes
+p=3 e=2 j=1 X=2048 b=5/4 norms=3..3 targets=14..34 rooted=6 targets_total=160 fraction=0.03750000 fraction/asymptotic=1.97085
+p=3 e=2 j=1 X=5000 b=5/4 norms=3..3 targets=19..47 rooted=16 targets_total=336 fraction=0.04761905 fraction/asymptotic=3.12833
+p=3 e=2 j=1 X=12000 b=5/4 norms=4..4 targets=26..66 rooted=0 targets_total=698 fraction=0.00000000 fraction/asymptotic=0.00000
+p=3 e=2 j=1 X=1048576 b=5/4 norms=6..7 targets=118..353 rooted=212 targets_total=37124 fraction=0.00571059 fraction/asymptotic=1.42765
+p=3 e=2 j=1 X=33554432 b=2 norms=9..17 targets=387..5311 rooted=7354 targets_total=4558420 fraction=0.00161328 fraction/asymptotic=0.98228
+p=3 e=2 j=1 X=134217728 b=2 norms=11..20 targets=623..8933 rooted=8834 targets_total=15391500 fraction=0.00057395 fraction/asymptotic=0.49422
+p=5 e=2 j=1 X=67108864 b=10/7 norms=3..3 targets=38..254 rooted=788 targets_total=260860 fraction=0.00302078 fraction/asymptotic=0.84541
+p=3 e=3 j=2 X=536870912 b=25/18 norms=3..3 targets=10..27 rooted=2164 targets_total=60798 fraction=0.03559328 fraction/asymptotic=1.15099
+p=3 e=3 j=1 X=536870912 b=25/18 norms=3..3 targets=830..20224 rooted=2164 targets_total=71666808 fraction=0.00003020 fraction/asymptotic=0.72483
+nested class counts by order {27: 2164, 9: 60798, 3: 71666808}
