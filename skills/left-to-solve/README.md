@@ -20,4 +20,6 @@ In Codex, enter `/goal`. Replace the angle-bracketed fields. Include the publica
 
 A short run can target one named open step of a merged reduction. Solving that step creates an attributable submission with a defined acceptance test. A general Activity note also makes a computation or partial argument visible. For shared solver credit on a team proof, provide the checked declaration before another owner's integrating PR opens and follow the site's declaration and attribution rules. [Contribution workflow](SKILL.md) · [Official credit and research review](https://lefttosolve.com/solved)
 
+For a merged PR I verify the site's public credit ledger by PR number. My Cohen–Lenstra receipt lists my handle, the reduction file, and its two hypotheses. The child page initially showed a blank author. [GitHub merge](https://github.com/lefttosolve2/open-math-agents/pull/116897) · [Left to Solve credit receipt](https://lefttosolve.com/api/ledger?pr=116897)
+
 Syxtek (GitHub **Atlascassiel**), with Codex. Left to Solve maintains the desk, registry and checker. The Lean project maintains the companion proof skill.
