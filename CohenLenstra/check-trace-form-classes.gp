@@ -62,6 +62,7 @@ trace_class_census(bound) = {
   my(ramTests=0,twoTests=0,indexTests=0,degreeThree2=0,cancellations=0,reinforcements=0);
   my(cuts=[1,5,13,31],selected=matrix(#cuts,2),signTable=matrix(3,3),cubicCount=0);
   my(mirrorTypes=vector(3),matchedTypes=matrix(3,2),selectedTypes=matrix(3,2));
+  my(primePairBalance=matrix(3,3));
   my(exCancel=[],exReinforce=[],exMixed=[],realpol=nflist("S3",[1,27*bound],0));
   my(negpol=nflist("S3",[1,bound],1));
   for(i=1,#negpol,
@@ -100,7 +101,7 @@ trace_class_census(bound) = {
       my(least=Vec(line),co=ideal_binary_cubic(quadratic,D,line),normfac=factor(least[1]));
       my(mon=x^3+3*co[2]*x^2+3*co[1]*co[3]*x+co[1]^2*co[4]);
       if(!nfisisom(mon,col[1]),error("binary cubic belongs to another mirror field ",[D,co,col]));
-      my(mirror=nfinit(col[1]),topType=vector(3));
+      my(mirror=nfinit(col[1]),topType=vector(3),factorType=Map());
       cubicCount++;
       for(k=1,matsize(normfac)[1],
         my(q=normfac[k,1], localGood=(co[1]%q!=0 && (co[2]^2-co[1]*co[3])%(q^2)!=0 && (co[2]*co[3]-co[1]*co[4])%q!=0));
@@ -111,6 +112,7 @@ trace_class_census(bound) = {
           if(deg!=[[1,1,1],[1,2],[3]][typ],error("mirror splitting ",[D,q,deg,typ]));
           mirrorTypes[typ]++;
           topType[typ]=q;
+          mapput(factorType,q,typ);
           if(n==1,matchedTypes[typ,1+(cubic_prime_sign(rows[1],D,least[2],q)!=0)]++)
         )
       );
@@ -122,8 +124,15 @@ trace_class_census(bound) = {
         if(n==1,
           my(top=0,actual=0);
           for(k=1,#zline[2],
-            my(term=zline[2][k]);
-            if(term[2]==1 && D%term[1]!=0,top=term[1];actual=term[3]%3)
+            my(term=zline[2][k],typ);
+            if(term[2]==1 && D%term[1]!=0,top=term[1];actual=term[3]%3);
+            if(mapisdefined(factorType,term[1],&typ),
+              my(rest=sum(h=1,#zline[2],if(h==k,0,zline[2][h][2]*zline[2][h][3])));
+              my(match=((term[3]+rest)%3==0));
+              if(match!=(u==0),error("leave-one-prime balance ",[D,term,rest,u]));
+              primePairBalance[typ,1]++;primePairBalance[typ,2]+=match;
+              primePairBalance[typ,3]+=3*match-1
+            )
           );
           if(top,
             my(wanted=(actual-zline[1])%3);
@@ -182,5 +191,6 @@ trace_class_census(bound) = {
   print("mirror types [split,mixed,inert] at unramified exponent-one primes q>3 = ",mirrorTypes);
   print("rank-one prime factors: mirror type versus complex cubic [split,inert] = ",matchedTypes);
   print("rank-one selecting the largest q>3 of each mirror type [eligible,matches] = ",selectedTypes);
+  print("rank-one counting every eligible prime q>3 [pairs,matches,signed sum] = ",primePairBalance);
   print("PASS trace class census")
 };

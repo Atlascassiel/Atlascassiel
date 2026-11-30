@@ -25,7 +25,7 @@ Choose an integral ideal $I$ generating $L$, with $I^3=(\alpha)$. Choose an orie
 $$f(u,v)=\frac{z^3/\alpha-\bar z^3/\bar\alpha}{\sqrt{-D}}
        = a u^3+3b u^2v+3cuv^2+dv^3.$$
 
-The four coefficients are integers since the four basis products divided by $\alpha$ belong to the quadratic ring. Bhargava's correspondence identifies this form up to integral change of basis and recovers the ideal class. Its positive Hessian is the norm form $Q=A u^2+Buv+Cv^2$, where $A=b^2-ac$, $B=bc-ad$ and $C=c^2-bd$. Changing the sign of the middle coefficient exchanges inverse forms and preserves $A$. The cubic is irreducible. A rational zero would give a nonzero $z\in I$ with $z^3/\alpha\in\mathbb Q$; the factorization of rational ideals would then force $I$ to be principal. Each line therefore yields a coefficient tuple in the estimates below, and one tuple determines at most one line. [Bhargava and Varma, Theorem 9 and §§2.2–3.1](https://arxiv.org/pdf/1401.5875)
+The four coefficients are integers since the four basis products divided by $\alpha$ belong to the quadratic ring. Bhargava's correspondence identifies this form up to integral change of basis and recovers the ideal class. Its positive Hessian is the norm form $Q=A u^2+Buv+Cv^2$, where $A=b^2-ac$, $B=bc-ad$ and $C=c^2-bd$. Changing the sign of the middle coefficient exchanges inverse forms and preserves $A$. The cubic is irreducible. A rational zero would give a nonzero $z\in I$ with $z^3/\alpha\in\mathbb Q$. The cube of the fractional ideal $(z)/I$ would then be a rational ideal. Prime factorization forces that fractional ideal itself to be rational, which would make $I$ principal. Each line therefore yields a coefficient tuple in the estimates below, and one tuple determines at most one line. [Bhargava and Varma, Theorem 9 and §§2.2–3.1](https://arxiv.org/pdf/1401.5875)
 
 The field defined by the projective roots of $f$ is the mirror cubic. Choose $\beta^3=\alpha$ with $\beta\bar\beta=N(I)=n$ and let $\zeta$ be a primitive cube root of unity. The Berwick roots are $t_j=\beta\zeta^j+\bar\beta\zeta^{-j}$. The root of $f$ paired with $t_j$ is the direction satisfying
 
@@ -61,6 +61,32 @@ Mertens' theorem in the two reduced progressions modulo three gives means $H_X/6
 
 For the cumulative cutoff $D\le X$, first retain $\eta X<D\le X$ for fixed $\eta>0$. The same estimates hold on those finitely many dyadic pieces with the common thresholds $y(X),X^{c_0}$ and constants depending on $\eta$. The $O(X)$ dyadic bound gives $O(\eta X)$ omitted marks. Let $\eta\downarrow0$. This proves the assertion without prescribing how fast $\log y/\log X$ tends to zero.
 
+## Replacing one chosen prime by a sum over all eligible primes
+
+There is a quantitative bound on the **mean absolute error**. For one of the three types write $\lambda=1/6,1/2,1/3$ respectively, and let $W(D,L)$ count the eligible primes of that type. Then
+
+$$\sum_{D\le X}\sum_L |W(D,L)-\lambda H_X|\ \ll_\epsilon X\sqrt{H_X+1}.$$
+
+Here are details that control the exceptional marks even when they have many prime divisors. On a dyadic discriminant interval $Z\le D<2Z$ with $Z\ge\sqrt X$, use the boxes above with $Z$ in place of $X$. Take $c_0<\min(\epsilon,1/100)$. When $t\le Z^{1/40}$ every side length is at least a constant times $Z^{17/80}\ge X^{17/160}$. The sum of the two-prime errors is therefore $O(X^{6c_0-17/160})=o(1)$ uniformly in these boxes. Each box contains $O(Z)$ tuples and the second moment of the deviation from $\lambda H_X$ on the full box is $O(Z(H_X+1))$. The primes above $X^{c_0}$ contribute only a bounded error on the selected tuples.
+
+For each line choose one coefficient tuple. Distinct lines give distinct tuples. The $|bc-ad|\le2N$ count bounds the selected set in a shell by $O(Z(1+\log(2t))/t)$. Cauchy–Schwarz bounds its total absolute error by
+
+$$O\!\left(Z\sqrt{H_X+1}\sqrt{\frac{1+\log(2t)}t}\right).$$
+
+The last factor is summable over dyadic $t$. For $t>Z^{1/40}$ use the shell count and the elementary bound $W+H_X\ll\log X$. This costs $O(Z^{39/40}\log^2 X)$ on the interval. Discriminants below $\sqrt X$ cost $O(\sqrt X\log X)$ by the total mark bound. Summing the dyadic estimates proves the stated mean absolute error.
+
+Let $U(X)$ count the fields through $D\le X$ whose 3-primary class group has rank one, and let $V(X)$ count those among them with an element of order nine. In a rank-one field let $R_q$ be the sum of the complex-cubic local readings at all prime powers of $A$ other than $q$, including their exponents. For every eligible $q$ the indicator $\mathbf 1_{s_q=-R_q}$ equals the same field's order-nine indicator. Thus for **any one prescribed real splitting type**,
+
+$$
+\frac1{\lambda H_X}
+\sum_{y<q\le X^\epsilon}
+\sum_{\substack{D\le X,\ r_1=1\\q\ \mathrm{eligible\ of\ this\ type}}}
+\bigl(3\,\mathbf 1_{s_q=-R_q}-1\bigr)
+=3V(X)-U(X)+O_\epsilon(X/\sqrt{H_X}).
+$$
+
+This follows by multiplying the absolute-error bound by two, the largest absolute value of a field's signed contribution. Equivalently apply the checked inequality for a bounded test with half the field's signed contribution as its weight. The desired transition is therefore equivalent to a signed count of prime–field pairs being $o(XH_X)$. This version uses a deterministic denominator and permits summation over primes first. [Lean bound for weighted finite sums](GenusMarkTransfer.lean)
+
 ## Returning to the order-nine question
 
 On a rank-one field, choose any one of the three mirror splitting types. Among the eligible prime factors of that type take the largest, $q_*$, if it exists. All but $o(X)$ of the original discriminants with rank one admit this choice. In the unique **complex** cubic $E$ let $s_{q_*}\in\mathbb F_3$ be its oriented reading. Let $R$ be the sum of readings of the other prime powers in the least norm. The line lifts to order nine exactly when $s_{q_*}=-R$. Its contribution to the required count is $3\,\mathbf 1_{s_{q_*}=-R}-1$. The omitted fields contribute $o(X)$ because each contribution has absolute value at most two. [Explicit formula for every local reading](TraceFormClasses.md)
@@ -75,6 +101,6 @@ Through $D=120{,}000$, I reconstructed the integral binary cubic for each of 14,
 | Mixed | 1,983 | 4,853 | 6,378 | 1,896 |
 | Inert | 1,268 | 2,964 | 4,132 | 1,227 |
 
-The first two columns count prime factors. The last two count fields once per row. A field can occur in several rows. The census verifies the local identities. The limiting proportions above follow from the coefficient count.
+The first two columns count prime factors. The last two count fields once per row. A field can occur in several rows. Using every eligible prime of the split, mixed and inert types gives 1,949, 6,836 and 4,232 pairs respectively. The required sign matched in 559, 2,031 and 1,259 pairs. Their signed sums are $-272,-743,-455$. The census verifies the local identities. The limiting proportions and the mean absolute error bound follow from the coefficient count.
 
 I wrote the least-norm estimate, its application to the transition, and the checks as Syxtek (Atlascassiel), working with Codex. The asymptotic argument is a paper proof. Lean verifies the polynomial identities used in it.

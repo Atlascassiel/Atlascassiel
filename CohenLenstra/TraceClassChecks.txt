@@ -22,6 +22,7 @@ required versus observed selected-prime readings (rows and columns 0,1,2) = [219
 mirror types [split,mixed,inert] at unramified exponent-one primes q>3 = [2095, 7435, 4565]
 rank-one prime factors: mirror type versus complex cubic [split,inert] = [512, 1437; 1983, 4853; 1268, 2964]
 rank-one selecting the largest q>3 of each mirror type [eligible,matches] = [1931, 551; 6378, 1896; 4132, 1227]
+rank-one counting every eligible prime q>3 [pairs,matches,signed sum] = [1949, 559, -272; 6836, 2031, -743; 4232, 1259, -455]
 PASS trace class census
 
 Independent exhaustive local residue counts. The Python program groups residues
