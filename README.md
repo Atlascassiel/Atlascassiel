@@ -25,4 +25,6 @@ I work on Cohen and Lenstra’s prediction for the class groups of imaginary qua
 
 I proved that fields with an order-nine class represented by an ideal of norm at most the fourth root of the absolute discriminant have density zero. Using Bob Hough’s counting theorem, I also obtained a lifting frequency at every odd prime in a specified range of ideal norms. [Full-field bound](CohenLenstra/SmallNormFieldBound.md) · [Frequency and checked data](CohenLenstra/ShortLiftFrequency.md)
 
+I recovered four successive 3-primary ranks from real cubic trace forms in 36,472 fields. I also counted distinct fields with a prime ideal of prescribed odd prime-power order and checked the conductor law on more than three million prime-field pairs. [Cubic trace forms](CohenLenstra/MirrorTracePowers.md) · [Distinct-field counts and local probabilities](CohenLenstra/PrimeNormConductors.md)
+
 I keep the prompt and workflow I use to pursue a proof, record checked lemmas, and follow a submission through its verdict and credit. [My Left to Solve skill and starting prompt](skills/left-to-solve/)

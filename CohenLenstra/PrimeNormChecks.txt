@@ -1,0 +1,24 @@
+Syxtek (Atlascassiel), November 30, 2026. The analytic estimates are proved in PrimeNormConductors.md.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Syxtek.CohenLenstra.common_trace_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.common_trace_divisor_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PARI/GP 2.17.3. Read check-prime-norm-conductors.gp.
+prime_norm_range(2,31,3,3,1); prime_norm_range(2,29,5,5,1); prime_norm_range(2,11,9,3,1); prime_norm_range(2,2,27,3,1)
+q in [2,31], k=3, primes=11, distinct marked pairs=1277, f=1,...,8: [825, 205, 82, 44, 39, 24, 14, 5], D>2*q^k: 587, mean D/(4*q^k): 0.4678185800196378945, ideal orders verified=1277
+q in [2,29], k=5, primes=10, distinct marked pairs=20956, f=1,...,8: [13562, 3193, 595, 1203, 647, 172, 401, 103], D>2*q^k: 9591, mean D/(4*q^k): 0.4628206583462329459, ideal orders verified=20956
+q in [2,11], k=9, primes=5, distinct marked pairs=101499, f=1,...,8: [65787, 21645, 1589, 264, 4823, 529, 2408, 0], D>2*q^k: 46513, mean D/(4*q^k): 0.4707767603166154382, ideal orders verified=101499
+q in [2,2], k=27, primes=1, distinct marked pairs=11562, f=1,...,8: [10914, 0, 0, 0, 0, 0, 448, 0], D>2*q^k: 7717, mean D/(4*q^k): 0.6297833174837618174, ideal orders verified=11562
+prime_norm_range(2,11,9,3,1,1); prime_norm_range(201,400,3,3,0,1); prime_norm_range(501,1000,3,3,0,1)
+q in [2,11], k=9, primes=5, distinct marked pairs=101499, f=1,...,8: [65787, 21645, 1589, 264, 4823, 529, 2408, 0], D>2*q^k: 46513, mean D/(4*q^k): 0.4707767603166154382, ideal orders verified=101499
+distinct fields across q = 101479, excess marks = 20, distinct fields at f=1 = 65786, excess f=1 marks = 1
+q in [201,400], k=3, primes=32, distinct marked pairs=337736, f=1,...,8: [207151, 51350, 23686, 14060, 6924, 5817, 3886, 2704], D>2*q^k: 146490, mean D/(4*q^k): 0.4425001830175589123, ideal orders verified=0
+distinct fields across q = 331358, excess marks = 6378, distinct fields at f=1 = 206236, excess f=1 marks = 915
+q in [501,1000], k=3, primes=73, distinct marked pairs=3018658, f=1,...,8: [1858010, 466120, 195906, 115493, 66047, 51261, 36809, 28178], D>2*q^k: 1313788, mean D/(4*q^k): 0.4438432990029099897, ideal orders verified=0
+distinct fields across q = 2978068, excess marks = 40590, distinct fields at f=1 = 1851549, excess f=1 marks = 6461
+prime_norm_range(501,1000,3,3,0,1,[2,3,5,7])
+q in [501,1000], k=3, primes=73, distinct marked pairs=3018658, f=1,...,8: [1858010, 466120, 195906, 115493, 66047, 51261, 36809, 28178], D>2*q^k: 1313788, mean D/(4*q^k): 0.4438432990029099897, ideal orders verified=0
+distinct fields across q = 2978068, excess marks = 40590, distinct fields at f=1 = 1851549, excess f=1 marks = 6461
+ell=2, inert/ramified/split all = [1765816, 996380, 256462], ell not dividing conductor = [1511227, 754671, 0]
+ell=3, inert/ramified/split all = [1652081, 720692, 645885], ell not dividing conductor = [1531976, 641381, 525772]
+ell=5, inert/ramified/split all = [1586812, 448784, 983062], ell not dividing conductor = [1542608, 430832, 938197]
+ell=7, inert/ramified/split all = [1541506, 366848, 1110304], ell not dividing conductor = [1515311, 359365, 1084603]
