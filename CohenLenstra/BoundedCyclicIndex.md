@@ -4,6 +4,8 @@ Fix **any odd prime** $p$ and any finite set $S$ of rational primes. There is an
 
 The index measures the part of the primary group left after dividing by the marked cyclic subgroup. For example, index one would give the exact group $C_{p^e}$. The proof below gives no explicit value of $c$ in general. In separate results I obtained index one without prescribed splitting for every odd prime through 13. None of these bounds specifies the limiting fraction of fields in the Cohen–Lenstra conjecture. [Exact cyclic results through 13](DiamondCyclicSylows.md) · [Original question](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
 
+A subsequent trace congruence lets one positive-density set of base primes work for all exponents at once. It also yields a terminating finite-certificate search for a valid value of $c$ for each specified $p,S$. [Uniform prime set and computation of the index bound](UniformFrobenius.md)
+
 For an explicit example at $p=17$, the field of discriminant $-45119$ has entire class group $C_{289}$. The ideal over 2 generates it, and 5, 17 and 103 also split. At discriminant $-3959$ the class group is $C_{68}$ and the prime ideal over 11 has order 17. Both examples have index one in the 17-primary group. They illustrate the field conditions without determining the uniform index bound. I checked the invariant factors with PARI, the orders by composition of primitive forms, and the class numbers by independent enumeration. [Reduced forms routine](check-occurrence-cutoffs.gp)
 
 ~~~text
