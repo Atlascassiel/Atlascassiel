@@ -1,0 +1,47 @@
+Verification of the least-norm prime factors and the order-nine test
+November 30, 2026. Syxtek (Atlascassiel), working with Codex.
+
+Run PARI/GP from the CohenLenstra directory with its standard number-field data.
+
+gp -s 256M -qf
+read("check-mirror-trace-powers.gp");
+read("check-trace-form-classes.gp");
+trace_class_census(120000);
+
+D <= 120000, certified fields D>4 = 36472, real cubics [D/3,3D,27D] = [943, 3120, 10624]
+real/complex pairs = 17999, zero columns = 4344, largest prime in reduced norms = 181
+rank-one fields = 13583, rank-one with order nine = 4269, signed count = -776
+ramified factors = 3338, unramified factors dividing signed index = 1941, factors at 2 = 6398, degree-three factors at 2 = 3302
+at least two nonzero local terms: zero/nonzero total = [1837, 2015]
+first cancellation [D, complex cubic, real cubic, reduced trace form, [q,exponent,sign], total mod 3] = [335, x^3 + 2*x^2 + 5*x + 5, x^3 + 6*x^2 - 6*x - 5, [6, 1, 14], [[2, 1, 1], [3, 1, -1]], 0]
+first nonzero total from multiple terms = [671, x^3 + 3*x^2 + 2*x + 5, x^3 - 9*x^2 - 9*x + 2, [12, 7, 15], [[2, 2, 1], [3, 1, -1]], 1]
+first mixed field [D, matrix, rank, zero columns] = [3299, [1, 2, 0, 1; 1, 2, 0, 1; 0, 0, 0, 0; 2, 1, 0, 2], 1, 1]
+binary cubics reconstructed and checked against their reduced Hessians = 14687
+largest unramified prime of exponent one above [1, 5, 13, 31], rank-one [eligible,matches] = [11933, 3523; 10960, 3242; 8102, 2434; 4724, 1418]
+required versus observed selected-prime readings (rows and columns 0,1,2) = [2190, 2803, 2940; 629, 625, 682; 642, 714, 708]
+mirror types [split,mixed,inert] at unramified exponent-one primes q>3 = [2095, 7435, 4565]
+rank-one prime factors: mirror type versus complex cubic [split,inert] = [512, 1437; 1983, 4853; 1268, 2964]
+rank-one selecting the largest q>3 of each mirror type [eligible,matches] = [1931, 551; 6378, 1896; 4132, 1227]
+PASS trace class census
+
+Independent exhaustive local residue counts. The Python program groups residues
+with identical lower digits and includes the number of lifts to the full modulus.
+
+python3 -B check-least-norm-factors.py
+
+q=5, residue tuples=390625, good=40000, split/mixed/inert=(0, 40000, 0)
+q=7, residue tuples=5764801, good=518616, split/mixed/inert=(172872, 0, 345744)
+q=11, residue tuples=214358881, good=14641000, split/mixed/inert=(0, 14641000, 0)
+q=13, residue tuples=815730721, good=49353408, split/mixed/inert=(16451136, 0, 32902272)
+
+Lean 4.33.1 with the pinned formal-conjectures/Mathlib environment.
+Compile CohenLenstra/TraceFormArithmetic.lean, import the compiled module and
+run #print axioms on each of the five declarations below. The paper proofs of the
+asymptotic and the class-field identifications are in the two accompanying reports.
+The official registry check for a submitted step is a separate check.
+
+'Syxtek.CohenLenstra.cubic_orientation_difference' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.cubic_orientation_sum' depends on axioms: [propext]
+'Syxtek.CohenLenstra.cubic_orientation_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Syxtek.CohenLenstra.trace_class_square_removes_twist' depends on axioms: [propext]
+'Syxtek.CohenLenstra.hessian_controls_binary_cubic' depends on axioms: [propext, Quot.sound]
