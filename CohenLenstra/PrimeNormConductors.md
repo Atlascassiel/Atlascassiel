@@ -6,7 +6,7 @@ $$
 \Pr(f=j)=\frac{6}{\pi^2j^2}\qquad(j=1,2,\ldots).
 $$
 
-In particular, $6/\pi^2$ of the generators give the full quadratic ring. The absolute discriminant $D$ also has an explicit distribution relative to $q^k$. These fields form a sparse subfamily under the discriminant cutoff of the Cohen–Lenstra conjecture. [Exact computations](check-prime-norm-conductors.gp) · [Conductor definition in Lean](GeneratorConductor.lean)
+In particular, $6/\pi^2$ of the generators give the full quadratic ring. The absolute discriminant $D$ also has an explicit distribution relative to $q^k$. These fields form a sparse subfamily under the discriminant cutoff of the Cohen–Lenstra conjecture. A further count retains the original $D\le X$ cutoff even when $X$ is smaller than $Y^k$ by a power. [Varying-cutoff asymptotic](PrimeNormCutoff.md) · [Exact computations](check-prime-norm-conductors.gp) · [Conductor definition in Lean](GeneratorConductor.lean)
 
 ## Exactly how many fields occur at one prime?
 

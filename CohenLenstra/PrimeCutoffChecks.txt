@@ -1,0 +1,10 @@
+Syxtek (Atlascassiel), November 30, 2026. PARI/GP 2.17.3.
+Read check-prime-norm-conductors.gp and check-prime-cutoff.gp.
+local_density_periods(45); prime_field_cutoff(50,30000,3,3,1); prime_field_cutoff(5,30000,9,3,1); prime_field_cutoff(500,3000000,3,3,0)
+moduli through 45, exponents [3, 5, 9, 27], prime residue cases checked = 304336
+Y=50, X=30000, k=3, primes=10, pairs=1383, fields=1072, excess=311, observed / ((3/pi)*#primes*sqrt(X))=0.64813097281969384527895063073079698167, independent pair tests=91250
+Y=5, X=30000, k=9, primes=1, pairs=59, fields=59, excess=0, observed / ((3/pi)*#primes*sqrt(X))=0.35671387496606284395016872400295729401, independent pair tests=9125
+Y=500, X=3000000, k=3, primes=73, pairs=109254, fields=83754, excess=25500, observed / ((3/pi)*#primes*sqrt(X))=0.69366644726973827332719831228566717444, independent pair tests=0
+prime_field_cutoff(5,1000000,9,3,1); prime_field_cutoff(500,30000000,3,3,0)
+Y=5, X=1000000, k=9, primes=1, pairs=433, fields=433, excess=0, observed / ((3/pi)*#primes*sqrt(X))=0.45343653966812682408477486165334158295, independent pair tests=303968
+Y=500, X=30000000, k=3, primes=73, pairs=354810, fields=325089, excess=29721, observed / ((3/pi)*#primes*sqrt(X))=0.85142697429859789543389665475962027159, independent pair tests=0
