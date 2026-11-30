@@ -1,54 +1,59 @@
-\\ Read check-prime-norm-conductors.gp before this file.
-\\ Compare traces with all quadratic fields D <= X when direct is set.
-prime_field_cutoff(Y,X,k,p,direct) = {
-  my(qs=primes([Y+1,2*Y]), marked=0, fields=Map(), byq=vector(#qs,i,Map()));
-  for(i=1,#qs,
-    my(q=qs[i],M=q^k,smaller=trace_field_set(q,k/p));
-    for(h=1,sqrtint(4*M),
-      if(h%q==0,next);
-      my(D=-quaddisc(h^2-4*M));
-      if(D>X || mapisdefined(smaller,D),next);
-      if(direct && mapisdefined(byq[i],D),error("duplicate trace"));
-      if(direct,mapput(byq[i],D,1)); mapput(fields,D,1); marked++
-    )
-  );
-  my(checks=0);
-  if(direct,
-    for(D=3,X,if(isfundamental(-D),
-      my(unit=Qfb(1,D%2,(D+D%2)/4));
-      for(i=1,#qs,
-        my(q=qs[i],hit=0);
-        if(kronecker(-D,q)==1,
-          my(P=qfbprimeform(-D,q));
-          hit=(qfbpow(P,k)==unit && qfbpow(P,k/p)!=unit)
-        );
-        if(hit!=mapisdefined(byq[i],D),error("wrong cutoff pair ",[D,q]));
-        checks++
-      )
-    ))
-  );
-  my(n=#fields, benchmark=3/Pi*(#qs)*sqrt(X));
-  print("Y=",Y,", X=",X,", k=",k,", primes=",#qs,", pairs=",marked,", fields=",n,
-        ", excess=",marked-n,", observed / ((3/pi)*#primes*sqrt(X))=",n/benchmark,
-        ", independent pair tests=",checks)
-};
+\\ Compare the exact tagged and untagged laws after revealing ramification primes.
 
-\\ Directly enumerate all trace residues, without using the local root formulas.
-\\ For each m, verify period 8m in the prime residue and exact mean 1/m^2.
-local_density_periods(limit) = {
-  my(checked=0, ks=[3,5,9,27]);
-  for(m=1,limit,
-    my(mod=4*m^2, period=8*m, full=lcm(mod,period), roots=vector(mod));
-    for(h=0,mod-1,roots[(h^2%mod)+1]++);
-    for(t=1,#ks,
-      my(k=ks[t], counts=vector(period,c,-1), total=0);
-      for(a=1,full,if(gcd(a,period)==1,
-        my(z=lift(4*Mod(a,mod)^k), s=roots[z+1]+roots[(z+m^2)%mod+1], j=a%period+1);
-        if(counts[j]<0,counts[j]=s;total+=s,if(counts[j]!=s,error("period ",[m,k,a])));
-        checked++
-      ));
-      if(total*m^2!=eulerphi(period)*mod,error("wrong average ",[m,k]))
-    )
+sample(X) = {
+  my(W=vector(X,i,-1),cubics=nflist("S3",[1,X],1));
+  for(n=3,X,if(isfundamental(-n),W[n]=0));
+  foreach(cubics,P,my(D=nfdisc(P));if(isfundamental(D),W[-D]+=2));
+  for(n=3,X,if(W[n]>=0 && ((qfbclassno(-n)%3==0)!=(W[n]>0)),error("class number at ",n)));
+  return(W)
+}
+
+cutoffs(X,W) = {
+  my(N=sum(n=3,X,W[n]>=0),U=sum(n=3,X,max(0,W[n])),Z=sum(n=3,X,W[n]==0));
+  my(previous=0,ys=Set([2,7,19,31,sqrtint(X),sqrtnint(X^2,3),X\4,X\2,X]));
+  if(U>=2*N,error("sign criterion"));
+  foreach(ys,y,
+    my(H=vector(X),J=vector(X),unresolved=0,unresolvedtriv=0,isolated=0);
+    for(n=3,X,
+      if(W[n]<0,next);
+      my(f=factor(n),key=1);
+      for(i=1,matsize(f)[1],if(f[i,1]<=y,key*=f[i,1]^f[i,2]));
+      H[key]++;J[key]+=W[n];
+      if(key!=n || n*y<=X,
+        unresolved++;unresolvedtriv+=W[n]==0,
+        isolated++
+      )
+    );
+    my(tv=sum(j=1,X,abs(H[j]*U-J[j]*N))/(2*N*U));
+    my(singles=sum(j=1,X,H[j]==1),gap=Z/N-tv);
+    if(tv<previous || gap<0 || gap>unresolvedtriv/N,error("contraction or loss ",[X,y]));
+    if(tv<isolated*min(1,2*N/U-1)/(2*N),error("singleton lower bound ",[X,y]));
+    if(y==X && (tv!=Z/N || singles!=N),error("full resolution"));
+    if(y==X || y==31 || y==X\4 || y==sqrtint(X),
+      print("  y=",y," TV=",tv," ~= ",precision(tv*1.,8),
+        " unresolved trivial=",unresolvedtriv," singleton keys=",singles)
+    );
+    previous=tv
   );
-  print("moduli through ",limit,", exponents ",ks,", prime residue cases checked = ",checked)
-};
+  print("X=",X," [fields, marks, trivial]=", [N,U,Z]," full TV=",Z/N)
+}
+
+run() = {
+  my(W=sample(100000));
+  foreach([10000,100000],X,
+    cutoffs(X,W);
+    my(N=0,ys=[sqrtnint(X,4),sqrtnint(X,3),sqrtint(X)],bins=matrix(3,2));
+    forstep(n=if((X\2)%2,X\2+2,X\2+1),X,2,
+      if(W[n]<0,next);N++;
+      my(f=factor(n),largest=f[matsize(f)[1],1]);
+      for(i=1,3,if(largest<=ys[i],bins[i,1]++;bins[i,2]+=(W[n]==0)))
+    );
+    print("upper half odd discriminants=",N," cutoffs=",ys,
+      " [smooth, smooth and trivial]=",Vec(bins~))
+  );
+  print("Every exact cutoff and endpoint identity passed.")
+}
+default(nbthreads,2);
+default(parisizemax,512000000);
+iferr(run(),E,print("FAIL ",E);quit(1));
+quit(0)
