@@ -1,0 +1,56 @@
+Cubic characters, the fixed-modulus-nine prime and its sextic field
+November 30, 2026. Syxtek (Atlascassiel), working with Codex.
+
+PARI/GP 2.17.3 with the standard number-field tables, 256 MB stack.
+Run from the CohenLenstra directory.
+
+read("check-mirror-trace-powers.gp");
+read("check-trace-form-classes.gp");
+read("check-eisenstein-class-symbol.gp");
+read("check-simplest-cubic-characters.gp");
+
+sc_family(500,151);
+
+Shanks parameters = 1001, unramified at three = 112, equal-residue comparisons = 18599
+prime Frobenius tests = 34109, exponents [0,1,2] = [10316, 11894, 11899]
+PASS primitive cubic character
+
+sc_class_census(120000);
+
+D <= 120000, certified fields = 36472, cubic pairs = 17999, ideal representatives = 35998
+matched local prime readings = 48985, distinct prime-label patterns = 3304
+rank one = 13583, lifts = 4269, signed total = -776
+distinct least nonnegative slopes = 76, largest = 179, largest primitive conductor among them = 135063
+representatives with short slope <= [1, 5, 10, 20, 50, 100] = [17125, 28240, 33111, 35201, 35913, 35988]
+examples [D,a,initial slope,primes,exponents,least slope,conductor,total exponent] = [[335, 14, 9, [2, 7], [2, 1], 7, 387, 0], [671, 20, 3, [2, 5], [2, 0], 3, 63, 1]]
+PASS Shanks class comparison
+
+sc_fixed_nine(120000);
+
+fixed conductor 9, D <= 120000, rank-one fields = 13583, represented prime tests = 39468
+order nine = 4269, signed total = -776, largest least matching prime = 66037 at D = 104711
+least primes by residue 0 through 8 mod 9 = [0, 2504, 1816, 0, 2792, 1794, 0, 2912, 1765]
+examples [D,prime,middle coefficient,good directions,residue mod 9,lift] = [[335, 19, 27, 3, 1, 1], [671, 353, 421, 3, 2, 0]]
+PASS single fixed character
+
+sc_sextic_census(120000,10000);
+
+fundamental complex cubics with D <= 120000 = 14687, three ramified in K = 3596
+largest primitive sextic coefficient in absolute value = 4803588514
+examples [D,reduced sextic,signed absolute field discriminant] = [[23, x^6 - 6*x^4 - 9*x^3 + 9*x^2 + 27*x + 26, -79827687], [335, x^6 - 3*x^4 - 17*x^3 + 756*x^2 - 3492*x + 4176, -246663255375], [671, x^6 - 6*x^4 - 45*x^3 + 9*x^2 + 135*x + 674, -1982154935871]]
+sextics through absolute field discriminant 1000000000000, [3 unramified in K, 3 ramified in K] = [35, 22]
+sextics through absolute field discriminant 1000000000000000, [3 unramified in K, 3 ramified in K] = [423, 290]
+sextics through absolute field discriminant 1000000000000000000, [3 unramified in K, 3 ramified in K] = [4760, 3295]
+independent unramified sextic prime decompositions = 3869, D <= 10000
+primes = [5, 7, 17, 19], rows [cubic split, mixed, inert, ramified] = [85, 471, 345, 161; 105, 465, 376, 116; 126, 501, 379, 56; 118, 495, 403, 46]
+PASS sextic twist
+
+For the fixed-modulus search, each first accepted prime ideal has the specified quadratic form class and exactly three projective generator directions of slope zero. The search compares the answer with the independently certified quadratic class group. For the sextic family, nfdisc computes the field discriminant from the primitive sextic polynomial. The local checks independently decompose each prime in both number fields. For three examples the test also verifies all six embeddings into the degree-18 normal closure and the unique quadratic subfield.
+
+Lean 4.33.1 and the pinned formal-conjectures/Mathlib environment.
+Compile CohenLenstra/SimplestCubicCharacters.lean. Import the module and run #print axioms on each declaration.
+
+'Syxtek.CohenLenstra.shanks_rotation_polynomial' depends on axioms: [propext]
+'Syxtek.CohenLenstra.shanks_polynomial_discriminant' depends on axioms: [propext]
+'Syxtek.CohenLenstra.shanks_oriented_resolvent' depends on axioms: [propext, Quot.sound]
+'Syxtek.CohenLenstra.shanks_kummer_identity' depends on axioms: [propext]
