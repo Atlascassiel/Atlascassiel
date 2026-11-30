@@ -39,3 +39,9 @@ p=5 e=2 j=1 X=67108864 b=10/7 norms=3..3 targets=38..254 rooted=788 targets_tota
 p=3 e=3 j=2 X=536870912 b=25/18 norms=3..3 targets=10..27 rooted=2164 targets_total=60798 fraction=0.03559328 fraction/asymptotic=1.15099
 p=3 e=3 j=1 X=536870912 b=25/18 norms=3..3 targets=830..20224 rooted=2164 targets_total=71666808 fraction=0.00003020 fraction/asymptotic=0.72483
 nested class counts by order {27: 2164, 9: 60798, 3: 71666808}
+
+Independent test on discriminants of a unique cubic field
+D <= X | all fields | unique cubic | cyclic 3-part of order >=9 | long pairs | short order 3 | short order 9 | L-2U | 3V-U
+30000 | 9125 | 3243 | 984 | 5695 | 5 | 495 | -791 | -291
+60000 | 18238 | 6618 | 2026 | 11830 | 5 | 861 | -1406 | -540
+120000 | 36474 | 13583 | 4269 | 24717 | 5 | 1668 | -2449 | -776

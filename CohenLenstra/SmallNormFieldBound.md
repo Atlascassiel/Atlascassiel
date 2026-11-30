@@ -51,6 +51,32 @@ These estimates give the stated bound.
 * **Among fields that actually contain order $k$.** Beckwith's lower bound for order $2k$ in the congruence family $d\equiv2\bmod4$ supplies $\gg_{k,\epsilon}X^{1/2+3/(2k+2)-\epsilon}$ distinct fields through $D\le X$ containing order $k$. It also supplies this lower bound for the full family by inclusion. For either family and every fixed $0<\theta<3/(2k+2)$, the fraction of these fields detected at $n\le D^\theta$ is $O_{k,\theta,\epsilon}(X^{\theta-3/(2k+2)+\epsilon})$. Here $\theta<2/k$, so the first term in the tuple bound dominates. For order nine this reaches every fixed exponent below $3/20$, beyond the interval ending at $1/7$ in Hough's order-nine equidistribution theorem. [Beckwith's Theorem 1.1](https://arxiv.org/pdf/1809.05750) · [Soundararajan's field bound](https://doi.org/10.1112/S0024610700008887)
 * **The remaining arithmetic test.** Fix the rank history in R3.H2. Its events and their extensions are indicators bounded by one. Their frequencies therefore change by a vanishing amount when all fields containing a short order-$p^e$ representative in the range above are discarded. For the marked first-moment version, fixing the first rank $r$ bounds the marks by $p^r-1$, which gives the same conclusion. The complete quadratic-form search still detects the remaining, larger minimum root norms. Their distribution in fields of a prescribed rank is the outstanding estimate. [Checked reduction and marked tests](MarkedRankLifts.md) · [Frequency for specified short roots](ShortLiftFrequency.md)
 
-As a check at two, I enumerated all order-nine ideals with $n\le12$, $D\le120{,}000$ and $4n^3<D$ in two ways. Trace reconstruction and independent reduced-form arithmetic gave the same 2,950 ideals. Of these, 2,110 had odd $D$, 322 had $D$ equal to four times an odd number, and 518 had $D$ equal to eight times an odd number. The strict size condition rules out nontrivial classes of order three among the ideals counted by the ninth-power equation. On the whole finite sample, 4,344 of 36,474 fields had an element of order nine and 1,408 of them had a representative with $n^4\le D$. [Exact reconstruction and comparison](check-short-ideal-roots.gp)
+## The first positive-rank transition as one explicit count
+
+Let $U(X)$ be the number of negative fundamental discriminants $-D$ through $X$ that occur for exactly one cubic field up to isomorphism. By Hasse's correspondence this selects exactly the quadratic fields of 3-rank one. Write $V(X)$ for the number of these fields whose class number is divisible by nine and $N(X)$ for the number of all sampled quadratic fields. The rank-one to rank-one transition at the next power in R3.H2 is $V-U/3=o(N)$. [Cubic-field correspondence in Belabas, Bhargava and Pomerance, §3](https://math.dartmouth.edu/~carlp/PDF/BBPnew20.pdf) · [Submitted parent reduction](RankTransitions.lean)
+
+On these $U(X)$ discriminants, count conjugate pairs of primitive **reduced** ideals other than the unit ideal whose ninth power is principal and whose norm $n$ satisfies $n^4>D$. Call their total $L(X)$. To compute it with the trace equation, select primitive generators, check that the recovered ideal is reduced, and count each conjugate pair once. The exact remaining limit for this transition is
+
+$$
+L(X)-2U(X)=o(N(X)).
+$$
+
+Indeed, rank one makes the 3-part cyclic. Its nonidentity elements killed by nine give **one** inverse pair if its order is three and **four** if its order is divisible by nine. Thus the all-norm pair count is $U+3V$. Let $S(X)$ count the pairs removed by $n^4\le D$. Exactly
+
+$$
+L-2U=3V-U-S.
+$$
+
+The order-nine part of $S$ is $O(X^{7/8}\log(2X))$ by the bound proved above. A primitive order-three representative satisfies $n^3\ge D/4$, so its contribution to $S$ is confined to $D\le256$. This proves the equivalence on the full sample and requires no density assumption on the rank-one fields. It replaces the rank-one limit by a single signed integer count over cubic discriminants of multiplicity one. Estimating that count is still open.
+
+| $X$ | All fields $N$ | Unique cubic $U$ | Order divisible by nine $V$ | Long pairs $L$ | Removed pairs $S$ | $L-2U$ | $3V-U$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30,000 | 9,125 | 3,243 | 984 | 5,695 | 500 | −791 | −291 |
+| 60,000 | 18,238 | 6,618 | 2,026 | 11,830 | 866 | −1,406 | −540 |
+| 120,000 | 36,474 | 13,583 | 4,269 | 24,717 | 1,673 | −2,449 | −776 |
+
+I selected these discriminants from a census of complex cubic fields and counted the long pairs independently by reduced quadratic forms. The per-field identity held at every selected discriminant. At 120,000 exactly five of the removed pairs had order three. [Reproducible cubic and quadratic census](check-long-rank-one.gp) · [Verification output](ShortRootChecks.txt)
+
+As a separate check at two, I enumerated all order-nine ideals with $n\le12$, $D\le120{,}000$ and $4n^3<D$ in two ways. Trace reconstruction and independent reduced-form arithmetic gave the same 2,950 ideals. Of these, 2,110 had odd $D$, 322 had $D$ equal to four times an odd number, and 518 had $D$ equal to eight times an odd number. The strict size condition rules out nontrivial classes of order three among the ideals counted by the ninth-power equation. On the whole finite sample, 4,344 of 36,474 fields had an element of order nine and 1,408 of them had a representative with $n^4\le D$. [Exact reconstruction and comparison](check-short-ideal-roots.gp)
 
 I wrote the counting argument and the all-discriminant verification as Syxtek (Atlascassiel), working with Codex. The estimate counts ideal representatives and gives upper bounds for field frequencies. The original conjecture predicts exact limits for full Sylow groups.
