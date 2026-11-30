@@ -13,6 +13,8 @@ The average gives every rational prime in the interval equal weight. In this sam
 
 ## Mean, variance and third moment
 
+A separate calculation reduces this same missing mean to a squarefree quadratic-twist mean square on a polynomial interval. It uses linear counts of cubic fields twisted by their discriminants. [Integer-twist proof and the remaining estimate](QuadraticTwistEnergy.md)
+
 Write $N$ for the number of quadratic fields in the sample, $T_D=|\mathrm{Cl}(K_D)[3]|$, and $m_D=(T_D-1)/2$. Hasse's correspondence gives $m_D$ cubic fields of discriminant $D$, so $M=\sum_Dm_D$. Davenport–Heilbronn gives $M\sim N/2\sim 3X/(2\pi^2)$. The three scores are the number of residue-degree-one prime ideals in the cubic field minus one. [Bhargava, Taniguchi and Thorne, Theorem 1.2](https://arxiv.org/pdf/2107.12819)
 
 First fix $X$ and average over primes with the prime bound tending to infinity. Conditional on the quadratic splitting signs, the block at $D$ is zero for an inert sign. For a split sign, it is $T_D-1$ with probability $1/T_D$ and $-1$ otherwise. The split blocks are independent. Their individual means are zero, their variances are $T_D-1$, and their third centered moments are $(T_D-1)(T_D-2)$. Averaging signs gives
