@@ -16,6 +16,8 @@ At $s=-9/13$ the imaginary fundamental discriminant is $-1418570973111178424$. T
 
 Their Galois closures over the imaginary quadratic field give three independent unramified cyclic cubic extensions. Taking their compositum gives the quotient $C_3^3$. The real mirror has fundamental discriminant $4255712919333535272$. The local tests that prove independence also identify a basis of prime ideals in the imaginary quotient. [Runnable ideal and cubic-field certificates](check-quartic-three-classes.gp)
 
+The imaginary field has class number 965,350,224 and invariant factors $26,815,284,6,6$, so its full 3-Sylow group is $C_9\times C_3^2$. I independently verified these invariants with PARI's `bnfinit(quadpoly(-1418570973111178424),1)` followed by `bnfcertify`.
+
 ## Constructing the family
 
 Start with the conic $x^2/1290+y^2/79206=1$ and its rational point $(x_0,y_0)=(5/12,3377/12)$. Take the other intersection with the line $y=y_0+s(x-x_0)$. Explicitly,
@@ -67,7 +69,7 @@ The determinant is $2\bmod3$. The rows persist on the chosen neighborhoods. The 
 
 For $s=a/e$ use the integral binary octic $G(a,e)=e^8Q_1(a/e)Q_2(a/e)$. Impose fixed congruences on $a,e$ that keep $s$ close to $-9/13$ at the finitely many test primes. For instance one can take $a\equiv-9$, $e\equiv13$ modulo sufficiently high powers at each of them. All rational parameters have the required sign. Omit the finitely many poles or zeros of the maps.
 
-Stewart and Top allow fixed residue classes for both variables. Their integer $w$ removes the largest common square divisor $w^2$ on those classes. Their Theorem 1 and its proof give $\gg H^2$ **distinct** positive squarefree values $t=G(a,e)/w^2$ with $1\le a,e\le H$ and $t\ll H^8$. The largest irreducible factor has degree four, within their bound for squarefree values. Distinct $t$ give distinct fields $\mathbf Q(\sqrt{-2t})$. Their discriminants have absolute value at most $8t$. Taking $H$ a sufficiently small constant times $X^{1/8}$ proves the count. Each field contributes at least 11,232 surjections onto $C_3^3$. The exact conjecture still requires a linear asymptotic for that weighted count. [Stewart and Top, §5 definition of $w$ and §6 inequalities (10)–(15)](https://www.math.rug.nl/~top/StewartTop.pdf) · [Exact target from ordinary moments](ExactOrdinaryCriterion.lean)
+Stewart and Top allow fixed residue classes for both variables. Their integer $w$ removes the largest common square divisor $w^2$ on those classes. Their Theorem 1 and its proof give $\gg H^2$ **distinct** positive squarefree values $t=G(a,e)/w^2$ with $1\le a,e\le H$ and $t\ll H^8$. The largest irreducible factor has degree four, within their bound for squarefree values. Distinct $t$ give distinct fields $\mathbf Q(\sqrt{-2t})$. Their discriminants have absolute value at most $8t$. Taking $H$ a sufficiently small constant times $X^{1/8}$ proves the count. Each field contributes at least 11,232 surjections onto $C_3^3$. My ordinary-moment reduction would use a linear asymptotic for that weighted count. The original statement concerns the frequency of each individual group. [Stewart and Top, §5 definition of $w$ and §6 inequalities (10)–(15)](https://www.math.rug.nl/~top/StewartTop.pdf) · [Exact target from ordinary moments](ExactOrdinaryCriterion.lean)
 
 ## Which primes ramify
 
