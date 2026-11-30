@@ -34,6 +34,8 @@ For fixed $a,b,y,z$, each signed divisor on the left of (2) determines both trac
 
 ## How many fields attain the smallest scale?
 
+A further count allows every least ideal norm when the generator has conductor one. It gives the complete limiting distribution of that norm after scaling by $X^{1/k}$. [Full conductor-one count and coordinate bounds](GeneratorCoordinateDistribution.md)
+
 Fix $4^{-1/k}<c\le1$. Let $F_{k,c}(X)$ count **distinct fields** in the same discriminant interval with an exact order-$k$ class of least norm at most $cX^{1/k}$. Define
 
 $$

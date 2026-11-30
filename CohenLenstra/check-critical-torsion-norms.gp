@@ -139,6 +139,19 @@ critical_scale_check() = {
   )
 };
 
+conductor_volume_check() = {
+  my(P=100000, localmass=5/8);
+  forprime(q=3,P,localmass*=1.-2/q^2+1/q^3);
+  forstep(k=3,11,2,
+    my(u=1./2-1./k, w=1./2+1./k);
+    my(B=gamma(u)*gamma(1./2)/(k*gamma(u+1./2)));
+    my(I=intnum(z=0,1,4*(1-z^2)^(k-3)/sqrt(sum(h=0,2*k-1,(1-z^2)^h))));
+    if(abs(B-I)>1e-24,error("beta integral ",k));
+    my(V=4^(-1./k)/2*B*(2^w-1)/w);
+    print("full conductor-one constant ",[k,Strprintf("%.9f",V*localmass)])
+  )
+};
+
 \\ A finite check of the field-versus-mark distinction in Hough's subfamily.
 height_band_check(X,k,h,l) = {
   my(lo=sqrtnint(X^h,l), hi=sqrtnint(2^l*X^h,l));
@@ -151,13 +164,16 @@ height_band_check(X,k,h,l) = {
   print("height band ",[X,k,h/l,lo,hi,#slice,#fields])
 };
 
-\\ From a cube-norm trace, recover the least ideal using only integer operations.
-\\ Return its positive middle form coefficient, or zero if the marking fails.
-cube_mark(d,a,x,y) = {
-  if(a<2 || x<1 || y<1 || x^2+d*y^2!=4*a^3,return(0));
+\\ Recover the least ideal from a trace of odd power. The return value is
+\\ its positive middle form coefficient, or zero if the marking fails.
+odd_trace_mark(d,a,x,y,k) = {
+  if(k<3 || !(k%2),error("expected odd exponent at least three"));
+  if(a<2 || x<1 || y<1 || x^2+d*y^2!=4*a^k,return(0));
   my(r=gcd(a,d), e=d%2);
-  if(!issquarefree(r) || gcd(r,a/r)!=1 || x%r || y%r,return(0));
-  my(u=x/r,v=y/r);
+  if(!issquarefree(r) || gcd(r,a/r)!=1,return(0));
+  my(content=r^((k-1)/2));
+  if(x%content || y%content,return(0));
+  my(u=x/content,v=y/content);
   if((u-e*v)%2,return(0));
   my(m=(u-e*v)/2);
   if(gcd(m,v)!=1 || gcd(v,a)!=1,return(0));
@@ -166,25 +182,74 @@ cube_mark(d,a,x,y) = {
   return(b)
 };
 
+cube_mark(d,a,x,y) = odd_trace_mark(d,a,x,y,3);
+
+\\ Collect all inverse pairs killed by k whose least norm is at most cap.
+\\ No field loop: each positive trace has a unique possible field.
+order_trace_list(X,k,cap) = {
+  my(L=List(), cnt=0);
+  for(a=2,min(cap,sqrtint((2*X)\3)),
+    my(H=4*a^k);
+    if(H<=X,next);
+    for(x=1,sqrtint(H-X-1),
+      my(v=H-x^2, t=core(v), d=if(t%4==3,t,4*t), y);
+      if(d<=X || d>2*X || v%d || !issquare(v/d,&y),next);
+      my(b=odd_trace_mark(d,a,x,y,k));
+      if(b,listput(L,[d,a,b]);cnt++)
+    )
+  );
+  my(rows=Set(Vec(L)));
+  if(#rows!=cnt,error("duplicate odd-power mark"));
+  return(rows)
+};
+
+compare_order_traces(X,k,cap) = {
+  my(rows=order_trace_list(X,k,cap), ref=List());
+  fordiv(k,j,if(j>1,
+    my(t=form_marks(X,j,min(cap,sqrtint((2*X)\3))));
+    for(i=1,#t,listput(ref,t[i]))
+  ));
+  if(rows!=Set(Vec(ref)),error("odd-power lists differ ",[X,k,cap]));
+  print("odd-power traces ",[X,k,cap,#rows])
+};
+
+conductor_one_fields(X,k) = {
+  my(L=List(), marks=0, crit=0);
+  for(a=2,sqrtint((2*X)\3),
+    my(H=4*a^k);
+    if(H<=X,next);
+    my(lo=max(1,if(H>2*X,sqrtint(H-2*X-1)+1,0)));
+    for(x=lo,sqrtint(H-X-1),
+      my(d=H-x^2);
+      if(!isfundamental(-d),next);
+      my(b=odd_trace_mark(d,a,x,1,k));
+      if(!b || !exact_order(Qfb(a,b,(b^2+d)/(4*a)),k),next);
+      marks++; if(a^k<=X,crit++); listput(L,d)
+    )
+  );
+  print("all conductor-one fields ",[X,k,marks,#Set(Vec(L)),crit])
+};
+
 \\ No loop over fields, forms, or class groups. Enumerate signed divisors.
-divisor_pairs(X) = {
+divisor_pairs(X,k=3) = {
+  if(!isprime(k) || k==2,error("expected odd prime in line count"));
   my(U=sqrtint((2*X)\3), L=List(), tested=0, ram=0, equalnorm=0, shared=0, short=0);
   for(a=2,U,for(b=a,U,
-    for(y=1,sqrtint((4*a^3)\(X+1)),for(z=1,sqrtint((4*b^3)\(X+1)),
+    for(y=1,sqrtint((4*a^k)\(X+1)),for(z=1,sqrtint((4*b^k)\(X+1)),
       if(gcd(y,z)!=1,next);
-      my(R=4*(z^2*a^3-y^2*b^3));
+      my(R=4*(z^2*a^k-y^2*b^k));
       if(!R,next);
       fordiv(abs(R),h,
         my(f=sign(R)*h,g=R/f);
         if((g+f)%(2*z) || (g-f)%(2*y),next);
         my(x=(g+f)/(2*z),u=(g-f)/(2*y));
-        if(x<=0 || u<=0 || (4*a^3-x^2)%(y^2),next);
-        my(v=(4*a^3-x^2)/y^2, scale);
+        if(x<=0 || u<=0 || (4*a^k-x^2)%(y^2),next);
+        my(v=(4*a^k-x^2)/y^2, scale);
         if(v<=X,next);
         my(t=core(v),d=if(t%4==3,t,4*t));
         if(d<=X || d>2*X || v%d || !issquare(v/d,&scale),next);
         tested++;
-        my(i=cube_mark(d,a,x,scale*y),j=cube_mark(d,b,u,scale*z));
+        my(i=odd_trace_mark(d,a,x,scale*y,k),j=odd_trace_mark(d,b,u,scale*z,k));
         if(!i || !j || (a==b && i>=j),next);
         listput(L,[d,a,i,b,j]);
         if(gcd(d,a*b)>1,ram++);
@@ -196,20 +261,29 @@ divisor_pairs(X) = {
   ));
   my(rows=Set(Vec(L)));
   if(#rows!=#L,error("duplicate divisor labels ",X));
-  if(#rows%6,error("incomplete rank-two subspaces ",X));
-  print("integer divisor count ",[X,tested,#rows,8*#rows,ram,equalnorm,shared,short]);
+  if(k==3 && #rows%6,error("incomplete rank-two subspaces ",X));
+  print("integer divisor count ",[X,k,tested,#rows,8*#rows,ram,equalnorm,shared,short]);
   return(rows)
 };
 
-compare_divisors(X) = {
-  my(marks=form_marks(X,3,sqrtint((2*X)\3)), lines=List());
+compare_divisors(X,k=3) = {
+  my(marks=form_marks(X,k,sqrtint((2*X)\3)), lines=List());
   for(i=1,#marks,
     for(j=i+1,#marks,
       if(marks[i][1]!=marks[j][1],break);
       listput(lines,[marks[i][1],marks[i][2],marks[i][3],marks[j][2],marks[j][3]])
     )
   );
-  if(divisor_pairs(X)!=Set(Vec(lines)),error("elementary and form pair lists differ ",X))
+  if(divisor_pairs(X,k)!=Set(Vec(lines)),error("elementary and form pair lists differ ",[X,k]));
+  if(k>3,
+    my(total=0);
+    for(d=X+1,2*X,if(isfundamental(-d),
+      my(cyc=quadclassunit(-d)[2],T=prod(i=1,#cyc,gcd(k,cyc[i])));
+      total+=(T-1)*(T-k)
+    ));
+    if(8*#lines-(k-3)*2*#marks!=total,error("dependent pair correction"));
+    print("line correction ",[X,k,#lines,2*#marks,total])
+  )
 };
 
 run_critical_checks() = {
@@ -221,12 +295,28 @@ run_critical_checks() = {
   print("rank-two totals ",s);
   local_census();
   critical_scale_check();
+  conductor_volume_check();
   height_band_check(32768,3,7,20);
   height_band_check(65536,5,2,9);
   compare_divisors(1000);
   compare_divisors(4000);
   compare_divisors(12000);
   compare_divisors(30000);
+  compare_divisors(180,5);
+  compare_divisors(70,7);
+  compare_order_traces(4000,3,1000);
+  compare_order_traces(1500,5,1000);
+  compare_order_traces(480,7,1000);
+  compare_order_traces(120,9,1000);
+  compare_order_traces(32768,9,4);
+  compare_order_traces(400,15,4);
+  compare_order_traces(30000,25,2);
+  compare_order_traces(30000,27,2);
+  conductor_one_fields(4000,3);
+  conductor_one_fields(12000,3);
+  conductor_one_fields(4000,5);
+  conductor_one_fields(262144,3);
+  conductor_one_fields(1048576,3);
   print("PASS critical torsion norms")
 };
 run_critical_checks();

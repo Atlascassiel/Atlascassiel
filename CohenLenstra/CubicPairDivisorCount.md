@@ -4,6 +4,8 @@ I reduced the remaining two-generator average at 3 to a finite sum over ordinary
 
 ## The remaining limit
 
+The same local ideal test works for every odd exponent. For all odd primes this also gives an exact indicator for a prescribed Sylow group and an explicit correction for dependent pairs on an order-$p$ line. [Odd-power tests and correction](OddTorsionTraceProfiles.md)
+
 Let $\mathcal D(X)$ be the number of accepted labels in the sum below. For $X>4$ one has the exact identity
 
 $$
