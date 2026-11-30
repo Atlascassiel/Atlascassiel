@@ -1,0 +1,45 @@
+# The second 3-rank moment as a degree-nine field count
+
+I found an equivalent counting problem for the first unknown elementary moment at 3. Count degree-nine number fields up to isomorphism whose normal closure has permutation group **9T12** and whose field discriminant is the cube of a negative fundamental discriminant. Let $W(Y)$ be their number with absolute discriminant at most $Y$. Then the quadratic mean number of surjections onto $C_3\times C_3$ tends to one exactly when
+
+$$W(Y)\sim \frac{Y^{1/3}}{4\pi^2}.$$
+
+The Galois group has order 54. Its subgroup over the quadratic field is the nonabelian Heisenberg group of order 27 and exponent three. I checked 80 explicit nonic fields. The asserted asymptotic is open. [Degree-nine census](check-cubic-nonics.gp) · [Group 9T12](https://www.lmfdb.org/GaloisGroup/9T12)
+
+## Counting the fields with one discriminant
+
+Let $D<0$ be fundamental, $K=\mathbf Q(\sqrt D)$, and $T=|\mathrm{Cl}(K)[3]|$. Each of the $(T-1)/2$ cubic fields $F$ of discriminant $D$ has exactly $(T/3-1)/2$ unramified cyclic cubic extensions when that fiber is nonempty. This uses Hasse's correspondence, Gerth's rank theorem and class field theory. Write $E/F$ for one such extension. It has degree nine over $\mathbf Q$ and field discriminant $D^3$. The group argument below proves that it has a unique cubic subfield. Since $\operatorname{Aut}(F/\mathbf Q)$ is trivial, different choices give different isomorphism classes of $E$. The number above $K$ is therefore
+
+$$w(D)=\frac{(T-1)(T-3)}{12}.$$
+
+This formula also gives zero for $T=1$. Its numerator is exactly the number of ordered independent 3-quotient characters. The number of negative fundamental discriminants through $X$ is asymptotic to $3X/\pi^2$. Substituting $X=Y^{1/3}$ gives the constant above. [Cubic descent, Hasse and Gerth references](CubicClassDescent.md) · [Quadratic-discriminant counts](https://arxiv.org/abs/2107.12819)
+
+## Why the group is 9T12
+
+Let $L$ be the normal closure of $F$ and write $\sigma$ for a rotation of order three and $\tau$ for the reflection fixing $F$. Let $C$ be the normal closure of $E$. The extension $EL/L$ is cyclic cubic and unramified, given by a nonzero $\mathbf F_3$-valued ideal-class character $v$ of $L$. It is fixed by $\tau$ because $EL/F$ is the compositum of disjoint Galois extensions of degrees two and three. The conjugates of $v$ span the dual of $\operatorname{Gal}(C/L)$.
+
+Any $\sigma$-fixed character factors through the coinvariants of $\mathrm{Cl}_3(L)$. The norm identifies these with a subgroup of $\mathrm{Cl}_3(K)$ on which $\tau$ acts by negation. Thus no nonzero character is fixed by both operators. The sum $v+\sigma v+\sigma^2v$ is fixed by both and is zero. If $\sigma v=cv$ for $c\in\mathbf F_3$, then $c^3=1$ implies $c=1$, again impossible. Hence the conjugates span exactly two dimensions. [Checked linear-algebra proof](DihedralCharacterSpan.lean) · [Furtwängler's norm theorem, Proposition 8](https://arxiv.org/pdf/math/0301387)
+
+It follows that $P=\operatorname{Gal}(C/K)$ is a nonabelian group of order 27. Indeed the action of $\sigma$ on the character space is nontrivial. Its commutator subgroup is central of order three. The extension $C/K$ is unramified, by taking conjugates and composita, so $\tau$ acts by inversion on the abelianization $P^{\rm ab}$. It fixes the commutator subgroup, because negating both inputs leaves their commutator unchanged in a group of class two. If $P$ had an element of order nine, cubing would induce a nonzero homomorphism from $P^{\rm ab}$ to its commutator subgroup. The cube of a product is the product of the cubes because the commutators have order three. Such a map cannot intertwine negation on the source and the identity on the target. This proves that $P$ has exponent three. Nomura and Lemmermeyer established the related existence of unramified Heisenberg extensions. [Lemmermeyer, Theorem 3 and Section 7](https://arxiv.org/pdf/math/0301387)
+
+One can write $P=V\times\mathbf F_3$ with $V=\mathbf F_3^2$. The product adds coordinates and adds half the determinant of the two vectors to the central coordinate. In these coordinates $\tau(v,z)=(-v,z)$. Indeed any lift of the action has the form $(-v,z+\ell(v))$ for a linear form $\ell$. Changing the central coordinate by a linear form removes $\ell$, since two is invertible. A faithful degree-nine subfield has stabilizer of order six. After conjugation it contains $\tau$. Its subgroup of order three must be a noncentral line $(\ell,0)$, since it is $\tau$-stable and the action is faithful. There are four lines, preserved individually on $V$ by conjugation. Each gives one conjugacy class, and its stabilizer lies in exactly one subgroup of order 18, obtained by adding the center. The quotient there has order three. Therefore each such subfield has a unique cubic subfield, over which it is cyclic. The four actions are isomorphic as permutation groups by the change of basis in $V$. This is transitive group 9T12. [Group model and subgroup calculation](check-heisenberg-group.py) · [Tim Dokchitser's GroupNames representation](https://people.maths.bris.ac.uk/~matyd/GroupNames/1/He3sC2.html)
+
+Conversely, if $E$ has this permutation group and discriminant $D^3$, its normal closure has unique quadratic subfield $K=\mathbf Q(\sqrt D)$. The sign character on nine points is nontrivial since an involution acts with three transpositions. The discriminant of the unique cubic subfield $F$ is $D c^2$ for a positive integer $c$, by the cubic conductor formula. The discriminant tower formula gives $|D|^3=|D|^3 c^6\,N_{F/\mathbf Q}(\mathfrak d_{E/F})$. Thus $c=1$ and $E/F$ is unramified at finite places. Its odd degree prevents ramification at a real place. This proves that the discriminant and permutation group select exactly the stated family, including at 2 and 3.
+
+## One normal closure for each elementary quotient
+
+Every such $C/K$ lies over an unramified $C_3^2$-extension $M/K$ obtained by quotienting by the center. There is at most one such $C$, normal over $\mathbf Q$, for a fixed $M$. Suppose two distinct choices existed. Their compositum over $K$ would have group the fiber product of the two Heisenberg groups over $\operatorname{Gal}(M/K)$, since their intersection is exactly $M$. The commutator pairings are two nonzero alternating forms on the same two-dimensional space, so their image is one central line in the product of the two centers. The other central dimension survives in the abelianization and is fixed by $\tau$. This contradicts inversion on the abelianization of every unramified Galois extension of $K$ that is normal over $\mathbf Q$.
+
+Each $C$ supplies the four nonic isomorphism classes just described. Their cubic extensions are unramified, since the only nontrivial finite inertia over $\mathbf Q$ has order two and acts trivially on the cyclic relative group of order three. Their cubic subfields have discriminant $D$ by Hasse. The total number of closures is therefore $w(D)/4=(T-1)(T-3)/48$. This equals the number of unramified $C_3^2$ quotients, because $|\operatorname{GL}_2(\mathbf F_3)|=48$. Thus every such quotient admits exactly one of the normal closures counted here.
+
+## Bounds and numerical checks
+
+The lower bound of Siyun Lee, Yoonjin Lee and Jinjoo Yoo gives at least a constant times $X^{2/3}$ imaginary quadratic fields of 3-rank at least two through discriminant $X$. Each gives at least four nonic fields. Heath-Brown and Pierce bound the sum of $T^2$ by $O_\epsilon(X^{23/18+\epsilon})$. Together these imply
+
+$$Y^{2/9}\ll W(Y)\ll_\epsilon Y^{23/54+\epsilon}.$$
+
+The desired exponent is $1/3$. Fouvry and Koymans proved an asymptotic for nonic fields with absolute Galois closure group of order 27. The order-54 action and fundamental-cube restriction above require a different count. [Lee, Lee and Yoo](https://doi.org/10.1142/S1793042123500306) · [Heath-Brown and Pierce](https://arxiv.org/abs/1409.3177) · [Fouvry and Koymans](https://aif.centre-mersenne.org/item/10.5802/aif.3779.pdf)
+
+Among the 3,043 quadratic discriminants through 10,000, seven gave 28 nonic fields and the quadratic second sum was 336. At $D=-4027$, one defining polynomial is $x^9-3x^8+5x^6+10x^5-33x^4+20x^3+7x^2-7x-1$. Its field discriminant is $-65{,}304{,}767{,}683=(-4027)^3$. All four fields there have the same normal closure. At $D=-3{,}321{,}607$, there are 13 cubic fields, 52 nonic fields and 13 normal closures. The totally split rational primes up to 5,000 distinguished all 13 closures, with four nonic fields per set of primes. A difference in splitting proves distinctness. Equality within each quartet also follows from the field argument above. PARI checked each of the 80 Galois groups, cubic subfields, signatures, automorphism counts and field discriminants. [Reproducible construction](check-cubic-nonics.gp)
+
+Syxtek (GitHub **Atlascassiel**), working with Codex. The missing result is the limiting count of these degree-nine fields. It would prove the $C_3\times C_3$ instance of the arithmetic moment in R2.H1. The exact conjecture also requires the other target groups and odd primes.
