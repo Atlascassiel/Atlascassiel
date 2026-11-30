@@ -1,0 +1,95 @@
+Exact cyclic 3- and 5-primary class groups
+Syxtek (Atlascassiel), with Codex, 30 November 2026
+
+The two papers are ExactCyclicThree.md and ExactCyclicFive.md. Their
+infinitude and counting arguments are paper proofs. The Lean file proves
+the finite extraction from marked groups and a weighted sum. The runs below
+check specific arithmetic instances. They do not measure a limiting density.
+
+PARI/GP
+
+Run gp -qf -s 512M in this directory. Enter the following GP expressions.
+
+  read("check-level-eleven.gp");
+  forprime(q=5,173,if(q%3==2,cfo_odd_traces(q,1)));
+  foreach([5,11],q,cfo_odd_traces(q,2));
+  foreach([5,7,11,17],q,foreach([1,3],k,cfo_two_torsion(q,k)));
+  for(e=1,6,if(!cfo_find_cyclic(5,e,1200000),error("missing witness")));
+  foreach([[59,3],[1291,9],[7699,27],[19379,81],[189251,243],[1179779,729]],v,if(cfo_reduced_count(v[1])!=v[2],error("reduced form count")));
+  for(D=3,3000,if(isfundamental(-D) && cfo_reduced_count(D)!=qfbclassno(-D),error("reduced form control")));
+  print(cfo_coprime_examples(1,5,10000,80000));
+  print(cfo_coprime_examples(2,4,10000,200000));
+
+The 22 odd-trace runs checked 61,777 prime/trace instances and 69,338 order
+class numbers. There were 35,737 occurrences of a field with exact cyclic
+3-Sylow of the prescribed order. Counts from different primes can overlap.
+At q=5, e=2 the 1,118 traces gave 1,149 orders, total class number 651,042
+and 686 qualifying fields. At q=11, e=2 the 44,145 traces gave 50,390
+orders, total 785,982,564 and 25,168 qualifying fields.
+
+The eight direct finite-field counts factored the nonzero 2-torsion
+polynomial at all 6,736 generic j-invariants in the tested fields. At
+q=5, k=3 the Frobenius counts were 42 three-cycles, 61 transpositions
+and 20 identities. No three-cycle occurred at a lower-degree j.
+
+For q=5 the six full class groups have orders 3,9,27,81,243,729 and
+are cyclic. The highlighted class numbers were independently obtained by
+enumerating all primitive reduced forms, with the boundary convention on
+the middle coefficient. For the norm identity at e=2 check
+4*5^9 == 2767^2 + 1291*11^2. The coprime examples at e=1 have absolute
+discriminants 59,107,83,139,283. At e=2 they are 1291,419,563,2003.
+
+  foreach([23,47,59,71,83],q,c11_mass(q,1));
+  forprime(q=23,2000,if(q%132==23,c11_prime_field(q)));
+  for(e=1,4,if(!c11_find_cyclic(47,e,2500000),error("missing witness")));
+  my(E=ellinit([0,-1,1,0,0]));forprime(q=7,20000,if(q!=11 && q%5!=1 && q%11!=1 && q%11!=10,if(valuation(q+1-ellap(E,q),5)!=1,error("cusp character"))));
+  for(e=1,7,foreach([47,83,107,167,227],q,if(valuation(c11_curve_count(q,5^e),5)!=e+1,error("valuation"))));
+
+The five level-11 mass checks included 53,605 positive traces and 71,919
+quadratic order class numbers. They found 40,807 occurrences of an exact
+cyclic 5-Sylow. At q=47 the sum was 45,868,840 and 4,113 of 5,390
+fields had exact 5-Sylow C5. The controls q=23 and q=71 gave valuations
+2 and 3 for the weighted sum even though many qualifying fields existed.
+The valuation certificate is sufficient. A failed certificate cannot
+exclude the group.
+
+Direct counts at q=23,419,683,947,1607,1871 checked every one of 5,538
+generic j-invariants by computing its elliptic trace. The numbers selected
+were 5,80,140,195,315,375, respectively. Each is exactly one fifth of the
+modular elliptic curve's rational point count. The q=47 witnesses have
+discriminants -127,-4787,-34471,-437191. Their full cyclic group orders
+5,25,125,625 agreed with explicit primitive reduced-form counts.
+
+General-prime orbit controls
+
+  foreach([2,3,5,7,11,13,17,19,23,29,31],q,cfo_direct(q,3,1,400));
+  foreach([2,3,5,7],q,cfo_direct(q,5,1,300));
+  foreach([2,3],q,cfo_direct(q,3,2,300);cfo_direct(q,7,1,300));
+  foreach([[3,1],[3,2],[3,3],[5,1],[5,2],[7,1],[7,2],[11,2],[13,2],[17,1],[31,1],[101,1],[127,1]],v,foreach([2,3,5],q,if(q^(v[1]^(v[2]-1))<10000000,print([q,v,cfo_certificate(q,v[1],v[2])]))));
+
+The 19 direct runs checked 2,916 quadratic orders, their principal-power
+tests and the aggregate identity. For the indicated discriminant cutoffs
+they also factored the ring class polynomial and checked every factor
+degree against the Frobenius orbit length. The separate certificate ran
+on 37 parameter triples. At q=2 its residues for (p,e)=(11,2),(13,2),
+(101,1),(127,1) were 3,10,65,110. At q=3, (p,e)=(7,1) it returned zero
+and direct enumeration found 59 fields with exact 7-Sylow C7.
+
+Lean
+
+Use Lean 4.33.1 and the Mathlib revision from formal-conjectures commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53. From its configured Lake
+environment, run lake env lean on CyclicThreeCertificate.lean. To audit
+the axioms, append these commands to a temporary copy and check that copy.
+
+  #print axioms Syxtek.CohenLenstra.cubic_trace_even
+  #print axioms Syxtek.CohenLenstra.odd_trace_mass_valuation
+  #print axioms Syxtek.CohenLenstra.cyclic_sylow_from_mark
+  #print axioms Syxtek.CohenLenstra.cyclic_sylow_of_weighted_mass
+  #print axioms Syxtek.CohenLenstra.cyclic_three_sylow_of_odd_trace_sum
+
+All five declarations compiled with no warning in the pinned environment.
+Each axiom report listed only propext, Classical.choice and Quot.sound.
+The Lean statements take the weighted count and the marked class orders as
+hypotheses. Elliptic classification, the modular-curve counts, field
+infinitude and the bounds over discriminants belong to the written proofs.
