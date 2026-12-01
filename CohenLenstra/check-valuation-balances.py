@@ -47,7 +47,7 @@ def check(cutoff, rows):
     if rows:
         comparison = {}
         for line in rows.read_text(encoding="utf-8").splitlines():
-            disc, number, _ = line.split("|")
+            disc, number, *_ = line.split("|")
             size = -int(disc)
             if size <= cutoff:
                 assert size not in comparison
@@ -60,12 +60,14 @@ def check(cutoff, rows):
         counts = field_check(numbers, p)
         if cutoff == 100000 and p == 3:
             assert counts == {0: 18892, 1: 7747, 2: 2771, 3: 828, 4: 144, 5: 10}
+        if cutoff == 1000000 and p == 3:
+            assert counts == {0: 182323, 1: 80115, 2: 28478, 3: 9849, 4: 2723, 5: 432, 6: 48}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cutoff", type=int, default=100000)
-    parser.add_argument("--rows", type=Path, help="Independent D|h|group census to compare")
+    parser.add_argument("--rows", type=Path, help="Independent D|h or D|h|group census to compare")
     args = parser.parse_args()
     if args.cutoff < 3:
         parser.error("The cutoff must include at least the field of discriminant -3.")

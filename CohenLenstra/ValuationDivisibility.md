@@ -22,18 +22,30 @@ $P_k(X)\to\gamma_p q^k/\eta_k$. This is exactly the order mass in the registered
 
 Conversely, if the order masses converge as predicted, finite summation gives the claimed cumulative limits. The identity $q^k/\eta_k=1/\eta_k-1/\eta_{k-1}$ for $k\ge1$ makes this a telescoping sum. Since $\gamma_p/\eta_k\to1$, monotonicity of $F_k$ gives the upper-tail condition. Substitution gives $\delta_k(X)\to0$. Hall's group mass and the Cohen–Lenstra model supply the predicted order weights. The finite identity measures the error of the original trivial-group frequency directly. [Fixed-order mass, Lemma 4.1](https://people.kth.se/~kurlberg/eprints/mssngclssgrpsn.pdf) · [Original formal conjecture](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
 
-## What the fields say through 100,000
+## What the fields say through one million
 
-The same 30,392 fields give the following first-threshold counts. In the middle column the numerator has $v=1$ and the denominator has $v\le1$.
+At each cutoff the numerator below counts $v=1$ and the denominator counts $v\le1$. PARI and reduced binary quadratic forms agreed on every class number in both samples.
 
-| Prime | Observed counts | Predicted limiting share |
-|---|---:|---:|
-| 3 | 7,747 / 26,639 | $1/3$ |
-| 5 | 5,694 / 29,361 | $1/5$ |
-| 7 | 4,185 / 30,073 | $1/7$ |
-| 11 | 2,557 / 30,339 | $1/11$ |
+| Prime | Through 100,000 (30,392 fields) | Through 1,000,000 (303,968 fields) | Predicted limiting share |
+|---|---:|---:|---:|
+| 3 | 7,747 / 26,639 | 80,115 / 262,438 | $1/3$ |
+| 5 | 5,694 / 29,361 | 56,744 / 290,949 | $1/5$ |
+| 7 | 4,185 / 30,073 | 42,285 / 298,561 | $1/7$ |
+| 11 | 2,557 / 30,339 | 27,077 / 302,621 | $1/11$ |
 
 At three the second threshold gives $2{,}771/29{,}410$ against $1/9$. Formula (1) shows exactly how the two discrepancies change the fraction with trivial 3-Sylow group. The respective contributions are $3398/(3\cdot30392)$ and $8942/(27\cdot30392)$, about 3.73 and 1.09 percentage points. The remaining powers supply the rest of the observed difference. The check recomputes class numbers from reduced quadratic forms, compares them to an independent PARI field table when supplied, and verifies (1) by exact rational arithmetic. [Reproduce the counts](check-valuation-balances.py) · [Class-number and group census](check-sylow-drift.py)
+
+At one million, the second threshold gives $28{,}478/290{,}916$. The contributions of the first two discrepancies fall to 2.42 and 0.84 percentage points. The actual trivial 3-Sylow fraction is $182{,}323/303{,}968$. Its difference from $\gamma_3$ is about 3.97 percentage points. A decrease over these two cutoffs leaves the limit unresolved.
+
+To reproduce the larger comparison, save the output of this PARI/GP expression as a plain-text file. Run the Python check with the same cutoff and the saved file. Both programs use an inclusive absolute fundamental discriminant cutoff.
+
+```gp
+for(d=3,1000000,if(isfundamental(-d),print(-d,"|",qfbclassno(-d))))
+```
+
+```sh
+python check-valuation-balances.py --cutoff 1000000 --rows field-orders.txt
+```
 
 The limiting arithmetic estimates in the two questions remain open. Once an order is known, the original conjecture also requires the conditional distribution of group structure at orders $p^2$ and above. For instance, a group of order nine can be cyclic or have two independent elements of order three. [Exact group-shape tests](PowerSubgroupMoments.md)
 
