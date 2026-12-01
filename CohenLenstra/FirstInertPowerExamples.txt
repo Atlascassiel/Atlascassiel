@@ -1,0 +1,6 @@
+prime and numbers of roots of the three cubics [2, [0, 0, 0]]
+prime and numbers of roots of the three cubics [7, [0, 0, 3]]
+prime and numbers of roots of the three cubics [17, [0, 3, 0]]
+slice fields, cubic records, principal, nonprincipal, equal-first pairs at 2 [5645, 6695, 1400, 5295, 303]
+nonprincipal and principal first-prime records at 2 [1255, 303]
+PASS one power at each cubic first prime recovers every group on this window

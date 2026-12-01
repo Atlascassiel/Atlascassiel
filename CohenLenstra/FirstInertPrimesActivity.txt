@@ -4,6 +4,8 @@ At three, truncation at 97 has limsup error below 4.025 quadratic fields per 100
 
 The two arithmetic computations agreed on all 25009 cubic fields through |D|=200000. At -3321607 the first primes 2,13,19 have multiplicities 9,3,1 and largest lift exponents 1,2,1. The full 3-Sylow is C9 x C3 x C3. Syxtek / Atlascassiel with Codex. The class-field argument is written out on my GitHub. The finite coordinate and pair identities below passed Lean.
 
+On the slice 9||h, one ideal test at each cubic's first inert prime recovers the group. The power P_q^(h/3) is principal exactly for elementary groups. Among 6695 cubic records, 1400 principal records give 350 elementary quadratic fields. At q=2 the 303 principal records equal the 303 equal-prime pairs. For D=-6583, the norm witness is 99^2+6583=4*2^12. The limiting frequency of this norm equation is open.
+
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.ZMod.Basic

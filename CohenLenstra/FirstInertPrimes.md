@@ -66,6 +66,30 @@ At each prime $q$, independently assign ramification with probability $1/(q+1)$ 
 
 In the actual window, 101 elementary fields have first prime 2, giving 303 equal-prime pairs already at that prime. The primes through 31 capture all 350 elementary fields on the slice in this window. Proving the asymptotic pair count on the slice, with its actual discriminant condition, would distinguish the two groups. [Full finite counts](FirstInertPrimeExamples.txt)
 
+## Counting the first-prime pairs at two with one cubic at a time
+
+The missing correlation can be supplied by an ideal test on the same discriminant. Suppose $p^2\parallel h(D)$ and a degree-$p$ character field has first inert prime $q$. Write $P_q$ for either quadratic prime ideal above $q$. Its class has nonzero image modulo $p$, because the character detects it. If the Sylow group is cyclic, that image forces its $p$-part to have order $p^2$. If it is elementary, the $p$-part has order $p$. Consequently
+$$P_q^{\,h(D)/p}\ \text{is principal}\quad\Longleftrightarrow\quad A_p\simeq C_p^2.$$
+This holds for **every** character record on the slice. Each elementary quadratic field contributes $p+1$ principal records. Each cyclic quadratic field contributes one nonprincipal record. One ideal test per cubic thus suffices, even when earlier primes did not generate the Sylow group. [Earlier subgroup power criterion](ValuationTwoPrimeOrders.md)
+
+At $p=3,q=2$ an elementary field detected at 2 contributes three cubic records and three equal-first-prime pairs. Thus the pair count at 2 is exactly the count of single cubic records inert at 2 with $9\parallel h(D)$ and principal $P_2^{h(D)/3}$. In this situation $D\equiv1\bmod8$. In the basis $1,(1+\sqrt D)/2$, the principality condition is
+$$u^2+|D|v^2=4\,2^{h(D)/3},\qquad u,v\ \text{odd}.$$
+Indeed the norm of $(u+v\sqrt D)/2$ is the left side divided by four. For even norm, an element divisible by exactly one prime over 2 has odd $v$ and hence odd $u$. If $v$ is even, its reduction modulo 2 is scalar, and even norm forces both prime ideals to divide the element. Conjugating exchanges the two possible orientations. The exponent still depends on the discriminant.
+
+At $D=-6583=-29\cdot227$, the three monic cubics below all have polynomial discriminant $-6583$, so they generate maximal orders. Each reduces to an irreducible cubic at 2. The root counts at 7 and 17 distinguish all three fields.
+
+| Defining polynomial | Roots mod 7 | Roots mod 17 |
+|---|---:|---:|
+| $x^3+x^2+12x+1$ | 0 | 0 |
+| $x^3+2x^2+3x+17$ | 0 | 3 |
+| $x^3+6x^2+x+7$ | 3 | 0 |
+
+The class number is 36 by reduced forms. The principal generator is $(99+\sqrt{-6583})/2$, since $99^2+6583=4\cdot2^{12}$. For comparison, the field $D=-199$ has class number nine and its cubic has first inert prime 2. The corresponding equation is $u^2+199v^2=32$, which has no solution with $v$ odd. These give the two different outcomes in the one-record count.
+
+The pair formulation has a simple local description in binary cubic forms. In the Delone–Faddeev parametrization, an integral form $a x^3+b x^2y+cxy^2+d y^3$ is irreducible modulo two exactly when $a,d,b+c$ are all odd. Evaluate it at the three points of the projective line over the field of two elements. Count pairs of distinct equivalence classes satisfying this parity condition, with the same negative fundamental discriminant. The two distinct cubic fields already force nine to divide the quadratic class number. Excluding class numbers divisible by 27 selects the desired slice. Estimating this common-discriminant count, or equivalently estimating the single-record count with the principal norm equation, is the remaining arithmetic step at 2. [Bhargava, Shankar and Tsimerman, cubic parametrization and splitting](https://arxiv.org/pdf/1005.0672)
+
+I reran the entire $9\parallel h$ window through 200,000 with prime-ideal decomposition in the maximal cubic orders. Of 6,695 cubic records, exactly 1,400 had principal powers and 5,295 had nonprincipal powers. This gives $1400/4=350$ elementary quadratic fields. At the first prime 2 there were 303 principal records, matching exactly the independently computed pair count, and 1,255 nonprincipal records. [Independent PARI/GP check](check-first-inert-powers.gp) · [Exact output](FirstInertPowerExamples.txt)
+
 ## Reproducible checks and attribution
 
 Through $|D|\le200000$ I enumerated 25,009 cubic fields and 23,515 quadratic fields with nontrivial 3-torsion. There were 498 rank-two fields. The first-prime multiplicities agreed with independent quadratic ideal calculations on every discriminant. At the prime 2, for example, 6,147 cubic fields had their first inert prime there. This was the first independent generator in 5,835 quadratic fields and the last in 5,679. The slice $9\parallel h$ contained 5,295 cyclic and 350 elementary groups, yielding 1,050 equal-prime pairs. The largest first inert prime in the complete window was 79, at $D=-111763$. [PARI/GP census](check-first-inert-primes.gp) · [All prime rows and exact sums](FirstInertPrimeExamples.txt)
