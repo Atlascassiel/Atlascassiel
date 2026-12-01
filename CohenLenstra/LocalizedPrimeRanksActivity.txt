@@ -2,6 +2,8 @@ DONE: At p=3 the complete histogram of the rank remaining after inverting a spli
 
 For each odd p the total variation error in the original rank law is at most (1-w0) times the sum of the absolute differences between the unnormalized rank-shift count and the uniform-mark count. The constant is sharp. The open task at three is to show that the normalized cubic ranks approach the uniform-mark ranks. Higher cyclic lengths remain for the full conjecture. Proof, data, sources and author credits: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/LocalizedPrimeRanks.md
 
+For a growing common list of t=ceil((log base 3 of X)/3) rational primes between sqrt(X) and 2 sqrt(X), the fraction of split fields with exact residual group C3, multiplied by 3^t, tends in prime-list probability to 1/2. Larger survivors are negligible on that scale. The proof uses index-nine flags, Heath-Brown–Pierce and Lemke Oliver–Smith. All 1330 common triples at X=10000 were checked. The fixed-mark limit remains open. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/RareClassQuotients.md
+
 theorem scaled_rank_defect (p q p₀ p₁ : ℝ) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
     q / (q - 1) ^ 2 *
       ((q - 1) * p₁ - (p / q * p₀ + (1 - 1 / q) * p₁)) =
