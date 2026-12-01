@@ -1,0 +1,15 @@
+X=8000 A=26 marks=298 distinct=296 excess=2
+X=8000 A=40 marks=589 distinct=581 excess=8
+X=32768 A=42 marks=932 distinct=916 excess=16
+X=32768 A=64 marks=1882 distinct=1794 excess=88
+X=125000 A=65 marks=2849 distinct=2779 excess=70
+X=125000 A=100 marks=5703 distinct=5506 excess=197
+prime_limit=200000 first=0.2404624135 second_finite_product=-0.1621430651 published_finite_product=-0.1621430035
+Y=100 conductor_constant_residual=0.01363960
+Y=1000 conductor_constant_residual=0.01218763
+Y=10000 conductor_constant_residual=0.00581686
+Y=100000 conductor_constant_residual=0.00173199
+Z=4 normalized_sieve_main_minus_linear=-0.15994631
+Z=12 normalized_sieve_main_minus_linear=-0.16164714
+Z=32 normalized_sieve_main_minus_linear=-0.16159709
+PASS sharp field counts, repeated marks, conductor sums and both Euler product factorizations
