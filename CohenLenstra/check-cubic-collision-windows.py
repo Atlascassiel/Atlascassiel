@@ -2,6 +2,7 @@
 
 from bisect import bisect_right
 from collections import defaultdict
+from fractions import Fraction
 from math import gcd, isqrt
 
 
@@ -91,6 +92,12 @@ def census(X, short_check=False):
 
 
 if __name__ == "__main__":
+    beta, window = Fraction(1, 200), Fraction(4, 5)
+    cubic_error, conductor_cost = Fraction(18, 23), Fraction(20, 23)
+    secondary = Fraction(5, 6)
+    assert 4 * (1-secondary) == 4 * (cubic_error-secondary) + conductor_cost == Fraction(2, 3)
+    assert (1 + Fraction(2, 3)) * beta + secondary - 1 == -Fraction(19, 120)
+    assert (1 + conductor_cost) * beta + cubic_error - window == -Fraction(37, 4600)
     # PARI independently counts these fields, lines and unordered pairs.
     assert census(4000, True) == (1213, 444, 36)
     assert census(24000, True) == (7292, 2909, 756)

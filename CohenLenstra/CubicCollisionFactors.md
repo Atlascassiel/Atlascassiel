@@ -86,8 +86,30 @@ For a nonunit residue, take $r=\gcd(t,q)$, impose the appropriate local valuatio
 
 Subtract the two endpoint estimates. Uniformly for $X<d\le2X$, the inner sum is $c_m H/[qf(q)] + O_q(HX^{-1/6})+O_{q,\epsilon}(X^{18/23+\epsilon})$. Both errors are $o_q(H)$ since $18/23<4/5$. Multiply by $m(d)\ge0$ and sum. The total outer weight is $c_m X+o(X)$. This proves (4). The same argument allows any $X^{18/23+\eta}\le H\le X$ with fixed $\eta>0$. The limits impose no relation permitting $H=0$.
 
-## What is still needed
+## A growing modulus in the same limit
 
-Equation (1) counts distinct marks in the same field. Including the very same mark twice would add $c_m X+o(X)$, the same order as the proposed answer. The mesoscopic average in (4) cannot see that term. In particular it gives neither a lower bound nor an upper bound of the required size for (1). An equivalent target is the exact variance $\sum_{X<d\le2X,\,-d\ {\rm fund.}}(m(d)-1/2)^2\sim(c_f/2)X$, using $m(m-1)=(m-1/2)^2-1/4$. The full conjecture asks for the frequency of every prescribed odd-primary group and would require further information even after (1).
+For each sufficiently large $X$ choose the largest prime cutoff $P$ for which $q=64\prod_{3\le p\le P}p^2\le X^{1/200}$. Continue to use $H=\lfloor X^{4/5}\rfloor$. Then the positive-shift expression on the left of (4) equals
+
+$$
+ \frac{3}{4\pi^2}+O(1/\log X).
+ \tag{5}
+$$
+
+Here the absolute length of the interval grows, its relative length tends to zero, and the number of imposed prime-square congruences tends to infinity in a single sequence.
+
+To keep track of the uniform error, write $F_{q,t}(Y)=\sum_{d\le Y,\ d=t\bmod q}m(d)$ for an admissible absolute residue. Theorem 6.5 of Taniguchi and Thorne gives the preceding expansion with error $O_\epsilon(Y^{18/23+\epsilon}q^{20/23+\epsilon})$ for these moduli. In detail, the local conductor $N$ in their Theorem 6.5 is the product of $p^{\max(f_p+r_p,e_p)}$. Here $r_p=v_p(\gcd(t,q))$, $f_p$ is the conductor exponent of a primitive character modulo a divisor of $q/\gcd(t,q)$, and $e_p$ detects the specified cubic algebra. Thus $f_p+r_p\le v_p(q)$. At $p>3$ an unramified cubic algebra is identified by its factorization type modulo $p$. A discriminant of valuation one gives a linear factor and a ramified quadratic algebra, whose type is determined by the squareclass of $D/p\bmod p$. Valuation one also forces maximality. Both specifications are detected modulo $p^2$. At two and three the finitely many local types have bounded conductors. Hence $N\ll q$. Each odd tame prime offers at most five algebras. Splitting into full local specifications costs $O_\epsilon(q^\epsilon)$. The character orthogonality sum is divided by its number of characters. These bounds give the stated uniform error for every admissible $t$. [Taniguchi and Thorne, conductor after (6.27) and Theorem 6.5](https://arxiv.org/pdf/1102.2914)
+
+The secondary coefficient satisfies $|k_{q,t}|\ll_\epsilon q^{2/3+\epsilon}$ uniformly. Evaluate the expansion at $Y=q^4$, use $0\le F_{q,t}(Y)\le\sum_{d\le Y}m(d)\ll Y$ and divide by $Y^{5/6}$. Both the trivial bound and the progression error give the stated exponent. Subtracting endpoints and multiplying by $q/H$ now bounds the two errors in the normalized inner sum by
+
+$$
+ O_\epsilon\!\left(q^{5/3+\epsilon}X^{-1/6}
+       +q^{43/23+\epsilon}X^{18/23+\epsilon}/H\right).
+$$
+
+At $q\le X^{1/200}$ these save the powers $19/120$ and $37/4600$, up to arbitrary $\epsilon$. The outer sum divided by $X$ is $c_m+O(X^{-1/6})$ by the ordinary cubic-field estimate. Finally the prime number theorem gives $\log q=(2+o(1))P$ and the next prime is $(1+o(1))P$, so $P\asymp\log X$. Replacing $f(q)$ by $c_f$ costs $O(\sum_{p>P}p^{-2})=O(1/\log X)$. This proves (5). [Ordinary cubic-field estimate for fundamental discriminants, Theorem 1.2](https://arxiv.org/pdf/2107.12819)
+
+## What is still needed at exact equality
+
+Equation (1) counts distinct marks in the same field. Including the very same mark twice would add $c_m X+o(X)$, the same order as the proposed answer. The positive-shift averages in (4) and (5) cannot see that term. They give neither a lower bound nor an upper bound of the required size for (1). An equivalent target is the exact variance $\sum_{X<d\le2X,\,-d\ {\rm fund.}}(m(d)-1/2)^2\sim(c_f/2)X$, using $m(m-1)=(m-1/2)^2-1/4$. The full conjecture asks for the frequency of every prescribed odd-primary group and would require further information even after (1).
 
 In $250000<d\le500000$ the exact enumeration gave 76,005 fields, 32,928 marks and 9,960 **ordered distinct** pairs at equal discriminant. With $H=20,813$, there were 469,720 positive-shift marked pairs agreeing modulo 576. In two smaller intervals the program matched direct loops over every permitted shift, as well as independent PARI counts at equal discriminants. These finite counts test the identities and the multiplicity conventions. [Integer enumeration and checks](check-cubic-collision-windows.py) · [Independent ideal-class comparison](check-cubic-hessian.gp)
