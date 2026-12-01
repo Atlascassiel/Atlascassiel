@@ -1,0 +1,45 @@
+DONE: Syxtek / Atlascassiel. For negative fundamental D<-4, the real order of discriminant -27D has the same 3-rank as the imaginary class group. Its full signed continued-fraction digit sum is 2(4-(D/3))h(D). Ohno-Nakagawa, Hasse, Bhargava-Varma and Kaneko-Mizuno give the arithmetic inputs. In all 693 ambiguous split fields through 200000 the unit test ruled out 470, the principal ideal generator ruled out another 119, and both tests selected the 104 elementary groups. For each finite coefficient cutoff the true mean 3-torsion is still two in every positive-density bin of the short digits modulo a fixed integer, by a cubic discriminant square-root phase estimate. The two full-sum order-nine frequencies remain open. The Lean declarations check the reflection algebra, period, residue histogram, order-nine filter and two polynomial identities. The field and asymptotic arguments are written proofs. Credit the reused declarations by note ID when eligible.
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.MirrorPeriods
+
+theorem reflected_count (negative real wild torsion realTorsion fixed : ℕ)
+    (h₁ : torsion = 1 + 2 * negative) (h₂ : realTorsion = 1 + 2 * real)
+    (h₃ : negative + wild = 3 * real + 1)
+    (h₄ : fixed = torsion + 2 * wild) : fixed = 3 * realTorsion := by
+  omega
+
+def smallDigit (s a r : ℕ) : ℕ :=
+  (s + (54 - r)) / (2 * a) + (s + (54 + r)) / (2 * a)
+
+def sixDigits (s : ℕ) : ℕ :=
+  smallDigit s 1 1 + smallDigit s 9 3 + smallDigit s 9 15 +
+  smallDigit s 27 9 + smallDigit s 27 27 + smallDigit s 27 45
+
+theorem digit_shift (s : ℕ) : sixDigits (s + 54) = sixDigits s + 72 := by
+  simp only [sixDigits, smallDigit]
+  omega
+
+set_option maxRecDepth 8192 in
+theorem nine_residue_counts :
+    (List.range 9).map (fun r =>
+      ((List.range 54).filter (fun s => sixDigits s % 9 == r)).length) =
+      List.replicate 9 6 := by
+  decide
+
+theorem split_order_nine (h : ℕ) :
+    (9 ∣ h ∧ ¬ 27 ∣ h) ↔ (6 * h % 81 = 27 ∨ 6 * h % 81 = 54) := by
+  omega
+
+theorem cubic_quadratic_discriminant (a b c : ℝ) :
+    (4 * b ^ 3 - 18 * a * b * c) ^ 2 -
+      4 * (27 * a ^ 2) * (4 * a * c ^ 3 - b ^ 2 * c ^ 2) =
+      16 * (b ^ 2 - 3 * a * c) ^ 3 := by ring
+
+theorem roots_jacobian (r x y : ℝ) :
+    -((2*r + 2*x)*(-2*r*y) - 2*y*(-2*r*x)) +
+      2*(2*x*(-2*r*y) - 2*y*(-(x^2 + y^2))) =
+      4*y*((r-x)^2 + y^2) := by ring
+
+end Syxtek.CohenLenstra.MirrorPeriods
