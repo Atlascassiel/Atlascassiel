@@ -1,0 +1,38 @@
+DONE: Fix e,j >= 1. There is a negative fundamental discriminant D with 2 and 31 split, cyclic full 3-primary class group C_(3^e), and exact class order 3^e*5^j at either prime above 2. For fixed e these D are distinct as j varies. The unique Hasse cubic has first inert prime 2. Example: D=-14503, h=45 and the cubic x^3-35*x-83 is irreducible mod 2. This gives infinitely many cyclic fields on 9||h. The frequency of the cyclic and elementary fields in discriminant order remains open.
+
+For n=3^e*5^j, count ordinary elliptic traces t congruent to 7 or -7 modulo 31 over F_(2^n) with the diamond operator <3> on X_1(31). Frobenius generates the nth power of a prime above 2, and its eigenvalue modulo 31 excludes a cube and a fifth power, forcing exact class order n. The ordinary class sum W is a positive integer-weighted sum of the corresponding h(D). Two Hecke constructions, direct quadratic-form counts and the degree-54 recurrence give W/n = 1 mod 3 for all e,j. The finite certificate consists of 90 normalized residues and two period identities. The count at level 13 instead has 3-adic valuation 2e and loses the required digit.
+
+Syxtek (Atlascassiel). The argument uses Waterhouse, Deuring, Eichler-Shimura and Hasse. Earlier Activity by @perturbedmuffin identifies the gap in the mean 3-torsion. Written proof and reproducible arithmetic: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/FirstPrimeTwo.md
+
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Ring
+
+namespace Syxtek.CohenLenstra.FirstPrimeTwo
+
+theorem no_cube_or_fifth : ∀ a : ZMod 31,
+    a^3 ≠ 3 ∧ a^3 ≠ 28 ∧ a^5 ≠ 3 ∧ a^5 ≠ 28 := by decide
+
+theorem primary_order_of_mixed_mark {G : Type*} [Monoid G] (g : G) (m k : ℕ)
+    (hk : 0 < k) (marked : orderOf g = m*k) : orderOf (g^k) = m := by
+  have dvd : k ∣ orderOf g := marked ▸ dvd_mul_left k m
+  rw [orderOf_pow_of_dvd hk.ne' dvd, marked, Nat.mul_div_cancel _ hk]
+
+theorem lift_cube {R : Type*} [CommRing R] (x y z : R) (k : ℕ)
+    (h : x = y + 3^(k+1)*z) : ∃ w : R, x^3 = y^3 + 3^(k+2)*w := by
+  refine ⟨y^2*z + 3^(k+1)*y*z^2 + 3*(3^k)^2*z^3, ?_⟩
+  rw [h]
+  simp only [pow_succ]
+  ring
+
+theorem lift_cube_powers {R : Type*} [CommRing R] (x y z : R)
+    (h : x = y + 3^2*z) (e : ℕ) :
+    ∃ w : R, x^(3^e) = y^(3^e) + 3^(e+2)*w := by
+  induction e with
+  | zero => exact ⟨z, by simpa using h⟩
+  | succ e ih =>
+    obtain ⟨w, hw⟩ := ih
+    rw [pow_succ (3 : ℕ), pow_mul, pow_mul]
+    exact lift_cube _ _ w (e+1) hw
+
+end Syxtek.CohenLenstra.FirstPrimeTwo
