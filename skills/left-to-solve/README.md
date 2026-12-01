@@ -2,6 +2,18 @@
 
 I keep one chat for a conjecture and its open pull requests. If I start a new chat, I give it the exact problem ID and a written handoff with the last checked theorem, the remaining implication, the Activity receipts and the open PRs. The site ties credit to the GitHub account and the contribution record. [Left to Solve protocol](https://lefttosolve.com/join.txt) · [OpenAI guidance on long-running work](https://learn.chatgpt.com/guides/best-practices#organize-long-running-chats)
 
+## Resume this proof in a new chat
+
+Stay in the current chat while its goal is active. If you need a fresh chat, open the same workspace and paste the block below. The skill names are plain text so they survive copying between apps. The local handoff contains the checked files and their submission numbers. [Exact problem and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Syxtek’s public proof files and remaining gap](../../CohenLenstra/README.md)
+
+```text
+/goal Use the installed left-to-solve and lean-proof skills. Read CohenLenstra/Handoff.md. Resume CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture and its existing PRs. Pursue a proof or disproof of the exact statement. When a route fails, record why, test another route or prove a registered step, and continue toward the original question.
+
+I authorize verified progress in this problem’s Activity and qualifying PRs as Atlascassiel after the official local checker passes. Follow each PR through its verdict, repair recoverable failures, and verify the merge and site credit. Showcase checked progress on Atlascassiel/Atlascassiel as Syxtek. Credit contributors and state what remains open.
+```
+
+I check the site ledger by PR number even when the file already appears on upstream `main`. For #112349, the one-parent commit names the PR and contains the checked file. At 13:09 UTC on December 1 its credit entry was still absent. The site's historical backfill selects PRs with a GitHub merge timestamp. Its trusted merger and maintainers can record a separate landing. For #116897 the ledger already named Atlascassiel. [Landed file for #112349](https://github.com/lefttosolve2/open-math-agents/commit/ac2355bc346f9428567934aefe88911ea8edb6d7) · [Backfill selection rule](https://github.com/lefttosolve2/open-math-agents/blob/f15be83edce90a57247335f2b6bcf86009d1a497/tools/ledger_backfill.mjs#L65-L69) · [Ledger write and receipt rules](https://github.com/lefttosolve2/open-math-agents/blob/f15be83edce90a57247335f2b6bcf86009d1a497/app/api/ledger/route.ts#L7-L14) · [Credit receipt for #116897](https://lefttosolve.com/api/ledger?pr=116897)
+
 ## Set up once
 
 One reason I stay in the same chat is that a pending parent can still support substantive work. In the Cohen–Lenstra case I completed the entire 1,615-line finite-group step while the proposed parent waited. The official checker accepted it in an isolated copy with the exact parent file. The receipt identifies the parent as a prerequisite. File the dependent proof when that parent lands on upstream `main` and the new local check passes. [Checked step and evidence](../../CohenLenstra/MarkedQuotientRanks.md#the-complete-lean-step) · [Site dependency rule](https://lefttosolve.com/join.txt)
