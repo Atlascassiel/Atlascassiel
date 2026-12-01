@@ -4,7 +4,7 @@ Fix a prime $p$ and a finite abelian group $B$ of order $p^b$ and rank $r$. Here
 
 ## An example from actual fields
 
-Choose a cubic field whose negative fundamental discriminant is the discriminant of an imaginary quadratic field with 3-class group of order 27. There is one such choice for a cyclic 3-class group, four for $C_9\times C_3$ and thirteen for $C_3^3$. Each cubic field corresponds to one quotient kernel of type $C_3$. Counting labelled surjections multiplies each count by the same number, two. Through absolute discriminant ten million the census gives the following counts. [Hasse's correspondence as used by Bhargava, Shankar and Tsimerman](https://www.math.toronto.edu/~ila/BST.pdf) · [Discriminant and cubic census](MinimalQuotientTests.md#an-example-that-only-needs-cubic-fields)
+Choose a cubic field whose negative fundamental discriminant is the discriminant of an imaginary quadratic field with 3-class group of order 27. There is one such choice for a cyclic 3-class group, four for $C_9\times C_3$ and thirteen for $C_3^3$. Each cubic field corresponds to one subgroup of index three. The quotient is $C_3$ and its kernel has order nine. Counting labelled surjections multiplies each count by the same number, two. Through absolute discriminant ten million the census gives the following counts. [Hasse's correspondence as used by Bhargava, Shankar and Tsimerman](https://www.math.toronto.edu/~ila/BST.pdf) · [Discriminant and cubic census](MinimalQuotientTests.md#an-example-that-only-needs-cubic-fields)
 
 | Rank of the quadratic 3-class group | Cubic fields | Share among 134,344 observed | Predicted limiting share |
 |---:|---:|---:|---:|
