@@ -57,6 +57,8 @@ Conversely these coprimalities and the norm $r(a/r)^3$ force $(\beta)$ to contai
 
 ## A smaller part of the sum to estimate
 
+Using the residue restrictions on the two norms, I strengthened the product cutoff to $X^{5/6-\delta}$. [Lattice bound for the same divisor sum](PairLatticeBound.md)
+
 For fixed $a,b,m,n$ the integer $R$ has polynomial size in $X$, so there are $O_\epsilon(X^\epsilon)$ possible signed divisors. At most $O(L(1+\log(2L))^3)$ positive quadruples have $abmn\le L$, by summing the divisor bound for four factors on average. Consequently for every fixed $\delta>0$, removing all labels with
 
 $$

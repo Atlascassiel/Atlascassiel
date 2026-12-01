@@ -119,6 +119,56 @@ coordinate_census(X,k) = {
   print("coordinate census ",[X,k,marks,primitive_one,raw_one,fields_one,small,ram,maxv])
 };
 
+\\ Test the local conditions from the pair-counting proof on actual classes.
+\\ The entries of the report count pairs, common norms, ramification in
+\\ either norm, cube ratios, overlapping moduli, and origin-only primes.
+lattice_pair_census(X,k) = {
+  my(rep=vector(6), sample=[], same=[], hist=vector(4));
+  for(d=X+1,2*X,if(isfundamental(-d),
+    my(cyc=quadclassunit(-d)[2],T=prod(i=1,#cyc,gcd(cyc[i],k)));
+    if(T<=3,next);
+    my(nodes=inverse_orbits(d), L=List());
+    for(i=2,#nodes,
+      my(a=nodes[i][1],P=odd_power(d,nodes[i],k,1));
+      if(P[1]!=1,next);
+      my(y=gcd(a,d)^((k-1)/2)*P[3],x);
+      if(!issquare(4*a^k-d*y^2,&x) || !x || !y,error("bad power mark"));
+      listput(L,[a,x,y])
+    );
+    if(2*#L+1!=T,error("missing orbit ",[d,k]));
+    for(i=1,#L-1,for(j=i+1,#L,
+      my(a=L[i][1],b=L[j][1],x=L[i][2],u=L[j][2],g=gcd(L[i][3],L[j][3]));
+      my(m=L[i][3]/g,n=L[j][3]/g,f=n*x-m*u,overlap=0,origin=0);
+      if(!f || (n*x+m*u)*f!=4*(n^2*a^k-m^2*b^k),error("degenerate pair"));
+      if((f^2-4*n^2*a^k)%m || (f^2-4*m^2*b^k)%n,error("power residue"));
+      my(factors=factor(m*n*abs(f))[,1]);
+      for(l=1,#factors,
+        my(q=factors[l]);
+        if(q==2,next);
+        if(f%q,next);
+        if((n^2*a^k-m^2*b^k)%q,error("homogeneous residue"));
+        if(m%q==0,if(a%q,error("first overlap"));overlap=1;next);
+        if(n%q==0,if(b%q,error("second overlap"));overlap=1;next);
+        my(slope=(Mod(n,q)/Mod(m,q))^2);
+        if(slope^((q-1)/gcd(k,q-1))!=1,
+          if(a%q || b%q,error("nonzero point with no slope"));
+          origin=1;
+          if(!#sample,sample=[d,k,a,b,m,n,f,q])
+        )
+      );
+      rep[1]++; if(gcd(a,b)>1,rep[2]++); if(gcd(a*b,d)>1,rep[3]++);
+      if(ispower(m,k) && ispower(n,k),rep[4]++);
+      rep[5]+=overlap; rep[6]+=origin;
+      if(a==b && !#same,same=[d,k,a,b,m,n,f]);
+      if((a*b)^6<=X^5,hist[1]++);
+      if((a*b)^5<=X^4,hist[2]++);
+      if(k==3 && a^3<=X && b^9<=X^4,hist[3]++);
+      if(!ispower(m,k) || !ispower(n,k),hist[4]++)
+    ))
+  ));
+  print("actual lattice pairs ",[X,k,rep,hist,sample,same])
+};
+
 run_all_profiles() = {
   run_profiles();
   coordinate_census(4000,3);
@@ -128,3 +178,9 @@ run_all_profiles() = {
   print("PASS marked conductor coordinates")
 };
 run_all_profiles();
+lattice_pair_census(4000,3);
+lattice_pair_census(12000,3);
+lattice_pair_census(30000,3);
+lattice_pair_census(65536,3);
+lattice_pair_census(1800,5);
+print("PASS lattice conditions on actual pairs");
