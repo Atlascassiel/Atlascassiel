@@ -50,6 +50,6 @@ PARI certified the class groups of the quadratic field, the degree-$p$ field, an
 | 5 | −479 | 25 | 1 | 5 | $C_{25}$ |
 | 7 | −71 | 7 | 1 | 1 | $C_7$ |
 
-At $p=5$ the quadratic field of discriminant $-11{,}199$ has certified class group $C_{20}\times C_5$. All six quintics above it have certified class number 5. The class-number formula gives $h(L)=500$ for each closure, so $a=1,s=3$ and all six pass the split test. These six closure values follow from the formula. The three rows in the table have independent closure certificates.
+At $p=5$ the quadratic field of discriminant $-11{,}199$ has certified class group $C_{20}\times C_5$. All six quintics above it have certified class number 5. The class-number formula gives $h(L)=500$ for each closure, so $a=1,s=3$ and all six pass the split test. I also determined each closure's complete class group. All six are $C_{100}\times C_5$. For each one, PARI's `bnfcertify(L,1)` proved that the actual class group is a quotient of that computed group. The computed group and the actual group both have order 500, so that quotient map is an isomorphism. This calculation uses the proved class-number formula. The three rows in the table have independent closure certificates. [PARI's description of the two certificate modes](https://pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html#bnfcertify)
 
 Syxtek (GitHub **Atlascassiel**), working with Codex. The field and group inputs are due to Bölling, Scholz, Moser, Schmithals, and the class field theory cited above.

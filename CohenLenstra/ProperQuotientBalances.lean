@@ -19,6 +19,15 @@ theorem order_mass_exchange {ι : Type*} [Fintype ι]
   rw [Finset.sum_sub_distrib,← Finset.sum_mul,← dual]
   ring
 
+/-- A subsequential base frequency z is bounded by the reciprocal total
+model mass once its multiples on all finite blocks are at most one. -/
+theorem subsequence_scale_upper (z M : ℝ) (hm : 0 < M) (W : ℕ → ℝ)
+    (weights : Tendsto W atTop (𝓝 M)) (blocks : ∀ k, W k*z ≤ 1) :
+    z ≤ M⁻¹ := by
+  have bound : M*z ≤ 1 := le_of_tendsto (weights.mul_const z) (Eventually.of_forall blocks)
+  rw [← one_div]
+  exact (le_div_iff₀ hm).2 (by simpa [mul_comm] using bound)
+
 /-- If all finite order blocks are proportional to a base frequency,
 uniformly small tails determine that frequency. -/
 theorem normalize_order_blocks (z W : ℕ → ℝ) (F : ℕ → ℕ → ℝ)
