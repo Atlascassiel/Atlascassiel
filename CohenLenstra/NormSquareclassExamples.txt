@@ -1,0 +1,19 @@
+X=(4096,8192] fields=1244 marks=452 excess=6 normLoss=1 labelLoss=1 equalPairs=1 properSquareMultiples=0 otherSquareRatios=0 checksum=2807721196836
+X=(8192,16384] fields=2490 marks=947 excess=21 normLoss=0 labelLoss=0 equalPairs=0 properSquareMultiples=0 otherSquareRatios=0 checksum=11825829238259
+X=(16384,32768] fields=4984 marks=1951 excess=120 normLoss=2 labelLoss=4 equalPairs=2 properSquareMultiples=0 otherSquareRatios=2 checksum=48900216354756
+X=(32768,65536] fields=9969 marks=4066 excess=273 normLoss=8 labelLoss=15 equalPairs=8 properSquareMultiples=1 otherSquareRatios=6 checksum=203917041774944
+X=(65536,131072] fields=19905 marks=8298 excess=501 normLoss=4 labelLoss=18 equalPairs=4 properSquareMultiples=1 otherSquareRatios=15 checksum=833739803379614
+X=(131072,262144] fields=39834 marks=16884 excess=1086 normLoss=1 labelLoss=13 equalPairs=1 properSquareMultiples=1 otherSquareRatios=11 checksum=3382394675281369
+X=(262144,524288] fields=79704 marks=34553 excess=2640 normLoss=19 labelLoss=72 equalPairs=19 properSquareMultiples=5 otherSquareRatios=53 checksum=13841156596807759
+equal [6583, [28, 5], [28, 19], [1, 1]]
+other-square [27156, [25, 12], [49, 26], [5, 7]]
+integer-square [62527, [28, 9], [112, 33], [1, 2]]
+PASS marked Hessians, integer square ratios and duplicate weights
+
+independent class-group window [4096, 8192, 1244, 452, 2807721196836]
+independent class-group window [8192, 16384, 2490, 947, 11825829238259]
+example [d,a,b,j,t], [u,v], [f,c,s,x,y,z,w]: [[6583, 28, 5, 28, 19], [1, 1], [29, 7, 4, -4, 2, 1, 1]]
+example [d,a,b,j,t], [u,v], [f,c,s,x,y,z,w]: [[62527, 28, 9, 112, 33], [1, 2], [31, 8, 14, -1, 1, 17, 1]]
+example [d,a,b,j,t], [u,v], [f,c,s,x,y,z,w]: [[27156, 25, 12, 49, 26], [5, 7], [2, 35, 35, -157, 3, 281, 1]]
+pairs=[35, 8, 87] orientations=260 evenDiscriminant=35 evenAmbiguousNorm=17 trivialAmbiguousClass=18
+PASS class groups, ideal factorizations and signed trace identities

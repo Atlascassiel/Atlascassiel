@@ -1,0 +1,145 @@
+# How often do order-three classes have least norms in the same squareclass?
+
+For every imaginary quadratic field, give each inverse pair of nonidentity order-three ideal classes its **least norm** $a$. This is the smallest norm of an integral ideal in either class. Give the pair a second label, the squarefree part of $a$. I obtained a power-saving estimate for the information lost by keeping only the distinct labels. It applies up to the largest possible least norm in the field. [Original Cohen–Lenstra question](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
+
+Write $-d$ for a negative fundamental discriminant, $r_d$ for the 3-rank of its class group, $m_d=(3^{r_d}-1)/2$ for the number of inverse pairs, and $b_d$ for the number of distinct squarefree labels. For every $\epsilon>0$,
+
+$$
+\sum_{X<d\le 2X}(m_d-b_d)\ll_\epsilon X^{15/16+\epsilon}. \tag{1}
+$$
+
+Thus the squarefree labels determine the full 3-rank in all but $O_\epsilon(X^{15/16+\epsilon})$ fields. For instance, four labels give rank two outside this exceptional set. More precisely, (1) also controls the *number of lost marks*, counting every loss in a field of large rank. If I merge only repeated **integer** norms, the analogous loss is $O_\epsilon(X^{3/4+\epsilon})$. The latter bound is smaller than the classical secondary term of order $X^{5/6}$.
+
+One can also strip a growing range of small prime factors from every label and still lose $o(X)$ marks. This second estimate handles some pairs whose norm ratio is *not* a square. It uses the ramified primes of the field to test which label products can be norms.
+
+## An equal-norm factorization in one field
+
+The pair estimate works for every fixed odd $k\ge3$. Consider two different inverse pairs of nonidentity classes killed by $k$. Write their least norms as $a\le j$. Reduction of positive binary quadratic forms gives primitive ideals $I,J$ with those norms and $a,j\le\sqrt{d/3}$. Conjugation reverses the class and preserves the norm. The boundary of the reduced domain consists of self-inverse forms, so a nonidentity odd-order inverse pair gives exactly one strictly reduced form with positive middle coefficient. [Reduction and choice of orientation](OddTorsionTraceProfiles.md)
+
+Suppose $a/j$ is a rational square. Write $a=g u^2,\ j=g v^2$, where $g=\gcd(a,j)$ and $u,v$ are coprime. Then $I_0=(v)I$ and $J_0=(u)J$ have the same norm $n=g(uv)^2=\operatorname{lcm}(a,j)$. Extract their common ideal factor $C=I_0+J_0$. This leaves coprime integral ideals of equal norm. Such ideals are conjugate. At a split prime their exponents must match on opposite sides. A ramified or inert prime cannot occur on either side. Consequently
+
+$$
+ I_0=CS,\qquad J_0=C\bar S,\qquad c=N(C),\quad s=N(S),\quad cs=n.
+$$
+
+In the class group, $[C]^k=[S]^k=T$ with $T^2=1$. Also $[C]^2=[I][J]$ and $[S]^2=[I][J]^{-1}$ are nonidentity, since the two inverse pairs differ. The primitive parts of $I_0,J_0$ recover the original ideals. This last observation prevents extra multiplicity when $u$ or $v$ grows.
+
+There is an integral ideal $R=\bar R$ in the class $T$ whose norm $f$ is squarefree, divides $d$, and satisfies $f\le\sqrt d$. Here is a proof including ramification at two. Choose an ideal $B$ in $T$. Then $\bar B=(\gamma)B$ with $\gamma\bar\gamma=1$. Choose $\lambda$ with $\lambda/\bar\lambda=\gamma$, taking $1+\gamma$ unless $\gamma=-1$, when a purely imaginary element works. Now $\lambda B$ is invariant under conjugation. Cancel rational principal factors in its prime ideal factorization. This leaves a product of distinct ramified prime ideals. Write the field as $\mathbb Q(\sqrt{-m})$ with $m$ squarefree. The product of the ramified prime ideals over $p\mid m$ is $(\sqrt{-m})$. Complementing the selected primes over $m$ therefore preserves the class and lets us use a product of norm at most $\sqrt m$. A ramified prime over 2 outside $m$ can add a factor of 2 only when $d=4m$. This proves the claimed bound in every case. For given $d,f$ the ideal $R$ is unique.
+
+The ideals $C^kR,S^kR$ are principal. Choose generators with positive imaginary coefficient. Neither generator is real or purely imaginary, since invariance of its principal ideal would give $C=\bar C$ or $S=\bar S$, respectively. At each prime over $p\mid f$ the generator and its conjugate both vanish, so the rational integer trace is divisible by $p$. This applies also at 2. Write the generators as $(fx+y\sqrt{-d})/2,\ (fz+w\sqrt{-d})/2$, with $y,w>0$ and signed $x,z$. With $h=d/f$ their norm equations become
+
+$$
+ f x^2+h y^2=4c^k,\qquad f z^2+h w^2=4s^k.
+$$
+
+Eliminating the common term gives the nonzero factorization
+
+$$
+ f(wx-yz)(wx+yz)=4(c^k w^2-s^k y^2)\ne0. \tag{2}
+$$
+
+Indeed, equality to zero would make the two generators rational multiples after possibly conjugating one. Cancel $R=\bar R$. The quotient of $C^k$ by $S^k$ or $\bar S^k$ is then generated by a rational number $t$. At every prime $p$, $k$ divides $e_p v_p(t)$, where $e_p=1$ or 2. Since $k$ is odd, $k\mid v_p(t)$. Thus $(t)$ is the $k$-th power of a rational principal ideal. Prime ideal factorization now forces $[C]=[S]$ or $[C]=[S]^{-1}$. One of the original classes would be principal.
+
+## Counting the pairs
+
+Because $h\ge\sqrt d$, there are at most $4(cs)^{k/2}/\sqrt X$ positive choices of $y,w$ at given $c,s$. For each choice the nonzero integer on the right of (2) has $O_{k,\epsilon}(X^\epsilon)$ ordered signed three-factor decompositions. All variables are polynomially bounded in $X$, since $n\le aj\le 2X/3$. A factorization yields $f,wx-yz,wx+yz$. Addition and subtraction recover $x,z$. The first norm equation yields $h,d$, hence $R$. The generators determine $C,S$ by their $k$-th powers, and primitive parts recover the marks. Invalid divisions or ideal tests only reduce the count.
+
+For example this gives $O_{k,\epsilon}(X^{-1/2+\epsilon} L^{1+k/2})$ genuine pairs with $\operatorname{lcm}(a,j)\le L$ by summing the bound over $cs\le L$, absorbing the divisor sum into $X^\epsilon$. In particular *all* equal least-norm pairs at $k=3$ contribute $O_\epsilon(X^{3/4+\epsilon})$.
+
+The allocation of prime powers gives a stronger bound when $u,v$ are prescribed. Both $c$ and $s$ are divisible by $uv$. To see this, suppose $p^\ell\parallel u$, $\ell>0$, and set $t=v_p(g)$. Primitivity of $I$ forces $p$ to split, since $p^{t+2\ell}\parallel a$. The two exponents in $I_0$ at the split pair are $t+2\ell,0$ in some order. The exponents in $J_0$ are $t+\ell,\ell$ in some order. The exponents of $p$ in $c,s$ are therefore $t+\ell,\ell$ in some order. The same argument works at $p\mid v$ by exchanging the inputs. Hence $c=(uv)c_0,\ s=(uv)s_0,\ c_0s_0=g$, and $g\le\sqrt{2X/3}/v^2$. Summing over $c_0,s_0$ gives
+
+$$
+ P_k(X;u,v)\ll_{k,\epsilon}X^{k/4+\epsilon}\frac{u^k}{v^2},\qquad 1\le u\le v,\quad (u,v)=1. \tag{3}
+$$
+
+At $k=3$, summing first over all $v\ge u$ and then $u\le Q$ gives $O_\epsilon(X^{3/4+\epsilon}Q^3)$. In particular all pairs whose larger norm is an *integer square multiple* of the smaller one contribute $O_\epsilon(X^{3/4+\epsilon})$, regardless of how large that multiple is.
+
+There is an exact consequence for a **single field of odd class number**. Its different order-three inverse pairs can never have one least norm equal to an integer square multiple of the other. Indeed $T$ would be trivial, so take $R=(1)$. The two imaginary coefficients are positive, hence $d\le4\min(c,s)^3\le4n^{3/2}$. For an integer square ratio $u=1$ we have $n=j\le\sqrt{d/3}$. This would force $d\le256/27$. Every reduced ideal at the fundamental discriminants in that range has norm 1. More generally, when such a pair exists in an even-class-number field, every eligible $f$ satisfies $f\ge d/(4n^{3/2})$.
+
+## From pairs to lost labels
+
+For a fixed integer $a\le\sqrt{2X/3}$, the total number of marks of least norm $a$ is $O_\epsilon(X^{1/2+\epsilon})$. I use the single-ideal trace bound as follows. With $I^3=(\alpha)$, the norm equation is $x^2+dy^2=4a^3$. Write $r=\gcd(a,y)$, $s=a/r$, $v=y/r$, $z=x/r^2$. Primitive ideal factorization shows that $r$ is squarefree, $z$ integral, and $\gcd(a,v)=1$. The norm equation gives $rz^2\equiv4s^3\bmod v^2$, with at most $8\cdot2^{\omega(v)}$ residue classes, including the prime two. The interval of $z>0$ allowed by $X<d\le2X$ has length $O(Xv^2/a^{3/2})$. This follows by subtracting the square-root endpoints, using the entire interval up to $2a^{3/2}/r^2$ if its lower endpoint is zero. Each $1\le y\le 2a^{3/2}/\sqrt X$ fixes $r,v$. Summation gives $O_\epsilon(X^\epsilon(\sqrt X+a^{3/2}/\sqrt X))$. Each genuine tuple determines the inverse pair. [Primitive factorization and the residue at two](CubicConductorLaw.md) · [Interval and fixed-norm bounds](SmallNormFieldBound.md)
+
+Write each norm as $a=t w^2$ with $t$ squarefree. Mark a norm as large-square if $w>Q$. At most $O(\sqrt X/Q)$ integers in the allowed range have this property, by summing $\lfloor\sqrt{2X/3}/w^2\rfloor$ over $w>Q$. They account for at most $O_\epsilon(X^{1+\epsilon}/Q)$ marks. In a squarefree label containing $l$ remaining marks, the loss is at most $\binom l2$ plus the number of large-square marks. Every pair among the remaining marks has $u\le Q$ in (3). Therefore
+
+$$
+ \sum_d(m_d-b_d)\ll_\epsilon X^\epsilon(X/Q+X^{3/4}Q^3).
+$$
+
+Taking $Q=X^{1/16}$ proves (1). The same bounds hold cumulatively through $X$ by summing dyadic intervals.
+
+## Different squareclasses and the primes that distinguish them
+
+There is a second argument when two labels differ. It shows how much of a label one can erase while retaining the leading excess in the original question. For $Y\ge2$ delete every prime factor at most $Y$ from each squarefree label. Let $b_d^{>Y}$ count the resulting distinct labels, counting the label 1 if it occurs. Then
+
+$$
+\sum_{X<d\le2X}(m_d-b_d^{>Y})
+\ll_\epsilon X^{15/16+\epsilon}+
+ X\,\frac{2^{\pi(Y)}(1+Y)}{\sqrt{\log X}}. \tag{4}
+$$
+
+In particular this loss is $o(X)$ even for $Y=c\log\log X\log\log\log X$, for any fixed $0<c<1/(2\log 2)$. This follows from the prime number theorem. The primes that distinguish the labels responsible for the leading excess must therefore grow. The quantitative bound is useful asymptotically. Its constants give no particular threshold for the sample below.
+
+**A rational norm condition.** If $I^k=(\alpha)$ with $k$ odd and $N(I)=a$, then $\alpha/a^{(k-1)/2}$ has field norm $a$. If $a=t w^2$, division of this element by $w$ gives norm $t$. If two labels are $t_1,t_2$, their product's squarefree part $H=t_1t_2/\gcd(t_1,t_2)^2$ is also a rational field norm. For $p\mid d$ with $p\nmid 2H$, an element of norm $H$ is a local unit at the unique prime over $p$. Conjugation acts trivially on its residue field, so its norm modulo $p$ is a nonzero square. Thus no odd prime with Legendre symbol $(H/p)=-1$ divides $d$. This argument survives cancellation of primes in a fractional generator.
+
+**Uniform count for a fixed norm.** For either weight $w_d=1$ or $w_d=m_d$, and every squarefree integer $H>1$,
+
+$$
+ \sum_{\substack{X<d\le2X\\ H\ \mathrm{a\ rational\ norm}}}w_d
+ \ll X\,\frac{\log(3H)}{\sqrt{\log X}}. \tag{5}
+$$
+
+Here is the sieve proof. For squarefree $n\le X^{1/24}$ let $A_n=\sum_{n\mid d} w_d$ in the same interval and $W=\sum w_d\asymp X$. Quadratic discriminant counts and Hasse's correspondence with cubic fields of fundamental discriminant give $A_n=Wg(n)+O_\epsilon(X^{5/6}+X^{2/3+\epsilon}n^{2/3})$, where $g(n)=\prod_{p\mid n}1/(p+1)$. The local condition on the cubic field is partial ramification at $p\mid n$ and absence of total ramification everywhere. The estimate also follows by subtracting the two cumulative counts at $X$ and $2X$. [Derivation for the two weights](RamifiedPrimePatterns.md) · [Bhargava, Taniguchi and Thorne, Theorem 1.3, Table 1 and Proposition 4.2](https://arxiv.org/pdf/2107.12819)
+
+Take $R=X^{1/100}$ and let $\mathcal D$ be the squarefree integers up to $R$ composed of odd primes with $(H/p)=-1$. Put $G=\sum_{j\in\mathcal D}1/j$. The upper-bound sieve is elementary in this case. Set $y_j=\mu(j)/(jG)$ and define $\lambda_e g(e)=\sum_{e\mid j,\,j\in\mathcal D}\mu(j/e)y_j$ for $e\in\mathcal D$. Then $\lambda_1=1$ and $|\lambda_e|\le1$. For the inequality, write its absolute value as
+
+$$
+ \frac{\prod_{p\mid e}(1+1/p)}{G}
+ \sum_{\substack{j\in\mathcal D\\j\le R/e,\,(e,j)=1}}\frac1j.
+$$
+
+All terms after expansion of the numerator correspond to distinct members of $\mathcal D$. An admissible field contributes one to the square $(\sum_{e\in\mathcal D,\,e\mid d}\lambda_e)^2$. Other fields contribute nonnegative quantities. Expansion and substitution of $A_{\operatorname{lcm}(e,j)}$ give a main factor exactly $1/G$. Indeed $1/g(\gcd(e,j))=\sum_{t\mid\gcd(e,j)}t$, since the gcd is squarefree. Möbius inversion gives $\sum_{e\in\mathcal D,\,t\mid e}\lambda_e g(e)=y_t$. The quadratic main factor is therefore $\sum_{t\in\mathcal D}t y_t^2=1/G$. The total error over all pairs $e,j\le R$ is $O(X^{9/10})$ on choosing a sufficiently small fixed $\epsilon$ in the divisibility estimate.
+
+To bound $G$ uniformly, take $U=R^{1/8}$ and form the product of $1+1/p$ over the permitted primes $p\le U$. In its expansion with weights $1/j$, the weighted mean of $\log j$ is $\sum_{p}(\log p)/(p+1)\le 2\log U$ for large $X$. Hence at least three quarters of the product comes from $j\le R$ and is included in $G$. Let $\chi$ be the nonprincipal real primitive quadratic character of conductor $q\le4H$ attached to $\mathbb Q(\sqrt H)$. Uniformly in $q$,
+
+$$
+ \sum_{p\le U}\frac{\chi(p)}p\le \log\log(3q)+O(1).
+$$
+
+For $\sigma=1+1/\log U$, replacing this prime sum by $\log L(\sigma,\chi)$ costs $O(1)$ by the Chebyshev upper bound for primes and the convergent higher prime powers. For $p\le U$ use $1-p^{1-\sigma}\le(\log p)/\log U$. For the tail use partial summation on $p>U$. The initial $q$ terms of the Dirichlet series contribute $O(\log(3q))$ and the tail contributes $O(1)$ by partial summation using periodic cancellation. Thus $L(\sigma,\chi)\ll\log(3q)$, as required. Also $\sum_{p\mid 2H}1/p\le\log\log(3H)+O(1)$. Subtract these two upper bounds from $\sum_{p\le U}1/p=\log\log U+O(1)$ and divide by two. The product over $(H/p)=-1$ is consequently $\gg\sqrt{\log U}/\log(3H)$. This proves (5), with an absolute implied constant for either weight.
+
+If originally distinct labels coincide after deleting primes at most $Y$, a nontrivial squarefree $H$ supported on primes up to $Y$ must be a rational norm. There are at most $2^{\pi(Y)}-1$ choices and each has $\log(3H)\ll1+Y$. Sum (5) over these choices with weight $m_d$, then add (1) for labels that were already equal. This proves (4) without estimating a second moment of 3-torsion. The same reasoning shows that fields admitting *any* squarefree rational norm $1<H\le B$ carry at most $O(XB\log(3B)/\sqrt{\log X})$ marks. The bound concerns fields and their mark counts. It does not bound the unbounded number of pairs within every high-rank field.
+
+## What this settles and what the original question still needs
+
+Let $e_d$ be the number of distinct integer norms. The loss $m_d-e_d$ is at most the number of equal-norm pairs. Bhargava, Taniguchi and Thorne's Theorem 1.2 gives the two-term count of $m_d$ with error $O_\epsilon(X^{2/3+\epsilon})$. Their result and (3) give
+
+$$
+\sum_{X<d\le2X} e_d=\frac{3}{2\pi^2}X+
+ \frac{4\sqrt3(2^{5/6}-1)\zeta(1/3)}{5\Gamma(2/3)^3}
+ \prod_p\left(1-\frac{p^{1/3}+1}{p(p+1)}\right)X^{5/6}
+ +O_\epsilon(X^{3/4+\epsilon}).
+$$
+
+The secondary coefficient is negative. The authors proved the classical coefficient for marks. My contribution here is the bound that lets it pass to distinct least norms. [Bhargava–Taniguchi–Thorne, Theorem 1.2](https://arxiv.org/pdf/2107.12819#page=1) · [Taniguchi and Thorne's earlier secondary term](https://arxiv.org/abs/1102.2914)
+
+Let $N$ count all negative fundamental discriminants through $X$. At $p=3$ with the trivial target, the original conjecture is now equivalent to
+
+$$
+ \frac{1}{3N}\sum_{d\le X}(b_d-1)_+
+ \ \longrightarrow\ 0.02004202597598\ldots .
+$$
+
+Indeed the left side with $m_d$ in place of $b_d$ is the excess statistic $F/N$. The two numerators differ by exactly $\sum_d(m_d-b_d)$, since the two counts vanish in precisely the same fields. The remaining estimate concerns **distinct squarefree labels occurring in the same field**. Neither (2) nor the classical mean supplies their frequency. For $a/j$ outside the rational squares, multiplying ideals by rational integers cannot make their norms equal, which is the first failed step in the argument above. The exact conjecture also asks for every finite abelian $p$-group and every odd prime $p$. [Derivation of the limiting constant](QuotientResidueTests.md#what-remains-at-three)
+
+By (4) one can replace $b_d$ in this limit by $b_d^{>Y}$ for the growing cutoff above. The remaining frequency counts fields with several labels that still differ at primes beyond that cutoff, with one unit of weight per excess label. The rational norm sieve bounds the weight of a prescribed product. Summing (5) over the full range of possible products exceeds the main term.
+
+## Worked example and checks
+
+The field of discriminant $-6583$ has distinct order-three forms $[28,5,59]$ and $[28,19,62]$. The factorization gives $c=7,s=4,f=29,h=227$; the signed traces in (2) give $x=-4,y=2,z=1,w=1$. The two norm equations give $1372=4\cdot7^3$ and $256=4\cdot4^3$. Both sides of (2) give 348. A different example, $d=27156$, has norms 25 and 49. Here $u=5,v=7$, and the check finds the ramified ideal of norm $f=2$. At a shared ramified prime, reversing the second ideal preserves that prime in $C$. Only the split allocations swap.
+
+I enumerated 67,151 marks in 158,130 fields with $4096<d\le524288$ by cubic Hessians. Removing repeated integer norms lost 35 marks. Removing repeated squarefree labels lost 123 of the 4,647 excess marks. There were 130 actual same-label pairs. These comprised 35 equal norms, eight proper integer square multiples, and 87 other square ratios. PARI/GP verified their group membership, ideal factorizations and signed generators in both orientations. Seventeen chosen representatives had even $f$ in the positive-middle-coefficient orientation. I then compared every individual reduced form with an independent PARI class-group enumeration in all 158,130 fields. All 67,151 forms matched, including their orientations. These finite checks exercise the argument. The bounds in (1)–(3) use the written proof above. [Census and certificates](NormSquareclassExamples.txt) · [Python enumeration](check-norm-squareclasses.py) · [Independent PARI checks](check-norm-squareclasses.gp) · [Lean companion](NormSquareclassCollisions.lean)
+
+The independent sieve check covered all 9,294 pairs and 140,298 nonzero odd-prime residue tests for individual marks. Deleting 2, 3, 5 and 7 from each label increased the loss from 123 marks to 442. At $d=5703$ the least norms 24 and 28 have squarefree parts 6 and 7. Their product 42 is a quadratic residue at the ramified prime 1901, as predicted. Four exact rational calculations also verified the Selberg main factor and the finite majorant. [Sieve and residue checks](check-norm-label-sieve.py)
+
+To reproduce the finite checks from this directory, run `python -B check-norm-squareclasses.py` and `python -B check-norm-label-sieve.py`. Then run `python -B check-norm-squareclasses.py --pari-input > driver.gp` and `gp -qf driver.gp`. The GP driver checks each reported pair against the full ideals. Use `--full-pari-input` in place of `--pari-input` for the independent comparison of every form in every field. The cubic Hessian enumeration builds on the previous coefficient census, the binary quadratic form and ideal correspondence, and computations from PARI/GP. Cohen and Lenstra formulated the distribution question. [Earlier coefficient census](check-cubic-collision-windows.py) · [Bhargava and Varma on parametrizing torsion](https://arxiv.org/abs/1401.5875) · [PARI/GP](https://pari.math.u-bordeaux.fr/)

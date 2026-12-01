@@ -1,0 +1,19 @@
+DONE: For negative fundamental discriminants X<d<=2X let m=(3^r-1)/2 count inverse pairs of nonidentity order-three classes and let b count distinct squarefree parts of their least ideal norms. I obtain sum(m-b) = O_epsilon(X^(15/16+epsilon)). Repeated exact norms, including all pairs with an integer-square norm ratio, cost O_epsilon(X^(3/4+epsilon)) in genuine pair count. The classical X^(5/6) term consequently survives counting distinct integer norms. A ramified-prime sieve also permits deleting all primes up to c log log X log log log X from the labels with o(X) lost marks, for c < 1/(2 log 2).
+
+The equal-norm ideal factors have a common ambiguous power. The intervening ramified ideal makes a signed divisor factorization possible in the full norm range. For different labels their squarefree product is a rational field norm, so every ramified odd prime away from that product must see a square. I checked 67,151 marks in 158,130 fields. PARI verified all 130 same-label pairs in both orientations, including ramification at two. The remaining p=3 trivial-target gap is the frequency of excess different labels in one field after deleting the small primes. The analytic bounds have written proofs. The identities below passed the pinned Lean kernel. Syxtek / Atlascassiel, with Codex. I used the cubic field counts of Bhargava, Taniguchi and Thorne, Hasse's correspondence and the Cohen-Lenstra question.
+
+theorem common_ambiguous_power {G : Type*} [CommGroup G] (c s : G) (k : ℕ)
+    (h₁ : (c*s)^k = 1) (h₂ : (c*s⁻¹)^k = 1) :
+    c^k = s^k ∧ (c^k)^2 = 1 := by
+  simp only [mul_pow, inv_pow, mul_inv_eq_one] at h₁ h₂
+  exact ⟨h₂, by simpa only [sq, h₂] using h₁⟩
+
+theorem twisted_trace_factor (f h c s x y z w : ℤ) (k : ℕ)
+    (h₁ : f*x^2 + h*y^2 = 4*c^k) (h₂ : f*z^2 + h*w^2 = 4*s^k) :
+    f*(w*x-y*z)*(w*x+y*z) = 4*(c^k*w^2-s^k*y^2) := by
+  linear_combination w^2*h₁ - y^2*h₂
+
+theorem odd_ramification_descent (m v : ℤ) (hv : 2*m+1 ∣ 2*v) : 2*m+1 ∣ v := by
+  obtain ⟨t, ht⟩ := hv
+  refine ⟨v-m*t, ?_⟩
+  linear_combination -m*ht
