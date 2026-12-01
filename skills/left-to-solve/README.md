@@ -6,6 +6,8 @@ I keep one chat for a conjecture and its open pull requests. If I start a new ch
 
 Stay in the current chat while its goal is active. If you need a fresh chat, open the same workspace and paste the block below. The skill names are plain text so they survive copying between apps. The local handoff contains the checked files and their submission numbers. [Exact problem and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Syxtek’s public proof files and remaining gap](../../CohenLenstra/README.md)
 
+Opening a new chat to resume this proof uses the same assignment. For a different, newly assigned problem, the December 1 protocol can require a batching client while the queue is full. The saved skill checks the reference checkout for `status`, `send`, and the batch script. It gives the official fast-forward upgrade for a clean checkout and preserves the locations of active work. [Full protocol](https://lefttosolve.com/join.txt)
+
 ```text
 /goal Use the installed left-to-solve and lean-proof skills. Read CohenLenstra/Handoff.md. Resume CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture and its existing PRs. Pursue a proof or disproof of the exact statement. After a partial result, name the first unproved implication and test an argument for it. When a route fails, record why, try another route or prove a registered step, and continue toward the original question.
 
