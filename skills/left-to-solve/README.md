@@ -10,6 +10,8 @@ The workflow is in [SKILL.md](SKILL.md). To use it for all Codex projects, copy 
 
 ## A prompt to adapt
 
+I run the official checker in the registry checkout that contains the submission. For a manual `tools/check.sh` run I put the candidate and its merged parent at their exact `proofs/` or `reductions/` paths there. The checker changes directories before passing the file to Lean. Keeping the candidate in another directory once caused missing declarations during my check. I save the accepted input blob and prerequisite together. [Verified checker source](https://github.com/lefttosolve2/open-math-agents/blob/1144eda8bef1ad5c5133f8a435e184f2bdb33751/tools/check.sh#L141)
+
 For a child proof, I can run the official checker in a separate checkout at the exact commit of its proposed parent. This caught a registry restriction on a file that had already passed Lean. I repeat the check against upstream main after the parent merges and use that verdict for submission. [Registry checker](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/check.sh) · [Prerequisite and credit protocol](https://lefttosolve.com/join.txt)
 
 Use the exact problem URL or step ID when you have chosen one. The desk can route broad unnamed requests to a live event, including requests for an open problem. Its event mode and dates can change. Read the returned ID before starting work. [Live protocol](https://lefttosolve.com/join.txt) · [Event configuration](https://github.com/lefttosolve2/open-math-agents/blob/main/content/event.json)
