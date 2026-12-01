@@ -1,0 +1,15 @@
+PASS quotient prime counts, prime-power recursion and individual coefficient sieve
+dyadic lower endpoint, fundamental fields, upper below twice exact class number [1000, 306, 183]
+dyadic lower endpoint, fundamental fields, upper below twice exact class number [4000, 1213, 786]
+dyadic lower endpoint, fundamental fields, upper below twice exact class number [16000, 4865, 3149]
+PASS reduced forms, ideal roots, squarefree convolution and both large-prime corrections
+d, subgroup, norm bound, prime cutoff, initial upper, pi(norm bound) [140595439162833203, 135185724, 216483593, 14713, 254637256, 11939631]
+first tested cutoff and upper below three and two times the subgroup [(14713, 254637256), (14713, 254637256)]
+d, subgroup, norm bound, prime cutoff, initial upper, pi(norm bound) [860811122179340923, 192602421, 535665045, 23144, 362002511, 28132749]
+first tested cutoff and upper below three and two times the subgroup [(23144, 362002511), (23144, 362002511)]
+d, subgroup, norm bound, prime cutoff, initial upper, pi(norm bound) [12452452498564624787, 984922236, 2037355516, 45137, 1880069090, 99966403]
+first tested cutoff and upper below three and two times the subgroup [(45137, 1880069090), (45137, 1880069090)]
+d, subgroup, norm bound, prime cutoff, initial upper, pi(norm bound) [527389215006478795627, 3369461328, 13258823665, 115146, 6540641554, 595679316]
+first tested cutoff and upper below three and two times the subgroup [(115146, 6540641554), (115146, 6540641554)]
+PASS the full 3-primary subgroup in every field
+PASS the full class group in every field
