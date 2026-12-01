@@ -112,4 +112,43 @@ At $q\le X^{1/200}$ these save the powers $19/120$ and $37/4600$, up to arbitrar
 
 Equation (1) counts distinct marks in the same field. Including the very same mark twice would add $c_m X+o(X)$, the same order as the proposed answer. The positive-shift averages in (4) and (5) cannot see that term. They give neither a lower bound nor an upper bound of the required size for (1). An equivalent target is the exact variance $\sum_{X<d\le2X,\,-d\ {\rm fund.}}(m(d)-1/2)^2\sim(c_f/2)X$, using $m(m-1)=(m-1/2)^2-1/4$. The full conjecture asks for the frequency of every prescribed odd-primary group and would require further information even after (1).
 
+### An error measured for each field in the original sample
+
+Keep the growing $q$ and $H$ from (5). For every fundamental $-d$ in the interval, let $\eta_d$ be the arithmetic mean of $m(e)$ over fundamental $-e$ with $d<e\le d+H$ and $e=d\bmod q$. For each $\epsilon>0$, uniformly in the starting field,
+
+$$
+ \eta_d=\frac12+O_\epsilon(X^{-\gamma+\epsilon}),\qquad \gamma=37/4600 .
+ \tag{6}
+$$
+
+The normalization by the actual number of nearby fields cancels the finite Euler product, so (6) has a power saving. To verify the denominator, fix an admissible residue $t\bmod q$ for the absolute discriminant. The congruence already enforces the local tests at $p\mid q$. Use the Möbius sum over $k^2\mid e$ with $(k,q)=1$ for every remaining prime. For $e\le Y$, each $k\le\sqrt Y$ contributes $Y/(qk^2)+O(1)$ before its Möbius weight. Extending the leading sum to infinity gives
+
+$$
+ \#\{e\le Y:e=t\bmod q,\ -e\text{ fundamental}\}
+ =\frac{c_f}{qf(q)}Y+O(\sqrt Y).
+$$
+
+The error is uniform in $q,t$. On the interval of length $H$, the denominator is positive for large $X$, with relative error $O(q\sqrt X/H)$. The numerator estimate used for (5) has relative error $O_\epsilon(X^{-\gamma+\epsilon})$. Their ratio gives (6). For example, conditioning the choice of the **first** field on any of its class-group properties leaves this bound valid for each starting field.
+
+This gives two exact targets using only comparisons with other fields. Let $N$ count fundamental discriminants in the original dyadic interval and $P_0(X)$ denote the fraction with trivial 3-Sylow group. In both sums below average only over those $N$ starting fields. Then
+
+$$
+ \begin{aligned}
+ \frac1N\sum_d|m(d)-\eta_d|
+     &= P_0(X)+O_\epsilon(X^{-\gamma+\epsilon}),\\
+ \frac1N\sum_d(m(d)-\eta_d)^2
+     &=\frac14+\frac1N\sum_d m(d)(m(d)-1)
+                  +O_\epsilon(X^{-\gamma+\epsilon}).
+ \end{aligned}
+ \tag{7}
+$$
+
+Indeed $|m-1/2|=m-1/2+1_{\{m=0\}}$ for every nonnegative integer $m$, and the mean of $m$ is $1/2+O(X^{-1/6})$. For the square, put $z_d=\eta_d-1/2$. The difference from $(m(d)-1/2)^2$ is $z_d^2-2z_d(m(d)-1/2)$. The uniform bound on $z_d$ and the bounded first absolute moment of $m(d)-1/2$ control its mean. This argument requires no bound for the mean of $m(d)^2$. The first limit required in (7) for the trivial-group case is $\prod_{i\ge1}(1-3^{-i})$. The squared limit required for the two-generator moment is $1/2$. Neither limit follows from (6). [Exact error identities in Lean](CubicNeighborErrors.lean) · [Integer checks with actual neighboring fields](check-cubic-collision-windows.py)
+
+For the registry's exact ordering $d\le X$, give each field its own width $\lfloor d^{4/5}\rfloor$ and modulus $q(d)$ from (5). Assign $1/2$ when a small field has no defined modulus or no neighbors. The same endpoint estimate at $Y=d$ gives an error $O_\epsilon(d^{-\gamma+\epsilon})$ from $1/2$. Summing this bound times $1+m(d)$ over dyadic intervals costs $O_\epsilon(X^{1-\gamma+\epsilon})$, because the first moment in each interval is $O(Y)$ at scale $Y$. Thus (7) holds with its stated rate for the cumulative sample as well. This identifies the trivial-group case of the original limit with the mean absolute error at these explicit varying windows.
+
+There is a concrete obstruction to deducing (1) from (6) alone. On the very same fundamental discriminants, independently attach artificial ranks in either of two ways. In the first model, give ranks zero and one probability $1/2$ each. In the second, give rank two probability $1/8$ and rank zero probability $7/8$. The mark count $(3^r-1)/2$ has mean $1/2$ in both. The corresponding trivial frequencies are $1/2$ and $7/8$, and the ordered-pair means are zero and $3/2$. Both models satisfy (6) almost surely with a stronger uniform error. Each neighboring set has $\gg X^{4/5-1/200}$ members. For bounded independent marks, Hoeffding's inequality bounds the probability of any one mean deviating by $X^{-1/4}$ by $2\exp(-cX^{4/5-1/200-1/2})$. Summing over all starting fields and integer cutoffs still gives a convergent series. The Borel–Cantelli lemma and the strong law give the assertions. These artificial ranks show precisely which inference fails. The open proof must use arithmetic linking different cubic forms **in one field**.
+
 In $250000<d\le500000$ the exact enumeration gave 76,005 fields, 32,928 marks and 9,960 **ordered distinct** pairs at equal discriminant. With $H=20,813$, there were 469,720 positive-shift marked pairs agreeing modulo 576. In two smaller intervals the program matched direct loops over every permitted shift, as well as independent PARI counts at equal discriminants. These finite counts test the identities and the multiplicity conventions. [Integer enumeration and checks](check-cubic-collision-windows.py) · [Independent ideal-class comparison](check-cubic-hessian.gp)
+
+The two integer error comparisons used in (7) passed in 168,908 nonempty field windows at moduli 16 and 576. The program counted 112 empty windows separately at the smallest cutoff. The three error lemmas in Lean concern the algebraic identities and bounds. The uniform arithmetic estimates use the papers and arguments above.

@@ -62,6 +62,37 @@ def nearby(full, low, high, length, modulus):
     return count
 
 
+def verify_neighbor_errors(fundamental, full, X, H, q):
+    groups = defaultdict(list)
+    for d in range(X+1, 2*X+H+1):
+        if fundamental[d]:
+            groups[d % q].append(d)
+    checked, empty = 0, 0
+    for fields in groups.values():
+        prefix = [0]
+        for d in fields:
+            prefix.append(prefix[-1] + full.get(d, 0))
+        for i, d in enumerate(fields):
+            if d > 2*X:
+                break
+            j = bisect_right(fields, d+H)
+            n = j-i-1
+            if not n:
+                empty += 1
+                continue
+            total = prefix[j] - prefix[i+1]
+            m = full.get(d, 0)
+            twice_offset = 2*total - n
+            # Clear denominators in the absolute and squared error comparisons.
+            absolute = 2*abs(m*n-total) - n*(2*m-1+2*(m==0))
+            assert abs(absolute) <= abs(twice_offset)
+            square = 4*(m*n-total)**2 - n*n*(4*m*(m-1)+1)
+            assert square == twice_offset * (twice_offset-2*n*(2*m-1))
+            checked += 1
+    print(f"  neighbor tests modulus={q}, verified={checked}, empty windows={empty}")
+    assert checked + empty == sum(fundamental[X+1:2*X+1])
+
+
 def census(X, short_check=False):
     # Use floor(X^(4/5)), including a check on either side of the root.
     H = int(X**0.8)
@@ -88,6 +119,8 @@ def census(X, short_check=False):
                          for h in range(q, H+1, q))
             assert direct == observed
         print(f"  modulus={q} positive-shift marked pairs={observed}")
+    for q in (16, 576):
+        verify_neighbor_errors(fundamental, full, X, H, q)
     return fields, marks, exact
 
 
