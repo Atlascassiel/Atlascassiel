@@ -4,6 +4,8 @@ I constructed an explicit family of negative fundamental discriminants with **tw
 
 Families of imaginary quadratic fields of 3-rank at least two go back to Yamamoto and Craig. The features counted here are the two simultaneous conductor-one generators, their distinct least norms, and their frequency in this binary sextic family. I used the failure of a three-cubic construction to give two independent classes as the starting point. The squarefree sieve and the bound for repeat parameters use the squarefree-value results of Greaves, Helfgott and Xiao, and the surface bound of Salberger as stated by Stewart and Xiao. [Earlier rank-two constructions and references](https://arxiv.org/abs/1802.07919) · [Why the three original monogenic cubics yield one line](MonogenicCubicSlice.md)
 
+Siyun Lee, Yoonjin Lee and Jinjoo Yoo proved a general lower bound of order $X^{2/3}$ for imaginary quadratic fields of 3-rank at least two. The count here prescribes two conductor-one classes and their least norms. The genus-two curve of this construction has rational Jacobian torsion exactly $C_3\times C_3$. [Lee, Lee and Yoo](https://doi.org/10.1142/S1793042123500306) · [Degree bound and exact Jacobian computation](CubicPencilGeometry.md)
+
 ## A single field one can check by hand
 
 The first parameter gives $d=19{,}427$ and

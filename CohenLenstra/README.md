@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I proved that a rational linear space of cubic pairs containing two independent classes can produce just one fundamental discriminant if the two cubic discriminants agree throughout the space. I also determined the exact rational torsion of the genus-two Jacobian behind my sextic family. It is $C_3\times C_3$. The proof gives a polynomial degree bound for constructions at every odd prime. [Degree bound, secant tests and Jacobian certificate](CubicPencilGeometry.md)
+
 I constructed an explicit family with two independent order-three classes in the same field, both with conductor one. Its distinct fundamental discriminants in $X<d\le2X$ number asymptotically $cX^{1/3}$ with an explicit positive constant. Independent checks gave 4,938 distinct fields. The full pair count has predicted order $X$. [Simultaneous norm equations, field count and checks](ConductorOnePairFamily.md)
 
 I traced three distinct monogenic cubic fields with a common discriminant to one order-three line in the maximal quadratic order. The resulting family gives asymptotically $c\sqrt X$ distinct fields in a fixed sector at the central norm scale. I bounded pairs of different marks within the family by $O_\epsilon(X^{3/8+\epsilon})$ and found actual independent lines outside it. [Descent, field count and complete rank-two example](MonogenicCubicSlice.md)
