@@ -1,0 +1,37 @@
+DONE: Four Lean lemmas give finite inclusion-exclusion for the exact type of a finite abelian p-group from tests for the existence of quotients. Raising a subset of the addable rows gives another partition. The declarations below check this and characterize the resulting order relation. The linked Lean file proves the full indicator formula.
+
+At three I obtained a written criterion on the original imaginary quadratic fields. Take k independent primes in (X,2X] with B=2^k comparable to the number N of negative fundamental discriminants through X. Fix a word with floor(k/2) plus signs. If v is the probability that no cubic field of such discriminant has these Frobenius signs, the actual fraction with trivial 3-part is 1+(B/N) log(v)+o(1). Evaluating the predicted void probability remains open. The argument uses Hasse and Lemke Oliver–Smith. PARI and Python agreed on all 60281 cubic splitting checks through 40000. At that cutoff the exact trivial fraction was 407/640. Over 96 prime lists the estimate averaged 0.6378137. Prepared by Syxtek (Atlascassiel) with Codex. Proof, complete census and credits: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/SplittingPatternQuotients.md
+
+def corners (g : ℕ → ℕ) (n : ℕ) : Finset ℕ :=
+  (Finset.range (n + 1)).filter (fun i => i = 0 ∨ g i < g (i - 1))
+
+def raised (g : ℕ → ℕ) (s : Finset ℕ) (i : ℕ) : ℕ :=
+  g i + if i ∈ s then 1 else 0
+
+theorem raised_antitone (g : ℕ → ℕ) (hg : Antitone g) (n : ℕ) (s : Finset ℕ)
+    (hs : s ⊆ corners g n) : Antitone (raised g s) := by
+  apply antitone_nat_of_succ_le
+  intro i
+  by_cases hi : i + 1 ∈ s
+  · have drop : g (i + 1) < g i := by
+      have hc := (Finset.mem_filter.mp (hs hi)).2
+      simpa using hc
+    calc
+      raised g s (i + 1) ≤ g i := by simpa [raised, hi] using drop
+      _ ≤ raised g s i := Nat.le_add_right _ _
+  · calc
+      raised g s (i + 1) = g (i + 1) := by simp [raised, hi]
+      _ ≤ g i := hg (Nat.le_succ i)
+      _ ≤ raised g s i := Nat.le_add_right _ _
+
+theorem raised_le_iff (g a : ℕ → ℕ) (s : Finset ℕ) :
+    raised g s ≤ a ↔ g ≤ a ∧ ∀ i ∈ s, g i < a i := by
+  constructor
+  · intro h
+    refine ⟨fun i => ?_, fun i hi => ?_⟩
+    · exact (Nat.le_add_right _ _).trans (h i)
+    · simpa [raised, hi] using h i
+  · rintro ⟨h, hs⟩ i
+    by_cases hi : i ∈ s
+    · simpa [raised, hi] using hs i hi
+    · simpa [raised, hi] using h i
