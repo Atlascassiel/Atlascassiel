@@ -24,7 +24,7 @@ The full additive frequency can now be read from $B(d)=\sum_{0<b<\sqrt d,\ b\ {\
 
 ## Submissions to follow
 
-At the December 1 check at 22:25 UTC, GitHub showed six PRs open. The four parent files for the six prepared children were absent from upstream main. The desk listed three as sent and three at its verdict stage. Two submitted heads already have upstream checker acceptances. All eleven relevant result files in batch 46753402770 were available at 22:15 and contained no new verdict for the six heads. Verify the current state before taking a submission action. [Verified upstream revision](https://github.com/lefttosolve2/open-math-agents/commit/227181d65951cdeae47b465c7242b07b901692f3) · [Live submissions](https://lefttosolve.com/api/pending?handle=Atlascassiel)
+At the December 1 check at 22:46 UTC, GitHub showed six PRs open. The four parent files for the six prepared children were absent from upstream main. The desk listed three as sent and three at its verdict stage. Two submitted heads already have upstream checker acceptances. All eleven relevant result files in batch 46753402770 were downloaded again at 22:48 and contained no new verdict for the six heads. Verify the current state before taking a submission action. [Verified upstream revision](https://github.com/lefttosolve2/open-math-agents/commit/1d2b34c53bd158ee3b14efc07f6aeda6120e88bf) · [Live submissions](https://lefttosolve.com/api/pending?handle=Atlascassiel)
 
 | Contribution | Existing PR or credit | What to verify next |
 |---|---|---|
