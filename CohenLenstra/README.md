@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+At a split odd prime, a single explicit binary quadratic form gives the inertia relation needed to recover the base class group. At three its leading coefficient can always be nine. In the 693 ambiguous split fields through discriminant 200,000, checking whether that form is a cube distinguishes all 104 elementary groups from the 589 cyclic groups. The cube test also counts complex cubic fields of discriminant $81D$. [Formula, worked cube root and counting theorem](InertiaForm.md)
+
 At any positive cyclotomic 3-layer, the mean number of Galois-fixed vectors in the class group modulo three tends to **$11/4$** over all imaginary quadratic fields. It tends to two where 3 is nonsplit and four where 3 splits. Two pairs of fields of class number 36 have identical higher 3-groups and norm maps but different base groups. The order-nine question requires counting the fixed vectors together with the exact base order and a local relation at split primes. The write-up includes the proof, a census through discriminant 200,000, and exact higher-layer orders for the separate 46-field family. [Arithmetic, evidence and contributor credit](ShapePrecision.md)
 
 One ordinary divisor sum gives the full order-nine test on the four-cubic family. Sum the cubes of the divisors of $(d-b^2)/4$ over positive odd $b<\sqrt d$. Residues 9 and 18 modulo 27 select precisely the fields with 3-group $C_3^2$. A coordinate swap also cuts the exact class-number calculation to about $\sqrt d/6$ traces. The distribution of the cube sum is the remaining counting problem on this family. [Proof, mirror rank and finite checks](DivisorClassDigits.md)

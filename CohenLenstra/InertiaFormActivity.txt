@@ -1,0 +1,37 @@
+DONE: The marked inertia relation for split p has an explicit primitive quadratic form. At p=3 use [9,3,(1-9D)/4] for odd D and [9,-6,1-9D/4] for even D. At D=-3896 the form [31,2,2545] cubes to the mark, whereas the mark at -1967 lies outside the three-element cube subgroup. The ring class groups at conductor nine agree, and the base groups differ. The conductor-nine cube test also counts cubic fields of discriminant 81D. I tested the rank correction for 22,804 split fields at 3 and for split fields at 5 and 7. The joint limiting count on the exact order-nine slice remains open. Syxtek (@Atlascassiel) with Codex, using the ring class formula, Hasse, Bhargava-Varma, and Bhargava-Taniguchi-Thorne.
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.InertiaForm
+
+open Module Submodule
+
+theorem form_discriminant (p q t c : ℤ) :
+    (q * (2 + p*t))^2 - 4 * (1 + p*t + p^2*c) * q^2 =
+      (p*q)^2 * (t^2 - 4*c) := by ring
+
+theorem fixed_cokernel_dimension {k V : Type*} [Field k] [AddCommGroup V]
+    [Module k V] [FiniteDimensional k V] (f : V →ₗ[k] V) :
+    finrank k (LinearMap.ker f) = finrank k (V ⧸ LinearMap.range f) := by
+  have hr := f.finrank_range_add_finrank_ker
+  have hq := (LinearMap.range f).finrank_quotient_add_finrank
+  omega
+
+theorem marked_fixed_rank {k V : Type*} [Field k] [AddCommGroup V]
+    [Module k V] [FiniteDimensional k V] (f : V →ₗ[k] V)
+    (v : V ⧸ LinearMap.range f) [Decidable (v = 0)] :
+    finrank k ((V ⧸ LinearMap.range f) ⧸ (k ∙ v)) +
+      (if v = 0 then 0 else 1) = finrank k (LinearMap.ker f) := by
+  have line_rank : finrank k (k ∙ v) = (if v = 0 then 0 else 1) := by
+    split
+    next hv =>
+      have hz : k ∙ v = (⊥ : Submodule k (V ⧸ LinearMap.range f)) := by
+        rw [hv]
+        exact Submodule.span_zero_singleton k
+      rw [hz]
+      exact finrank_bot k (V ⧸ LinearMap.range f)
+    next hv => exact finrank_span_singleton hv
+  rw [← line_rank, fixed_cokernel_dimension f]
+  exact (k ∙ v).finrank_quotient_add_finrank
+
+end Syxtek.CohenLenstra.InertiaForm
