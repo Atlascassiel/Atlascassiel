@@ -47,4 +47,21 @@ theorem weighted_histogram_bound {ι : Type*} (s : Finset ι) (u v x : ι → �
     Finset.sum_mul_sq_le_sq_mul_sq s u _
   _ = _ := by simp only [mul_pow, sq_abs]
 
+/-- Rescale one observable difference to get the adjacent-rank error. -/
+theorem scaled_rank_defect (p q p₀ p₁ : ℝ) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
+    q / (q - 1) ^ 2 *
+      ((q - 1) * p₁ - (p / q * p₀ + (1 - 1 / q) * p₁)) =
+      p₁ - p / (q - 1) ^ 2 * p₀ := by
+  field_simp
+  ring
+
+/-- Recover every finite prefix of a rank law from its adjacent deficits
+and its initial value, for any positive model weights. -/
+theorem recover_rank_prefix (P w : ℕ → ℝ) (hw : ∀ r, w r ≠ 0) (n : ℕ) :
+    (∑ r ∈ Finset.range n, (P (r+1) - w (r+1) / w r * P r) / w (r+1)) =
+      P n / w n - P 0 / w 0 := calc
+  _ = ∑ r ∈ Finset.range n, (P (r+1) / w (r+1) - P r / w r) :=
+    Finset.sum_congr rfl fun r _ => by field_simp [hw]
+  _ = _ := Finset.sum_range_sub (fun r => P r / w r) n
+
 end Syxtek.CohenLenstra.LocalizedPrimeRanks

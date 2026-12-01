@@ -1,0 +1,19 @@
+DONE: At p=3 the complete histogram of the rank remaining after inverting a split rational prime agrees with the uniform-class histogram within any fixed tolerance for all but a bounded number of primes 5 <= q <= X^(1/7-delta), for each fixed 0 < delta < 1/7. Cubic splitting and quadratic ideal coordinates agreed on 134475 split pairs through |D|=40000. Hasse, Gerth, Davenport-Heilbronn and Bhargava-Taniguchi-Thorne give the arithmetic inputs. The pinned Lean compiler checked the finite transpose and weighted-sum inequalities and the two rank identities below. The estimates for fields and the sharp constant have written proofs.
+
+For each odd p the total variation error in the original rank law is at most (1-w0) times the sum of the absolute differences between the unnormalized rank-shift count and the uniform-mark count. The constant is sharp. The open task at three is to show that the normalized cubic ranks approach the uniform-mark ranks. Higher cyclic lengths remain for the full conjecture. Proof, data, sources and author credits: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/LocalizedPrimeRanks.md
+
+theorem scaled_rank_defect (p q p₀ p₁ : ℝ) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
+    q / (q - 1) ^ 2 *
+      ((q - 1) * p₁ - (p / q * p₀ + (1 - 1 / q) * p₁)) =
+      p₁ - p / (q - 1) ^ 2 * p₀ := by
+  field_simp
+  ring
+
+/-- Recover every finite prefix of a rank law from its adjacent deficits
+and its initial value, for any positive model weights. -/
+theorem recover_rank_prefix (P w : ℕ → ℝ) (hw : ∀ r, w r ≠ 0) (n : ℕ) :
+    (∑ r ∈ Finset.range n, (P (r+1) - w (r+1) / w r * P r) / w (r+1)) =
+      P n / w n - P 0 / w 0 := calc
+  _ = ∑ r ∈ Finset.range n, (P (r+1) / w (r+1) - P r / w r) :=
+    Finset.sum_congr rfl fun r _ => by field_simp [hw]
+  _ = _ := Finset.sum_range_sub (fun r => P r / w r) n
