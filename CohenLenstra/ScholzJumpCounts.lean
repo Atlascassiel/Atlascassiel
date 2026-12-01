@@ -52,4 +52,25 @@ theorem local_jump_signs (z t : ℝ) (hz : 1 < z) (hz3 : z^3=3)
   · apply (div_lt_iff₀ denom).mpr
     nlinarith [mul_pos (sub_pos.mpr hz) denom]
 
+/-- In a cell described only by local splitting, a rule must make at
+least one error per disjoint opposite pair. Choosing the majority of the
+two counted classes attains the bound on those two classes. -/
+theorem minimum_local_errors {ι : Type*} (S : Finset ι) (trivialCount jumpCount : ι → ℕ) :
+    (∀ rule : ι → Bool, ∑ i ∈ S, min (trivialCount i) (jumpCount i) ≤
+      ∑ i ∈ S, if rule i = true then trivialCount i else jumpCount i) ∧
+    (∃ rule : ι → Bool, ∑ i ∈ S, min (trivialCount i) (jumpCount i) =
+      ∑ i ∈ S, if rule i = true then trivialCount i else jumpCount i) := by
+  constructor
+  · intro rule
+    apply Finset.sum_le_sum
+    intro i _
+    split
+    · exact min_le_left _ _
+    · exact min_le_right _ _
+  · refine ⟨fun i => decide (trivialCount i ≤ jumpCount i), Finset.sum_congr rfl ?_⟩
+    intro i _
+    by_cases h : trivialCount i ≤ jumpCount i
+    · simp [h]
+    · simp [h,min_eq_right (le_of_not_ge h)]
+
 end Syxtek.CohenLenstra.ScholzJumpCounts
