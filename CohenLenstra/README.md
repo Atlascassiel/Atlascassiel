@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I extended the distinct-field count to every fixed odd order $k\ge3$. It holds for least ideal norms of size $X^s$ when $1/k<s<2/(2k-1)$, with the same explicit coefficient as for three. This gives the leading size of a set that can be removed simultaneously at every prime-power level in the exact Sylow test. The limiting group frequency on the remaining fields is open. [All-odd-order count, local masses and field checks](OddConductorLaw.md)
+
 I counted the distinct imaginary quadratic fields having an order-three class with least ideal norm in $[\lambda X^s,\mu X^s]$ for every $1/3<s<2/5$. The coefficient is $18(\sqrt2-1)(\mu-\lambda)/\pi^3$ on $X^{1/2+s}$. Counting individual lines gives the same law throughout $1/3<s<1/2$. The proof covers every fundamental discriminant and permits fixed prime-splitting conditions. The larger independent pairs needed for the full group frequency remain open. [Proof from generator conductors and reproducible checks](CubicConductorLaw.md)
 
 I proved that pairs of independent 3-classes whose least ideal norms have product below $X^{5/6-\delta}$ make a negligible contribution to the two-generator mean. The proof allows shared factors and ramified primes. It also extends the asymptotic count of distinct fields in Hough's norm window to $1/3<s<2/5$. The main term from larger pairs remains open. [Rectangular lattice bound, arithmetic checks and field counts](PairLatticeBound.md)

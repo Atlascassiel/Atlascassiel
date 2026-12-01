@@ -14,6 +14,8 @@ These are families of density zero. The original question asks for a frequency i
 
 ## The conductor of one generator
 
+The same argument now counts fields at every fixed odd order. At order $k$ a common ramified prime has conductor valuation $(k-1)/2$. Averaging this different local term gives the same norm-interval coefficient. [General theorem and effect on the Sylow test](OddConductorLaw.md)
+
 Take a least-norm integral ideal $I$ in a nonidentity order-three class, and write $a=N(I)$. We can choose the signs of a generator of $I^3$ and the orientation of the inverse pair so that it is $(x+y\sqrt{-d})/2$ with $x,y>0$. Then
 
 $$
