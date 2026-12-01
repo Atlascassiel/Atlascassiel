@@ -71,4 +71,30 @@ theorem complete_plane_products (s t : ℤ) :
     tracePlus traceMinus coordMinus
   exact ⟨⟨by ring, by ring⟩, ⟨by ring, by ring⟩⟩
 
+def largeRoot (r : ℚ) := 16/5 * (3-r) * (1+r)^3
+def smallRoot (r : ℚ) := 16/5 * (3+r) * (1-r)^3
+def shift (r : ℚ) := 36/5 * (1-8*r^2+28*r^4)
+
+/-- Hessian discriminant of the cubic with coefficients (-5u, bv, u, ev). -/
+def pencilDiscriminant (b e u v : ℚ) :=
+  ((b+5*e)*u*v)^2 - 4*((b*v)^2+5*u^2)*(u^2-b*e*v^2)
+
+theorem variable_pencil_factorization (r u v : ℚ) :
+    pencilDiscriminant (4*(1-r^2)) ((4*r^2-36)/5) u v =
+      -20*(u^2-largeRoot r*v^2)*(u^2-smallRoot r*v^2) ∧
+    pencilDiscriminant (32*r^2-2) ((18-32*r^2)/5) u v =
+      -20*(u^2-(largeRoot r-shift r)*v^2)*(u^2-(smallRoot r-shift r)*v^2) := by
+  unfold pencilDiscriminant largeRoot smallRoot shift
+  constructor <;> ring
+
+theorem variable_conic_substitution (k x y : ℚ) :
+    (x^2+k*y^2)^2-(x^2-k*y^2)^2 = k*(2*x*y)^2 := by ring
+
+theorem variable_real_root_ratio (u v p k : ℝ)
+    (hs : (u+v)^2 = 4*p) (hp : u*v = k) : (u-v)^2 = 4*(p-k) := by
+  linear_combination hs - 4*hp
+
+theorem conductor_ratio_difference (a b : ℚ) :
+    (36-4*b)*(18-32*a) - (36-4*a)*(18-32*b) = 1080*(b-a) := by ring
+
 end Syxtek.CohenLenstra.CentralCubicPair

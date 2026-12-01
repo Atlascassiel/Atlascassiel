@@ -62,3 +62,41 @@ check_central_pair(T) = {
   print("PASS four lines, four cube generators and height cutoffs 3,16,21")
 };
 check_central_pair(800);
+
+check_variable_pencils() = {
+  my(slopes=[25/51,26/53,30/61,36/73,1/2,37/73,31/61,27/53,26/51]);
+  my(fields=Map(),ratios=Map(),invariants=Map(),stats=List(),first=[]);
+  for(i=1,#slopes,
+    my(r=slopes[i],n=denominator(r),L=10*n^2,u=r^2,k=36/5*(1-8*u+28*u^2),K=k*L^2);
+    my(P=16/5*(3-r)*(1+r)^3,S=16/5*(3+r)*(1-r)^3);
+    my(B=4*(1-u),E=(4*u-36)/5,b=32*u-2,e=(18-32*u)/5);
+    my(ratio=abs(E/e),cross=1-k/P,count=0,prev=0);
+    if(denominator(K)!=1 || ratio!=(36-4*u)/(18-32*u) || S>=k || k>=P,error("moving slope"));
+    if(mapisdefined(ratios,ratio) || mapisdefined(invariants,cross),error("equivalent test slopes"));
+    mapput(ratios,ratio,1);mapput(invariants,cross,1);
+    forstep(y0=2,16,2,
+      my(xlo=(L*y0+19)\20,xhi=L*y0\16);
+      forstep(x0=xlo+(xlo%2==0),min(xhi,xlo+11),2,
+        my(U=x0^2+K*y0^2,N=x0^2-K*y0^2,V=2*L*x0*y0);
+        my(f=U^2-P*V^2,g=U^2-S*V^2);
+        if(denominator(f*g)!=1 || gcd(5*f,g)!=1,next);
+        if(!issquarefree(5*f) || !issquarefree(g),next);
+        my(D=-20*f*g,a1=U^2-B*E*V^2,a2=N^2-b*e*V^2);
+        if(!isfundamental(D) || a1<=a2 || -E*V/(e*V)!=ratio,error("variable field or independence"));
+        my(Q=central_class([-5*U,B*V,U,E*V],D,a1,-E*V));
+        my(R=central_class([-5*N,b*V,N,e*V],D,a2,e*V));
+        if(#Set(vector(9,j,qfbcomp(qfbpow(Q,(j-1)\3),qfbpow(R,(j-1)%3))))!=9,error("variable subgroup"));
+        if(mapisdefined(fields,D),prev++,mapput(fields,D,1));
+        if(!#first && r!=1/2,first=[r,x0,y0,D,ratio,[a1,a2],[-E*V,e*V]]);
+        count++
+      )
+    );
+    if(!count,error("empty variable sample"));
+    listput(stats,[r,count,prev])
+  );
+  print("variable slopes, distinct fields, distinct ratios, inequivalent real root sets ",[#slopes,#Vec(fields),#Vec(ratios),#Vec(invariants)]);
+  print("variable counts and repeats by slope ",Vec(stats));
+  print("first varying parameter, x,y,D,ratio,least norms,raw conductors ",first);
+  print("PASS variable conductor ratios, ideal generators and all nine classes")
+};
+check_variable_pencils();
