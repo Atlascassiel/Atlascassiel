@@ -45,8 +45,43 @@ certify_example() = {
   print("complete class enumeration d,forms,killed by 3,killed by 9 ",[d,total,killed3,killed9])
 };
 
+is_cube_generator(Q,z,y) = {
+  my(a=component(Q,1),b=component(Q,2),c=component(Q,3));
+  if((z-y*b)%2,return(0));
+  my(u=(z-y*b)/2,v=-y,temp);
+  for(j=1,3,
+    temp=-a*c*v;v=u-b*v;u=temp;
+    if(u%a^j || v%a^j,return(0))
+  );
+  return(1)
+};
+
+check_other_lines(s,v,F,G,d) = {
+  my(norms=[48*s^2+340*s*v+75*v^2,24*s^2+14*s*v+95*v^2]);
+  my(traces=[3108*s^3+1018*s^2*v+3753*s*v^2+9965*v^3,600*s^3-4*s^2*v-626*s*v^2-2580*v^3]);
+  my(coords=[253,46],forms=[qfbcomp(F,G),qfbcomp(F,qfbpow(G,-1))]);
+  my(small=List());
+  for(j=1,2,
+    my(a=norms[j],z=traces[j],y=coords[j],Q=forms[j]);
+    if(z^2+d*y^2!=4*a^3,error("remaining plane norm"));
+    if(v>=25,
+      if(component(Q,1)!=a || 4*a^2>=d,error("remaining least norm"));
+      if(!is_cube_generator(Q,z,y) && !is_cube_generator(Q,z,-y),error("actual cube generator")),
+      my(h=component(Q,1),raw=List());
+      for(k=1,sqrtint((4*h^3)\d),
+        my(t0=0);
+        if(issquare(4*h^3-d*k^2,&t0) && (is_cube_generator(Q,t0,k) || is_cube_generator(Q,t0,-k)),listput(raw,k))
+      );
+      if(#raw!=1,error("small exception generator"));
+      listput(small,[h,raw[1]])
+    )
+  );
+  if(v<25,print("small v, s, d, plus and minus least norms and conductors ",[v,s,d,Vec(small)]));
+  return(v>=25)
+};
+
 check_pair_family(V) = {
-  my(poly=pair_forms(x,1)[5],degrees,h=List(),labels=List(),tested=0,groups=0);
+  my(poly=pair_forms(x,1)[5],degrees,h=List(),labels=List(),tested=0,groups=0,all_four=0);
   for(i=1,2,
     my(p=[13,43][i],decomp=factor(Mod(1,p)*poly));
     if(poldisc(poly)%p==0,error("ramified symmetry certificate"));
@@ -63,6 +98,7 @@ check_pair_family(V) = {
     my(F=qfbred(Qfb(a,t,a^2)),G=qfbred(Qfb(b,u,b^2)),L=four_lines(F,G));
     if(component(F,1)!=a || component(G,1)!=b || #L!=4,error("dependent classes or wrong least norms"));
     if(component(qfbpow(F,3),1)!=1 || component(qfbpow(G,3),1)!=1,error("wrong order"));
+    all_four+=check_other_lines(s,v,F,G,d);
     if(v<=81,
       my(cyc=quadclassunit(-d)[2],rk=sum(i=1,#cyc,cyc[i]%3==0));
       if(rk<2,error("class group rank"));
@@ -75,6 +111,7 @@ check_pair_family(V) = {
   for(i=1,4,check_pair_local([13,19,29,43][i]));
   certify_example();
   print("exact same-field family V,parameter pairs,distinct fields,full class groups ",[V,tested,#Set(Vec(h)),groups]);
+  print("complete four least norms and raw conductors for v>=25 ",all_four);
   print("PASS two independent conductor-one classes in a common field")
 };
 check_pair_family(1000);

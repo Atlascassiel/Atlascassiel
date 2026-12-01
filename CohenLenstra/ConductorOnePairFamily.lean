@@ -24,4 +24,32 @@ theorem simultaneous_monic_norms (s v : ℤ) :
   unfold firstTrace secondTrace discriminantSize firstNorm secondNorm
   exact ⟨by ring, by ring⟩
 
+def plusNorm (s v : ℤ) := 48*s^2 + 340*s*v + 75*v^2
+def minusNorm (s v : ℤ) := 24*s^2 + 14*s*v + 95*v^2
+def plusTrace (s v : ℤ) := 3108*s^3 + 1018*s^2*v + 3753*s*v^2 + 9965*v^3
+def minusTrace (s v : ℤ) := 600*s^3 - 4*s^2*v - 626*s*v^2 - 2580*v^3
+def plusBridge (s v : ℤ) := -12*s^3 - 190*s^2*v - 179*s*v^2 + 5*v^3
+def minusBridge (s v : ℤ) := 48*s^3 + 16*s^2*v - 60*s*v^2 - 150*v^3
+
+/-- The other two lines in the plane have generators of fixed imaginary coefficient. -/
+theorem remaining_plane_norms (s v : ℤ) :
+    plusTrace s v ^ 2 + 253^2 * discriminantSize s v = 4*plusNorm s v ^ 3 ∧
+    minusTrace s v ^ 2 + 46^2 * discriminantSize s v = 4*minusNorm s v ^ 3 := by
+  unfold plusTrace minusTrace discriminantSize plusNorm minusNorm
+  constructor <;> ring
+
+/-- Real and imaginary parts after using w² = -d. -/
+def bridgeIdentity (t u z c r k d : ℤ) : Prop :=
+  r^3 - 3*r*k^2*d = (t*u-d)*z - (t+u)*c*d ∧
+  3*r^2*k - k^3*d = (t*u-d)*c + (t+u)*z
+
+theorem remaining_plane_products (s v : ℤ) :
+    bridgeIdentity (firstTrace s v) (secondTrace s v) (plusTrace s v)
+        253 (plusBridge s v) 1 (discriminantSize s v) ∧
+    bridgeIdentity (firstTrace s v) (-secondTrace s v) (minusTrace s v)
+        46 (minusBridge s v) 4 (discriminantSize s v) := by
+  unfold bridgeIdentity firstTrace secondTrace plusTrace minusTrace plusBridge minusBridge
+    discriminantSize
+  constructor <;> constructor <;> ring
+
 end Syxtek.CohenLenstra.ConductorOnePairFamily
