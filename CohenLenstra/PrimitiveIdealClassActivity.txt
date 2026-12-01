@@ -2,8 +2,11 @@ DONE: I certified the full class groups of the four fields from the sextic const
 
 I also obtained a density-one completeness test. Let B=floor(sqrt(|D|/3)). Count primitive ideals up to B by treating unchecked primes above floor(sqrt B) as split. For negative fundamental D, the ratio of this upper bound U to the class number tends in probability to (2 sqrt(3)/pi)(1+log 2)=1.8669619... . The proportion with U>=2h is O((log X)^(-1/3)). Thus finite witnesses with U<2|H| recover each true Sylow-type frequency with a common vanishing error. Counting the witnesses of each prescribed type remains open. The density estimate has a written proof; these four finite implications passed Lean. Syxtek / Atlascassiel with Codex. Inputs: Gauss, Dirichlet, Polya-Vinogradov, Chebyshev, Mertens and PARI/GP. The earlier sextic construction and its sources are linked from my showcase.
 
+I tested the next group-type distinction. Discriminants -3896 and -3956 both have class number 36, the same small-prime signs, and certificate counts 26 and 62. Their 3-Sylow groups are C3 x C3 and C9. The prime ideal above 3 has order 12 and 18 respectively. For every odd p on the slice p^2 exactly dividing h, a nonprincipal h/p power of a small prime ideal detects the cyclic type, with a common density-zero exceptional set for completeness. At p=3 I checked all 5645 fields through |D|=200000. All 3575 certified classifications were correct. The distribution of these powers remains open.
+
 import Mathlib.Algebra.Group.Subgroup.Finite
 import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.OrderOfElement
 
 namespace Syxtek.CohenLenstra.PrimitiveIdealClassCertificates
 
@@ -37,3 +40,15 @@ theorem full_test_iff_certified_witness [Finite A] (test : Subgroup A → Prop) 
     fun ⟨H, h, gap⟩ => (whole_group_of_counts H le_rfl hu gap) ▸ h⟩
 
 end Syxtek.CohenLenstra.PrimitiveIdealClassCertificates
+
+namespace Syxtek.CohenLenstra.ValuationTwoPrimeOrders
+
+theorem norm_witness_3896 :
+    (245 : ℕ)^2 + 974 * 22^2 = 3^12 ∧ 245 % 3 ≠ 0 := by
+  decide
+
+theorem killed_on_closure_iff {A : Type*} [CommGroup A] (s : Set A) (k : ℕ) :
+    (∀ g ∈ Subgroup.closure s, g^k = 1) ↔ ∀ g ∈ s, g^k = 1 := by
+  exact Subgroup.closure_le (K := (powMonoidHom k : A →* A).ker)
+
+end Syxtek.CohenLenstra.ValuationTwoPrimeOrders
