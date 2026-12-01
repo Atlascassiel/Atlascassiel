@@ -1,6 +1,8 @@
 """Check uniform quotients, projected groups, and the imaginary quadratic sample."""
 
 import argparse
+import re
+from ast import literal_eval
 from collections import defaultdict
 from fractions import Fraction
 from functools import cache
@@ -96,13 +98,45 @@ def check_fields(path):
     return results
 
 
+def check_cubic_rank_law(path):
+    source = path.read_text(encoding="utf-8-sig")
+    assert "all cubic descent checks passed" in source
+    ranks = defaultdict(int)
+    cubic = defaultdict(int)
+    for row, data, number in re.findall(r"^(QDATA|FDATA) (.+) (\d+)$",source,re.M):
+        entry = literal_eval(data)
+        if row == "QDATA":
+            ranks[len(entry)] += int(number)
+        else:
+            cubic[entry[1]] += int(number)
+    n = sum(ranks.values())
+    assert n == 3043 and sum(cubic.values()) == 1062
+    outputs = []
+    for r in range(max(ranks)+1):
+        q = 3**(r+1)
+        a,b = Fraction(ranks[r],n),Fraction(ranks[r+1],n)
+        original_cubic = Fraction(2*cubic[r],n)
+        assert original_cubic == (q-1)*b
+        localized = Fraction(3,q)*a+(1-Fraction(1,q))*b
+        balance = b-Fraction(3,(q-1)**2)*a
+        assert original_cubic-localized == Fraction((q-1)**2,q)*balance
+        outputs.append((r, original_cubic, localized))
+    assert outputs[0] == (0,Fraction(2068,3043),Fraction(8074,9129))
+    return outputs
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-order", type=int, default=7)
     parser.add_argument("--field-rows", type=Path)
+    parser.add_argument("--cubic-census", type=Path, help="complete output of check-cubic-descent.gp")
     args = parser.parse_args()
     print("Surjection means, truncation comparisons, and marked Hall masses:", check_models(args.max_order))
     if args.field_rows:
         print("Marks, probability of a trivial quotient, and mean 3-torsion in 30,392 fields:")
         for row in check_fields(args.field_rows):
+            print(*row)
+    if args.cubic_census:
+        print("Rank, twice the cubic count per quadratic field, and one-mark quadratic proportion:")
+        for row in check_cubic_rank_law(args.cubic_census):
             print(*row)

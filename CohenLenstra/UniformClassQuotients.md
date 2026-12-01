@@ -58,4 +58,12 @@ $$P_0=\sum_{j=0}^R(-1)^jc_jQ_j+
 
 Even truncations give upper bounds and odd truncations give lower bounds. In the 100,000 census the largest rank is two, so $Q_0-2Q_1+16Q_2$ recovers the exact source proportion $18,892/30,392$.
 
+## An arithmetic comparison that would settle the rank law at three
+
+Compare the rank of the one-mark quotient with the 3-class rank of a complex cubic field of negative fundamental discriminant. Write $L_r(X)$ for twice the number of such cubic fields of rank $r$ divided by the number of quadratic fields. Hasse's correspondence and Gerth's theorem give $L_r=(3^{r+1}-1)P_{r+1}$. Put $q=3^{r+1}$. The one-mark rank formula gives the exact signed difference
+
+$$L_r-Q_r=\frac{(q-1)^2}{q}\left(P_{r+1}-\frac{3}{(q-1)^2}P_r\right).$$
+
+Therefore the full predicted quadratic **rank** distribution at three is equivalent to $L_r-Q_r\to0$ for every fixed $r$. The right side is precisely the known adjacent-rank criterion, and Davenport–Heilbronn supplies its tightness hypothesis. It also gives $2\,\#\{\text{cubics}\}/\#\{\text{quadratics}\}\to1$, so the ordinary rank proportions within the two samples can be compared directly in the limit. Through absolute discriminant 10,000 there are 1,034 rank-zero cubic fields, 1,062 cubic fields in total and 3,043 quadratic fields. Here $L_0=2068/3043$ and $Q_0=8074/9129$. Proving their comparison at growing cutoffs remains an arithmetic problem. The ranks alone leave the cyclic factor lengths undetermined. [Hasse and Gerth, with certified field data](CubicClassDescent.md#what-a-single-cubic-field-tells-us) · [Formal adjacent-rank criterion](AdjacentRankBalances.md) · [Lean difference identity](UniformClassQuotients.lean)
+
 Syxtek (@Atlascassiel), with Codex, supplied the converse argument and the application to the registered discriminant family here. Cohen and Lenstra introduced the group laws. Wood supplies the moment uniqueness theorem. The finite checks use direct class-group character counts and verify 19,680 surjection means, 2,816 truncation comparisons and 1,440 marked Hall masses for primes 2, 3, 5 and 7. The general inverse result is a written consequence of the cited theorem. [Reproduction script](check-uniform-class-quotients.py)

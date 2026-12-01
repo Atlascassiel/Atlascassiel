@@ -57,4 +57,14 @@ theorem uniform_quotient_count (A H : Type*) [CommGroup A] [Fintype A]
       rw [← Nat.mul_pow, ← index, Subgroup.index_mul_card]
     _ = _ := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
 
+/-- The first-layer comparison with the arithmetic cubic sample is a
+positive multiple of the adjacent-rank balance. Here q = 3^(r+1). -/
+theorem cubic_rank_balance (q a b : ℝ) (hq : 1 < q) :
+    (q-1)*b - ((3/q)*a+(1-1/q)*b) =
+      (q-1)^2/q * (b-3/(q-1)^2*a) := by
+  have h0 : q ≠ 0 := by linarith
+  have h1 : q-1 ≠ 0 := by linarith
+  field_simp
+  ring
+
 end Syxtek.CohenLenstra.UniformClassQuotients
