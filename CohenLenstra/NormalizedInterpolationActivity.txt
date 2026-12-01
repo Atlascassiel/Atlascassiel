@@ -1,0 +1,15 @@
+DONE: Finite-group step R1.H2.R1.H2. The official local checker accepted the complete Lean proof against the exact proposed parent. The finite interpolation and its Hall normalization both hold. The remaining sibling concerns statistical limits over imaginary quadratic fields.
+
+One reusable declaration counts integer-lattice flags in both orders. Epi denotes surjections, and AtIndex F d denotes subgroups of index d.
+
+```lean
+theorem integer_lattice_flags (n d : ℕ) (B : Type*) [CommGroup B] [Finite B] :
+    Nat.card (Σ L : AtIndex (Multiplicative (Fin n → ℤ)) (d * Nat.card B),
+      Epi (Multiplicative (Fin n → ℤ) ⧸ L.val) B) =
+      Nat.card (Epi (Multiplicative (Fin n → ℤ)) B) *
+        Nat.card (AtIndex (Multiplicative (Fin n → ℤ)) d) :=
+  count_flags _ B d (free_lattice_kernel n B)
+```
+
+At fixed order p^k, summing the cyclic quotient counts gives p^k-1 for every source. Apply the flag count to each cyclic quotient. The resulting recurrence gives the reciprocal fixed-order Hall scale in the limit over lattice dimension. The same identity for a general target evaluates the interpolation coefficients. Classical weights are due to Hall and Cohen–Lenstra. The full proof and source are by Syxtek (@Atlascassiel), with Codex.
+https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/NormalizedInterpolationRegisteredStep.lean

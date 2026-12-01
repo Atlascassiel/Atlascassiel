@@ -1,0 +1,26 @@
+{
+  "verification_scope": "Official local checker with exact proposed parent",
+  "registry_revision": "cff5d93b6a4a102ca92dfc2300773e1bcc24a32e",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "checker_blob": "9388ae4d306e65d3bd48e89a6a1e17bc8a8da916",
+  "linter_blob": "e4c9765c06bf5de2caecb236364bc6a171671348",
+  "parent_blob": "ffd1858401706e6f9247b0be086f176cf7361337",
+  "proof_blob": "1e3ed4b00caf53f1e5df2dd751e24835385469df",
+  "sha256": "0b02cc3b7215713385ba960e16884f70c2ebeb8d138509b4d40d752b354f16ec",
+  "line_count": 1615,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "file": "proofs/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H2.R1.H2.lean",
+  "problem": "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H2.R1.H2",
+  "type": "step",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R1_H2_R1.H2",
+  "prerequisite": "reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H2.R1.lean",
+  "ok": true,
+  "verdict": "accepted"
+}

@@ -151,6 +151,9 @@ def check_lattice_flags(p, dimension, k):
             for target in partitions(b, b):
                 assert pairs[group, target]*surjections(p, target, target) == (
                     count*surjections(p, group, target))
+    marked_cyclic = sum((p**(j*dimension)-p**((j-1)*dimension)) *
+                        len(lattices(p, dimension, k-j)) for j in range(1, k+1))
+    assert (p**k-1)*sum(population.values()) == marked_cyclic
     return flag_count
 
 
