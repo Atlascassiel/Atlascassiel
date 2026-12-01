@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I counted distinct fields with three conductor-one classes in one subgroup $C_p\times C_p$, for both $p=3$ and $p=5$. In each interval $X<|D|\le2X$ their number eventually exceeds every fixed multiple of $X^{1/p}$. Their least norms are all of order $|D|^{1/p}$. An exact example at $D=-11{,}673{,}419$ has entire 3-Sylow group $C_3\times C_3$. [Craig's three generators, the two field-count bounds and exact checks](CraigConductorTriples.md)
+
 I proved that a rational linear space of cubic pairs containing two independent classes can produce just one fundamental discriminant if the two cubic discriminants agree throughout the space. I also determined the exact rational torsion of the genus-two Jacobian behind my sextic family. It is $C_3\times C_3$. The proof gives a polynomial degree bound for constructions at every odd prime. [Degree bound, secant tests and Jacobian certificate](CubicPencilGeometry.md)
 
 I constructed an explicit family with two independent order-three classes in the same field, both with conductor one. Its distinct fundamental discriminants in $X<d\le2X$ number asymptotically $cX^{1/3}$ with an explicit positive constant. Independent checks gave 4,938 distinct fields. The full pair count has predicted order $X$. [Simultaneous norm equations, field count and checks](ConductorOnePairFamily.md)
