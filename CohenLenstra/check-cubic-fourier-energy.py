@@ -129,6 +129,43 @@ def rank_from_lines(lines):
     return rank if order == 1 else None
 
 
+COS_GRID = 1 << 16
+
+
+def interpolated_cosine(numerator, denominator):
+    """Center for cos(2π*numerator/denominator), from a dyadic grid."""
+    half, _ = stage_roots(COS_GRID)
+    left, part = divmod((numerator % denominator)*COS_GRID, denominator)
+
+    def value(j):
+        j %= COS_GRID
+        return half[j][0] if j < COS_GRID//2 else -half[j-COS_GRID//2][0]
+
+    return (value(left)*(denominator-part) + value(left+1)*part) // denominator
+
+
+def smooth_level(reconstructed, radius, n, modulus, exact_count, squared_error_lo):
+    """Enclose the averaged Fejér filter and compare it with the true rank tail."""
+    _, grid_radius = stage_roots(COS_GRID)
+    # Linear interpolation costs max |cos''|/(8*grid²), and 2π < 8.
+    cosine_error = grid_radius + ceil_div(8*SCALE, COS_GRID**2) + 1 + 8*radius
+    total = 0
+    for a, _ in reconstructed:
+        shifted = a + 2*SCALE  # 2R+2 in fixed-point units
+        acc = modulus*SCALE
+        for w in range(1, modulus):
+            c = interpolated_cosine(w*shifted, modulus*SCALE)
+            acc += 2*(modulus-w)*c
+        total += acc // modulus**2
+    total_radius = n*(cosine_error+1)
+    # At an integer the exact filter is 0 or 1 and its derivative vanishes.
+    # Certify a stricter bound than π²/3 using 3 < π and the lower energy enclosure.
+    difference = abs(total-exact_count*SCALE)
+    assert (difference+total_radius)*SCALE <= 3*squared_error_lo
+    probability = certified_decimal((total-total_radius,total+total_radius), n*SCALE)
+    return f"{modulus}:{exact_count}/{n}:{probability}"
+
+
 def verify(n, qmax, width, reference):
     fundamental, marks, _ = counts["coefficient_counts"](n, 2*n, ())
     # There is exactly one d in the dyadic interval in each residue modulo n.
@@ -159,12 +196,15 @@ def verify(n, qmax, width, reference):
     assert n*lo <= major_g[1]+minor_f[1] and n*hi >= major_g[0]+minor_f[0]
     exact, wrong, undecided = 0, 0, 0
     sign_errors = invalid_counts = wrong_valid_ranks = 0
+    tail_counts = {3: 0, 9: 0, 27: 0}
     for (a,b), f, m in zip(reco,mask,lines):
         assert abs(b) <= er  # Symmetric frequencies give a real reconstruction.
         if not f:
             continue
         true_rank = rank_from_lines(m)
         assert true_rank is not None
+        for modulus in tail_counts:
+            tail_counts[modulus] += (2*m+1) % modulus == 0
         distance = abs(a - (2*m-1)*SCALE)
         rounded = (a + 2*SCALE) // (2*SCALE)
         assert abs(a - (2*rounded-1)*SCALE) + er < SCALE
@@ -191,6 +231,8 @@ def verify(n, qmax, width, reference):
           f"major_energy_per_field={certified_decimal(major_m,4*n*fields*SCALE**2)} "
           f"minor_energy_per_field={certified_decimal(minor_m,4*n*fields*SCALE**2)}")
     assert er*(1<<60) < SCALE
+    filtered = [smooth_level(reco, er, n, L, count, lo) for L,count in tail_counts.items()]
+    print("smooth tails (modulus:fields/integers:filter mean) " + " ".join(filtered))
     return wrong, sign_errors
 
 

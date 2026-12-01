@@ -80,6 +80,42 @@ The two terms come from the two disjoint frequency sets. By (1), at most $O_\eps
 
 For the trivial group at $p=3$, the registered conjecture is equivalent to the negative-sign fraction on fields tending to $\prod_{i\ge1}(1-3^{-i})$. Limits in the dyadic intervals used here and in cumulative discriminant order agree when either exists. This follows by taking differences in one direction and summing geometrically decreasing intervals in the other. Rounding integer endpoints affects bounded counts by $O(1)$ at each level. The transform is computed from the cubic counts themselves. Predicting its signs is an arithmetic problem that the reconstruction identity leaves open. Groups with the same 3-rank can also have different exponents.
 
+## A smooth test for every rank threshold
+
+The minor frequencies also give a bounded trigonometric sum for the rank distribution. Its evaluation runs over **all integers** in the interval and needs neither a field test nor a rounding decision. For $L\ge1$ define the normalized Fejér kernel
+
+$$
+ K_L(t)=\left|\frac1L\sum_{j=0}^{L-1}e(jt/L)\right|^2,\qquad
+ S_k(X)=\frac1X\sum_{X<d\le2X}K_{3^k}\big(2R(d)+2\big),\quad k\ge1.
+$$
+
+Write $N_{\ge k}$ for the number of fields in the interval of 3-rank at least $k$. Uniformly for **every** $k\ge1$, including $k$ growing with $X$,
+
+$$
+ \left|S_k(X)-\frac{N_{\ge k}}{X}\right|
+ \le \frac{4\pi^2}{3X}\left(E_{\mathcal A}(G)+\tfrac14E_{\mathcal I}(F)\right)
+ \ll_\epsilon X^{-1/64+\epsilon}. \tag{3}
+$$
+
+To see why, first take an integer $n$. The finite geometric sum gives $K_L(n)=1$ if $L\mid n$ and zero otherwise. Every integer is an extremum since $0\le K_L\le1$. Thus $K'_L(n)=0$. Twice differentiating the finite cosine sum bounds the curvature everywhere by
+
+$$
+ |K_L''(t)|\le\frac{4\pi^2}{L^4}\sum_{a,b=0}^{L-1}(a-b)^2
+     =\frac{2\pi^2}{3}(1-L^{-2}).
+$$
+
+Taylor's theorem now gives $|K_L(n+h)-1_{L\mid n}|\le(\pi^2/3)h^2$, independently of $n,L,h$. At a field the exact input $2(m_d-f_d/2)+2$ is $3^{r_d}$. At every other integer it is 2. Consequently $3^k$ divides this input exactly at the desired fields. Sum the Taylor bound and apply the exact reconstruction error identity. This proves (3). The ordinary cubic first moment also implies $N_{\ge k}/X\ll 3^{-k}$, since each of these fields contributes at least $(3^k-1)/2$ lines. In particular $S_{k(X)}(X)\to0$ unconditionally whenever $k(X)\to\infty$. [Lean proofs of the root-of-unity filter and the rank divisibility test](CubicFourierEnergy.lean)
+
+For $k=1$, there are only two cosines to average. With $t=2R(d)+2$ the summand is $1/3+(4/9)\cos(2\pi t/3)+(2/9)\cos(4\pi t/3)$. The original trivial-group prediction at three is equivalent to
+
+$$
+ S_1(X)\longrightarrow \frac{3}{\pi^2}\left(1-\prod_{i\ge1}(1-3^{-i})\right).
+$$
+
+For example, the $X=65{,}536$ interval has 7,797 fields of positive rank and 167 of rank at least two. The corresponding filter means over all 65,536 integers are 0.124517 and 0.014201. These are approximations at this finite cutoff. Equation (3) controls their absolute error asymptotically. The claimed limiting value for $S_1$ is still open.
+
+There is a precise limit to using bounded rank tests for the second moment. Replacing every rank $r$ by $\min(r,K)$ makes the ordered-pair count, divided by $X$, equal to $\sum_{k=1}^K 2\cdot 3^{k-1}(3^{k-1}-1)N_{\ge k}/X$. This follows by differencing $m_r(m_r-1)$ at successive ranks. Replacing the tail frequencies by the $S_k$ incurs $O_\epsilon(9^K X^{-1/64+\epsilon})$. For fixed $\eta>0$ with $\eta<1/128$ this tends to zero even for $3^K\le X^{1/128-\eta}$. The contribution above that range can carry large pair weights. Controlling it would require additional arithmetic information.
+
 ## Independent finite checks
 
 I compared counts from reduced cubic coefficient data with counts from composition of reduced binary quadratic forms in PARI/GP. The comparison covered every integer in each listed interval. The table uses larger illustrative cutoffs than the asymptotic powers above. Energies are divided by the actual field count. The field at $d=5703$, for example, has four lines, so rank two and twelve ordered pairs. At $d=4115$ there are zero lines and the reconstruction has negative sign. [Coefficient enumeration](check-cubic-collision-windows.py) · [Independent Gauss composition](check-cubic-fourier-classes.gp) · [Certified Fourier calculations](check-cubic-fourier-energy.py)
@@ -93,7 +129,9 @@ I compared counts from reduced cubic coefficient data with counts from compositi
 
 The reconstruction recovered all 26,446 ranks and triviality signs. As a negative control at $X=4096$, choosing $Q=32,B=3$ removed 1,928 of the 4,096 frequencies. It produced 115 wrong ranks and two line counts that cannot occur at any rank. There were 115 wrong signs. Every rounding decision and sign in both tests had a strict certified margin. The fast Fourier calculation uses 128 fractional bits, integer square-root enclosures for the roots of unity, and an error radius below $2^{-60}$ on each reconstructed entry.
 
-With Python 3 and PARI/GP installed, run the following from this directory. The Python check also runs without the optional reference file. Six finite Fourier and arithmetic declarations passed the Lean 4.33.1 build and axiom audit. David Loeffler contributed Mathlib's finite Fourier transform on $\mathbb Z/N\mathbb Z$. The arithmetic error estimates above are written proofs using the cited research. An upstream checker verdict on the registered conjecture would require a proof of the exact target. [Mathlib Fourier source](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/ZMod.html)
+The code also checks (3) for $L=3,9,27$ in all four intervals and the negative control. It uses interval enclosures for linear interpolation on a 65,536-point cosine grid. In each of these 15 tests the entire error enclosure lay below three times the lower bound for the mean squared error in the shifted input. This is stricter than the theoretical coefficient $\pi^2/3$.
+
+With Python 3 and PARI/GP installed, run the following from this directory. The Python check also runs without the optional reference file. Eleven finite Fourier and arithmetic declarations passed the Lean 4.33.1 build and axiom audit. David Loeffler contributed Mathlib's finite Fourier transform on $\mathbb Z/N\mathbb Z$. The arithmetic error estimates above are written proofs using the cited research. An upstream checker verdict on the registered conjecture would require a proof of the exact target. [Mathlib Fourier source](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/ZMod.html)
 
 ~~~sh
 gp -qf check-cubic-fourier-classes.gp > fourier-classes.txt

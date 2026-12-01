@@ -72,4 +72,44 @@ theorem detects_empty_line_set (m : ℕ) (v : ℝ) (h : |v - ((m : ℝ) - 1/2)| 
   | zero => simpa using (show v < 0 by push_cast at hu; linarith)
   | succ n => simp only [Nat.cast_succ] at hl; simp; linarith [Nat.cast_nonneg (α := ℝ) n]
 
+/-- The normalized geometric sum distinguishes the trivial root of unity. -/
+theorem cyclic_filter_at_root (L : ℕ) (hL : L ≠ 0) (z : ℂ) (hz : z^L = 1) :
+    (∑ j ∈ Finset.range L, z^j) / (L : ℂ) = if z = 1 then 1 else 0 := by
+  by_cases h : z = 1
+  · simp [h, hL]
+  · have prod : (∑ j ∈ Finset.range L, z^j) * (z-1) = 0 := by
+      rw [geom_sum_mul, hz, sub_self]
+    have vanish := (mul_eq_zero.mp prod).resolve_right (sub_ne_zero.mpr h)
+    simp [h, vanish]
+
+/-- At a field the shifted, doubled centered count is exactly the 3-torsion size. -/
+theorem shifted_line_level (r m k : ℕ) (hm : 2*m+1 = 3^r) :
+    (3^k ∣ (2*m+1)) ↔ k ≤ r := by
+  rw [hm, Nat.pow_dvd_pow_iff_le_right (by decide : 1 < 3)]
+
+theorem nonfield_misses_level (k : ℕ) (hk : 0 < k) : ¬ (3^k ∣ 2) := by
+  intro h
+  have three : 3 ∣ (3:ℕ)^k := dvd_pow_self _ (by omega)
+  exact (by decide : ¬ (3:ℕ) ∣ 2) (three.trans h)
+
+/-- The second moment of the Fejér frequencies gives a curvature bound uniform in L. -/
+theorem fejer_frequency_spread (L : ℕ) :
+    6 * (∑ a ∈ Finset.range L, ∑ b ∈ Finset.range L, ((a : ℝ) - b)^2) =
+      (L : ℝ)^2 * ((L : ℝ)^2-1) := by
+  have linear (n : ℕ) : (∑ j ∈ Finset.range n, (j : ℝ)) = (n : ℝ)*(n-1)/2 := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, ih, Nat.cast_succ]; ring
+  have square (n : ℕ) : (∑ j ∈ Finset.range n, (j : ℝ)^2) = (n : ℝ)*(n-1)*(2*n-1)/6 := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, ih, Nat.cast_succ]; ring
+  have expand (a b : ℕ) : ((a : ℝ)-b)^2 = (a : ℝ)^2 + (b : ℝ)^2 - (2*(a : ℝ))*b := by ring
+  simp only [expand, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+    Finset.card_range, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul, square, linear]
+  ring
+
+theorem ordered_pair_increment (a : ℝ) :
+    ((3*a-1)/2)*((3*a-3)/2)-((a-1)/2)*((a-3)/2) = 2*a*(a-1) := by ring
+
 end Syxtek.CohenLenstra.CubicFourierEnergy
