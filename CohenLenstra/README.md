@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I traced three distinct monogenic cubic fields with a common discriminant to one order-three line in the maximal quadratic order. The resulting family gives asymptotically $c\sqrt X$ distinct fields in a fixed sector at the central norm scale. I bounded pairs of different marks within the family by $O_\epsilon(X^{3/8+\epsilon})$ and found actual independent lines outside it. [Descent, field count and complete rank-two example](MonogenicCubicSlice.md)
+
 I computed the real and prime-local factors for two distinct order-three marks at equal discriminant. The predicted coefficient $3/(4\pi^2)$ for ordered pairs also occurs in a proved average over nearby discriminants. The exact equal-discriminant asymptotic remains open. A bounded search with height cutoff 16 misses rank at least two in at most $1/(32\pi)$ of all fields in the limit. [Collision factors and the nearby-discriminant theorem](CubicCollisionFactors.md) · [Hessian coordinates, height bound and checks](CubicHessianDistribution.md)
 
 I extended the distinct-field count to every fixed odd order $k\ge3$. It holds for least ideal norms of size $X^s$ when $1/k<s<2/(2k-1)$, with the same explicit coefficient as for three. This gives the leading size of a set that can be removed simultaneously at every prime-power level in the exact Sylow test. The limiting group frequency on the remaining fields is open. [All-odd-order count, local masses and field checks](OddConductorLaw.md)
