@@ -1,0 +1,13 @@
+D, class number, cyclic factors, first primes, largest lift exponents [-199, 9, [9], [2], [2]]
+cubic records [first prime, largest lift exponent] [[2, 2]]
+D, class number, cyclic factors, first primes, largest lift exponents [-983, 27, [27], [2], [3]]
+cubic records [first prime, largest lift exponent] [[2, 3]]
+D, class number, cyclic factors, first primes, largest lift exponents [-3299, 27, [9, 3], [3, 5], [2, 1]]
+cubic records [first prime, largest lift exponent] [[3, 1], [3, 1], [3, 2], [5, 1]]
+D, class number, cyclic factors, first primes, largest lift exponents [-3956, 36, [18, 2], [3], [2]]
+cubic records [first prime, largest lift exponent] [[3, 2]]
+D, class number, cyclic factors, first primes, largest lift exponents [-4027, 9, [3, 3], [13, 17], [1, 1]]
+cubic records [first prime, largest lift exponent] [[13, 1], [13, 1], [13, 1], [17, 1]]
+D, class number, cyclic factors, first primes, largest lift exponents [-3321607, 567, [63, 3, 3], [2, 13, 19], [1, 2, 1]]
+cubic records [first prime, largest lift exponent] [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [13, 1], [13, 1], [13, 2], [19, 1]]
+PASS all lift levels, multiplicities and full 3-Sylow types for the six fields
