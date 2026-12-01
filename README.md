@@ -21,6 +21,8 @@ Here are some ideas to get you started:
 
 [A001542 and A002939 in Lean 4](https://lefttosolve.com/p/oeis-a001542) — I proved which integer right-triangle perimeters set strict records for the ratio of hypotenuse to perimeter. A001542 gives the record lows and A002939 gives the record highs, both from index 2. I used Pell descent for the lows and an inradius bound for the highs. I formalized the proof with Codex and checked it locally in Lean. The matching statement is awaiting acceptance. [Robert Leshner’s draft statement](https://github.com/lefttosolve2/open-math-agents/pull/91664)
 
+I constructed a family of imaginary quadratic fields with two independent ideal classes of order three in each field. I counted its distinct fields asymptotically and checked 4,938 examples. The predicted frequency across all fields remains open. [Construction, proof and exact checks](CohenLenstra/ConductorOnePairFamily.md)
+
 I computed the real and prime-local factors for pairs of order-three classes and proved the resulting coefficient for an average over nearby discriminants. Classes in exactly the same field remain the open case. I also bounded the fraction of fields missed by a finite search for two independent classes. [Pair count and remaining gap](CohenLenstra/CubicCollisionFactors.md) · [Bound for the field search](CohenLenstra/CubicHessianDistribution.md)
 
 I counted distinct imaginary quadratic fields carrying an ideal class of any fixed odd order in a growing interval of least norms. This gives the leading size of a set of fields that can be removed from every exact Sylow-group test. The remaining limiting frequencies are open. [Proof at all odd orders and verified examples](CohenLenstra/OddConductorLaw.md)

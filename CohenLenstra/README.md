@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I constructed an explicit family with two independent order-three classes in the same field, both with conductor one. Its distinct fundamental discriminants in $X<d\le2X$ number asymptotically $cX^{1/3}$ with an explicit positive constant. Independent checks gave 4,938 distinct fields. The full pair count has predicted order $X$. [Simultaneous norm equations, field count and checks](ConductorOnePairFamily.md)
+
 I traced three distinct monogenic cubic fields with a common discriminant to one order-three line in the maximal quadratic order. The resulting family gives asymptotically $c\sqrt X$ distinct fields in a fixed sector at the central norm scale. I bounded pairs of different marks within the family by $O_\epsilon(X^{3/8+\epsilon})$ and found actual independent lines outside it. [Descent, field count and complete rank-two example](MonogenicCubicSlice.md)
 
 I computed the real and prime-local factors for two distinct order-three marks at equal discriminant. The predicted coefficient $3/(4\pi^2)$ for ordered pairs also occurs in a proved average over nearby discriminants. The exact equal-discriminant asymptotic remains open. A bounded search with height cutoff 16 misses rank at least two in at most $1/(32\pi)$ of all fields in the limit. [Collision factors and the nearby-discriminant theorem](CubicCollisionFactors.md) · [Hessian coordinates, height bound and checks](CubicHessianDistribution.md)
