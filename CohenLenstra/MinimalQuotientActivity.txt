@@ -1,0 +1,27 @@
+DONE: Fixed-order quotient tests. The following checked declaration reads the exact group type after removing one sufficiently long cyclic factor.
+
+```lean
+theorem reads_tail_type (n : ℕ) (A B : Type*) [CommGroup A] [Finite A] [CommGroup B] [Finite B]
+    (kills : ∀ x : B, x^n = 1) (size : Nat.card A ≤ Nat.card B) :
+    adjusted (Multiplicative (ZMod n) × A) B =
+      if Nonempty (A ≃* B) then (Nat.card B : ℤ) * Nat.card (B ≃* B) else 0 := by
+  let toIso : {f : A →* B // Function.Surjective f} ≃ (A ≃* B) :=
+    { toFun := fun f => MulEquiv.ofBijective f.val (f.property.bijective_of_nat_card_le size)
+      invFun := fun f => ⟨f.toMonoidHom, f.surjective⟩
+      left_inv := fun _ => Subtype.ext rfl
+      right_inv := fun _ => MulEquiv.ext fun _ => rfl }
+  rw [remove_cyclic n A B kills, Nat.card_congr toIso]
+  split_ifs with h
+  · obtain ⟨e⟩ := h
+    let eqv : (A ≃* B) ≃ (B ≃* B) :=
+      { toFun := fun f => e.symm.trans f, invFun := fun f => e.trans f
+        left_inv := fun f => MulEquiv.ext fun a => by simp
+        right_inv := fun f => MulEquiv.ext fun b => by simp }
+    rw [Nat.card_congr eqv]
+  · let : IsEmpty (A ≃* B) := ⟨fun e => h ⟨e⟩⟩
+    simp [Nat.card_of_isEmpty]
+```
+
+At order p^k retain one quotient target per partition, obtained by deleting its largest part. The count matrix has determinant of absolute value p^(sum over partitions of k minus the largest part in each). Every test target has exponent at most p^floor(k/2), and this bound is sharp. The group computations above require the definitions and prior declarations in CyclicFactorInterpolation.lean.
+
+At p=3 and order 27, let N count quadratic fields in the slice, S cubic fields of those discriminants, and T unordered distinct pairs of cubics with the same discriminant. Hasse gives exactly (T-2S+2N)/54 elementary groups. Through discriminant ten million N=101743, S=134344 and T=65958, giving 14 elementary groups. All fourteen match Mayer, Table 1. The growing-discriminant estimates remain open. Syxtek (@Atlascassiel), with Codex.
