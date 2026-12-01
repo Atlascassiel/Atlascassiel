@@ -134,6 +134,8 @@ Indeed the left side with $m_d$ in place of $b_d$ is the excess statistic $F/N$.
 
 By (4) one can replace $b_d$ in this limit by $b_d^{>Y}$ for the growing cutoff above. The remaining frequency counts fields with several labels that still differ at primes beyond that cutoff, with one unit of weight per excess label. The rational norm sieve bounds the weight of a prescribed product. Summing (5) over the full range of possible products exceeds the main term.
 
+I also tested the strongest version of the rational norm condition. Even in fields with **zero cubic marks**, almost a square root's worth of distinct labels from reduced squared classes pass every local norm test and have a global norm witness. At discriminant $-47$ explicit witnesses give the distinct labels 2 and 3 in a class group of order five. [Lower bound in every field and the remaining ideal-cube condition](PrincipalGenusLabels.md)
+
 ## Worked example and checks
 
 The field of discriminant $-6583$ has distinct order-three forms $[28,5,59]$ and $[28,19,62]$. The factorization gives $c=7,s=4,f=29,h=227$; the signed traces in (2) give $x=-4,y=2,z=1,w=1$. The two norm equations give $1372=4\cdot7^3$ and $256=4\cdot4^3$. Both sides of (2) give 348. A different example, $d=27156$, has norms 25 and 49. Here $u=5,v=7$, and the check finds the ramified ideal of norm $f=2$. At a shared ramified prime, reversing the second ideal preserves that prime in $C$. Only the split allocations swap.

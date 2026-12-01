@@ -1,0 +1,8 @@
+[d, class number, squared classes, rational-norm labels, cubic marks, cubic labels]
+[47, 5, 5, 3, 0, 0]
+[6583, 36, 18, 5, 4, 3]
+[27156, 72, 9, 2, 4, 2]
+[62527, 108, 54, 11, 4, 3]
+fields=1302 zeroCubic=776 labelsInZeroCubicFields=23714
+largest false-positive label count [521039, 1003, 1003, 128, 0, 0]
+PASS squared classes and complete three-torsion in each field
