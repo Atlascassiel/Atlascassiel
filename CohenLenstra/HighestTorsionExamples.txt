@@ -1,0 +1,11 @@
+X=5000 k=3 T=2 fields=1012 marks=148 distinct=142 pairs=7 weighted_excess=4.292908 higher_distinct=38 higher_weight_ratio=0.282489 B=50 isolated=135 mixed_pairs=22 repeated_example=[6690, [19, 34]]
+X=20000 k=3 T=3 fields=4048 marks=288 distinct=284 pairs=4 weighted_excess=3.246405 higher_distinct=68 higher_weight_ratio=0.235737 B=82 isolated=273 mixed_pairs=21 repeated_example=[23862, [31, 49]]
+X=80000 k=3 T=4 fields=16215 marks=855 distinct=847 pairs=9 weighted_excess=4.959672 higher_distinct=208 higher_weight_ratio=0.242821 B=137 isolated=806 mixed_pairs=60 repeated_example=[94022, [47, 63]]
+isolated_with_higher_rank [d,invariants,[a,b] forms] [84454, [78, 3], [[70, 68], [145, 18], [209, 40], [214, 132]]]
+repeated_field [d,invariants,[a,b] forms] [94022, [42, 6], [[47, 10], [63, 34], [202, 196], [249, 146]]]
+X=5000 k=5 T=3 fields=1012 marks=129 distinct=109 pairs=20 weighted_excess=11.738228 higher_distinct=71 higher_weight_ratio=0.634251 B=48 isolated=68 mixed_pairs=61 repeated_example=[5126, [15, 23]]
+X=20000 k=5 T=5 fields=4048 marks=287 distinct=280 pairs=9 weighted_excess=6.803056 higher_distinct=159 higher_weight_ratio=0.539354 B=82 isolated=174 mixed_pairs=162 repeated_example=[32170, [11, 14, 19]]
+X=80000 k=5 T=9 fields=16215 marks=646 distinct=644 pairs=2 weighted_excess=1.924162 higher_distinct=381 higher_weight_ratio=0.603680 B=137 isolated=388 mixed_pairs=292 repeated_example=[111858, [33, 34]]
+X=20000 k=7 T=7 fields=4048 marks=173 distinct=164 pairs=10 weighted_excess=7.066336 higher_distinct=82 higher_weight_ratio=0.499636 B=82 isolated=51 mixed_pairs=182 repeated_example=[30934, [10, 25]]
+X=20000 k=9 T=10 fields=4048 marks=171 distinct=125 pairs=46 weighted_excess=45.001267 higher_distinct=87 higher_weight_ratio=0.709297 B=82 isolated=14 mixed_pairs=287 repeated_example=[20870, [6, 9]]
+PASS direct forms, class-group generators, exact orders, collision weights and nested heights
