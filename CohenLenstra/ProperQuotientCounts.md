@@ -55,4 +55,25 @@ census(X) = {
 census(100000)
 ```
 
-Syxtek (GitHub **Atlascassiel**), working with Codex. The group calculation uses the classical work of Hall, the extension-count principle of Cohen and Lenstra, and Birkhoff's subgroup counts. Proving the arithmetic means on the growing family is the remaining step on this route.
+## At three, bounded comparisons suffice for the full conjecture
+
+There is a way to test both group order and shape with the same arithmetic comparisons. This time divide every count by the number of **all** imaginary quadratic fields through $X$. Let $P_j$ be the frequency of fields with $p$-part of order $p^j$. For $|B|=p^b$, let $Q_{B,k}$ count surjections onto $B$ only on fields of order $p^k$, divided by that common denominator. At $p=3$ the original conjecture for **every finite abelian 3-group** is equivalent to the following assertions:
+
+$$ (p-1)P_1-P_0\longrightarrow0,\qquad
+ Q_{B,k}-P_{k-b}\longrightarrow0\quad(1\le b<k). $$
+
+The first equation is the same comparison at $k=b=1$ with $B=C_p$. Each summand in a fixed comparison is bounded because the source $p$-part has fixed order. The predicted normalized error is zero. Computing the comparisons requires only the observed field counts. Their convergence across imaginary quadratic fields is open. For all odd primes, the same proof gives sufficiency if the upper limiting mean number of surjections onto $C_p$ is at most one. Davenport and Heilbronn proved the required mean at three. [Davenport–Heilbronn theorem and Hasse's correspondence](https://www.math.toronto.edu/~ila/BST.pdf)
+
+**Why the ordinary order frequencies follow.** Fix $j\ge1$ and use groups of order $p^{j+1}$. Duality between subgroups and quotients gives the exact finite identity
+
+$$\frac{Q_{C_p,j+1}}{p-1}=\sum_{|B|=p^j}\frac{Q_{B,j+1}}{|\operatorname{Aut}B|}.$$
+
+The left counts subgroups of index $p$. The right counts subgroups of order $p$. The two counts agree in each finite abelian $p$-group. The proposed comparisons give $P_j/(p-1)-m_j P_1\to0$. The first equation now gives $P_j-m_jP_0\to0$ for every fixed $j$. With these order relations, the finite interpolation above gives the frequency of every fixed type $G$ minus $P_0/|\operatorname{Aut}G|$ tending to zero. [Finite exchange of the errors in Lean](ProperQuotientBalances.lean)
+
+**Why the common scale follows.** Let $t_k=\sum_{j\ge k}P_j$ at a finite cutoff. A field counted by $t_{k+1}$ has at least $p-1$ surjections onto $C_p$. The marks through order $p^k$ have frequency $\sum_{j=1}^k Q_{C_p,j}$, which differs from $1-t_k$ by a quantity tending to zero by the cyclic comparisons (also at $j=1$). Subtract this sum from the total mean of the marks. The upper bound one on that mean gives $(p-1)\limsup_X t_{k+1}\le\limsup_X t_k$. Since $t_0=1$, $\limsup_X t_k\le(p-1)^{-k}$. Now sum $P_j-m_jP_0\to0$ over finitely many $j$ and use this uniform upper tail. It gives $P_0\to1/\sum_{j\ge0}m_j=\prod_{i\ge1}(1-p^{-i})$, the original normalization. Conversely, the original group law gives each comparison by summing its prescribed weights over finitely many source types and applying the extension count. [Geometric upper tail in Lean](ValuationCubicTails.lean) · [Normalization in Lean](ProperQuotientBalances.lean)
+
+**An observed exchange.** Of the 828 fields with $3$-part of order 27 through $100{,}000$, the counts onto $C_3,C_9,C_3^2$ are $1{,}944$, $5{,}544$, and $2{,}304$. Thus $1{,}944/2=5{,}544/6+2{,}304/48=972$ exactly. Before dividing by 30,392 fields the three comparison errors are $-827,-2{,}203,-5{,}443$. This illustrates the difference between the proved finite exchange and the limiting estimates that remain to be proved. [Reproducible counts](check-proper-quotients.py)
+
+The use of the global mean has a checkable role. In a synthetic population, put a fraction $c$ in the model distribution and the rest in a cyclic group of order $p^n$, with $n$ increasing. Every fixed comparison tends to zero, including the first one. A fraction $1-c$ escapes to ever larger orders. Its limiting mean number of maps onto $C_p$ is $c+(1-c)(p-1)$, which exceeds one at three if $c<1$. Davenport–Heilbronn rules out exactly this source of missing mass in the proof.
+
+Syxtek (GitHub **Atlascassiel**), working with Codex. The group calculation uses the classical work of Hall, the extension-count principle of Cohen and Lenstra, and Birkhoff's subgroup counts. Proving the bounded arithmetic comparisons on the growing family is the remaining step on this route.

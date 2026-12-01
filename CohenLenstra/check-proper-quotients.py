@@ -77,7 +77,7 @@ def hall_mass(p, k):
 
 
 def check(maximum, fields):
-    ranks = identities = reconstructions = 0
+    ranks = identities = reconstructions = exchanges = 0
     for p in (2, 3, 5, 7):
         observed = field_slices(fields) if fields and p == 3 else {}
         for k in range(1, maximum + 1):
@@ -104,12 +104,26 @@ def check(maximum, fields):
                 reconstructions += 1
                 if p == 3 and k in (2, 3, 4):
                     print(f"p={p} k={k} size={sum(sample)} recovered={list(zip(types, sample))}")
+                if k >= 2:
+                    def marked(target):
+                        return sum(n * surjections(p, group, target) for group, n in zip(types, sample))
+
+                    first = Fraction(marked((1,)), p-1)
+                    reverse = sum(Fraction(marked(b), surjections(p, b, b)) for b in partitions(k-1, k-1))
+                    assert first == reverse
+                    exchanges += 1
+                    if k == 3:
+                        errors = [marked(b) - sum(observed[k-sum(b)].values()) for b in ((1,), (2,), (1,1))]
+                        assert errors == [-827, -2203, -5443] and first == 972
+                        print(f"Order-27 balances, marks minus adjacent ordinary counts={errors}; subgroups={first}")
             if k == 3:
                 # Same mass and C_p measurement; distinct laws on groups of order p^3.
                 for target in ((), (1,)):
                     assert (p + 1) * surjections(p, (2, 1), target) == (
                         p * surjections(p, (3,), target) + surjections(p, (1, 1, 1), target))
     print(f"PASS exact ranks={ranks} conditional moments={identities} field slices reconstructed={reconstructions}")
+    if fields:
+        print(f"PASS subgroup and quotient exchanges on {exchanges} nonempty measured order slices")
 
 
 if __name__ == "__main__":
