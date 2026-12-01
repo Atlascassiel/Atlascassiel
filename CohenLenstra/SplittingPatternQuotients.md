@@ -25,6 +25,35 @@ $$
 
 Equivalently, the target at three and the trivial group holds exactly when $v_X^{B/N}\to\exp(\gamma_3-1)\approx0.6441176250$ along the full sequence of cutoffs. The conjectured fraction of quadratic fields with class number indivisible by three is approximately $0.5601260779$. Testing the criterion along a single subsequence only gives the corresponding subsequential conclusion. [Cohen and Lenstra](https://doi.org/10.1007/BFb0099440)
 
+## The expected number of matching cubic fields
+
+One arithmetic quantity in this same critical-size test can be evaluated independently. For a fixed word $b$ containing either $\lfloor k/2\rfloor$ or $\lceil k/2\rceil$ plus signs, let $Z_b$ be the number of matching cubic fields. For probes in $(X,2X]$, with or without replacement,
+
+$$
+\mathbb E Z_b=\frac{\lambda}{2}-\frac{\lambda a}{2}X^{-1/6}
++O_\epsilon(X^{-1/3+\epsilon}).
+$$
+
+Here $a>0$ is the secondary constant in the mean size of quadratic 3-torsion, normalized by $N$. Thus for all sufficiently large $X$ the expected count for **each** balanced word falls strictly below $\lambda/2$. The correction has the same coefficient as the global count. The calculation below also gives a one-sided finite inequality for the average of two complementary words when the sampling allows replacement. [Constant and normalization](SecondaryRankDeficit.md#what-the-known-arithmetic-mean-implies) · [Bhargava, Taniguchi and Thorne, Theorem 1.2 and equation (3)](https://arxiv.org/pdf/2107.12819)
+
+Let $m_D$ count cubic fields of discriminant $D$, $M=\sum_Dm_D$, $t=\lfloor k/2\rfloor$, and $\beta_D$ be the mean of $(D/q)$ over the $Q$ primes in $(X,2X]$. Thus the single-prime split probability is $(1+\beta_D)/2$. For independent probes the exact match probability equals $B^{-1}(1-\beta_D^2)^t$ when $k$ is even. For odd $k$ multiply this by $1+\beta_D$ or $1-\beta_D$ according to the extra sign. Averaging the two complementary words cancels this last term. Denote the averaged expected count by $\overline E$. Bernoulli's inequality gives
+
+$$
+0\le M/B-\overline E
+=B^{-1}\sum_D m_D\bigl[1-(1-\beta_D^2)^t\bigr]
+\le (t/B)\sum_Dm_D\beta_D^2 .
+$$
+
+Heath-Brown's quadratic large sieve gives $\sum_D\beta_D^2\ll_\epsilon X^\epsilon$. Indeed, write the signed squarefree radicand as $-2^j e$ with $j=0,1$ and $e$ odd and squarefree. Split $e$ by its residue modulo four. Quadratic reciprocity expresses $(D/q)$ as $(q/e)$ times a sign depending only on $q$ in each resulting family. Apply the sieve with coefficients of absolute value one at the $Q$ probe primes and zero elsewhere. Before division by $Q^2$ the bound is $O_\epsilon(X^{1+\epsilon}Q)$. Use $Q\asymp X/\log X$ and absorb logarithms. The pointwise 3-torsion bound of Ellenberg and Venkatesh gives $\max_D m_D\ll_\epsilon X^{1/3+\epsilon}$. The paired mean therefore differs from $M/B$ by $O_\epsilon(X^{-2/3+\epsilon})$. [Heath-Brown's quadratic large sieve, Theorem 1](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums) · [Pointwise bound, equation (1.2)](https://arxiv.org/pdf/1409.3177)
+
+For an odd-length word, the remaining difference from the paired mean is at most $B^{-1}\sum_Dm_D|\beta_D|$. Heath-Brown and Pierce's second-moment bound gives $\sum_Dm_D^2\ll_\epsilon X^{23/18+\epsilon}$. Their radicand cutoff includes every discriminant in this sample. Cauchy–Schwarz and the large sieve now give $O_\epsilon(X^{-13/36+\epsilon})$ for the difference. Both errors are smaller than the $O_\epsilon(X^{-1/3+\epsilon})$ remainder in the normalized fundamental-discriminant cubic count. Since $M/B=\lambda(1-aX^{-1/6})/2+O_\epsilon(X^{-1/3+\epsilon})$, the displayed asymptotic follows. [Heath-Brown and Pierce, Corollary 1.4](https://arxiv.org/pdf/1409.3177)
+
+The paired estimate also admits the bound $O_\epsilon(X^{\kappa-1+\epsilon})$. Substitute Chan and Koymans's pointwise exponent $\kappa\approx0.3193$ into the same weighted sum. [Ellenberg and Venkatesh, Proposition 2](https://doi.org/10.1093/imrn/rnm002) · [Chan and Koymans, Theorem 1.1](https://arxiv.org/abs/2505.00611)
+
+For sampling without replacement, condition on the absence of a repeated prime. The unconditioned word probability for one field is at most $2/B$. A repetition between two positions with opposite required signs contributes zero. With identical required signs the joint probability of the repetition and a word match is $1/Q$ times the probability for a word with one occurrence of that sign deleted. The latter is at most $8/B$ since at least $t-1$ plus-minus pairs remain. The union bound over positions and the conditioning denominator show that the difference for one field is $O(k^2/(QB))$. Summing over the $M=O(X)$ cubic fields changes the expected count by $O_\epsilon(X^{-1+\epsilon})$. [Three Lean lemmas for the complementary-word identity and weighted inequality](BalancedCubicMeans.lean)
+
+The zero-match probability still requires information about repeated cubic discriminants. As a check on an attempted inference, two earlier synthetic assignments preserve the true cubic sums in every fixed progression through the secondary term and have mean one for each of $C_3,C_3^2,C_9$ as surjection targets. Their trivial-group fractions are $9/16$ and $27/52$. The splitting-pattern formula therefore gives different normalized zero-match limits, approximately $0.6456485264$ and $0.6183075876$. These assignments test what follows from those statistics alone. The arithmetic question concerns genuine class groups. [Construction and exact inputs](ProgressionRearrangements.md)
+
 ## Why the splitting patterns work
 
 For deterministic weights $0\le w_D\le1$, let $\sigma(D)$ be the sign word and form
@@ -138,6 +167,8 @@ PARI/GP enumerated complex cubic fields and kept those with fundamental discrimi
 At 40,000 the exact $C_3$ fraction was $377/1520=0.2480263$. The four-test estimate averaged $0.2462407$ with mean absolute error $0.0042753$. There were 8,192 words per list. For $j=0,1,2,3,4$, the mean observed fractions were respectively $0.5842628$, $0.3072942$, $0.0825539$, $0.0149765$, $0.0070546$. The compound Poisson prediction using the **actual finite-cutoff rank frequencies** gave $0.5825121$, $0.3098151$, $0.0823892$, $0.0146065$, $0.0069197$. Among the 1,716 balanced words per list, the mean empty fraction was $0.5822103$. The complete all-quadratic control gave $0.2327194$ against $e^{-\lambda}=0.2266439$. The finite computations place no bound on the error as $X\to\infty$.
 
 I also tested 96 lists of 13 distinct smaller primes in $(200,400]$ at $X=40{,}000$. An average of 555.677 of the 12,160 quadratic fields per list had a ramified probe and matched no word. The mean trivial-group estimate rose to $0.6506696$ and its mean absolute error to $0.0147321$. This measures the larger finite-cutoff error for the smaller probes.
+
+For the expected count I also summed the exact rational match probabilities over **every** probe prime. At $X=40{,}000$ there are 3,634 primes in $(40{,}000,80{,}000]$. A fixed 13-sign word with six plus signs had expected cubic count $0.5662595532$ with independent sampling. Its complement gave $0.5642960638$. The paired mean was $0.5652778085$, compared with $M/B=4637/8192=0.5660400391$. Its exact loss rounded to $0.0007622306$, below the finite upper bound $0.0007634681$. Sampling distinct primes gave expectations $0.5671978238$ and $0.5652245930$. The Python code uses integer powers for independent draws and falling factorials for distinct draws. It also checks 84 small cases by explicitly enumerating the prime labels. Three additional Lean lemmas verified the averaging identity and both sides of the weighted finite loss bound with the same three foundational axioms. [Lean inequalities](BalancedCubicMeans.lean) · [Exact computation](check-splitting-patterns.py)
 
 The check covered 60,281 independently computed cubic splitting signs, 4,170 exact partition-indicator cases against a surjection-count formula, and 40 exact character expansions, including dependent squareclasses. An independent integer sieve checked the complete list of negative fundamental discriminants. To reproduce the tables with Python, run `python check-splitting-patterns.py splitting-pattern-census.txt` in this directory. The saved data have one line per cubic or quadratic field, plus the prime list and final counts. To regenerate the data with PARI/GP, run `gp -q check-splitting-patterns.gp > field-census.txt` with UTF-8 output. The Lean file compiled with the project's Lean 4.33.1 and Mathlib. Each of the four partition lemmas used only `propext`, `Classical.choice` and `Quot.sound`. [Complete field census](splitting-pattern-census.txt)
 

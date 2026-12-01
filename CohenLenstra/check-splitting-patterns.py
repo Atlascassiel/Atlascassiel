@@ -4,8 +4,8 @@ import argparse
 from ast import literal_eval
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product, zip_longest
-from math import exp, isqrt, log
+from itertools import combinations, permutations, product, zip_longest
+from math import exp, isqrt, log, perm
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -149,6 +149,58 @@ def compound_small(mass, bins):
     return answer
 
 
+def check_balanced_word_counts():
+    size = 5
+    cases = 0
+    for k in range(5):
+        for plus in sorted({k//2, k-k//2}):
+            word = (True,)*plus + (False,)*(k-plus)
+            for splits in range(size+1):
+                independent = product(range(size), repeat=k)
+                distinct = permutations(range(size), k)
+                for draws, expected in [(independent, splits**plus * (size-splits)**(k-plus)),
+                                        (distinct, perm(splits, plus)*perm(size-splits, k-plus))]:
+                    matched = sum(tuple(q < splits for q in row) == word for row in draws)
+                    assert matched == expected
+                    cases += 1
+    return cases
+
+
+def exact_balanced_mean(fields, multiplicities, bound):
+    """Sum the exact word probabilities for every cubic and every probe prime."""
+    nfields = sum(-d <= bound for d in fields)
+    k = nfields.bit_length()-1
+    width = k//2
+    ds = [d for d in multiplicities if -d <= bound]
+    primes = primes_between(bound, 2*bound)
+    total = len(primes)
+    split = [0]*len(ds)
+    for q in primes:
+        column = splitting_columns(ds, (q,))[q]
+        assert 2 not in column
+        split = [a + bit for a, bit in zip(split, column)]
+    weights = [multiplicities[d] for d in ds]
+    numerators = [sum(m*a**h * (total-a)**(k-h) for m, a in zip(weights, split))
+                  for h in (width, k-width)]
+    low, high = (Fraction(n, total**k) for n in numerators)
+    average = (low+high)/2
+    paired = sum(m*(a*(total-a))**width for m, a in zip(weights, split))
+    assert average == Fraction(paired, total**(2*width) * 2**(k % 2))
+    reference = Fraction(sum(weights), 2**k)
+    loss_bound = Fraction(width * sum(m*(2*a-total)**2 for m, a in zip(weights, split)),
+                          2**k * total**2)
+    assert 0 <= reference-average <= loss_bound
+    distinct = [Fraction(sum(m*perm(a, h)*perm(total-a, k-h) for m, a in zip(weights, split)),
+                         perm(total, k)) for h in (width, k-width)]
+    print(f"Exact balanced-word cubic means X={bound} probe primes={total}")
+    print(f"  {width} plus={float(low):.10f} {k-width} plus={float(high):.10f} "
+          f"paired={float(average):.10f} census mean={reference} ({float(reference):.10f})")
+    print(f"  exact nonnegative paired loss={float(reference-average):.10f} "
+          f"quadratic upper bound={float(loss_bound):.10f}")
+    print(f"  distinct primes: {width} plus={float(distinct[0]):.10f} "
+          f"{k-width} plus={float(distinct[1]):.10f}")
+
+
 def splitting_columns(ds, primes):
     columns = {}
     for q in primes:
@@ -227,6 +279,8 @@ if __name__ == "__main__":
     print("Cubic signs independently verified", sum(cubics.values())*len(reference[1]))
     print("Partition indicator cases", check_corners())
     print("Exact joint character identities", check_character_expansion(reference[1]))
+    print("Balanced-word counts by direct enumeration", check_balanced_word_counts())
     for cutoff in sorted({min(10000, reference[0]), reference[0]}):
         experiment(data, cubics, cutoff, args.trials)
+        exact_balanced_mean(data, cubics, cutoff)
     experiment(data, cubics, reference[0], args.trials, probe_floor=isqrt(reference[0]))

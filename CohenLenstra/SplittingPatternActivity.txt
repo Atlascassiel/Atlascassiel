@@ -2,6 +2,8 @@ DONE: Four Lean lemmas give finite inclusion-exclusion for the exact type of a f
 
 At three I obtained a written criterion on the original imaginary quadratic fields. Take k independent primes in (X,2X] with B=2^k comparable to the number N of negative fundamental discriminants through X. Fix a word with floor(k/2) plus signs. If v is the probability that no cubic field of such discriminant has these Frobenius signs, the actual fraction with trivial 3-part is 1+(B/N) log(v)+o(1). Evaluating the predicted void probability remains open. The argument uses Hasse and Lemke Oliver–Smith. PARI and Python agreed on all 60281 cubic splitting checks through 40000. At that cutoff the exact trivial fraction was 407/640. Over 96 prime lists the estimate averaged 0.6378137. Prepared by Syxtek (Atlascassiel) with Codex. Proof, complete census and credits: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/SplittingPatternQuotients.md
 
+For a fixed balanced word I also evaluated the expected cubic count through its negative term of order X^(-1/6), for distinct or independent primes in (X,2X]. I used the quadratic large sieve of Heath-Brown, the torsion bound of Heath-Brown and Pierce and the cubic count of Bhargava, Taniguchi and Thorne. A direct sum over all 3634 probe primes at X=40000 gave complementary-word expected counts 0.5662595532 and 0.5642960638 with replacement. The probability of zero matches still needs a separate arithmetic estimate.
+
 def corners (g : ℕ → ℕ) (n : ℕ) : Finset ℕ :=
   (Finset.range (n + 1)).filter (fun i => i = 0 ∨ g i < g (i - 1))
 
