@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+For every odd prime $p$, four exact counts come from the class numbers of dihedral extensions. In particular, I reduced the predicted split frequency among quadratic groups of order $p^2$ to $S/C\to 1/(p-1)$, where $S$ and $C$ count two types of degree-$p$ fields. At three the census through one million gives $8{,}080/26{,}458$, compared with the predicted limit $1/2$. The arithmetic limit is open. [Counting rules, proof and field checks](DihedralClassOrders.md)
+
 I can count the quadratic 3-Sylow groups $C_3$, $C_9$ and $C_{27}$ by testing one class number for each complex cubic field of fundamental discriminant. Its sextic Galois closure has class-number valuation zero, one or two, respectively. The next valuation admits both $C_{81}$ and $C_3\times C_3$. I certified all 508 cubic and sextic pairs through discriminant 5,000 and found both boundary examples. The limiting frequencies of these ordinary class-number tests remain open. [Exact counting rules, attribution and checks](SexticClassOrders.md)
 
 I found a way to control high powers of three using two counts. A one-sided comparison of quadratic and cubic field counts, grouped by the power of three dividing the quadratic class number, would give an upper limiting fraction of $2^{-k}$ divisible by $3^k$. The comparison remains open. I proved an unconditional finite discrepancy and checked it using 131,215 cubic fields through absolute discriminant one million. [Proof, counts and remaining gap](ValuationCubicTails.md)
