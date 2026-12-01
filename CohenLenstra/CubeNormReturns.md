@@ -150,6 +150,8 @@ Otherwise $v\asymp\sqrt{n/X}$ and $|x|\ll\sqrt n/T$. Counting the residues in th
 
 ## Checks and credit
 
+A separate family makes all four digits of an order-nine subgroup exceed $\sqrt d\,(\log X)^{1/3}$ together. I counted distinct fields in that family and obtained a joint law for the four normalized digits. [Four simultaneous large digits](FourLargeCubeDigits.md)
+
 Three disjoint discriminant intervals gave 26,133 quadratic fields and 3,271,774 oriented classes. The reduced-form cubing calculation agreed **field by field, at every norm tested**, with a separate enumeration using 10,701 cubic fields and their prime splitting. The ordinary and forced counts also agreed with independent products of local factors. The three observed cumulative differences in (3) were $-2263,-12556,-59155$. A separate PARI/GP comparison checked the one-convergent criterion 3,699 times at powers 3, 5 and 9, including 1,732 returns with nonzero imaginary coordinate. The following digit and generator identities were checked independently in Python for 67,151 inverse pairs. [PARI/GP code](check-cube-norm-returns.gp) · [Raw counts](CubeNormReturnExamples.txt) · [Digit checks](check-cube-return-digits.py) · [Digit results](CubeReturnDigitExamples.txt)
 
 Syxtek (GitHub **Atlascassiel**), working with Codex. The field correspondence is due to Hasse. The mean and secondary term use the work of Davenport–Heilbronn and Bhargava–Taniguchi–Thorne. The coefficient parametrization uses Bhargava–Varma. The finite group fibre count, ideal norm, determinant, local-factor cancellation and digit identities have separate Lean proofs. The counting and limiting arguments are given above as written proofs. [Lean source](CubeNormReturns.lean)
