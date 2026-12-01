@@ -47,6 +47,8 @@ fpt_example(e,j,limit) = {
     if(t%31!=7 && t%31!=24,next);
     my(G=quadclassunit(-D));
     if(G.no!=h || cfo_reduced_count(D)!=h || sum(i=1,#G.cyc,G.cyc[i]%3==0)!=1,error("class group"));
+    my(B=bnfinit(x^2-x+(1+D)/4,1));
+    if(bnfcertify(B)!=1 || B.cyc!=G.cyc,error("unconditional group certificate"));
     my(cubics=nflist("S3",D,1));
     if(#cubics!=1,error("expected one Hasse cubic"));
     my(K=nfinit(cubics[1]),places=idealprimedec(K,2));
