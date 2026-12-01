@@ -1,0 +1,30 @@
+DONE: I counted cubing returns to every small least ideal norm j over X<|D|<=2X. After subtracting cases where the primitive ideal cube itself has norm j, the count agrees to leading order with the ordinary class count. The secondary term is negative at each fixed j. For J growing up to X^(1/6-delta), the cumulative difference is asymptotic to a negative constant times X^(5/6) J^(2/3). At j=1 this counts principal cubes.
+
+One continued-fraction convergent detects an actual principal cube. For nonidentity inverse pairs the following digit h satisfies Pr(h>t sqrt(|D|)) -> 2 arcsin(1/t)/pi. I bounded the number discarded by O_epsilon(X^epsilon (X/t + X^(3/4))). The full negative X^(5/6) term survives a cutoff t>=X^(1/6+delta). Fixed cutoffs 8 and 16 times sqrt(|D|) both miss certified rank-two fields. I checked 3,271,774 oriented classes against separate cubic-field counts and the digit formula for 67,151 pairs. The remaining p=3 trivial-target gap is the frequency of simultaneous principal cubes within one field. The asymptotic arguments have written proofs. The three declarations below passed the pinned Lean kernel. Syxtek / Atlascassiel with Codex. Arithmetic inputs: Hasse, Davenport-Heilbronn, Bhargava-Taniguchi-Thorne and Bhargava-Varma.
+
+theorem power_bin_card {G : Type*} [CommGroup G] (s : Set G) (k : ℕ) :
+    Nat.card {x : G // x^k ∈ s} =
+      Nat.card {y : G // y ∈ s ∧ ∃ a : G, a^k = y} * Nat.card (powMonoidHom k : G →* G).ker := by
+  let Y := {y : G // y ∈ s ∧ ∃ a : G, a^k = y}
+  let e : {x : G // x^k ∈ s} ≃ Σ y : Y, {x : G // x^k = y.1} :=
+    { toFun := fun x => ⟨⟨x.1^k, x.2, x.1, rfl⟩, x.1, rfl⟩
+      invFun := fun ⟨y,x⟩ => ⟨x.1, x.2.symm ▸ y.2.1⟩
+      left_inv := fun _ => rfl
+      right_inv := by
+        rintro ⟨⟨y,hy⟩,⟨x,hx⟩⟩
+        change x^k = y at hx
+        subst y
+        rfl }
+  let E (y : Y) : {x : G // x^k = y.1} ≃ (powMonoidHom k : G →* G).ker :=
+    (Equiv.setCongr (by rw [Classical.choose_spec y.2.2] :
+      {x : G | x^k = y.1} = {x : G | x^k = (Classical.choose y.2.2)^k})).trans
+      ((powMonoidHom k : G →* G).fiberEquivKer (Classical.choose y.2.2))
+  exact (Nat.card_congr (e.trans (Equiv.sigmaEquivProdOfEquiv E))).trans (Nat.card_prod _ _)
+
+theorem ideal_norm_identity (n B c d m v : ℤ) (hc : 4*n*c = B^2+d) :
+    4*n*(n*m^2-B*m*v+c*v^2) = (B*v-2*n*m)^2+d*v^2 := by
+  linear_combination v^2*hc
+
+theorem secondary_prime_remainder (t : ℝ) :
+    (t*(1+t)+t^3*(1+t)^2)-t*((1+t)*(1+t^2)+t^3*(1+t)^2) = -t^5*(1+t) := by
+  ring

@@ -1,0 +1,7 @@
+fields, marks, rank >= 1, rank >= 2 [158130, 67151, 62504, 1549]
+cutoff, removed marks, missed rank >= 1, missed rank >= 2 [2, 19505, 17641, 106]
+cutoff, removed marks, missed rank >= 1, missed rank >= 2 [4, 7943, 7184, 6]
+cutoff, removed marks, missed rank >= 1, missed rank >= 2 [8, 3163, 2853, 0]
+cutoff, removed marks, missed rank >= 1, missed rank >= 2 [16, 1445, 1298, 0]
+worked [d,a,b,B,n,abs(x),v,next digit] [6583, 28, 5, 285, 21952, 285, 1, 154]
+PASS exact generator, complete quotient and rank cutoff at every mark
