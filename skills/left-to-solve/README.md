@@ -7,7 +7,7 @@ I keep one chat for a conjecture and its open pull requests. If I start a new ch
 Stay in the current chat while its goal is active. If you need a fresh chat, open the same workspace and paste the block below. The skill names are plain text so they survive copying between apps. The local handoff contains the checked files and their submission numbers. [Exact problem and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Syxtek’s public proof files and remaining gap](../../CohenLenstra/README.md)
 
 ```text
-/goal Use the installed left-to-solve and lean-proof skills. Read CohenLenstra/Handoff.md. Resume CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture and its existing PRs. Pursue a proof or disproof of the exact statement. When a route fails, record why, test another route or prove a registered step, and continue toward the original question.
+/goal Use the installed left-to-solve and lean-proof skills. Read CohenLenstra/Handoff.md. Resume CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture and its existing PRs. Pursue a proof or disproof of the exact statement. After a partial result, name the first unproved implication and test an argument for it. When a route fails, record why, try another route or prove a registered step, and continue toward the original question.
 
 I authorize verified progress in this problem’s Activity and qualifying PRs as Atlascassiel after the official local checker passes. Follow each PR through its verdict, repair recoverable failures, and verify the merge and site credit. Showcase checked progress on Atlascassiel/Atlascassiel as Syxtek. Credit contributors and state what remains open.
 ```

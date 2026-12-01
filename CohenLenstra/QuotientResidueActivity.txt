@@ -1,0 +1,34 @@
+DONE: An exact block count for every odd p and every finite abelian p-group G. In four consecutive absolute discriminants there are at most two imaginary quadratic bases. At most three totals of unramified abelian extensions suffice to count the bases of type G. Birkhoff's subgroup formula shows that each quotient count modulo p tests equality of the earlier columns and a threshold on the last. Subtract the tests for increasing the last column and for appending a column of height one. The signed total modulo p is the exact number of matches. One bounded trigonometric average per target now suffices for the original statement.
+
+At p=3 an aligned block of eight contains at most three bases. A cubic count M>0 gives the number of positive ranks as h=1+((M-1) mod 3); repeat on (M-h)/3 to recover all ranks. Independent cubic enumeration through four million recovered 718779, 482111, 14962 and 2 fields of ranks 0, 1, 2 and 3. On width-four blocks let F be the sum of floor(cubic count/3), and N the number of bases. The trivial case requires F/N to tend to 0.02004202597598... . The rank-two family of Lee, Lee and Yoo gives F >> X^(2/3). An asymptotic of order X is still needed. Syxtek / Atlascassiel, drawing on Birkhoff, Hasse, Davenport and Heilbronn, and Bhargava, Taniguchi and Thorne.
+https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/QuotientResidueTests.md
+
+theorem bounded_block_residue {ι : Type*} (p : ℕ) (s : Finset ι)
+    (w : ι → ℤ) (P : ι → Prop) [DecidablePred P] (hn : s.card < p)
+    (hw : ∀ i ∈ s, w i ≡ (if P i then 1 else 0) [ZMOD (p : ℤ)]) :
+    (∑ i ∈ s, w i) % (p : ℤ) = ((s.filter P).card : ℤ) := by
+  classical
+  have add_all (t : Finset ι) (h : ∀ i ∈ t, w i ≡ (if P i then 1 else 0) [ZMOD (p : ℤ)]) :
+      (∑ i ∈ t, w i) ≡ (∑ i ∈ t, if P i then 1 else 0) [ZMOD (p : ℤ)] := by
+    induction t using Finset.induction_on with
+    | empty => simp
+    | insert i t hi ih =>
+      rw [Finset.sum_insert hi, Finset.sum_insert hi]
+      exact (h i (by simp)).add (ih (fun j hj => h j (by simp [hj])))
+  have same := add_all s hw
+  change _ % (p : ℤ) = _ % (p : ℤ) at same
+  rw [Finset.sum_boole] at same
+  rw [same, Int.emod_eq_of_lt (by positivity) (by exact_mod_cast (Finset.card_filter_le s P).trans_lt hn)]
+
+theorem first_harmonic_on_pair {R : Type*} [CommRing R] (z : R) (n : ℕ) (hn : n ≤ 2) :
+    z^n - z^(2-n) = ((n : R)-1) * (z^2-1) := by
+  interval_cases n <;> norm_num
+
+theorem first_harmonic_sum {R ι : Type*} [CommRing R] (z : R) (s : Finset ι)
+    (n : ι → ℕ) (hn : ∀ i ∈ s, n i ≤ 2) :
+    ∑ i ∈ s, (z^(n i) - z^(2-n i)) =
+      ((∑ i ∈ s, (n i : R)) - (s.card : R)) * (z^2-1) := by
+  calc
+    _ = ∑ i ∈ s, (((n i : R)-1) * (z^2-1)) :=
+      Finset.sum_congr rfl fun i hi => first_harmonic_on_pair z (n i) (hn i hi)
+    _ = _ := by rw [← Finset.sum_mul, Finset.sum_sub_distrib]; simp
