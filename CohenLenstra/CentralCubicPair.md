@@ -71,6 +71,55 @@ Squarefree $G$ forces $(s,t)$ to be primitive. The projective height in the dyad
 
 ## Field data and scope
 
-At $(s,t)=(1,16)$ the fundamental discriminant is $-45{,}087{,}460{,}558{,}635{,}220$. The two least norms are 48,382,489 and 47,399,449. Their respective cube conductors are 1,120 and 320. PARI checked the ideal cubes by exact divisibility and found nine distinct products in the subgroup they generate.
+### All four lines at the square-root scale
 
-Through $t=800$ there were 467 eligible parameters and 467 distinct fields. The two reduced ideals, generators, conductors, height bounds and subgroup of order nine passed in every case. The field-count argument is a written proof. The Lean file verifies the polynomial identities. The open step is to count pairs over the full coefficient range as the discriminants vary, including pairs with varying conductor ratios. [PARI checks](check-central-cubic-pair.gp) · [Lean identities](CentralCubicPair.lean)
+The subgroup $C_3\times C_3$ has eight nonidentity elements. Pairing each class with its inverse leaves four lines. I computed the least norm and cube conductor of every line in this subgroup for every field in the sector. The height is $\sqrt{|D|}/(2a)$ for least norm $a$.
+
+| Line represented by | Least norm | Absolute cube conductor | Height |
+| --- | --- | --- | --- |
+| $I_1$ | $U^2+21V^2$ | $7V$ | below 3 |
+| $I_2$ | $N^2-12V^2$ | $2V$ | below 3 |
+| $I_1 I_2$ | $H_+=(5s^2+9t^2)^2$ | $2st$ | between 16 and 21 |
+| $I_1\bar I_2$ | $H_-=125s^4-1150s^2t^2+405t^4$ | $5(t^2-5s^2)$ | between 3 and 5 |
+
+Here is a way to verify the two product lines. Write $W=\sqrt D$ and
+
+$$
+\alpha_1=(-2U^3+182UV^2-7V W)/2,\qquad
+\alpha_2=(-2N^3+56NV^2+2V W)/2 .
+$$
+
+These generate $I_1^3,I_2^3$ in the orientations used above. Define $\Gamma_\pm=(Z_\pm+Y_\pm W)/2$ with $Y_+=2st$, $Y_-=5(t^2-5s^2)$ and
+
+$$
+\begin{aligned}
+Z_+&=-250s^6-1250s^4t^2-12150s^2t^4+1458t^6,\\
+Z_-&=-22500s^5t-117000s^3t^3+35100st^5 .
+\end{aligned}
+$$
+
+Both are algebraic integers because $Z_\pm$ are even and $W/2$ is integral. Their norms are $H_\pm^3$. With $\beta_\pm=(R_\pm+K_\pm W)/2$, set
+
+$$
+\begin{aligned}
+R_+&=2(-125s^6+725s^4t^2+44145s^2t^4-6561t^6),& K_+&=-16st,\\
+R_-&=-6000s^5t+132000s^3t^3-19440st^5,& K_-&=5s^2+9t^2 .
+\end{aligned}
+$$
+
+Direct multiplication gives $\beta_+^3=\alpha_1\alpha_2\Gamma_+$ and $\beta_-^3=\alpha_1\bar\alpha_2\Gamma_-$. Hence the fractional ideals $(\beta_+)/(I_1 I_2)$ and $(\beta_-)/(I_1\bar I_2)$ have cubes $(\Gamma_+)$ and $(\Gamma_-)$. Their cubes are integral, so the ideals are integral by factorization into prime ideals. Their norms are $H_+,H_-$, and their classes are the inverses of the product classes in the table. [Checked norm and multiplication identities](CentralCubicPair.lean)
+
+Both ideals are primitive, meaning that no rational prime divides their ideal content. If a rational prime $\ell$ divided the content, its square would divide the norm and $\ell^3$ would divide the conductor coefficient $Y$. Squarefree $G$ forces $\gcd(s,t)=1$, $3\nmid s$ and $5\nmid t$. Indeed each excluded case would make $U,V$ share a prime and give a fourth-power divisor of $G$. For the plus line, $\gcd(H_+,2st)=1$ now follows directly. For the minus line, $\ell\ne5$ dividing both $H_-$ and $Y_-$ would give $t^2=5s^2\bmod\ell$ and $H_-=4500s^4\bmod\ell$. The prime two is excluded by parity. At three the congruence would make 5 a square modulo three since $3\nmid s$. The only common prime is therefore five, whose exponent in $Y_-$ is exactly one.
+
+A primitive ideal of norm $H$ in a quadratic order has a form with leading coefficient $H$. Center its middle coefficient $b$ so $|b|\le H$. When $4H^2<|D|$, the last coefficient $(b^2+|D|)/(4H)$ exceeds $H$, so the centered form is reduced and $H$ is the least norm. In our sector,
+
+$$
+81t^4<H_+<82t^4,\qquad 400t^4<H_-<406t^4,\qquad
+1.9U^2<\sqrt G<\sqrt5\,U^2 .
+$$
+
+These bounds give the height intervals in the table because $27t^2<U\le(27+5/256)t^2$. All four least norms are proportional to $\sqrt{|D|}$ up to fixed positive factors. All four conductors have size $|D|^{1/4}$ in the same sense. Thus each field contributes six unordered pairs of distinct lines in this plane. A height cutoff of 3 finds two lines, a cutoff of 16 finds three and a cutoff of 21 finds all four. The full class group may have further lines.
+
+At $(s,t)=(1,16)$ the fundamental discriminant is $-45{,}087{,}460{,}558{,}635{,}220$. In table order the least norms are 48,382,489, 47,399,449, 5,331,481 and 26,247,805. The corresponding cube conductors are 1,120, 320, 32 and 1,255.
+
+Through $t=800$ there were 467 eligible parameters and 467 distinct fields. PARI checked all four least norms and cube generators, the three height cutoffs, and the subgroup of order nine in every case. The field-count argument is a written proof. Lean verifies six algebraic declarations, including the identities for both product classes. The open step is to count pairs over the full coefficient range as the discriminants vary. [PARI checks](check-central-cubic-pair.gp) · [Lean identities](CentralCubicPair.lean)

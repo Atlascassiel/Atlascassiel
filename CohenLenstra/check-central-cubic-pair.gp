@@ -22,6 +22,14 @@ central_class(f,D,norm0,coord0) = {
   return(Q)
 };
 
+central_product(Q,D,h,z,y,lo,hi) = {
+  Q=qfbred(Q);
+  if(component(Q,1)!=h || z^2-D*y^2!=4*h^3,error("product class or norm"));
+  if(!central_generator(Q,z,y) && !central_generator(Q,z,-y),error("product cube generator"));
+  if(-D<=4*lo^2*h^2 || -D>=4*hi^2*h^2,error("product height interval"));
+  return(Q)
+};
+
 check_central_pair(T) = {
   my(values=Map(),count=0,first=[],repeat=0);
   my(f=25*x^4+130*x^2+729,g=25*x^4-2430*x^2+729);
@@ -36,15 +44,21 @@ check_central_pair(T) = {
     my(a=[U^2+21*V^2,N^2-12*V^2],Y=[7*V,2*V]);
     if(!isfundamental(D) || 5*(a[1]-a[2])!=192*V^2 || a[1]==a[2],error("field or independence"));
     my(Q=vector(2,j,central_class(cs[j],D,a[j],Y[j])));
+    my(hp=(5*s^2+9*t^2)^2,hm=125*s^4-1150*s^2*t^2+405*t^4);
+    my(zp=-250*s^6-1250*s^4*t^2-12150*s^2*t^4+1458*t^6,yp=2*s*t);
+    my(zm=-22500*s^5*t-117000*s^3*t^3+35100*s*t^5,ym=5*t^2-25*s^2);
+    my(P=central_product(qfbcomp(Q[1],Q[2]),D,hp,zp,yp,16,21));
+    my(M=central_product(qfbcomp(Q[1],qfbpow(Q[2],-1)),D,hm,zm,ym,3,5));
+    if(#Set([a[1],a[2],hp,hm])!=4 || gcd(hp,yp)!=1 || gcd(hm,ym)!=5,error("least norms or content"));
     my(plane=Set(vector(9,j,qfbcomp(qfbpow(Q[1],(j-1)\3),qfbpow(Q[2],(j-1)%3)))));
     if(#plane!=9,error("wrong two-class plane"));
     if(mapisdefined(values,D),repeat++,mapput(values,D,1));
-    if(!#first,first=[s,t,D,a,Y,vector(2,j,[component(Q[j],1),component(Q[j],2),component(Q[j],3)])]);
+    if(!#first,first=[s,t,D,concat(a,[hp,hm]),concat(Y,[yp,ym])]);
     count++
   ));
   if(!count,error("empty field sample"));
   print("central pair denominator bound,parameters,distinct fields,repeats ",[T,count,#Vec(values),repeat]);
-  print("first s,t,D,least norms,raw conductors,oriented reduced forms ",first);
-  print("PASS two distinct central classes of height less than three")
+  print("first s,t,D,four least norms,four raw conductors ",first);
+  print("PASS four lines, four cube generators and height cutoffs 3,16,21")
 };
 check_central_pair(800);

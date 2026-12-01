@@ -40,4 +40,35 @@ theorem quartic_root_ratio (u v : ℝ) (hs : u^2+v^2 = 486/5) (hp : u*v = 27/5) 
     5*(u-v)^2 = 4*(u+v)^2 := by
   linear_combination hs - 18*hp
 
+def disc (s t : ℤ) := -20 * quarticOne s t * quarticTwo s t
+def traceOne (s t : ℤ) := -2*(pos s t)^3 + 182*pos s t*(middle s t)^2
+def traceTwo (s t : ℤ) := -2*(neg s t)^3 + 56*neg s t*(middle s t)^2
+def normPlus (s t : ℤ) := (5*s^2 + 9*t^2)^2
+def tracePlus (s t : ℤ) := -250*s^6 - 1250*s^4*t^2 - 12150*s^2*t^4 + 1458*t^6
+def normMinus (s t : ℤ) := 125*s^4 - 1150*s^2*t^2 + 405*t^4
+def traceMinus (s t : ℤ) := -22500*s^5*t - 117000*s^3*t^3 + 35100*s*t^5
+def coordMinus (s t : ℤ) := 5*t^2 - 25*s^2
+
+/-- Coefficientwise equality of a cube and a triple product with W² = D. -/
+def cubeProduct (D j₁ y₁ j₂ y₂ z y r k : ℤ) : Prop :=
+  r^3 + 3*r*k^2*D = (j₁*j₂+D*y₁*y₂)*z + D*(j₁*y₂+j₂*y₁)*y ∧
+  3*r^2*k + k^3*D = (j₁*j₂+D*y₁*y₂)*y + (j₁*y₂+j₂*y₁)*z
+
+theorem complete_plane_norms (s t : ℤ) :
+    (tracePlus s t)^2 - disc s t*(2*s*t)^2 = 4*(normPlus s t)^3 ∧
+    (traceMinus s t)^2 - disc s t*(coordMinus s t)^2 = 4*(normMinus s t)^3 := by
+  unfold tracePlus disc quarticOne quarticTwo normPlus traceMinus coordMinus normMinus
+  constructor <;> ring
+
+theorem complete_plane_products (s t : ℤ) :
+    cubeProduct (disc s t) (traceOne s t) (-7*middle s t) (traceTwo s t) (2*middle s t)
+      (tracePlus s t) (2*s*t)
+      (2*(-125*s^6+725*s^4*t^2+44145*s^2*t^4-6561*t^6)) (-16*s*t) ∧
+    cubeProduct (disc s t) (traceOne s t) (-7*middle s t) (traceTwo s t) (-2*middle s t)
+      (traceMinus s t) (coordMinus s t)
+      (-6000*s^5*t+132000*s^3*t^3-19440*s*t^5) (5*s^2+9*t^2) := by
+  unfold cubeProduct disc quarticOne quarticTwo traceOne traceTwo pos neg middle
+    tracePlus traceMinus coordMinus
+  exact ⟨⟨by ring, by ring⟩, ⟨by ring, by ring⟩⟩
+
 end Syxtek.CohenLenstra.CentralCubicPair
