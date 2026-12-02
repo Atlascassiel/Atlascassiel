@@ -39,7 +39,7 @@ $$
 \tag{1}
 $$
 
-Indeed, take a half-integer endpoint with the same integer part, height $X$, and starting line $1+1/\log x$. For both series the truncation error is $O(x\log^3 X/X)$ by summing reciprocal distances from the endpoint. Move the line to $1-\eta$. The horizontal integrals are $O_\delta(x\exp(O_\delta(\ell^{1/16}))/X)$ and the vertical bound is $O_\delta(x^{1-\eta}\exp(O_\delta(\ell^{1/16}))\log X)$. The lower endpoint of the $x$ range absorbs this last factor. There are no poles in the intervening rectangle. The same Perron argument for character sums appears in Section 9 of the cited paper. Here the zero-density exception supplies the strip. [Perron integral and truncation in the original paper](https://arxiv.org/pdf/math/0206031#page=20)
+Indeed, take a half-integer endpoint with the same integer part, height $X$, and starting line $1+1/\log x$. For both series the truncation error is $O(x\log^3 X/X)$ by summing reciprocal distances from the endpoint. Move the line to $1-\eta$. The horizontal integrals are $O_\delta(x\exp(O_\delta(\ell^{1/16}))/X)$ and the vertical bound is $O_\delta(x^{1-\eta}\exp(O_\delta(\ell^{1/16}))\log X)$. The lower endpoint of the $x$ range absorbs this last factor. There are no poles in the intervening rectangle. The same Perron argument for character sums appears in the proof of Lemma 4.5 of the cited paper. Here the zero-density exception supplies the strip. [Perron integral and truncation in the original paper](https://arxiv.org/pdf/math/0206031#page=20)
 
 Write $P_D(z)$ for the true number of primitive ideals of norm at most $z$ and set $Z=\exp(\ell^{1/4})$. For $Z\le z\le C\sqrt X$, with $C$ fixed, one has
 
@@ -76,9 +76,54 @@ $2.717372174560\le W(3.84)\le2.717531611441$ and
 $2.722984746475\le W(3.85)\le2.723144748854$.
 These bounds bracket $\pi\sqrt3/2$ strictly. [Reproducible rational enclosures](check_sextic_full_groups.py)
 
+## Certificates for the odd-prime types in the original question
+
+Fix an odd prime $p$. If $U<p|J|$ for a verified subgroup $J$, the index $h(D)/|J|$ is a positive integer smaller than $p$. Its prime factors all differ from $p$. Thus the $p$-Sylow group of $J$ is the full $p$-Sylow group of the field. This test for the $p$-part uses neither a genus calculation nor a prior class number.
+
+For each field count a type $G$ exactly once if some verified $J$ passes this test and has $p$-part $G$. Every such field has the registered type. In the reverse direction a complete basis gives a witness whenever $U<ph(D)$. For exact prime counts and $W(u)<\pi p/(2\sqrt3)$, the witness count through $X$ therefore differs from the site's exact count by **at most $O_{\epsilon,u}(X^\epsilon)$ fields**, for every fixed $\epsilon>0$. The error bound holds simultaneously over target groups $G$. Sum the bounds over dyadic windows to get the cumulative count, and absorb the finitely many small exceptions. With $u=3.84$ the same set of discriminants works for all odd primes at once. A field with several successful witnesses is counted only once. Lean checks the two field-level implications against the registry's actual predicate and the error inequality for its actual finite set of radicands. The bound on the size of the exceptional set comes from the written proof above. The open problem is to count the fields admitting each prescribed witness type. [Formal count comparison](OddPrimeClassCertificates.lean) · [Site's exact theorem](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture/agent.txt)
+
+There is an explicit choice $u=19p/12-1$ for every odd prime. In particular, splitting data through $B^{12/(19p-12)}$ suffice outside the exceptional set. For the proof write $F(u)=W(u)/(u+1)$. On $[1,2]$ we have $W(u)=1+\log u$ and $F(u)<4/7$. Indeed the largest value of $1+\log u-4(u+1)/7$ is $\log(7/4)-4/7<0$, as follows already from the first four terms of the series for $\exp(4/7)$. For every integer $n\ge2$ and $n\le u\le n+1$ the delay equation gives
+
+$$
+F(u)=\frac{n+1}{u+1}F(n)+\frac1{u+1}\int_n^u F(t-1)\,dt.
+$$
+
+This is a weighted average of values on $[n-1,n]$. By induction $W(u)<4(u+1)/7$ for all $u\ge1$. At the stated choice it is smaller than $19p/21<\pi p/(2\sqrt3)$. For instance one may use $\pi>3.1415$ and $\sqrt3<1.733$ to verify the last inequality.
+
+In fact the prime-dependent threshold $u_p$, defined by $W(u_p)=\pi p/(2\sqrt3)$, satisfies
+
+$$
+u_p=\frac{\pi e^\gamma}{2\sqrt3}p-1+o(1)
+\qquad(p\longrightarrow\infty).
+$$
+
+Here $\gamma$ is Euler's constant. To see this, the ranges of $F$ on successive unit intervals are nested. The weight of the integral in the displayed average is at most $1/(n+2)$. Measuring deviations from $F(n)$ on each side shows that the diameter of the new range is at most $1/(n+2)$ times the previous diameter. Thus $F$ tends to a constant $c$ with factorially decreasing error. To identify $c$, integrate the simplex formula term by term with the weight $s e^{-su}$ for $s>0$. Positivity gives
+
+$$
+s\int_0^\infty e^{-su}W(u)\,du
+=\exp\!\left(\int_s^\infty e^{-t}\frac{dt}{t}\right).
+$$
+
+The integral in the exponent is $-\log s-\gamma+o(1)$ as $s\downarrow0$, by integration by parts and $\int_0^\infty e^{-t}\log t\,dt=\Gamma'(1)=-\gamma$. Multiplying by $s$ and passing to the limit on the left gives $c$, by the substitution $v=su$ and the linear bound. Thus $c=e^{-\gamma}$. The interval estimate yields $W(u)=e^{-\gamma}(u+1)+o(1)$, which proves the threshold formula. This describes the limiting constant as $p$ grows. The field-count estimate above takes $p$ and $u$ fixed as $X$ grows.
+
+In the complete 9,172-field window, the following counts use the actual integer upper bound and the group relations. The inequality $U<p|J|$ alone certifies each recorded $p$-part. All 9,172 pass at $p=11$ with signs only through 13, at $p=7$ through 50, and at $p=5$ through 500.
+
+| Largest prime cutoff | Certified at $p=3$ | At $p=5$ | At $p=7$ | At $p=11$ |
+|---:|---:|---:|---:|---:|
+| 2 | 0 | 0 | 0 | 711 |
+| 5 | 0 | 1 | 448 | 5,775 |
+| 13 | 0 | 58 | 5,174 | 9,172 |
+| 50 | 0 | 3,414 | 9,172 | 9,172 |
+| 100 | 0 | 9,046 | 9,172 | 9,172 |
+| 500 | 0 | 9,172 | 9,172 | 9,172 |
+| 2,000 | 4,103 | 9,172 | 9,172 | 9,172 |
+| 10,000 | 9,172 | 9,172 | 9,172 | 9,172 |
+
+Run the published verifier with the option `--prime-cutoffs` to reproduce all 32 entries. The verified subgroup orders and the splitting bound are separate inputs. The last row also gives full class groups because each subgroup was separately verified to span the genera. [Verifier](check_sextic_full_groups.py) · [Full field data](SexticFullGroups.tsv)
+
 ## The integer bound used in the published table
 
-For the finite computation take $b=16$ and assign a prime $p$ the integer weight $k=\lfloor b\log_2 p\rfloor$. The budget is $\lfloor b\log_2 B\rfloor$. Every norm at most $B$ fits because the sum of the rounded prime weights is at most the budget. Up to 100,000 the prime list is exact. Beyond that range use Dusart's bound $\pi(x)\le x/(\log x-1.1)$ for $x\ge60184$. For a nonempty high bucket with largest integer $x$, we have $x\ge2^{k/b}$. Substituting $\log2>6931/10000$ gives an integer upper bound for $\pi(x)$ at that bin edge. For example the first five positive terms of $2\sum_{j\ge0}(1/3)^{2j+1}/(2j+1)$ exceed $6931/10000$. Take the running maximum of the cumulative bounds. This permits each actual prime to be matched to a distinct provisional slot of no larger weight, in sorted order. Remove the known primes through 10,000 from both lists first and use their true signs. Their slots are exact. [Dusart, inequality (6.6)](https://arxiv.org/pdf/1002.0442#page=14)
+For the finite computation take $b=16$ and assign a prime $p$ the integer weight $k=\lfloor b\log_2 p\rfloor$. The budget is $\lfloor b\log_2 B\rfloor$. Every norm at most $B$ fits because the sum of the rounded prime weights is at most the budget. Up to 100,000 the prime list is exact. Beyond that range use Dusart's bound $\pi(x)\le x/(\log x-1.1)$ for $x>60184$. For a nonempty high bucket with largest integer $x$, we have $x\ge2^{k/b}$. Substituting $\log2>6931/10000$ gives an integer upper bound for $\pi(x)$ at that bin edge. For example the first five positive terms of $2\sum_{j\ge0}(1/3)^{2j+1}/(2j+1)$ exceed $6931/10000$. Take the running maximum of the cumulative bounds. This permits each actual prime to be matched to a distinct provisional slot of no larger weight, in sorted order. Remove the known primes through 10,000 from both lists first and use their true signs. Their slots are exact. [Dusart, inequality (6.6)](https://arxiv.org/pdf/1002.0442#page=9)
 
 With $s_k$ provisional split primes and $r_k$ ramified primes, the coefficient series is
 

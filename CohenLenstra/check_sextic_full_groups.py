@@ -152,6 +152,29 @@ def delay_interval():
           (lo[38400], hi[38400]), (lo[38500], hi[38500]))
 
 
+def verify_prime_cutoffs(binary, cases, full_bounds):
+    """Count exact Sylow types that can already be certified at each smaller cutoff."""
+    primes = (3, 5, 7, 11)
+    controls = {
+        2: (0, 0, 0, 711),
+        5: (0, 1, 448, 5775),
+        13: (0, 58, 5174, 9172),
+        50: (0, 3414, 9172, 9172),
+        100: (0, 9046, 9172, 9172),
+        500: (0, 9172, 9172, 9172),
+        2000: (4103, 9172, 9172, 9172),
+        CUTOFF: (9172, 9172, 9172, 9172),
+    }
+    discriminants = [case.A for case in cases]
+    orders = [prod(case.orders) for case in cases]
+    for cutoff, expected in controls.items():
+        bounds = full_bounds if cutoff == CUTOFF else run_bounds(binary, discriminants, SCALE, cutoff)
+        counts = tuple(sum(bound < p*order for bound, order in zip(bounds, orders, strict=True))
+                       for p in primes)
+        assert counts == expected, (cutoff, counts)
+        print("Exact types at p=3,5,7,11 with splitting through", cutoff, counts)
+
+
 def verify(cases, bounds, marked_orders, discovery):
     results, ratios = [], []
     complete, shapes, agreements = Counter(), Counter(), Counter()
@@ -208,6 +231,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-from", type=Path, help="raw output of full_discover(10^24)")
     parser.add_argument("--output", type=Path, help="fresh TSV path, only for --build-from")
+    parser.add_argument("--prime-cutoffs", action="store_true",
+                        help="also verify the odd-prime certificates at eight cutoffs")
     options = parser.parse_args()
     if bool(options.build_from) != bool(options.output):
         parser.error("use --build-from and --output together")
@@ -224,6 +249,8 @@ def main():
         assert direct == run_bounds(binary,checks,SCALE,CUTOFF)
         assert all(definite_class_number(-A) <= v for A,v in zip(small,direct))
         bounds = run_bounds(binary,[c.A for c in cases],SCALE,CUTOFF)
+        if options.prime_cutoffs:
+            verify_prime_cutoffs(binary, cases, bounds)
     output = verify(cases,bounds,marked_orders,bool(options.build_from))
     if options.output:
         with options.output.open("x", encoding="utf-8", newline="") as stream:
