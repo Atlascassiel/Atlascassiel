@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For $p=3$, I can now test whether the ideal above a marked prime is a ninth power by listing real cubic fields on just two discriminants and reading their trace forms. The unfiltered lists have limiting means $1/3$ and $2/3$ on the specified squarefree family. Counting the cube trace classes selects the ninth powers. For the sextic census the test confirmed 716 of 1,113 fields at seven and 346 of 527 at thirteen. Two explicit character readings alone gave 21 false positives. [Proof, two-prime extension, data and checks](RamifiedMirrorRoots.md)
+
 For every odd prime and target group I obtained a way to recover the exact count of matching fields from averages over marked unramified extensions. A polynomial gives each matching field weight one and bounds the extra weight from all its other possible marks. When the total error is below one, rounding down recovers the integer count. The test recovered 57 counts across primes 3, 5, 7 and 11. The limiting average over the actual fields remains open. [Proof, error bound and arithmetic verifier](MarkedQuotientFilter.md)
 
 In the 9,172-field sextic census, a prime at or below **1,237** identifies each of the 4,708 groups larger than $C_3^2$. Two independent calculations checked every minimum. I also determined the limiting distribution of the first prime that splits completely in both known cubics. A commonly split prime appears by 97 in about 66.28% of this family in the limit. Its ideal class determines whether it also detects a larger group. [Prime witnesses, limiting law and field-by-field table](SexticPrimeWitnesses.md)
