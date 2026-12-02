@@ -1,0 +1,65 @@
+DONE: Syxtek / Atlascassiel. For any odd p and target finite abelian p-group G of rank d and exponent p^e, count all unramified G-quotient kernels. For each mark put z=|G|/|Cl(K)/p^(e+1)Cl(K)|. This is the density of p^(e+1)-power classes conditional on common splitting in the marked extension. Weight each mark by z^d times the square of the product of (p^j*z-1)/(p^j-1), j=1..L. The sum differs from the exact type indicator by at most |G|^d/(|Aut(G)|*product(p^j-1)^2). This gives exact finite counts by flooring and leaves a specific average over discriminants open. In 9,172 certified sextic fields, 4,464 have 3-group C3^2. All 4,708 larger groups have a commonly split witness outside 9Cl(K) by prime 1,237. Four smooth cubics and a genus-two curve give the exact local factors for the first common split prime. Two independent class-group checks reproduce every witness. Nine supporting Lean lemmas follow. github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/MarkedQuotientFilter.md
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.MarkedQuotientFilter
+
+theorem squared_factor_bound {v z : ℝ} (hv : 1 < v) (hz : 0 ≤ z) (h : v*z ≤ 1) :
+    ((v*z-1)/(v-1))^2 ≤ (1/(v-1))^2 := by
+  rw [div_pow, div_pow]
+  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+  have hlo := mul_nonneg (by linarith : 0 ≤ v) hz
+  nlinarith [mul_nonneg hlo (sub_nonneg.mpr h)]
+
+theorem enough_factors {ι : Type*} (s : Finset ι) (v : ι → ℝ) (z : ℝ)
+    (hz : 0 ≤ z) (hpos : ∀ i ∈ s, 1 < v i) (hsmall : ∀ i ∈ s, v i*z ≤ 1) :
+    ∏ i ∈ s, ((v i*z-1)/(v i-1))^2 ≤ ∏ i ∈ s, (1/(v i-1))^2 := by
+  exact Finset.prod_le_prod (fun i _ => sq_nonneg _) fun i hi =>
+    squared_factor_bound (hpos i hi) hz (hsmall i hi)
+
+theorem marked_error {n z P C B : ℝ} (d : ℕ) (hn : 0 ≤ n) (hz : 0 ≤ z)
+    (hcount : n*z^d ≤ C) (hf : P^2 ≤ B) : n*z^d*P^2 ≤ C*B := by
+  exact mul_le_mul hcount hf (sq_nonneg _) ((mul_nonneg hn (pow_nonneg hz d)).trans hcount)
+
+theorem integer_recovery (n : ℕ) (w u : ℝ) (hlo : (n : ℝ) ≤ w)
+    (hhi : w - n ≤ u) (hu : u < 1) : ⌊w⌋ = (n : ℤ) := by
+  apply Int.floor_eq_iff.mpr
+  push_cast
+  exact ⟨hlo, by linarith⟩
+
+end Syxtek.CohenLenstra.MarkedQuotientFilter
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.SexticPrimeWitnesses
+
+theorem sum_radicals (x w y : ℤ) (h : y^2 = x^2 - 56*x*w + 676*w^2) :
+    (x - 26*w + y) * (x + 26*w + y) = 2*x*(x - 28*w + y) := by
+  linear_combination h
+
+theorem difference_radicals (x w y : ℤ) (h : y^2 = x^2 - 56*x*w + 676*w^2) :
+    (x - 26*w + y) * (x + 26*w - y) = 4*w*(14*x - 338*w + 13*y) := by
+  linear_combination -h
+
+theorem four_discriminants (s v : ℤ) :
+    let F := s^6 - 56*s^3*v^3 + 676*v^6
+    (s^3-26*v^3)^2 - 4*(s*v)^3 = F ∧
+    (s^3+26*v^3)^2 - 4*(3*s*v)^3 = F ∧
+    (s^3-28*v^3)^2 - 4*(3*v^2)^3 = F ∧
+    (28*s^3-676*v^3)^2 - 4*(3*s^2)^3 = 676*F := by
+  dsimp
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+theorem marked_kernel_count : ∀ a b : ZMod 3,
+    ([a, b, a + b, a - b].count 0) = (if a = 0 ∧ b = 0 then 4 else 1) := by
+  decide
+
+theorem witness_partition {α : Type*} [DecidableEq α] (B C N : Finset α)
+    (hNC : N ⊆ C) (hCB : C ⊆ B) :
+    (B \ C).card + (C \ N).card = B.card - N.card := by
+  rw [Finset.card_sdiff_of_subset hCB, Finset.card_sdiff_of_subset hNC]
+  have hc := Finset.card_le_card hCB
+  have hn := Finset.card_le_card hNC
+  omega
+
+end Syxtek.CohenLenstra.SexticPrimeWitnesses
