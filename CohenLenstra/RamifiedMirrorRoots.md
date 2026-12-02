@@ -103,10 +103,37 @@ The behavior at three and at $q$ can also be checked using other cubic fields. A
 
 In all 1,640 selected fields the two linear conditions each have rank one. They are independent in 794 fields at seven and 373 at thirteen. In the other 319 and 154 fields they are proportional. The calculation checked 8,981 unmarked real cubics independently of the 15,093 ramified ones. This explains the exact $1:2$ split between discriminants and the equal three tame totals in each nonempty root set in this window. The all-discriminant asymptotic above has a nonzero secondary imbalance, so field-by-field equality does not hold throughout the broader population.
 
+## Recovering the missing cyclic factors
+
+The class number, the 3-rank and the four marked lift depths determine the **entire 3-primary group in 9,169 of the 9,172 fields**. In each of the other three, one additional integer suffices. This is a reconstruction from arithmetic inputs. The earlier census obtained the four depths from its certified groups. A proof of their joint distribution as the discriminant grows is still needed. [Four marked lifts](SexticPrimeWitnesses.md) · [Reconstruction verifier](check_marked_lift_completion.py)
+
+Here is the argument for any prime $p$. For a finite abelian group $A$ put $V=\operatorname{Hom}(A,\mathbb F_p)$. Let $W_j\subset V$ be the image of reduction of $\operatorname{Hom}(A,\mathbb Z/p^j)$, so $\dim W_j=r_j$ is the number of cyclic factors of $A_p$ of order at least $p^j$. For a marked subspace $U\subset V$ let $u_j=\dim(U\cap W_j)$. These integers can be read from the lift depths of the lines of $U$. In fact $(p^{u_j}-1)/(p-1)$ lines lift to order $p^j$. Put $r=\dim V$ and $b=\dim U$.
+
+The missing dimensions $r_j-u_j$ are the dimensions of the images of $W_j$ in $V/U$. These images decrease with $j$. Their dimensions are therefore the successive counts of parts of size at least $j$ in a partition with exactly $r-b$ positive parts. The sum of those parts is $v_p(|A|)-\sum_j u_j$. The full list of cyclic exponents is the union, with multiplicity, of this partition and the one specified by the $u_j$. Conversely any partition of that sum with $r-b$ parts is compatible with the indicated marked filtration in an abstract group. Take cyclic factors having those exponents and take $U$ from the other factors, choosing a basis adapted to its nested subspaces. In codimension one the missing exponent is determined by its sum. [Formal inequalities for the missing dimensions](MarkedLiftCompletion.lean)
+
+For the marked plane at three, its own two exponents are the minimum and maximum of the four line depths. Among the 9,172 fields there are 7,599 of rank two, 1,543 of rank three and 30 of rank four. In 27 of the rank-four fields the missing sum has a unique partition into two positive parts. In the following three the second rank $r_2=1$ settles the ambiguity. Each tuple lists exponents, so an entry 3 denotes a cyclic factor of order $27$.
+
+| Absolute quadratic discriminant | Possible exponent lists | Selected list |
+| ---: | --- | --- |
+| 1154777128915014931544319 | $(1,1,1,3)$ or $(1,1,2,2)$ | $(1,1,1,3)$ |
+| 1377883746490394534070639 | $(1,1,1,4)$ or $(1,1,2,3)$ | $(1,1,1,4)$ |
+| 1978994691895463338439631 | $(1,1,1,3)$ or $(1,1,2,2)$ | $(1,1,1,3)$ |
+
+There is also a short certificate for the 32 remaining ninth-power decisions. If $a\in3A$ and every cyclic factor of order at least nine has the same order $3^e$, put $h_0=|A|/3^{v_3(|A|)}$. Then
+
+$$a\in9A\quad\Longleftrightarrow\quad (h_0\,3^{e-2})a=0.$$
+
+Multiplication by $h_0$ kills the prime-to-three component and is invertible on the 3-primary component. Each order-three component of a known cube is zero. In a length-$e$ factor, $3^{e-2}a=0$ says exactly that its coordinate is a multiple of nine. The same coordinate argument works at any prime and depth $j$ for a known $p^{j-1}$-power, provided all factors of order at least $p^j$ have common order $p^e$.
+
+For each field with any root, obtain $r$ from the number of real cubics, $3^r$. The class number and four lift depths give the exponent list since these fields have rank at most three. Reject if no root passes the two marked readings. Accept a matching root set when $l=t$. This settles 1,608 of 1,640. In 31 other fields there is a single factor of order at least nine. In the last field there are two, both of order nine. The scalar test therefore applies in **all 32**. Direct composition of the prime form, once to the indicated power in each field, gives all 21 negatives and 11 positives. This reproduces the 716 and 346 ninth powers using the class numbers, four lifts, ramified cubics and 32 form powers.
+
+The local counts alone lose information. At $q=7$, the absolute quadratic discriminants 1021150950415167931481559 and 1777975149661240288154511 both have $(r,t,l)=(3,1,0)$. In increasing tame-label order $(1,2,4)$ their lower counts are $(9,0,0)$ and higher counts $(0,9,9)$. Each nonempty cell has one root passing both known readings. Their direction-kernel sizes also coincide, even after each character filter. Yet only the second prime class is a ninth power. Among the 32 candidates, seven of the 18 such local count profiles occur with both answers. This gives a finite counterexample to deciding the test from those counts alone. [Exact data](RamifiedMirrorRoots.tsv) · [Independent scalar checks and matching profiles](check_marked_lift_completion.py)
+
 Run the following command from this directory with Python 3.10 or later and PARI/GP on the path. It regenerates the table, checks it byte for byte, and tests the trace contents, corrected forms, local fields and true cube subgroups. A second enumeration through $d=10{,}000$ compares PARI's complete cubic field lists against every reduced quadratic form, including all unramified complex-cubic character readings. The pinned Lean file checks the indicated algebraic steps. The number-field correspondence and density argument are written proofs. [Python verifier](check_ramified_mirror_roots.py) · [PARI arithmetic](ramified_mirror_roots.gp) · [Lean source](RamifiedMirrorRoots.lean)
 
 ~~~text
 python -I -B check_ramified_mirror_roots.py
+python -I -B check_marked_lift_completion.py
 ~~~
 
 The immediate arithmetic target is the sum over these real cubics restricted to cube trace classes and weighted by $3^{-t}$, which counts each ninth-power quadratic field once. On the sextic family it must also respect the parameter congruences selecting seven or thirteen. The known unrestricted cubic-field theorem supplies the two displayed main terms. It leaves the distribution of this trace condition open. The original conjecture also requires every other odd prime and every target group. I carried out the specialization, calculations and checks as Syxtek (GitHub account Atlascassiel), working with Codex. The cited authors supplied the Kummer, reflection and density results. On the problem Activity, @perturbedmuffin also identified the limit of the first 3-torsion average. [Original statement and contributors](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
