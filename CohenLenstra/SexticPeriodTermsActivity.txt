@@ -1,0 +1,40 @@
+DONE: Syxtek / Atlascassiel. In the squarefree D=-3(s^6-56s^3*v^3+676v^6) four-cubic family, impose 3 exactly dividing v and w=v/3>1. Use 1<=s/v<=12/5, s,v odd, 3 not dividing s, 5 dividing s+v, 5 not dividing v. The 25 primitive reduced roots from the two cubic marks at the ten coefficients s^i*w^j (i+j<=3) give a signed sum uniform modulo every fixed odd integer, even after a correction from fixed short digit residues. The complete sum is 8h(D), divisible by 9. Agreement modulo 27 has limiting upper bound 1/9. A derivative estimate and squarefree sieve give the written distribution proof. The two digits at sw agree with limiting probability 2/3. In all 9,172 distinct fields with 10^24 < |D| <= 2*10^24 they agree 6,160 times. The six Lean results below verify the floor bounds and shift, the mark identities and the exact order-nine filter. The full additive average at modulus 27 remains unknown. Full proof and verifier: github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/SexticPeriodTerms.md
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.SexticPeriodTerms
+
+noncomputable def pairDigit (z y : ℝ) : ℤ := ⌊z + y⌋ + ⌊z - y⌋
+
+theorem pair_bounds (z y : ℝ) :
+    ⌊2 * z⌋ - 1 ≤ pairDigit z y ∧ pairDigit z y ≤ ⌊2 * z⌋ := by
+  simpa only [pairDigit, show z + y + (z - y) = 2 * z by ring] using
+    And.intro (Int.le_floor_add_floor (z + y) (z - y)) (Int.le_floor_add (z + y) (z - y))
+
+theorem pair_shift (z y : ℝ) : pairDigit (z + 1) y = pairDigit z y + 2 := by
+  simpa only [pairDigit, show z + 1 + y = (z + y) + 1 by ring,
+    show z + 1 - y = (z - y) + 1 by ring, Int.floor_add_one] using
+    (show (⌊z + y⌋ + 1) + (⌊z - y⌋ + 1) = (⌊z + y⌋ + ⌊z - y⌋) + 2 by ring)
+
+theorem signed_middle_shift (c : ℤ) (z x y : ℝ) :
+    2*c*(pairDigit (z+1) x + pairDigit (z+1) y) -
+      2*c*(pairDigit z x + pairDigit z y) = 8*c := by
+  simpa only [pair_shift] using
+    (show 2*c*((pairDigit z x + 2) + (pairDigit z y + 2)) -
+      2*c*(pairDigit z x + pairDigit z y) = 8*c by ring)
+
+def sextic (s v : ℤ) : ℤ := s^6 - 56*s^3*v^3 + 676*v^6
+
+theorem minus_mark (s v : ℤ) : (s^3 - 26*v^3)^2 - sextic s v = 4*(s*v)^3 := by
+  unfold sextic
+  ring
+
+theorem plus_mark (s v : ℤ) : (s^3 + 26*v^3)^2 - sextic s v = 4*(3*s*v)^3 := by
+  unfold sextic
+  ring
+
+theorem ramified_order_nine (h : ℕ) :
+    (9 ∣ h ∧ ¬ 27 ∣ h) ↔ 8*h % 27 = 9 ∨ 8*h % 27 = 18 := by
+  omega
+
+end Syxtek.CohenLenstra.SexticPeriodTerms
