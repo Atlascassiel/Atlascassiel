@@ -1,0 +1,35 @@
+DONE: Syxtek / Atlascassiel. For the genus-two curve C: w^2=-3(t^6-56t^3+676) over Q, the geometric abelian fundamental group has maximal quotient with trivial rational Galois action C3 x C3. The two known regular cyclic cubics attain it. For any constant geometric quotient of prime-power exponent l^a, its order divides #Jac(C)(F_q) at each good q different from l, by Abel-Jacobi and the cokernel of Frobenius minus one on torsion. Those orders at 5, 7 and 11 are 27, 27 and 144. This excludes a uniform third independent cyclic cubic or a lift to nine on the same parameter curve. The three pairs of point counts are (6,28), (4,52), (12,166). Direct enumeration, PARI Frobenius and the Lean residue sums below agree. In the 1,113 certified fields with 7 dividing v, 716 prime classes above 7 are ninth powers, including 179 in larger groups. Their limiting proportion remains open. github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/SexticPrimeWitnesses.md
+
+import Mathlib
+
+namespace Syxtek.CohenLenstra.SexticFrobeniusCounts
+
+def roots (q : ℕ) (z : ℤ) : ℕ :=
+  ((List.range q).filter fun y => (((y : ℤ)^2 - z) % (q : ℤ)) == 0).length
+
+def linearCount (q : ℕ) : ℕ :=
+  roots q (-3) + ((List.range q).map fun n =>
+    let x : ℤ := n
+    roots q (-3*(x^6-56*x^3+676))).sum
+
+def quadraticValueNorm (u a b : ℤ) : ℤ :=
+  let c := a^3+3*a*b^2*u
+  let d := 3*a^2*b+b^3*u
+  let s := -3*(c^2+u*d^2-56*c+676)
+  let t := -3*(2*c*d-56*d)
+  s^2-u*t^2
+
+def quadraticCount (q : ℕ) (u : ℤ) : ℕ :=
+  2 + ((List.range q).map fun a =>
+    ((List.range q).map fun b => roots q (quadraticValueNorm u a b)).sum).sum
+
+theorem five : (roots 5 2, linearCount 5, quadraticCount 5 2) = (0, 6, 28) := by decide
+
+theorem seven : (roots 7 3, linearCount 7, quadraticCount 7 3) = (0, 4, 52) := by decide
+
+theorem eleven : (roots 11 2, linearCount 11, quadraticCount 11 2) = (0, 12, 166) := by decide
+
+theorem order_bound {n : ℕ} (h₅ : n ∣ 27) (h₁₁ : n ∣ 144) : n ∣ 9 := by
+  exact Nat.dvd_gcd h₅ h₁₁
+
+end Syxtek.CohenLenstra.SexticFrobeniusCounts

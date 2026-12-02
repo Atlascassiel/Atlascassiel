@@ -8,6 +8,7 @@ import subprocess
 import sys
 from collections import Counter
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -75,6 +76,29 @@ def summarize(rows):
         print(label, "counts through", count_limits, "=", counts, "max", prime, "at", -discr)
 
 
+def first_two_local_tests(cases, rows):
+    for q, expected in ((7, (537, 179, 110, 287)), (13, (259, 87, 53, 128))):
+        counts = Counter()
+        for case, row in zip(cases, rows, strict=True):
+            first = row["first_common"] == q
+            assert first == (case.v % q == 0 and (q == 7 or case.v % 7 != 0))
+            if first:
+                n, h = row["first_noncube"], row["first_cube_non_ninth"]
+                if n == q:
+                    tag = "noncube"
+                elif h == q:
+                    tag = "higher"
+                elif n or h:
+                    tag = "other_ninth"
+                else:
+                    tag = "elementary"
+                counts[tag] += 1
+        observed = tuple(counts[k] for k in ("elementary", "other_ninth", "noncube", "higher"))
+        assert observed == expected
+        print("First prime", q, "(elementary, ninth in larger group, noncube, cube outside ninth)",
+              observed)
+
+
 def sextic(s, v):
     return s**6 - 56*s**3*v**3 + 676*v**6
 
@@ -108,6 +132,8 @@ def local_factor(p):
         totals = [n+c for n, c in zip(totals, counts)]
         if p != 13:
             assert 18*both == 1+char+2*(sum(counts)-4)-9*(char == 0), (p, s, v)
+    if p in (7, 11, 13):
+        assert common == (set() if p == 11 else {(1, 0)})
     if p != 13:
         assert (quadratic-p-1)**2 <= 16*p
         assert all((n-p-1)**2 <= 4*p for n in totals)
@@ -143,6 +169,44 @@ def local_distribution():
     print("PASS pointwise curve identities at every good prime through 131")
 
 
+def jacobian_bounds():
+    """Count points on w^2=-3P over two finite fields and compare to PARI Frobenius."""
+    expected = {5: (6, 28, 27), 7: (4, 52, 27), 11: (12, 166, 144)}
+    gp_code = []
+    computed = []
+    for q, reference in expected.items():
+        nonsquare = next(u for u in range(2, q) if legendre(u, q) == -1)
+        # Represent F_(q^2) by a+b*sqrt(nonsquare) and enumerate all its squares.
+        def multiply(x, y):
+            return ((x[0]*y[0]+nonsquare*x[1]*y[1]) % q,
+                    (x[0]*y[1]+x[1]*y[0]) % q)
+        values = [(a, b) for a in range(q) for b in range(q)]
+        square_roots = Counter(multiply(y, y) for y in values)
+        n2 = square_roots[(-3 % q, 0)]  # points at infinity
+        for x in values:
+            cube = multiply(x, multiply(x, x))
+            sixth = multiply(cube, cube)
+            rhs = (-3*(sixth[0]-56*cube[0]+676) % q, -3*(sixth[1]-56*cube[1]) % q)
+            n2 += square_roots[rhs]
+        base_roots = Counter(y*y % q for y in range(q))
+        n1 = base_roots[-3 % q] + sum(base_roots[-3*sextic(x, 1) % q] for x in range(q))
+        assert (n1*n1+n2) % 2 == 0
+        order = (n1*n1+n2)//2-q
+        assert (n1, n2, order) == reference
+        trace = q+1-n1
+        quadratic = (trace*trace - (q*q+1-n2))//2
+        computed.append([q, [1, -trace, quadratic, -q*trace, q*q], order])
+        gp_code.append(f"P=hyperellcharpoly(Mod(-3,{q})*(x^6-56*x^3+676));"
+                       f"print([{q},Vec(P),subst(P,x,1)]);")
+    run = subprocess.run(["gp", "-fq"], input="\n".join(gp_code)+"\n",
+                         capture_output=True, text=True, check=True)
+    if run.stderr.strip() or [json.loads(line) for line in run.stdout.splitlines()] != computed:
+        raise RuntimeError("Jacobian count disagrees with PARI Frobenius: " + run.stderr[-600:])
+    assert gcd(expected[5][2], expected[11][2]) == 9 and expected[7][2] % 5
+    print("PASS (q, #C(F_q), #C(F_q^2), #Jac(F_q)):",
+          [(q, *row) for q, row in expected.items()])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-new", type=Path, help="write the checked TSV to a new path")
@@ -156,7 +220,9 @@ def main():
     cases = read_table(HERE/"SexticFullGroups.tsv", False)
     rows = checked_witnesses(cases)
     summarize(rows)
+    first_two_local_tests(cases, rows)
     local_distribution()
+    jacobian_bounds()
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
     writer.writeheader()

@@ -47,7 +47,7 @@ Here $\alpha_7=1/8$ and $\alpha_{13}=1/13$. A common prime certifies only the sp
 
 ## Four curves for the local factor
 
-Over an algebraically closed field of characteristic $q>3$ with $q\ne13$, put $t=s/v$ and $P=t^6-56t^3+676$. The curve $C:y^2=P$ has genus two, since $P$ has six distinct roots. Write $P_\pm=(0,\pm26)$ and label $\infty_\pm$ by the sign of $y/t^3$. Set
+Work in characteristic zero or over an algebraically closed field of characteristic $q>3$ with $q\ne13$, taking the algebraic closure for the geometric calculation. Put $t=s/v$ and $P=t^6-56t^3+676$. The curve $C:y^2=P$ has genus two, since $P$ has six distinct roots. Write $P_\pm=(0,\pm26)$ and label $\infty_\pm$ by the sign of $y/t^3$. Set
 
 $$u=(t^3-26+y)/2,\qquad v_0=(t^3+26+y)/2.$$
 
@@ -71,6 +71,24 @@ At a rational direction, count distinct roots of the four cubics. For a reflecti
 $$18 n_q=\#C'(\mathbf F_q)+2\sum_{i=1}^4\big(\#E_i(\mathbf F_q)-(q+1)\big)-9r_q.$$
 
 The Hasse–Weil bounds imply $|18n_q-(q+1)+9r_q|\le20\sqrt q$. For $q\equiv2\bmod3$, cubing is bijective. The quadratic character sum of $u^2-56u+676$ over $\mathbf F_q$ is $-1$; the infinity term cancels it after the twist. Thus $\#C'=q+1$ and $r_q=1+(3/q)$. The third and fourth plane cubics each have $q+1$ points by solving for the unique cube root above each projective direction $[z:v]$ or $[z:s]$. [Weil, *Numbers of solutions of equations in finite fields*](https://doi.org/10.1090/S0002-9904-1949-09219-4)
+
+## Why a third unramified cover cannot work uniformly on this curve
+
+I tried to produce another class character by adjoining a third abelian cover of the same parameter curve $C':w^2=-3P(t)$ over $\mathbf Q$. The maximal finite quotient of its **geometric** abelian fundamental group on which $\mathrm{Gal}(\overline{\mathbf Q}/\mathbf Q)$ acts trivially is exactly $C_3^2$. The two explicit covers attain it. This rules out both a third independent regular unramified cyclic cubic and a regular unramified cyclic lift to order nine over this parameter curve. Here “regular” requires the covering curve to remain connected over $\overline{\mathbf Q}$, and the abelian deck transformations must be defined over $\mathbf Q$. The result allows extra class characters on individual specialized number fields.
+
+Let $J$ be the Jacobian of $C'$, the abelian variety of degree-zero divisor classes. For a prime $\ell$, the abelian geometric fundamental group on its $\ell$-part is the Tate module $T_\ell J$ by Abel–Jacobi. This identification respects Galois action; geometrically changing the base point translates the Jacobian and induces the same map on the abelian fundamental group. A finite constant quotient $H$ of exponent $\ell^a$ consequently factors through $J[\ell^a]$. At a good prime $q\ne\ell$ prime-to-$q$ torsion specializes equivariantly. Frobenius $F_q$ must act trivially on $H$. Therefore $H$ is a quotient of $J[\ell^a]/(F_q-1)J[\ell^a]$. On any finite group the orders of the kernel and cokernel of an endomorphism agree. The kernel here is $J(\mathbf F_q)[\ell^a]$. Hence $|H|$ divides $\#J(\mathbf F_q)$. [Fargues, geometric Abel–Jacobi, §§2–3](https://webusers.imj-prg.fr/~laurent.fargues/ICBS.pdf#page=3) · [Sutherland, good reduction and Frobenius, §3](https://swc-math.github.io/aws/2016/2016SutherlandNotes.pdf#page=27)
+
+| Good prime $q$ | $\#C'(\mathbf F_q)$ | $\#C'(\mathbf F_{q^2})$ | $\#J(\mathbf F_q)$ |
+|---:|---:|---:|---:|
+| 5 | 6 | 28 | 27 |
+| 7 | 4 | 52 | 27 |
+| 11 | 12 | 166 | 144 |
+
+To check the last column, write $N_1,N_2$ for the middle entries. The number of rational effective degree-two divisors is $(N_1^2+N_2)/2$. Each degree-two divisor class has one effective representative except the canonical class, whose representatives form a projective line. Riemann–Roch gives this description, and translation by the canonical class identifies $\mathrm{Pic}^2$ with $J$. Thus $\#J=(N_1^2+N_2)/2-q$. For $\ell\ne3$, one of 5 and 7 is different from $\ell$ and gives the order 27, so the $\ell$-quotient is trivial. For $\ell=3$, the orders at 5 and 11 have gcd nine. This bounds every finite quotient by nine. The known regular compositum over $C'$ has constant deck group $C_3^2$. Combining it with any other constant quotient again gives a constant quotient of order at most nine, proving maximality.
+
+Three separate checks give the middle columns. The Python code counts square roots directly over both fields. PARI computes the Frobenius polynomials $x^4+x^2+25$, $x^4-4x^3+9x^2-28x+49$ and $x^4+22x^2+121$. Their values at one give the last column. Lean enumerates integer residues using the norm from the quadratic finite field; the number of roots of $y^2=z$ equals the number of roots of the norm equation $b^2=N(z)$ in the prime field. Both counts are one at zero, and both distinguish squares by the quadratic character elsewhere. Two points lie at infinity over the quadratic field. The three nonsquares used to generate these extensions are 2, 3 and 2. [Lean point certificates](SexticFrobeniusCounts.lean) · [Full Python and PARI checks](check_sextic_prime_witnesses.py) · [PARI hyperelliptic Frobenius](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Hyperelliptic_curves.html)
+
+The first two possible prime tests now give specific arithmetic targets after this obstruction. The only commonly split direction at 7 and 13 is $[1:0]$, and 11 has none. Hence $L=7$ exactly when $7\mid v$, and $L=13$ exactly when $7\nmid v$ and $13\mid v$. In the 1,113 fields with $L=7$, the prime class was a noncube in 110, a cube outside $9A$ in 287, and a ninth power in 716. Those 716 include 179 larger groups. In the 527 fields with $L=13$, the corresponding counts were 53, 128 and 346, including 87 larger groups in the last count. The open arithmetic input is the density of these power conditions within the prescribed parameter congruences. [Field-by-field data](SexticPrimeWitnesses.tsv)
 
 ## What the classes show in the complete window
 
