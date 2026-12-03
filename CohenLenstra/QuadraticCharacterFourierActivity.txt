@@ -1,0 +1,32 @@
+DONE: For every odd primitive quadratic character, Fourier inversion gives a Gauss sum with square -q and norm sqrt(q), including composite q. These are the finite Fourier factors of the registered class-number proof. Direct dependencies: Mathlib contributors, discrete Fourier inversion on ZMod.
+
+import Mathlib
+
+namespace CohenLenstraWork.QuadraticCharacterFourier
+
+open ZMod DirichletCharacter
+
+variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
+
+theorem dft_odd_quadratic (hp : χ.IsPrimitive) (ho : χ.Odd) (hq : χ.IsQuadratic) :
+    dft (χ : ZMod q → ℂ) = (-gaussSum χ stdAddChar) • (χ : ZMod q → ℂ) := by
+  funext k
+  rw [hp.fourierTransform_eq_inv_mul_gaussSum,hq.inv,ho.to_fun k,Pi.smul_apply,smul_eq_mul]
+  ring
+
+theorem gauss_square (hp : χ.IsPrimitive) (ho : χ.Odd) (hq : χ.IsQuadratic) :
+    gaussSum χ stdAddChar ^ 2 = -(q : ℂ) := by
+  have h := congrFun (dft_dft (χ : ZMod q → ℂ)) 1
+  rw [dft_odd_quadratic hp ho hq,dft_const_smul,dft_odd_quadratic hp ho hq] at h
+  simp only [Pi.smul_apply,smul_eq_mul,map_one,mul_one] at h
+  change (-gaussSum χ stdAddChar) * (-gaussSum χ stdAddChar) = (q : ℂ) * χ (-1) at h
+  rw [show χ (-1) = -1 from ho] at h
+  linear_combination h
+
+theorem gauss_norm (hp : χ.IsPrimitive) (ho : χ.Odd) (hq : χ.IsQuadratic) :
+    ‖gaussSum χ stdAddChar‖ = Real.sqrt q := by
+  have h := congrArg norm (gauss_square hp ho hq)
+  simpa only [norm_pow,norm_neg,Complex.norm_natCast,Real.sqrt_sq (norm_nonneg _)] using
+    congrArg Real.sqrt h
+
+end CohenLenstraWork.QuadraticCharacterFourier

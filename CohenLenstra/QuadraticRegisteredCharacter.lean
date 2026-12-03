@@ -17,7 +17,7 @@ open CohenLenstraWork.QuadraticCongruence CohenLenstraWork.QuadraticIntegralCoor
 open CohenLenstraWork.QuadraticExcessFirstMoment
 open scoped NumberField BigOperators
 
-private theorem jacobi_congr {m n s : ℕ} (h : m ≡ n [MOD s]) :
+theorem jacobi_congr {m n s : ℕ} (h : m ≡ n [MOD s]) :
     jacobiSym (m : ℤ) s = jacobiSym (n : ℤ) s := by
   apply jacobiSym.mod_left'
   exact_mod_cast (show m%s=n%s from h)

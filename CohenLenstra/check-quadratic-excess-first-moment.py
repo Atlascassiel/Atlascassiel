@@ -47,7 +47,7 @@ THEOREMS = {
         "root_count_unramified_power",
     ),
     "QuadraticPrimeRoots": (
-        "generator_discriminant", "odd_prime_symbol", "symbol_at_two", "field_roots_prime",
+        "generator_discriminant", "no_odd_prime_square", "odd_prime_symbol", "symbol_at_two", "field_roots_prime",
         "symbol_zero_iff", "unramified_sign", "field_roots_ramified", "field_roots_prime_power",
     ),
     "QuadraticIdealConvolution": (
@@ -61,7 +61,7 @@ THEOREMS = {
         "field_ideals_divisor_sum", "lvalue_of_registered_character",
     ),
     "QuadraticRegisteredCharacter": (
-        "registered_periodic", "symbol_zero_of_not_coprime", "negative_value", "modulus_ne_zero",
+        "jacobi_congr", "registered_periodic", "symbol_zero_of_not_coprime", "negative_value", "modulus_ne_zero",
         "character_nat", "character_nontrivial", "character_lvalue", "character_factorization",
     ),
     "QuadraticFieldDiscriminant": (
@@ -69,7 +69,40 @@ THEOREMS = {
     ),
     "QuadraticFieldUnits": ("unit_norm_one", "unit_coordinate_bounds", "field_torsion_order", "character_lvalue_explicit"),
     "QuadraticAnalyticFirstMoment": ("cancel_constants", "registered_h1_iff_finite_value"),
+    "QuadraticCharacterParity": ("last_symbol", "character_odd", "character_quadratic", "character_self_inverse"),
+    "QuadraticCharacterConductor": ("prime_conductor_witness", "character_primitive"),
+    "QuadraticCharacterFourier": (
+        "dft_odd_quadratic", "gauss_square", "gauss_norm",
+        "registered_gauss_square", "registered_gauss_norm", "fourier_value_at_one",
+    ),
+    "QuadraticSineFirstMoment": (
+        "gauss_mul_lvalue_sine", "weighted_sine", "registered_weighted_sum",
+        "finite_value_of_sine", "registered_h1_of_sine",
+    ),
+    "FourierBoundaryTail": ("finite_tail", "series_tail", "boundary_estimate"),
+    "ExponentialZetaBoundary": ("phase_norm", "phase_real_gap", "expZeta_one"),
+    "QuadraticClassNumberIdentity": (
+        "phase_reflect", "phase_argument", "sine_boundary", "finite_character_value",
+        "registered_class_number_identity",
+    ),
 }
+
+STEP = "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H1.R2.H1"
+
+
+def submission_source():
+    parent = PARENTS[1][1]
+    parts = [f"import OMAReductions.{parent}\nimport Mathlib\n",
+             "/-! Syxtek (@Atlascassiel). A formal proof of Dirichlet's quadratic excess identity.\n"
+             "Built on the Mathlib contributors' number-field and analytic libraries. -/\n"]
+    for module in THEOREMS:
+        source = (ROOT / (module + ".lean")).read_text(encoding="utf-8")
+        body = re.sub(r"^import [^\n]+\n", "", source, flags=re.MULTILINE)
+        # Lean treats only the first module docstring in the combined file as module documentation.
+        parts.append(re.sub(r"^/-!(?=\s)", "/-", body, flags=re.MULTILINE).strip() + "\n")
+    parts.append(f"theorem OMA.solution : OMA.{parent}.H1 :=\n"
+                 "  CohenLenstraWork.QuadraticClassNumberIdentity.registered_class_number_identity\n")
+    return "\n".join(parts)
 NAMESPACES = {
     "QuadraticIdealIndex": "QuadraticIdealLattice",
     "QuadraticIdealNormalForm": "QuadraticIdealLattice",
@@ -87,7 +120,15 @@ NAMESPACES = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean 4.33.1 executable")
+    parser.add_argument("--write-submission", type=Path, metavar="FILE",
+                        help="write the canonical single-file step proof and exit")
     args = parser.parse_args()
+    proof = submission_source()
+    if args.write_submission:
+        args.write_submission.write_bytes(proof.encode("utf-8"))
+        return
+    if (ROOT / "proofs" / (STEP + ".lean")).read_bytes() != proof.encode("utf-8"):
+        raise SystemExit("The submission file differs from its checked source modules.")
     lean = shutil.which(args.lean)
     if lean is None:
         parser.error("Lean 4.33.1 must be installed.")
@@ -130,7 +171,7 @@ def main():
         for module in THEOREMS:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
-                 "QuadraticAnalyticFirstMomentActivity.txt")
+                 "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")

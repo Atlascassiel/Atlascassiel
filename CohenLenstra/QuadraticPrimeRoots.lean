@@ -77,7 +77,7 @@ private theorem no_square_ramified_root (u v t : ℤ) (p : ℕ) [Fact p.Prime]
   rw [show u^2-4*v = (2*t+u)^2-4*value u v t by linarith only [id]]
   exact dvd_sub (pow_dvd_pow_of_dvd derivative 2) (bad.mul_left 4)
 
-private theorem no_odd_prime_square (d : ℤ) (hs : Squarefree d) (p : ℕ)
+theorem no_odd_prime_square (d : ℤ) (hs : Squarefree d) (p : ℕ)
     [Fact p.Prime] (hp : p ≠ 2) : ¬(p : ℤ)^2 ∣ quadFundDisc d := by
   have prime := (Fact.out : p.Prime)
   have sf : ¬p^2 ∣ d.natAbs := by

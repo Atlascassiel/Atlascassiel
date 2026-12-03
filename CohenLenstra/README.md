@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Syxtek proved the class-number identity for every negative squarefree radicand in step R1.H1.R2.H1. For discriminant −59 the half-period sum is 9, its correction factor is 3, and the class number is 3. The original limiting frequencies of group orders and group shapes remain open. [Proof and worked example](QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Official local acceptance](ClassNumberStepCheck.json)
+
 For every negative squarefree radicand, Lean constructs the registered character and proves the analytic class-number formula with every field constant identified. The registered class-number step is now exactly equivalent to one explicit evaluation of the finite first moment. [Equivalence with the registered step](QuadraticAnalyticFirstMoment.lean) · [Explanation and worked example](QuadraticExcessFirstMoment.md#the-remaining-finite-character-evaluation)
 
 Lean now counts ideals of every positive norm in the exact quadratic field used by the conjecture. The count equals the sum of the registered character over all divisors of the norm. The proof includes powers of two and primes dividing the discriminant. [All-norm theorem](QuadraticIdealDivisorSum.lean) · [Worked example and remaining gap](QuadraticExcessFirstMoment.md#how-many-ideals-have-each-norm)

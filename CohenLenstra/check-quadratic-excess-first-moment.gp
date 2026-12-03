@@ -9,7 +9,7 @@ registered(D,n)={
 check_moments(bound,normbound)={
   my(fields=0,cases=vector(4),residues=0,examples=List(),norms=0);
   my(powerchecks=0,powers_at_two=vector(3),higher_ramified=0);
-  my(lvalues=0);
+  my(lvalues=0,witnesses=0,gaussfields=0,fourierfreq=0,sinevalues=0);
   for(q=3,bound,
     my(D=-q);
     if(!isfundamental(D),next);
@@ -30,6 +30,29 @@ check_moments(bound,normbound)={
     my(L=lfun(D,1),residue=2*Pi*h/(w*sqrt(q)),fourier=Pi*abs(S)/(q*sqrt(q)));
     if(max(abs(L-residue),abs(L-fourier))>10^-38,error("L-value mismatch ",D));
     lvalues++;
+    if(registered(D,q-1)!=-1,error("odd character ",D));
+    fordiv(q,p,if(isprime(p),
+      my(found=0);
+      forstep(n=1,q,q/p,if(registered(D,n)==-1,found=1;break));
+      if(!found,error("proper-conductor witness ",[D,p]));
+      witnesses++
+    ));
+    if(q<=100,
+      my(z=Mod(x,polcyclo(q)),zp=vector(q,j,z^(j-1)),v=vector(q,j,registered(D,j-1)));
+      my(G=sum(j=0,q-1,v[j+1]*zp[j+1]));
+      if(G^2!=-q,error("Gauss square ",D));
+      for(k=0,q-1,
+        my(trans=sum(j=0,q-1,v[j+1]*zp[(-j*k)%q+1]));
+        if(trans!=-v[k+1]*G,error("Fourier transform ",[D,k]));
+        fourierfreq++
+      );
+      for(k=1,q-1,
+        my(t=k/q);
+        if(abs(imag(-log(1-exp(2*Pi*I*t)))-Pi*(1/2-t))>10^-38,error("sine value ",[D,k]));
+        sinevalues++
+      );
+      gaussfields++
+    );
     my(c=if(D==-3 || D==-4,1,if(q%2==0,2,if(D%8==1,1,3))));
     if(E!=c*h,error("half period mismatch ",D));
     my(u=D%2,v=(u^2-D)/4,ideals=ideallist(model,normbound,4));
@@ -78,6 +101,8 @@ check_moments(bound,normbound)={
     [powerchecks,powers_at_two,higher_ramified]);
   print("maximal power bases, field discriminants and unit torsion orders checked: ",fields);
   print("L(1) numerical checks against residue and first moment, tolerance 1e-38: ",lvalues);
+  print("prime-conductor witnesses; exact cyclotomic fields and Fourier frequencies; logarithm angles: ",
+    [witnesses,gaussfields,fourierfreq,sinevalues]);
   print("both wrong 2-parts rejected; even-argument control passed")
 };
 

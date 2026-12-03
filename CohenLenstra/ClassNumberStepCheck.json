@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-03T23:42:44.862871+00:00",
+  "checker": "lefttosolve2/open-math-agents tools/check.sh",
+  "checker_revision": "1c84793e332bad816f6d75185ba4a8ebdcc48ab6",
+  "checker_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "proof_blob": "dacfe7680f81a48cda7481f7d0f20ef39d9cc0ea",
+  "bytes": 133295,
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "type": "step",
+  "problem": "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H1.R2.H1",
+  "file": "proofs/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H1.R2.H1.lean",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_CohenLenstraHeuristics_cohen_lenstra_imaginary_quadratic_p_sylow_conjecture_R1_H1_R2.H1",
+  "prerequisite": "reductions/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H1.R2.lean",
+  "prerequisite_blob": "221b6c3f5aa2eac4201b14fe4518b4e69d7b0396",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_single_file": "accepted without Lean warnings",
+  "windows_package_status": {
+    "mathlib": [
+      "deleted scripts/bench/build/fake-root/bin/lean.py",
+      "deleted scripts/bench/size/run.py"
+    ],
+    "batteries": [
+      "deleted docs/README.md"
+    ]
+  },
+  "scope": "Official local check against the exact parent source. Upstream merge and site credit are separate."
+}
