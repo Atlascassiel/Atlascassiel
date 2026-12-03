@@ -233,5 +233,19 @@ two_parameter_field() = {
   print("trace family [h,m,n]=[8000,48273,9153], D=",D,", degree-nine discr=",D^3,", group=9T12, (3,6) at 2 and 3")
 }
 
-iferr(trivial_character();nontrivial_character();wild_three();prime_two();small_prime_center();check_index_forms();two_parameter_field(),E,print("FAILED: ",E);quit(1));
+trace_pair_density() = {
+  my(cases=0,good=0,results=List());
+  forprime(q=5,61,my(n=0);
+    for(b=1,q-1,for(a=0,q-1,
+      my(fac=factormod(lift9(a,b),q));
+      if(matsize(fac)[1]==2 && fac[1,2]==1 && fac[2,2]==1 &&
+         vecsort(Vec(apply(poldegree,fac[,1])))==[3,6],n++)
+    ));
+    if(n!=(q^2-q+kronecker(-3,q)-1)/3,error("wrong two-parameter density at ",q));
+    listput(results,[q,n]);cases+=q^2;good+=n
+  );
+  print("finite-plane splitting counts=",Vec(results),": ",good," good trace pairs among ",cases)
+}
+
+iferr(trivial_character();nontrivial_character();wild_three();prime_two();small_prime_center();check_index_forms();two_parameter_field();trace_pair_density(),E,print("FAILED: ",E);quit(1));
 quit(0);

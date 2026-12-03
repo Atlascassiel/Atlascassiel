@@ -1,5 +1,7 @@
 DONE: For every fixed finite list of test primes, at least c(S)*sqrt(X) distinct cubic fields of negative fundamental discriminant through X have an unramified cyclic cubic extension witnessing every specified noncube. Count two-dimensional trace boxes at one denominator, exclude three residue pairs at each good prime and bound repetitions by ideals and bounded units. A single Eisenstein denominator ideal detects all tame ramification. The test leaves C*H^(7/3) primitive traces in a height box, before the cubic-field and wild-unit conditions. The six exact minimum direction heights at D=-18555 are 9,45,5,1,659,49. The required linear-scale quadratic-field mean and the full conjecture are open. Syxtek with Codex, using the existing class-field and four-cubic correspondence. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/TraceDenominators.md
 
+The sqrt(X) cubic-field bound is uniform for up to k primes of product at most eta(k)*sqrt(X)/log(2X)^2. The finite-field count is (q^2-q+chi-1)/3, where chi is the quadratic character of -3. Exact factorizations recovered 6,650 good pairs out of 20,464 across 16 primes.
+
 namespace Syxtek.CohenLenstra.NormOneNonics
 
 /-- Intersect a line through the rational point with the norm-one quadric. -/

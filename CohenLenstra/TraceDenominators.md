@@ -64,6 +64,28 @@ It remains to bound how many traces can give the same cubic $F$ at this fixed $h
 
 After clearing a fixed factor and the denominator $h$, the rational cubic $g_{a,b}$ has integer coefficients $O(h)$. For a cubic $Ax^3+Bx^2+Cx+D_0=0$, the lattice with basis $1,Ax,Ax^2+Bx$ is a ring by the cubic equation, and its discriminant equals the polynomial discriminant. The field discriminant divides it and is $O(h^4)$ here. Consecutive $h$ have fixed ratio $p_0^3$. Taking the largest usable $h$ below a constant multiple of $X^{1/4}$ gives the claimed $\gg_S\sqrt X$ distinct cubic fields.
 
+## The uniform bound when the test primes grow
+
+For each fixed $k$ there are constants $c_k,\eta_k>0$. For sufficiently large $X$, every set of at most $k$ rational primes with product
+
+$$Q_S\le \eta_k\,\frac{\sqrt X}{(\log(2X))^2}$$
+
+has **at least $c_k\sqrt X$ distinct cubic fields** with the simultaneous property above. Both constants are independent of the chosen primes. In particular this includes $Q_S\le X^{1/2-\epsilon}$ for any fixed $\epsilon>0$ and all sufficiently large $X$.
+
+The local density has a direct interpretation. For $q>3$, write $\chi_q=1$ if $q\equiv1\bmod3$, and $-1$ otherwise. Among all $q^2$ trace pairs over $\mathbf F_q$, exactly
+
+$$\frac{q^2-q+\chi_q-1}{3}$$
+
+give squarefree factorization type $(3,6)$. Indeed the base torus triple must have a rational point and a conjugate pair $v,v^q$, where the superscript denotes torus Frobenius. The rational point is $N(v)^{-1}$. The norm from $T(\mathbf F_{q^2})$ onto $T(\mathbf F_q)$ sends a generator to a generator. In a split coordinate Frobenius raises to $q$ in the split case and to $-q$ in the nonsplit case, so the norm has image of order $q-\chi_q$. The two cyclic groups have orders $q^2-1$ and $q-\chi_q$, both divisible by three. Exactly two thirds of the larger group have noncube norm, which forces a noncube in both blocks. Remove the rational $v$ with this property; their norm is their square, so again two thirds qualify. Every remaining unordered conjugate pair occurs twice, and its trace determines the original cubic. The rational point is a noncube and cannot be the identity, so the rational coordinate chart contains the entire fiber.
+
+Across the 16 primes from 5 through 61 the formula gives 6,650 good pairs among 20,464. Factoring the finite-field polynomials reproduced each prime's count, including six of 25 pairs at 5 and fourteen of 49 pairs at 7. [Reproduce all sixteen counts](check-norm-one-nonics.gp)
+
+To pass from one prime to a product, use the numerator box from the proof. Preselect $k+1$ disjoint triples consisting of a denominator prime $p_0$ and two group-generating auxiliary primes. At least one triple avoids $S$. Handle 2, 3 and bounded small prescribed primes with fixed congruences. For the other prescribed primes write $Q$ for their product. Along each line with $b=n_0/(2h)\ne0,\pm3/2\bmod q$, the degree-three parameter map has four simple finite branch points and three simple poles before taking cube roots. The valuation and group calculation is identical for every such $b$. Consequently its genus-19 cover gives $q/3+O(\sqrt q)$ good residues for $a$ and $O(\sqrt q)$ for every nontrivial additive Fourier coefficient, with absolute constants. The finitely many primes below a fixed threshold can use the integral $b=9$ residues from the earlier computation. [Branch calculation, Bombieri bound and Fourier completion over products](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)
+
+Exclude $n_0\equiv0,\pm3h\bmod q$ for $q\mid Q$. On every progression whose step is coprime to $Q$, inclusion-exclusion gives an interval count with density $\prod_{q\mid Q}(1-3/q)\gg_k1$ and endpoint error at most $4^k$. For each remaining $n_0$, a progression of $m_0$ with step coprime to $Q$ visits the good trace residues with density at least $c^k$ for an absolute $c>0$. Fourier completion gives discrepancy $O_k(\sqrt Q\log(2Q)+1)$, uniformly in $n_0$ and the starting point. The estimate applies because $a=m_0/h-b$ is an invertible affine change at all these primes.
+
+Fix a cutoff $P$ in the three-point exclusion sieve and combine the safe residue pairs at $q\le P$ outside the prescribed primes and fixed conditions. Their density is bounded below independently of $P$ by the positive product of $1-3/q^2$. The fixed congruences and the bounded small prescribed primes also have a positive lower bound depending only on $k$. On each resulting residue pair, apply the two interval estimates. There are a bounded number of such pairs for fixed $k,P$. This gives a main lower bound $\gg_k h^2$ and total endpoint error $O_{k,P}(h(\sqrt Q\log(2Q)+1))$. The earlier absolute bound for excluded primes above $P$ still applies after restricting the box. First fix $P$ large enough in terms of $k$, then take $\eta_k$ small enough. Since the chosen $h\asymp_k X^{1/4}$, the total errors leave a positive multiple of $h^2$. The same bounded-ideal argument converts this to distinct cubic fields.
+
 ## An integer test in plane coordinates
 
 For a nonrational integral direction $t$ in the earlier plane, write $t_1,t_2,t_3$ for its conjugates, $S_1=\mathrm{Tr}(t)$ and $S_2=\sum_{i<j}t_it_j$. Cubing preserves the degree since the cubic is not pure. Define
