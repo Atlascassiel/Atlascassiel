@@ -20,13 +20,18 @@ make_fiber(D,all_four) = {
   [cubics,Vec(nonics)]
 }
 
-nonic_pattern(E,q) = {
+nonic_degrees(E,q) = {
   my(degs);
   if(E[2]%q,
     my(factors=factormod(E[1],q)[,1]);
     degs=vecsort(Vec(apply(poldegree,factors))),
     degs=vecsort(Vec(apply(P->P.f,idealprimedec(E[3],q))))
   );
+  degs
+}
+
+nonic_pattern(E,q) = {
+  my(degs=nonic_degrees(E,q));
   if(degs==[3,6],return(1));
   if(degs==[1,1,1,2,2,2],return(0));
   error("unexpected inert splitting at ",q,": ",degs)
@@ -68,26 +73,55 @@ all_field_moment(disc_bound,prime_bound) = {
   foreach(all,f,my(D=nfdisc(f));if(isfundamental(D),mult[-D]++));
   my(ds=select(d->mult[d]>=4,[1..disc_bound]),data=vector(#ds,i,make_fiber(-ds[i],1)));
   if(vecmax(mult)!=4,error("census expects ranks at most two"));
-  my(num=0,total=0,squares=0);
+  my(num=0,total=0,squares=0,types=Map(),omitted=0);
   forprime(q=2,prime_bound,
     my(a=0);
     for(i=1,#ds,
-      if(kronecker(-ds[i],q)!=-1,next);
-      my(fields=data[i][2],hit=vector(4,j,nonic_pattern(fields[j],q)));
-      if(vecmin(hit)!=vecmax(hit),error("four nonics have inconsistent inert pattern"));
-      a+=vecsum(hit)
+      my(sign=kronecker(-ds[i],q));if(!sign,omitted+=4;next);
+      my(fields=data[i][2],hits=0);
+      for(j=1,4,
+        my(pat=nonic_degrees(fields[j],q));hits+=(pat==[3,6]);
+        mapput(types,pat,if(mapisdefined(types,pat),mapget(types,pat),0)+1)
+      );
+      if(sign==1 && hits,error("split quadratic base with a 6-cycle"));
+      if(sign==-1 && hits!=0 && hits!=4,error("inconsistent inert patterns"));
+      a+=hits
     );
     my(estimate=3*a/4);num++;total+=estimate;squares+=(estimate-#ds)^2
   );
   print("through |D|=",disc_bound,", planes=",#ds,", nonics=",4*#ds,", primes=",num,
         " through ",prime_bound,", mean estimate=",total/num,", observed squared error=",
         squares/num,", infinite-prime variance=",2*#ds);
+  print("five residue-degree counts=",Mat(types),", ramified field-prime pairs=",omitted);
+  if(#Vec(types)!=5 || vecsum(Mat(types)[,2])+omitted!=4*#ds*num,error("splitting-type count"));
   if(disc_bound==10000 && #ds!=7,error("independent quadratic count disagreement"))
+}
+
+high_rank_fiber(D,prime_bound) = {
+  my(K=bnfinit(quadpoly(D),1),polys=nflist("S3",abs(D),1),m=#polys);
+  if(!bnfcertify(K) || m!=13 || sum(i=1,#K.cyc,K.cyc[i]%3==0)!=3,error("rank-three fiber"));
+  my(cubics=vector(m,i,bnfinit(subst(polys[i],x,y),1)),fields=List(),hist=Map());
+  foreach(cubics,B,
+    if(!bnfcertify(B) || B.disc!=D,error("cubic certificate"));
+    my(ray=bnrinit(B,1),subs=subgrouplist(ray,[3]));
+    foreach(subs,H,my(f=bnrclassfield(ray,H,2),E=nfinit(f));
+      if(E.disc!=D^3,error("nonic discriminant"));
+      listput(fields,[f,poldisc(f),E]))
+  );
+  if(#fields!=52,error("missing nonic"));
+  forprime(q=2,prime_bound,
+    if(kronecker(D,q)!=-1,next);
+    my(bad=sum(i=1,m,noncube(cubics[i],q)),a=sum(i=1,#fields,nonic_pattern(fields[i],q)));
+    if(9*a!=(2*m+1)*bad || (a!=0 && a!=36),error("cubic-only formula at ",q));
+    mapput(hist,a,if(mapisdefined(hist,a),mapget(hist,a),0)+1)
+  );
+  print("rank-three D=",D,", 52 nonics checked through ",prime_bound,", counts per inert prime=",Mat(hist))
 }
 
 run_checks() = {
   quadratic_relation(200000);
   all_field_moment(10000,30000);
+  high_rank_fiber(-3321607,3000);
   print("all joint prime and nonic pattern checks passed")
 }
 default(parisizemax,800000000);

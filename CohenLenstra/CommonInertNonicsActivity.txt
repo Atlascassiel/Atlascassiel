@@ -1,5 +1,7 @@
 DONE: In the degree-nine field count for the C3 x C3 surjection moment, a single common test prime sees residue degrees 3 and 6 in a fraction tending to one third of the fields. All five splitting-type proportions hold for almost every prime in intervals starting above a fixed power of log X. This uses the strict saving of Chan and Koymans with the lower bound of Lee, Lee and Yoo and the Chebotarev estimates of Lemke Oliver and Smith. The missing arithmetic statement is that this type count divided by the quadratic-field count tends to 1/36. In a certified four-discriminant example, among primes inert in all four fields the first where all sixteen cubic prime ideals passed was 9901. Source and reproducible checks: https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/CommonInertNonics.md Syxtek with Codex.
 
+The test can be computed entirely from cubic fields. At each inert discriminant multiply its number of noncube degree-one cubic ideals by one plus twice the number of cubic fields there. The target for this sum divided by the quadratic count is 1/4. In the rank-three fiber at -3321607 the formula matched actual factorizations in all 52 nonic fields at every one of the 223 inert primes through 3000.
+
 namespace Syxtek.CohenLenstra.CommonInertNonics
 
 /-- The action of a central translation followed by a reflection on nine points. -/

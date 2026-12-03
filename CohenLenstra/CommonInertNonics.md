@@ -18,6 +18,16 @@ At a prime inert in the quadratic field the Frobenius in this closure is conjuga
 
 Conditional on inertia, two distinct planes have independent zero tests. Their wedges span distinct lines in the exterior square of the dual. Indeed a nonzero decomposable wedge recovers its plane as the set of vectors whose wedge with it vanishes. The two evaluations of a uniform alternating form are therefore independent linear coordinates. Conditional on inertia, the count of nonzero planes in a field has mean $2n_D/3$ and variance $2n_D/9$, even though all its plane tests together can satisfy relations.
 
+## Computing the moment test entirely with cubic fields
+
+Let $m_D$ be the number of cubic fields of discriminant $D$. When $\ell$ is inert let $c_D(\ell)$ count those in which its unique degree-one prime ideal represents a **noncube** class. Then the exact count at every cutoff is
+
+$$9 A(\ell,X)=\sum_{\substack{|D|\le X\\\ell\ \mathrm{inert}}}(2m_D+1)c_D(\ell).$$
+
+Indeed, when $r\ge2$ the unramified cubic character space over each cubic $F$ has dimension $r-1$ by Gerth. A noncube class gives a nonzero functional on that space. Exactly $(3^{r-1}-3^{r-2})/2=3^{r-2}$ character lines take a nonzero value there. Each yields one degree-nine field with splitting type $(3,6)$ by the orbit calculation. A cube class contributes none. At ranks zero and one there are no such nonic fields and $c_D=0$. Each nonic field has a unique cubic subfield, and $3^r=2m_D+1$. Summing gives the equality. Hence the open moment is equivalent to a cubic-field count with target $1/4$ after dividing the right side by $N$.
+
+At $D=-3321607$ the check built all thirteen cubic fields and all 52 nonic fields. At nine of the 223 inert primes through 3,000 the nonic count was zero. At the other 214 primes exactly 36 fields had the required splitting. The program independently computed the cubic ideal classes and checked the displayed identity at every prime. [Cubic-only calculation and nonic cross-check](check-common-inert-nonics.gp)
+
 ## What is independent across different discriminants
 
 Take any finite set of distinct imaginary quadratic fields $K_i$ and let $B$ be their compositum. Above each $K_i$ choose the canonical class-two cover with group $P_i=N(V_i)$ for an elementary class-group quotient $V_i$ at a fixed odd prime $p$. Conditional on any compatible list of quadratic signs, the odd parts of Frobenius in **all** the chosen covers are jointly independent. This extends the independence for abelian class-field measurements to the class-two covers. [Class-two construction](ClassTwoCovers.md) · [Earlier abelian prime measurements](CubicPrimeFluctuations.md)
@@ -64,6 +74,8 @@ The proof works for the indicator of any splitting type. Center each field's ind
 | $3,6$ | $18/54$ |
 
 At primes ramifying in a field its contribution to each row is zero. The vanishing error for all five rows also bounds that omitted proportion. To check the group counts, the 27 rotations have the form $(x,y)\mapsto(x+b,y+c+ax+ab/2)$. The identity fixes nine points. Exactly six elements with $b=0,a\ne0$ fix three points and have two other cycles of length three. The remaining twenty rotations have three cycles of length three. There are nine reflections with $z=0$ and eighteen elements with $z\ne0$ over a reflection of the quadratic base. The finite verifier enumerates every permutation and checks closure under composition. [Independent verification](check-common-inert-nonics.py)
+
+In the table's order, the counts for the 28 nonic fields through $|D|=10,000$ at primes through 30,000 were $1472,10109,33463,15388,30380$. Another 48 field-prime pairs ramified. Together these account for all $28\cdot3245=90860$ pairs. [Actual prime factorizations](check-common-inert-nonics.gp)
 
 For almost every common prime in this range, $\gg X^{2/3}$ **distinct quadratic discriminants** have a contributing plane. Choose one plane per field in the rank-two lower-bound family and apply the bounded-degree variance estimate. The required main term for the full family is linear. [Proof for simultaneous noncube witnesses](InertCubicRadicals.md#many-fields-have-simultaneous-noncube-witnesses)
 
