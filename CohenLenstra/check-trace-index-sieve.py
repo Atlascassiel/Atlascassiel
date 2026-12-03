@@ -38,6 +38,7 @@ def check_local_counts():
 
 def check_prime_power_cover():
     cases = 0
+    primitive_cases = 0
     for p, max_exponent in ((2, 10), (3, 7), (5, 5), (7, 4)):
         for k in range(1, max_exponent+1):
             modulus = p**k
@@ -47,50 +48,60 @@ def check_prime_power_cover():
                            if quartic(m, n, h) % modulus == 0}
                 assert len(classes) <= 4, (p, k, n, h, classes)
                 cases += 1
-    return cases
+                if p >= 5:
+                    finer_modulus = p**((k+2)//3)
+                    finer = {m % finer_modulus for m in range(modulus)
+                             if (m % p or n % p or h % p) and quartic(m, n, h) % modulus == 0}
+                    assert len(finer) <= 4, (p, k, n, h, finer)
+                    primitive_cases += 1
+    return cases, primitive_cases
 
 
-def divisor_case(factors):
+def divisor_case(factors, root_degree):
     index = 1
     for prime, exponent in factors.items():
         index *= prime**exponent
     upper = 1 << (index-1).bit_length()
-    if any(p > 3 and p**8 > upper for p in factors):
+    if any(p > 3 and p**root_degree > upper for p in factors):
         return "large prime"
     divisor = 1
     for p in sorted(factors):
         if p <= 3:
             continue
         divisor *= p
-        if divisor**8 >= upper:
-            # The preceding divisor was below upper^(1/8).
-            assert divisor**4 <= upper
+        if divisor**root_degree >= upper:
+            # Each of the last prime and the preceding product is at most the threshold.
+            assert divisor**root_degree <= upper**2
             return "squarefree divisor"
     cube_root = 1
     for p, e in factors.items():
         cube_root *= p**(e//3)
     assert index % cube_root**3 == 0
-    assert (36*cube_root**3)**4*upper >= index**4
+    assert (36*cube_root**3)**root_degree*upper**2 >= index**root_degree
     return "cube divisor"
 
 
-def check_divisor_cases():
+def check_divisor_cases(root_degree):
     counts = Counter()
     for powers in product((0, 1, 2, 3, 5, 8, 13), repeat=4):
         factors = {p: e for p, e in zip((2, 3, 5, 7), powers) if e}
-        counts[divisor_case(factors)] += 1
+        counts[divisor_case(factors, root_degree)] += 1
     assert len(counts) == 3
     return dict(counts)
 
 
 if __name__ == "__main__":
     pairs = check_local_counts()
-    covers = check_prime_power_cover()
-    cases = check_divisor_cases()
+    covers, primitive_covers = check_prime_power_cover()
+    cases = check_divisor_cases(8)
+    endpoint_cases = check_divisor_cases(5)
     cutoff = Fraction(2, 5)
     assert Fraction(7, 12) + Fraction(25, 24)*cutoff == 1
     assert Fraction(1, 3) + Fraction(5, 3)*cutoff == 1
     assert Fraction(7, 12) + Fraction(25, 24)*Fraction(2, 25) == Fraction(2, 3)
+    assert Fraction(7, 12) + Fraction(29, 30)*cutoff == Fraction(97, 100)
     print(f"Both local formulas agreed on {pairs:,} trace pairs at six primes.")
     print(f"The four-class cover held in {covers} prime-power cases.")
+    print(f"The stronger primitive cover held in {primitive_covers} cases above 3.")
     print(f"All divisor choices checked: {cases}. Both exponents meet at 2/5.")
+    print(f"Endpoint divisor choices checked: {endpoint_cases}. First exponent at 2/5 is 97/100.")

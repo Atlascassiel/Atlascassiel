@@ -24,4 +24,17 @@ theorem projection_discriminant {R : Type*} [CommRing R] (n h : R) :
 theorem smooth_parameter_derivative {R : Type*} [CommRing R] (u : R) :
     2*(2*u+1)^2*(u+2)-12*u*(u+2)^2+18*u*(2*u+1) = -4*(u-1)^3 := by ring
 
+def traceQuartic {R : Type*} [CommRing R] (m n h : R) : R :=
+  (m^2-m*n+n^2)^2-4*h*(2*m^3-3*m^2*n-3*m*n^2+2*n^3)+18*h^2*(m^2-m*n+n^2)-27*h^4
+
+/-- Factor the two exceptional slices and obtain the third by conjugating the trace. -/
+theorem exceptional_slices {R : Type*} [CommRing R] (m n h : R) :
+    traceQuartic m 0 h = (m-3*h)^3*(m+h) ∧
+    traceQuartic m (3*h) h = m^2*(m^2-14*h*m+81*h^2) ∧
+    traceQuartic m n h = traceQuartic (m-n) (-n) h := by
+  unfold traceQuartic
+  constructor
+  · ring
+  constructor <;> ring
+
 end Syxtek.CohenLenstra.TraceIndexSieve

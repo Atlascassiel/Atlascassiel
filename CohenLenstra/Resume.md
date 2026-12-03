@@ -4,6 +4,8 @@
 
 ## The first open implication to work on
 
+Primitivity sharpens the index estimate to $B(X,X^{2/5})\ll X/\log(2X)$. For any $Y=o(X^{2/5}(\log X)^{3/5})$ the contribution is still $o(X)$. The large-prime count and the inequivalent representatives beyond this range remain the next arithmetic obligations. [Endpoint proof and tested local multiplicities](TraceIndexSieve.md#the-endpoint-using-primitive-traces)
+
 The index sieve now discards all target fields admitting a representative with $|A|\ge4$ and $J\le X^{2/5-\delta}$ for any fixed $\delta>0$, uniformly in the test prime. For $J\le Y$ the bound is $\ll_\epsilon Y^\epsilon(X^{7/12}Y^{25/24}+X^{1/3}Y^{5/3})$. The first missing estimate is the linear mean for inequivalent globally unramified markings outside this larger range. The exact local square-divisibility formulas agreed on 780,210 residue pairs and three supporting identities passed pinned Lean. [Proof, example and remaining gap](TraceIndexSieve.md) · [Runnable checks](check-trace-index-sieve.py) · [Checked Activity draft](TraceIndexSieveActivity.txt)
 
 Complete field membership is now a finite calculation on a trace. Test two explicit Eisenstein ideals away from 3 and split its degree-nine polynomial over $\mathbf Q_3(\zeta_{21})$. Direct field discriminants agreed on all 168 tested irreducible negative-resolvent traces, of which eight qualified. Use these conditions with the large-index quartic equation below to count each normalized class once. [Complete test at 3 and tame criteria](TraceDenominators.md#finishing-the-test-at-3-in-one-fixed-field)

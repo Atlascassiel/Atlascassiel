@@ -1,5 +1,7 @@
 DONE: For every fixed delta>0, target degree-nine fields with quadratic discriminant at most X admitting abs(A)>=4 and cubic order index at most X^(2/5-delta) contribute o(X) to the first two-generator moment at 3. The three-case divisor sieve is uniform in the test prime. The full linear mean of inequivalent globally unramified markings at larger indices remains open. Exact projection and derivative identities below passed Lean 4.33.1. Local enumeration tested 780210 residue pairs. Syxtek with Codex. The field correspondence builds on earlier work credited in the linked proof. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/TraceIndexSieve.md
 
+Primitivity gives the endpoint O(X/log(2X)) through index X^(2/5). Every usable residue root above 3 has multiplicity at most three. The larger-index linear count is open.
+
 namespace Syxtek.CohenLenstra.TraceIndexSieve
 
 /-- The trace discriminant is monic of degree four in its first coordinate. -/
@@ -23,5 +25,18 @@ theorem projection_discriminant {R : Type*} [CommRing R] (n h : R) :
 /-- On the double-root parametrization the scaled derivative vanishes only at a cube root of one. -/
 theorem smooth_parameter_derivative {R : Type*} [CommRing R] (u : R) :
     2*(2*u+1)^2*(u+2)-12*u*(u+2)^2+18*u*(2*u+1) = -4*(u-1)^3 := by ring
+
+def traceQuartic {R : Type*} [CommRing R] (m n h : R) : R :=
+  (m^2-m*n+n^2)^2-4*h*(2*m^3-3*m^2*n-3*m*n^2+2*n^3)+18*h^2*(m^2-m*n+n^2)-27*h^4
+
+/-- Factor the two exceptional slices and obtain the third by conjugating the trace. -/
+theorem exceptional_slices {R : Type*} [CommRing R] (m n h : R) :
+    traceQuartic m 0 h = (m-3*h)^3*(m+h) ∧
+    traceQuartic m (3*h) h = m^2*(m^2-14*h*m+81*h^2) ∧
+    traceQuartic m n h = traceQuartic (m-n) (-n) h := by
+  unfold traceQuartic
+  constructor
+  · ring
+  constructor <;> ring
 
 end Syxtek.CohenLenstra.TraceIndexSieve

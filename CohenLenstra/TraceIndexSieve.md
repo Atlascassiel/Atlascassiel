@@ -1,5 +1,7 @@
 # How large must the cubic order index be?
 
+**The endpoint also contributes $o(X)$.** I get $B(X,X^{2/5})\ll X/\log(2X)$. In the first missing two-generator moment at 3 this discards every field admitting an index through $X^{2/5}$ with $|A|\ge4$. The proof below first establishes the power-saving estimate and then uses primitivity to reach the endpoint. [Endpoint argument](#the-endpoint-using-primitive-traces)
+
 For every fixed $\delta>0$, the target degree-nine fields of quadratic discriminant $|D|\le X$ that admit a trace with $|A|\ge4$ and cubic order index $J\le X^{2/5-\delta}$ contribute $o(X)$ to the first missing two-generator moment at 3. The bound holds uniformly in the test prime. All target fields have such a trace if the index restriction is removed. The previous elementary cutoff was $X^{5/14}/\omega(X)$ for $\omega(X)\to\infty$. I use divisibility of the trace polynomial to reach the exponent $2/5$. The linear-scale contribution from higher indices is open. [Trace correspondence and moment](NormOneNonics.md) · [Order and earlier bound](TraceDenominators.md#the-field-count-requires-cubic-orders-of-large-index)
 
 More precisely, write $B(X,Y)$ for the number of distinct target fields admitting at least one such trace with $J\le Y$. For $X,Y\ge2$ and any $\epsilon>0$,
@@ -50,3 +52,23 @@ The derivative in $y$ of the discriminant $x^2y^2-4(x^3+y^3)+18xy-27$, multiplie
 If $q\mid h$ in the permitted denominator shapes, $q^2\mid h$ and $T\equiv U^2\bmod q^2$. The zero set of $U\bmod q$ is the origin at an inert prime and the union of two lines at a split prime. The respective counts modulo $q^2$ are $q^2$ and $(2q-1)q^2$. For example, $q=5$ gives 90 pairs when $h=1$ and 25 when $h=125$. Exhaustive integer counts agreed on 780,210 pairs at six primes and both denominator cases. Another 260 prime-power tests checked the four-class cover, and 2,401 factorizations exercised all three index cases. These are checks on ingredients of the written estimate. [Reproduce the checks](check-trace-index-sieve.py) · [Supporting Lean declarations](TraceIndexSieve.lean)
 
 The next estimate must count inequivalent globally unramified markings whose representatives escape the enlarged bound and have the required prime splitting. The sieve discards a negligible set on the linear scale. It supplies no asymptotic for that remaining population.
+
+## The endpoint using primitive traces
+
+For $2\le Y\le X^{5/6}$ the stronger estimate is
+
+$$B(X,Y)\ll_\epsilon
+ X^{7/12}Y^{29/30+\epsilon}+
+ \frac{X^{1/3}Y^{5/3}}{\log(2Y)}.$$
+
+The logarithm applies to the entire second term, with no $Y^\epsilon$ in that term. For $Y=X^{2/5}$ the power of $X$ in the first term before $\epsilon$ is $97/100$. The second term is $O(X/\log(2X))$. More generally $Y=o(X^{2/5}(\log X)^{3/5})$ gives a negligible contribution on the linear scale.
+
+At $q\ge5$ every residue root of $T$ usable by a primitive triple has multiplicity at most three as a root in $m$. For $q\nmid h$ the projection discriminant handles all but three slices. At $n=0$ the polynomial is $(m-3h)^3(m+h)$. At $n=3h$ it is $m^2(m^2-14hm+81h^2)$, whose quadratic has nonzero constant and discriminant $-128h^2$. Trace conjugation sends $(m,n)$ to $(m-n,-n)$ and handles the third slice. If $q\mid h$ and $q\nmid n$, the polynomial reduces to $(m^2-mn+n^2)^2$ and the quadratic has distinct roots over the algebraic closure. If $q$ divides both $h$ and $n$, primitivity forces $q\nmid m$ and $T$ is a unit. [Formal slice factorizations](TraceIndexSieve.lean)
+
+For each usable integral $m$ at most three of the four integral algebraic roots reduce to its residue. Every other difference has valuation zero. In the cube-divisor case, $q^{6v_q(t)}\mid T$ therefore puts $m$ into at most four classes modulo $q^{2v_q(t)}$ at $q\ge5$. Write $t=ab$ with $a$ supported at 2 and 3 and $b$ coprime to 6. The previous four-root bound at 2 and 3 and the new bound elsewhere give a combined modulus $\gg a^{3/2}b^2$. For $T_0\ge1$,
+
+$$\sum_{ab\ge T_0}\frac{4^{\omega(ab)}}{a^{3/2}b^2}\ll_\epsilon T_0^{-1+\epsilon}.$$
+
+Indeed multiply the summand by $(ab/T_0)^{1-\epsilon}$, which is at least one for $0<\epsilon<1$. The sum over $a$ converges because it uses only two primes. The sum of $4^{\omega(b)}/b^{1+\epsilon}$ converges by its Euler product.
+
+Repeat the three-case argument with $L=Y^{1/5}$. The large-prime estimate is $\ll H^{7/3}/L+H^{4/3}Y/\log(2Y)$ by the elementary prime-counting upper bound. The squarefree moduli still satisfy $s^2\le L^4=Y^{4/5}\le H$, using $Y\le X^{5/6}$. Their contribution is $\ll_\epsilon H^{7/3}L^{-1+\epsilon}$. In the final case $t^3\gg Y/L^2$ gives $t\gg Y^{1/5}$. Apply the convergent sum with this lower bound for $T_0$. The integer-interval endpoint errors in that case are $\ll_\epsilon H^{4/3}Y^{1/3+\epsilon}$, absorbed into $H^{4/3}Y/\log(2Y)$ upon taking $\epsilon$ small. Substituting $H=CX^{1/4}Y^{1/2}$ and summing over dyadic intervals proves the estimate. The enlarged numerical check also tests the finer primitive covers at primes 5 and 7 and both choices of $L$. [Reproduction](check-trace-index-sieve.py)

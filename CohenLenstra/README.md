@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+At the endpoint $J\le X^{2/5}$ the eligible fields now contribute only $O(X/\log(2X))$ to the first missing count at 3. This follows by bounding the multiplicity of the trace polynomial's roots for primitive coordinates. [Endpoint estimate and proof](TraceIndexSieve.md#the-endpoint-using-primitive-traces)
+
 The first missing two-generator count at 3 can discard every field admitting a trace with $|A|\ge4$ and cubic order index at most $X^{2/5-\delta}$ for a fixed $\delta>0$. A sieve for a large prime, a squarefree divisor or a cube proves the bound. The remaining large-index fields still require a linear-scale count. [Index sieve, exact local density and checks](TraceIndexSieve.md)
 
 Every target degree-nine field has a trace $A$ with $|A|\ge4$. At most $O(X^{7/12}Y^{7/6})$ such fields through quadratic discriminant $X$ admit one of these traces with cubic order index at most $Y$. Two ideal tests and one local root calculation decide field membership from a trace. [Exact exponents and quartic equation](TraceDenominators.md#the-field-count-requires-cubic-orders-of-large-index) · [Complete field test](TraceDenominators.md#finishing-the-test-at-3-in-one-fixed-field)
