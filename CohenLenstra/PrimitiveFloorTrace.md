@@ -73,7 +73,9 @@ For each of the first $k$ possible labels, the fields form a finite union of fam
 
 ## Checks
 
-Lean checked three ingredients with the pinned 4.33.1 compiler. They give the primitive-character identity for arbitrary test functions, the floor-sum identity, and the interval formula for a shifted first moment of any periodic integer function with mean zero. The short class-number formula also uses Dirichlet’s arithmetic identity, the character at three, and the interval symmetries proved above. [Lean source](PrimitiveFloorTrace.lean) · [Prepared Activity note](PrimitiveFloorTraceActivity.txt)
+Lean 4.33.1 checked eleven supporting theorems across two files. The first file gives dilation, the floor sum, and the change in a shifted first moment. The second checks both real-character intervals, the odd-character first third, the residue decomposition at three, and the two combined implications from the class number first moment. It also proves transfer at every odd prime power. The arithmetic inputs still needed for an end-to-end Lean formalization are the classical first moment for the field’s class group and the identification of its Kronecker character with these primitive-character data. [Finite Fourier identities](PrimitiveFloorTrace.lean) · [First-third proofs and exact hypotheses](FirstThirdSymmetry.lean) · [Prepared Activity note](PrimitiveFloorTraceActivity.txt)
+
+To reproduce the Lean check, copy the two source files to an empty directory. With the pinned Mathlib in the Lean search path, compile the first file with `lean -o PrimitiveFloorTrace.olean PrimitiveFloorTrace.lean`. Add the current directory to the Lean search path and compile `lean FirstThirdSymmetry.lean`. Run `gp -q check-primitive-floor.gp` for the three arithmetic censuses.
 
 The first-third sum reproduced the complete odd part of the certified class number for all **6,079** fields through $|D|=20,000$. The ratio $Q/h$ was 1 for 2,283 fields, 2 for 2,276 fields, and $1/2$ for all 1,520 ramified fields other than $D=-3$. The exceptional field used $Q=1$.
 

@@ -36,3 +36,16 @@ theorem primitive_sum_dilate (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimiti
   ring
 
 end CohenLenstraWork.PrimitiveFloorTrace
+
+namespace CohenLenstraWork.FirstThirdSymmetry
+
+theorem odd_prime_power_transfer (p j h Q : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
+    (ratio : h = Q ∨ h = 2*Q ∨ Q = 2*h) : p^j ∣ h ↔ p^j ∣ Q := by
+  have coprime : (p^j).Coprime 2 :=
+    Nat.Coprime.pow_left j ((Nat.coprime_primes hp Nat.prime_two).2 hp2)
+  rcases ratio with rfl | rfl | rfl
+  · rfl
+  · exact coprime.dvd_mul_left
+  · exact coprime.dvd_mul_left.symm
+
+end CohenLenstraWork.FirstThirdSymmetry
