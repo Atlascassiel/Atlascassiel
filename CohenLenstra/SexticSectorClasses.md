@@ -1,5 +1,7 @@
 # An explicit class of order three throughout the sextic sector
 
+There is an exact test without any slope restriction. If $F=4A^3-3B^2>1$ and $-3F$ is fundamental, the marked ideal constructed below has exact order three except on the two branches $F=3A\pm1$. Those branches have an explicit count of order $\sqrt X$. I verified the test on 44,590 representations, with both signs of the exception present. [Full criterion and count](#exact-criterion-without-a-sector-or-a-height-condition)
+
 Take **any** positive integers $m,n,s$ with $m\ge3n$ and $n\le s\le12n/5$. Put
 
 $$ F=(m^3-n^3-s^3)^2-4n^3s^3,\qquad D=-3F. $$
@@ -21,6 +23,27 @@ To rule out a principal $I$, first bound $F$. Put $a=m^3$, $b=n^3$, $u=s^3$. The
 $$729F=729((a-b-u)^2-4bu)\ \ge\ 144a^2-729\cdot56b^2\ \ge\ 88a^2.$$
 
 Also $s\le4m/5$ and $n\le m/3$, giving $A<4m^2$. Thus $F>4A$ for every $m\ge4$. At $m=3$ the two possible pairs $(n,s)=(1,1),(1,2)$ give $(F,A)=(621,18),(292,25)$, both satisfying this inequality. Every nonrational quadratic integer has norm at least $|D|/4>3A$, from the square of its imaginary part. A rational integer has square norm, whereas $3A$ has odd valuation one at three. Therefore $I$ is nonprincipal and its class has exact order three. [Kernel-checked uniform height inequality](LocalMomentLimits.lean)
+
+## Exact criterion without a sector or a height condition
+
+More generally take **any** $A\ge1,B\ge0$ with $F=4A^3-3B^2>1$ and $D=-3F$ fundamental. The construction of $I$ and the proof of $I^3=(3z)$ above use only these conditions. Its class is principal **if and only if** $F=3A-1$ or $F=3A+1$. In every other case it has exact order three. This applies even if the coefficients are very large relative to $|D|$. The field $D=-3$ has extra units and is excluded from this criterion.
+
+Suppose $I=(\alpha)$. The units are $\{\pm1\}$, so choose the sign of $\alpha$ to obtain $\alpha^3=3z$. Write $\alpha=(t+y\sqrt D)/2$ with integers $t,y$ and $\mathrm N(\alpha)=3A$. Taking the trace gives $t^3-9At=9B$, hence $t=3k$ for an integer $k$. The minimal-polynomial identity $\alpha^3=(t^2-3A)\alpha-3At$ gives $y(3k^2-A)=1$ by comparing the coefficients of $\sqrt D$. Thus $y=\pm1$. The norm gives $3k^2+Fy^2=4A$. Substitution forces $F=3A-y$. [Lean check of the trace and norm implication](LocalMomentLimits.lean)
+
+Conversely suppose $F=3A+e$, $e=\pm1$. Factoring gives $3B^2=(A-e)(2A+e)^2$. Consequently $3(A-e)$ is a rational square that is an integer, hence an integer square. Its square root is divisible by three. This gives $A=3k^2+e$, $B=k(2A+e)$ for some integer $k\ge0$, and $F=9k^2+4e$. Set $\alpha=(-3k-e\sqrt D)/2$. Its parity and norm give an algebraic integer of norm $3A$. The trace and the $\sqrt D$ coefficient of its cube agree with those of $3z$. Hence $(\alpha)^3=I^3$ and unique factorization of ideals gives $(\alpha)=I$. [Two polynomial factorizations checked in Lean](LocalMomentLimits.lean)
+
+### Counting the principal exceptions
+
+The principal representations with $B\ge0$ and $F>1$ are parametrized uniquely by the surviving pairs $(k,e)$. Their discriminants $-3(9k^2+4e)$ are distinct. The signs occupy different residues modulo nine for $F$. For one sign the number through $|D|\le X$ is
+
+$$ \frac{c_e}{\sqrt{27}}\sqrt X+O\!\left(\frac{\sqrt X}{\log X}\right),
+\qquad c_e=\frac34\prod_{\substack{p\ge5\text{ prime}\\-e\text{ square mod }p}}(1-2/p^2). $$
+
+Every odd $k$ passes the test at two. For even $k$, the fundamental-discriminant condition at two requires $k\equiv2\bmod4$ for $e=1$ and $k\equiv0\bmod4$ for $e=-1$. Three never divides $F$. For $p\ge5$, a square divisor $p^2\mid9k^2+4e$ excludes exactly two residues modulo $p^2$ when $-e$ is a square modulo $p$, and none otherwise.
+
+For $k\le Y$ first sieve the primes through $P=\log Y$. Inclusion–exclusion and the Chinese remainder theorem give the finite product times $Y$ with error $O(3^{\pi(P)})=Y^{o(1)}$. Larger square divisors have prime $p\le3Y+2$. Their union costs $O(Y\sum_{p>P}p^{-2}+\pi(3Y+2))=O(Y/\log Y)$ by Chebyshev's prime bound. The tail of the main product has the same error or smaller. Replacing $Y$ by the last parameter satisfying $27k^2+12e\le X$ proves the formula. In particular, among distinct fields admitting any representation $4A^3-3B^2=F$, at most $O(\sqrt X)$ can lack a nonprincipal mark. Counting all fields admitting a representation, and counting the fields with independent marks, remain arithmetic questions.
+
+The verifier tested all 44,590 eligible pairs with $A\le150$ on 43,987 distinct fields, including 8,887 even-discriminant representations. Exactly 11 marks were principal, five on the minus branch and six on the plus branch. The other 44,579 had exact order three. Through $k=100{,}000$ the two branches gave 62,225 and 67,111 fundamental discriminants respectively. Taking the rational finite product through 10,000 and bounding the remaining loss by $2/10{,}000$ gives $0.6221106\le c_-\le0.6222352$ and $0.6710032\le c_+\le0.6711375$. For example $A=2,B=3$ gives the principal mark at $D=-15$, and $A=4,B=9$ gives the principal mark at $D=-39$. The test concerns the marked ideal, so other representations of the same field may still supply a nonprincipal class. [Exact form, sieve and parameter checks](check-sextic-sector.gp)
 
 ## How much of the full family this construction reaches
 

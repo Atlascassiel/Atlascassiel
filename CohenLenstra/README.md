@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For a fundamental discriminant $D=-3(4A^3-3B^2)<-3$, the marked ideal is principal exactly when $4A^3-3B^2=3A\pm1$. Its class has order three in every other case. The two exceptional sequences have explicit asymptotic counts. Exact quadratic forms verified both outcomes in 44,590 representations. [Proof, exceptional sequences and examples](SexticSectorClasses.md#exact-criterion-without-a-sector-or-a-height-condition)
+
 Every fundamental discriminant in the expanded sextic sector has a specific ideal class of exact order three. The proof covers all slopes $m\ge3n$ in the stated range and includes even discriminants. PARI checked the class and its cube in 1,976 distinct fields. The entire original slope family has $O(X^{1/3}\log(2X))$ fields, so its actual groups can all be retained while the global frequency is still undetermined. [Class construction, uniform count and certificates](SexticSectorClasses.md)
 
 How much can the known local counts prove? On the actual discriminants one can assign artificial ranks with any limiting trivial frequency strictly between one half and one, while matching the leading and secondary character counts after every adaptive quadratic local test. On 60,800 fields, even the exact totals in all 14,650 cells from eight primes allow both 36,205 and 46,417 trivial groups. The actual groups give 37,285. This identifies the need for arithmetic involving multiple characters of the same field. [Proof, exact finite alternatives and 15 published cutoffs](LocalMomentLimits.md)

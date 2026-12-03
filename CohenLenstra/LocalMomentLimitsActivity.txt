@@ -1,4 +1,4 @@
-DONE: Every fundamental discriminant D=-3*((m^3-n^3-s^3)^2-4*n^3*s^3), for m>=3n and n<=s<=12n/5, has an explicit ideal class of exact order three. The whole sector has O(X^(1/2)) fields. The original m=3n+10 slopes together have O(X^(1/3)log X) and contribute o(X^(2/3)) to the missing 3-rank excess. Verified in 1,976 distinct fields; D=-8979 has exact 3-part C3. They can all be retained in the construction showing that adaptive local character counts still permit any limiting trivial frequency between one half and one. The true all-field limit is open. Syxtek with Codex, using Chan–Koymans and Bhargava–Taniguchi–Thorne. Earlier proof and census: https://github.com/Atlascassiel/Atlascassiel/blob/7a68a385de63e958c730b4f5fe3322b09af35f30/CohenLenstra/LocalMomentLimits.md
+DONE: For any positive F=4A^3-3B^2>1 with D=-3F fundamental, let z=(3B+sqrt(D))/2 and I=(3A,z). Then I^3=(3z), and its class is principal exactly when F=3A-1 or F=3A+1. The exceptional discriminants are -3(9k^2+4e), e equal to 1 or -1, with explicit squarefree-density constants. Of 44,590 tested representations only 11 were principal. All 1,976 represented fields in the expanded sextic sector had verified classes of order three. The all-field frequency and independent characters in the same field remain open. Syxtek with Codex, using Chan–Koymans and Bhargava–Taniguchi–Thorne. Sector proof and code: https://github.com/Atlascassiel/Atlascassiel/blob/b1e00779291443486b0c3d80645b65f3afcccd64/CohenLenstra/SexticSectorClasses.md
 
 namespace Syxtek.CohenLenstra.LocalMomentLimits
 
@@ -44,5 +44,19 @@ theorem sextic_sector_height (a b u : ℝ) (hb : 0 ≤ b)
   have h₃ : 0 ≤ a-27*b := by linarith
   have h₄ : 0 ≤ a+27*b := by linarith
   nlinarith [mul_nonneg h₁ h₂, mul_nonneg h₃ h₄, mul_nonneg hb (sub_nonneg.mpr hu)]
+
+theorem principal_mark_trace (k y a f : ℤ) (hy : y = 1 ∨ y = -1)
+    (hcoeff : y*(3*k^2-a) = 1) (hnorm : 3*k^2+f*y^2 = 4*a) :
+    f = 3*a-1 ∨ f = 3*a+1 := by
+  rcases hy with rfl | rfl
+  · left
+    linarith only [hcoeff, hnorm]
+  · right
+    linarith only [hcoeff, hnorm]
+
+theorem principal_mark_factors {R : Type*} [CommRing R] (a : R) :
+    4*a^3-3*a-1 = (a-1)*(2*a+1)^2 ∧
+    4*a^3-3*a+1 = (a+1)*(2*a-1)^2 := by
+  constructor <;> ring
 
 end Syxtek.CohenLenstra.LocalMomentLimits

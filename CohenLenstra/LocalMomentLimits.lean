@@ -48,4 +48,18 @@ theorem sextic_sector_height (a b u : ℝ) (hb : 0 ≤ b)
   have h₄ : 0 ≤ a+27*b := by linarith
   nlinarith [mul_nonneg h₁ h₂, mul_nonneg h₃ h₄, mul_nonneg hb (sub_nonneg.mpr hu)]
 
+theorem principal_mark_trace (k y a f : ℤ) (hy : y = 1 ∨ y = -1)
+    (hcoeff : y*(3*k^2-a) = 1) (hnorm : 3*k^2+f*y^2 = 4*a) :
+    f = 3*a-1 ∨ f = 3*a+1 := by
+  rcases hy with rfl | rfl
+  · left
+    linarith only [hcoeff, hnorm]
+  · right
+    linarith only [hcoeff, hnorm]
+
+theorem principal_mark_factors {R : Type*} [CommRing R] (a : R) :
+    4*a^3-3*a-1 = (a-1)*(2*a+1)^2 ∧
+    4*a^3-3*a+1 = (a+1)*(2*a-1)^2 := by
+  constructor <;> ring
+
 end Syxtek.CohenLenstra.LocalMomentLimits
