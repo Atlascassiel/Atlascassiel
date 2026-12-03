@@ -4,6 +4,8 @@
 
 ## The first open implication to work on
 
+The four-cubic lower bound below now holds uniformly for up to $k$ primes chosen after the cutoff $X$, with product at most $X^{1/2-\epsilon}$. The constant depends only on $k,\epsilon$. The new estimate applies to every prime in that range, and is still sublinear in $X$. [Uniform argument and nine-prime example](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)
+
 At any prescribed finite set of primes $S$ with $\ell\ge5$, at least $c_S X^{1/3}/\log X$ distinct discriminants through $X$ have four cubics with noncube norm-$\ell$ ideals at every listed prime. This gives a lower bound inside the weighted count below. The constant depends on $S$. The next arithmetic task is to estimate that count over the full discriminant family at the linear scale. Four algebraic identities passed the pinned Lean kernels. The field examples and all 365 small-prime witnesses have reproducible checks. [Proof and remaining gap](FixedPrimeTorus.md) · [Activity draft with four reusable lemmas](FixedPrimeTorusActivity.txt)
 
 The degree-nine test can now be computed using only cubics. For each fundamental discriminant where the common prime is inert, multiply its number of noncube degree-one cubic ideals by one plus twice the number of cubics at that discriminant. The unresolved estimate is that the sum divided by the full quadratic count tends to $1/4$ in prime probability. The identity was checked against all 52 nonic fields at a rank-three discriminant. [Exact cubic-only formula, proof and data](CommonInertNonics.md#computing-the-moment-test-entirely-with-cubic-fields)

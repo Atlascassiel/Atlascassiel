@@ -1,8 +1,9 @@
 """Independent finite-field certificates using only Python's standard library."""
 
 from collections import Counter
+from cmath import exp
 from itertools import permutations, product
-from math import isqrt
+from math import gcd, isqrt, pi
 
 
 def trim(coefficients, prime):
@@ -149,7 +150,43 @@ def check_sieve():
     print("quartic sieve residue counts agreed at the 18 primes from 5 through 71")
 
 
+def check_local_counts():
+    residues = {}
+    for q in (11, 13, 23, 31, 43, 53, 101, 257):
+        good = {a for a in range(q) if splitting_matches(polynomials(a)[1], q, [3, 6])}
+        residues[q] = good
+        roots = [exp(2j * pi * a / q) for a in range(q)]
+        transforms = [sum(roots[h * a % q] for a in good) for h in range(q)]
+        error = abs(sum(abs(value)**2 for value in transforms) - q * len(good))
+        assert error < 1e-6
+        peak = max(abs(value) for value in transforms[1:]) / q**0.5
+        print(f"prime {q}: {len(good)} residues, largest normalized nonzero Fourier coefficient {peak:.4f}")
+
+    p, q = 23, 31
+    modulus = p * q
+    joint = {a for a in range(modulus) if a % p in residues[p] and a % q in residues[q]}
+    assert len(joint) == len(residues[p]) * len(residues[q])
+    for step, shift in ((1, 0), (5, 18), (37, 112)):
+        assert gcd(step, modulus) == 1
+        for n in (1, 27, 901, 2407):
+            observed = sum((step * i + shift) % modulus in joint for i in range(n))
+            full, partial = divmod(n, modulus)
+            expected = full * len(joint) + sum(
+                (step * i + shift) % modulus in joint for i in range(partial)
+            )
+            assert observed == expected
+    for a, b in product(residues[p], residues[q]):
+        r = (a * q * pow(q, -1, p) + b * p * pow(p, -1, q)) % modulus
+        assert r in joint
+        for h in range(modulus):
+            p_phase = h * a * pow(q, -1, p) % p
+            q_phase = h * b * pow(p, -1, q) % q
+            assert (h * r - q * p_phase - p * q_phase) % modulus == 0
+    print(f"{len(joint)} joint residues at 23 and 31; every Chinese-remainder Fourier phase checked exactly")
+
+
 if __name__ == "__main__":
     check_group()
     check_sieve()
     check_primes()
+    check_local_counts()

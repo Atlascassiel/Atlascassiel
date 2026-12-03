@@ -1,5 +1,7 @@
 DONE: For any fixed finite list of primes at least 5, at least c X^(1/3)/log X distinct negative fundamental discriminants through X have four cubic fields in which the norm-ell prime ideal is a noncube at every listed prime ell. All listed primes are inert in the same quadratic field. A norm-one torus gives the degree-nine cover; cubed denominators keep the Heisenberg extension unramified. A sieve and elliptic-curve heights bound repetitions. At D=-29185143 PARI certified four cubic class groups of order 3 with norm-five ideal coordinates 1,1,2,1. Python and PARI independently found local witnesses at every prime from 5 to 2500. This gives a lower bound; the predicted linear main term and the general Cohen-Lenstra limit remain open. Four polynomial identities passed the pinned Lean kernels. Syxtek with Codex; inputs include Hasse, Nomura, Lemmermeyer, Debes and Legrand, the dimension-one sieve, and elliptic height theory. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/FixedPrimeTorus.md
 
+Uniform version: fix k and 0<eps<1/2. The lower bound has a constant depending only on k and eps for every set of at most k primes >=5 with product <=X^(1/2-eps). Bombieri's complete additive character bound on the genus-19 twists controls the local tests throughout the longer numerator interval. At the worked discriminant the same four fields passed at all nine primes 5,23,31,37,43,59,61,71,97; PARI checked all 36 class and splitting pairs.
+
 namespace Syxtek.CohenLenstra.FixedPrimeTorus
 
 variable {R : Type*} [CommRing R]

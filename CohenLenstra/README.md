@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+The prescribed primes can grow with the discriminant cutoff. For any fixed $k$ and $0<\epsilon<1/2$, the four-cubic lower bound holds uniformly for every set of at most $k$ primes at least five with product at most $X^{1/2-\epsilon}$. Nine primes worked simultaneously in the certified example. [Uniform estimate and its proof](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)
+
 For any finite list of primes at least five, at least $c_S X^{1/3}/\log X$ distinct imaginary quadratic discriminants through $X$ have the same four cubic fields of that discriminant witnessing a noncube ideal class at every listed prime. At $D=-29{,}185{,}143$ and prime 5, all four cubic class groups have order three. The predicted linear-scale count remains open. [Construction, distinct-field bound, and certified example](FixedPrimeTorus.md)
 
 For almost every common prime in a growing interval, one third of the selected degree-nine fields have prime ideals of residue degrees three and six. All five limiting splitting proportions are determined. The total number of the selected fields is still open and gives the first missing two-generator moment at three. [Proof, size of the prime range and certified examples](CommonInertNonics.md)

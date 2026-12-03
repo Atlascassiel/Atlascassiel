@@ -47,7 +47,7 @@ check_example(a,expectedD,full_fiber) = {
   my(K=bnfinit(quadpoly(D),1),cubics=nflist("S3",abs(D),1));
   if(!bnfcertify(K) || K.cyc!=[390,6] || #cubics!=4,error("wrong quadratic fiber"));
   print("quadratic class group=",K.cyc," cubic fields=",#cubics);
-  my(matches=0);
+  my(matches=0, prescribed=[5,23,31,37,43,59,61,71,97], marks=0);
   for(j=1,#cubics,
     my(C=bnfinit(subst(cubics[j],x,y),1));
     if(!bnfcertify(C) || C.disc!=D || C.cyc!=[3],error("uncertified cubic class group"));
@@ -60,11 +60,20 @@ check_example(a,expectedD,full_fiber) = {
     my(h=bnrclassfield(ray,sub[1],2),L=nfinit(h));
     if(L.disc!=D^3 || vecsort(Vec(apply(t->t.f,idealprimedec(L,5))))!=[3,6],
       error("an independently constructed class field failed"));
+    for(i=1,#prescribed,
+      my(q=prescribed[i],lin=select(t->t.f==1,idealprimedec(C,q)));
+      if(kronecker(D,q)!=-1 || #lin!=1 || bnfisprincipal(C,lin[1],0)[1]%3==0 ||
+         vecsort(Vec(apply(t->t.f,idealprimedec(L,q))))!=[3,6],
+        error("one of the simultaneous local tests failed at ",q));
+      marks++
+    );
     if(nfisisom(h,f),matches++);
     print("cubic=",cubics[j]," class group=",C.cyc," norm-5 class coordinates=",logs)
   );
   if(matches!=1,error("the constructed nonic must occur in exactly one cubic class field"));
-  print("four independently constructed nonics have type [3,6]; one is isomorphic to the torus nonic")
+  print("four independently constructed nonics have type [3,6]; one is isomorphic to the torus nonic");
+  if(marks!=36,error("incomplete simultaneous test"));
+  print("certified ",marks," norm-prime noncube classes and nonic splittings across ",prescribed)
 }
 
 run_all() = {

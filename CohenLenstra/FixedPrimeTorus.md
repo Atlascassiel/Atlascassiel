@@ -8,6 +8,8 @@ distinct negative fundamental discriminants $D$ with $|D|\le X$ having the follo
 
 At $D=-29{,}185{,}143$ and $\ell=5$, all four cubic class groups have order three and the norm-five ideal is nonprincipal in each. This supplies a lower bound for terms of the cubic count for the $C_3^2$ moment. The missing estimate has order $X$ and concerns a prime sampled from a growing interval. The constant here depends on the fixed set $S$. [Moment being tested](CommonInertNonics.md#computing-the-moment-test-entirely-with-cubic-fields) · [PARI field certificates](check-fixed-prime-torus.gp) · [Independent modular checks](check-fixed-prime-torus.py)
 
+There is also a uniform version. Fix $k$ and $0<\epsilon<1/2$. The same lower bound holds with a single constant $c_{k,\epsilon}>0$ for **every** set of at most $k$ primes at least 5 with product at most $X^{1/2-\epsilon}$. The primes may be chosen after $X$. The same four cubics work throughout each selected set. [Proof of uniformity](#allowing-the-primes-to-grow-with-the-cutoff)
+
 ## The cubic and its degree-nine cover
 
 Let $s^2=-3$ and let $T$ be the norm-one torus for $\mathbf Q(s)/\mathbf Q$. Its rational points are the elements of $\mathbf Q(s)^\times$ of norm one. Over $\overline{\mathbf Q}$ it is a copy of the multiplicative group. All three points of $T[3]$ are rational over $\mathbf Q$ as **torus points**. Indeed the cube roots of unity in $\mathbf Q(s)$ have norm one. Set $b=9$. Allow a rational parameter $a$. In a split coordinate $z$ on $T$, take the unordered triple of roots of
@@ -76,6 +78,42 @@ The ranks of the twists arising here are bounded. Over the fixed field $\mathbf 
 For a nontorsion point on the twist write $x=h/k$ in lowest terms. Its $Y$-coordinate on $J$ is $\sqrt d$ times a rational number. Clearing the square denominator $k^4$ shows that $d$ is the signed squarefree part of $k(h^3+Ahk^2+Bk^3)$, with $A,B$ chosen integral. Hence $\log |d|\le4\log H(x)+O_J(1)$. The fixed-curve height comparison gives $\widehat h\ge(\log|d|)/8-O_J(1)$. All nontorsion points under consideration also have a uniform positive lower bound by Northcott. [Canonical and coordinate heights on quadratic twists, Le Boudec](https://arxiv.org/pdf/1404.7738)
 
 For $|d|\ge L$ the Mordell–Weil lattice has minimum length $\gg\sqrt{\log L}$ and the points counted lie in a ball of radius $O(\sqrt{\log L})$. Disjoint balls of half the minimum length show there are $O(1)$ such points per twist, since the rank is bounded. For $|d|<L$ there are $O(L)$ twists and the uniform positive minimum bounds the count per twist by a fixed power of $\log L$. Torsion translates contribute a bounded factor. The map $\psi$ has degree four. Thus the small twists account for $o(L^4/\log L)$ parameters and each remaining field occurs $O(1)$ times. Taking $L$ a sufficiently small fixed multiple of $X^{1/12}$ proves the claimed lower bound.
+
+## Allowing the primes to grow with the cutoff
+
+Let $B_q$ be the residues $a\bmod q$ for which $P_a$ has squarefree factor degrees $(3,6)$, with the above exclusions at 5 and 7. Write $b_q=|B_q|$. There is an absolute $c>0$ with $b_q\ge cq$ for all primes $q\ge5$. In fact $b_q=q/3+O(\sqrt q)$ for $q>7$. For every conjugacy class of the desired cycle type, take the twist of the Galois cover by its inverse representative $\gamma$. On an unbranched fiber the number of rational points on that twist is $|Z_\Gamma(\gamma)|$ if the Frobenius is in the specified class and zero otherwise. This counts the elements conjugating one representative to another. Divide by the centralizer order and sum over those classes to obtain the indicator of $B_q$. The sum of these weights is $18/54=1/3$. The genus-19 Weil bound and exclusion of the five branch fibers give the stated estimate. The finite check above supplies positivity for all the small primes.
+
+For $q>7$ and $h\ne0\bmod q$, these sets also satisfy a uniform additive character bound
+
+$$\left|\sum_{a\in B_q}\exp(2\pi i h a/q)\right|\ll\sqrt q.$$
+
+On each twist the parameter function has 18 geometric poles above infinity, each of order three. Thus $ha$ cannot be an Artin–Schreier difference plus a constant: a pole of such a difference has order divisible by $q$. Bombieri's bound for additive sums on curves gives at most $(2\cdot19-2+18(3+1))\sqrt q=108\sqrt q$ for the sum over the complement of the poles. Removing the finite branch fibers costs at most $4\cdot54$. Applying the same centralizer weights proves the claim. [Bombieri, *On exponential sums in finite fields*, Theorem 5](https://www.mathnet.ru/eng/mat462) · [Twists and Frobenius fibers](https://arxiv.org/pdf/1106.6154)
+
+Impose the safe type $(3,6)$ at both 5 and 7 permanently, using $a=0\bmod5$ and $a=1\bmod7$. For fixed $k$, prepare $k+1$ disjoint pairs of auxiliary primes outside $\{2,3,5,7\}$ with the two group-generating conditions already proved possible. At least one pair avoids the at most $k$ primes prescribed by the user of the theorem. Use just that pair for the fixed modulus $M_0$, together with $54,5,7$. There are only $k+1$ such fixed moduli and residue choices. Their constants can all be bounded in terms of $k$. Let $Q$ be the squarefree product of the prescribed primes outside $M_0$, let $B_Q$ be the Chinese-remainder product of their good residue sets, and put $\theta_Q=|B_Q|/Q$. Then $\theta_Q\ge c^k$. Empty products use $Q=1$ and $\theta_Q=1$.
+
+For any interval of consecutive indices of length $H$ and affine progression of residues modulo $Q$ with invertible step, the number of terms in $B_Q$ is
+
+$$H\theta_Q+O_k(\sqrt Q\log(2Q)).$$
+
+Indeed the Chinese remainder theorem factors the complete Fourier coefficient at $j$ into prime coefficients. Its absolute value is $O_k(\sqrt{Q}\sqrt{(j,Q)})$, since the local frequency vanishes precisely at primes dividing $j$. A unit step and a shift preserve this bound. The geometric series for an interval, with Fourier inversion, bounds the nonconstant contribution by a constant times
+
+$$\sqrt Q\sum_{1\le j\le Q/2}\frac{\sqrt{(j,Q)}}{j}
+ \ \ll\ \sqrt Q\log(2Q)\sum_{d\mid Q}d^{-1/2}\ \ll_k\ \sqrt Q\log(2Q).$$
+
+Take the same box for $m,e$ as before, using the fixed congruences modulo $M_0$. Set $V(m,e)=e^{12}F(m/e^3)$, viewed as an integral polynomial. For squarefree $h$ coprime to $M_0Q$, let $u_h(e)$ count the residues $m\bmod h$ with $h\mid V(m,e)$. At a prime $p\mid h$ the factor is $\rho(p)$ for $p\nmid e$ and 1 otherwise. Consequently $u_h$ has period $h$, is at most $4^{\omega(h)}$, and has mean $R(h)/h$ in the $e$ variable.
+
+Fix $e$ coprime to $Q$. For each of these numerator classes the condition $m/e^3\bmod Q\in B_Q$ is an invertible affine progression as $m$ runs modulo $M_0 h$. The interval estimate incurs $O_k(\sqrt Q\log(2Q)+1)$ per class, independent of its length. To sum the main term over $e$, remove the multiples of primes in $Q$ by inclusion–exclusion. For each divisor of $Q$ the resulting progression still cycles through all residues modulo $h$. Its endpoint error in summing $u_h(e)$ is $O(h4^{\omega(h)})$. There are at most $2^k$ such progressions.
+
+It follows that the joint divisibility count equals
+
+$$W\,\frac{\phi(Q)}Q\,\theta_Q\,\frac{R(h)}{h^2}
+  +O_k\!\left(4^{\omega(h)}(L^3+L\sqrt Q\log(2Q))\right),$$
+
+where $W$ is the product of the two interval lengths divided by $M_0^2$. The factor $\phi(Q)/Q$ enforces $(e,Q)=1$ and is bounded below in terms of $k$. The $L^3$ error comes from the endpoints in the $e$ sum, after multiplying by the numerator length divided by $M_0h$. This use of the longer numerator interval is what permits growing primes.
+
+Choose $L\asymp X^{1/12}$ as before. If $Q\le X^{1/2-\epsilon}$ and $0<\eta<\min(1,6\epsilon)$, summing the errors for $h\le L^\eta$ gives $O_{k,\epsilon}(L^{4-\kappa})$ for some $\kappa>0$. The sieve still has dimension one after omitting the at most $k$ primes dividing $Q$. Its upper dimension bound stays uniform, and omitting these factors can only increase the lower bound for the sieve product. The lower-bound fundamental lemma, with level $L^\eta$, again leaves $\gg_{k,\epsilon}L^4/\log L$ pairs. A common prime divisor of $m,e$ lies outside $M_0Q$ and must be at least $L^\delta$ for a small fixed $\delta=\delta(\eta)>0$. The primitivity and twist multiplicity arguments above therefore apply uniformly. At most $k$ primes were omitted in addition to the fixed ones, so the ranks in the height argument are still bounded in terms of $k,\epsilon$. This proves the uniform distinct-field bound.
+
+For example there are 11 good residues at each of 23 and 31, giving 121 joint residues modulo 713. The independent Python check verifies the Fourier phases as exact modular identities. In the number-field example at $D=-29{,}185{,}143$, all four cubics have noncube prime ideals at each of $5,23,31,37,43,59,61,71,97$. PARI checked all 36 classes and all 36 corresponding class-field splittings. The predicted linear-scale moment remains open even for a single test prime in a growing interval. [Exact residue and phase checks](check-fixed-prime-torus.py) · [Class-field checks](check-fixed-prime-torus.gp)
 
 ## Worked checks and remaining gap
 
