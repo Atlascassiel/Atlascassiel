@@ -83,11 +83,20 @@ check_parity(bound,a,b,h)={
     if(!irred,forstep(n=q,bound,q,allowed[n]=0))
   );
   my(fund=0,oddFund=0,eligible=0,oddEligible=0,eligiblePrime=0,oddPrime=0);
+  my(allLocal=0,bytype=matrix(2,3));
+  demand(isprime(97) && 97%24==1 && kronecker(97,5)==-1 && polisirreducible(Mod(1,97)*g),"fixed factor for every lift depth");
   for(n=12,bound,
     if(!h[n],next);
     fund++;
     my(parity=(b[n]-a[n])%2);
     demand(bin[n]%2==parity,"ternary parity from one binary form");
+    if(kronecker(-n,5)==-1 && kronecker(-n,11)!=1,
+      my(s=if(n%4,n,n/4),t=if(s%11,s,s/11));
+      my(predicted=if(s%2,allowed[t],0));
+      demand(predicted==parity,"all local splitting and 2-adic types");
+      allLocal++;
+      bytype[1+(s%11==0),if(n%2,1,if(s%2,2,3))]+=parity
+    );
     if(gcd(n,110)!=1,next);
     oddFund++;
     demand(allowed[n]==parity,"all prime factors have odd Frobenius trace");
@@ -97,7 +106,8 @@ check_parity(bound,a,b,h)={
   );
   print("Residual cubic and sextic discriminants / class numbers / dyadic indices: ",[cubic.disc,sextic.disc,cubic.no,sextic.no,3,6]);
   print("Binary parity / squarefree prime-factor parity / good prime traces: ",[fund,oddFund,primeCount]);
-  print("Eligible odd fields / odd coefficient / eligible prime fields / odd coefficient: ",[eligible,oddEligible,eligiblePrime,oddPrime])
+  print("Eligible odd fields / odd coefficient / eligible prime fields / odd coefficient: ",[eligible,oddEligible,eligiblePrime,oddPrime]);
+  print("All local tests above 11 / odd counts by 11 and 2: ",[allLocal,bytype])
 };
 
 audit(bound)={
@@ -186,5 +196,35 @@ check_witnesses()={
   print("All Gross theta checks passed.")
 };
 
+\\ Slice each ternary lattice by z. The first binary form is the norm form of Q(sqrt(-11)).
+even_norm_counts(s)={
+  my(A=0,B=0,hform=Qfb(1,1,3),qform=Qfb(3,2,4));
+  demand(s>1 && s%2 && s%11 && issquarefree(s),"positive odd squarefree norm parameter coprime to 11");
+  for(z=0,sqrtint(s\11),
+    my(t=s-11*z^2,count=sumdiv(t,d,kronecker(-11,d)));
+    if(count!=#qfbsolve(hform,t,3),error("principal binary norm"));
+    A+=(1+(z>0))*count
+  );
+  for(z=0,sqrtint(4*s\11),
+    my(t=4*s-11*z^2,rep=if(z%2,t,t/4));
+    if(!rep,error("axis"));
+    B+=(1+(z>0))*#qfbsolve(qform,rep,3)
+  );
+  [A,B]
+};
+check_deep_witnesses()={
+  my(g=x^3-x^2+x+1,expected=Map([-36588788,[2440,[610,2,2],2914,2949];-442506628,[3200,[800,2,2],3782,3927];-338794228,[4000,[1000,2,2],4782,4827]]));
+  foreach([[181,521],[181,6301],[661,1321]],pq,
+    my(s=97*pq[1]*pq[2],d=-4*s,K=bnfinit(quadpoly(d),1));
+    if(!bnfcertify(K) || !isfundamental(d) || kronecker(d,5)!=-1 || kronecker(d,11)!=-1,error("field check"));
+    foreach(pq,q,if(!isprime(q) || q%20!=1 || !polisirreducible(Mod(1,q)*g),error("prime condition")));
+    my(v=even_norm_counts(s),a=v[1],b=v[2],m=b-a);
+    demand(3*a+2*b==6*K.no && m%2==1 && valuation(m,5)==1,"mass, parity and 5-adic valuation");
+    demand(mapget(expected,d)==[K.no,K.cyc,a,b],"three full class groups and both coefficients");
+    print("Deep witness: ",[d,K.no,K.cyc,a,b,m,valuation(m,5)])
+  )
+};
+
+check_deep_witnesses();
 audit(100000);
 check_witnesses();

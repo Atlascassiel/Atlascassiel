@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+The odd-coefficient count now covers the whole family with 5 inert and 11 nonsplit. Within it, the same fixed factor 97 gives infinitely many fields with an ideal class of every prescribed 5-power order. Three explicit fields have identical full 5-primary Tate–Shafarevich groups and 5-class groups of orders 5, 25 and 125. [Proof, exact constant and examples](QuinticThetaParity.md#unbounded-class-group-orders-inside-the-counted-family)
+
 For odd discriminants coprime to 110, factoring the discriminant now determines the parity of the level 11 theta coefficient. On the local family with 5 and 11 inert, the odd coefficients occur for a limiting two thirds of the prime discriminants and for an explicitly counted family of composite discriminants. This proves an asymptotic for the domain of the elliptic test. The frequency of the exact 5-class group within it remains open. [Parity proof and field count](QuinticThetaParity.md)
 
 A single elliptic descent distinguishes the two possible 5-class groups of order 25 when 5 is inert, 11 is nonsplit and the level 11 theta coefficient is nonzero. Two prime fields have the same class number 175 and the same two theta coefficients, yet their 5-class groups are different. Both twists have rank zero. Exact modular symbols independently check their central values. [Proof and four prime witnesses](QuinticGrossTheta.md) · [Reproduce the two-million-discriminant search](search-quintic-gross-theta.mjs)
