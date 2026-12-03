@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Lean now proves that the registered half-period class-number step is equivalent to the magnitude of Dirichlet’s weighted sum. The proof covers all four conductor forms and both exceptional fields. It also specializes the analytic residue to the exact class group and characterizes quadratic ideals given in triangular lattice coordinates. [Proof, worked example and remaining gap](QuadraticExcessFirstMoment.md) · [Reproduce the Lean checks](check-quadratic-excess-first-moment.py)
+
 One first-third character sum gives the entire odd part of an imaginary quadratic class number. If three ramifies, the sum uses a real character of one-third the conductor. The same integer tests every odd prime power at its original precision. All 6,079 certified class numbers through discriminant size 20,000 agreed. The limiting frequencies of these sums and the group structure at each order remain open. [Proof, attribution and reproduction](PrimitiveFloorTrace.md)
 
 Dirichlet’s half-period character sum gives the class number after an explicit factor at two. At three, leaving out that factor falsely reports divisibility by 3 on a set of lower density at least 1/6 of all imaginary quadratic fields. Across every power of three, the number of spurious divisibility counts per field averages 1/3 in the limit. The new R1.H1.R2 reduction isolates an open average of explicit integer sums. [Proof, finite witnesses and official submission file](QuadraticExcessReduction.md)

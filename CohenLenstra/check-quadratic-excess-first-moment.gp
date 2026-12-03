@@ -1,0 +1,52 @@
+\\ Run with gp -q check-quadratic-excess-first-moment.gp.
+\\ Return the registered symbol, including the zero extension.
+registered(D,n)={
+  if(!n,return(0));
+  my(b=valuation(n,2),a=if(D%2==0,0,if(D%8==1,1,-1)));
+  a^b * kronecker(D,n/2^b)
+};
+
+check_moments(bound,normbound)={
+  my(fields=0,cases=vector(4),residues=0,examples=List(),norms=0);
+  for(q=3,bound,
+    my(D=-q);
+    if(!isfundamental(D),next);
+    my(kind=if(q%2,1,if(q%8,2,if((q/8)%4==1,3,4))));
+    my(s=if(kind==1,q,if(kind==2,q/4,q/8)));
+    my(twopart=[1,-4,-8,8][kind]);
+    my(model=bnfinit(quadpoly(D),1));
+    if(bnfcertify(model)!=1,error("class group certificate ",D));
+    my(h=model.no,w=if(D==-3,6,if(D==-4,4,2)),a=kronecker(D,2));
+    my(E=0,S=0);
+    for(n=0,q-1,
+      my(v=registered(D,n),piece=kronecker(n,s)*if(kind==1,1,kronecker(twopart,n)));
+      if(v!=piece || v!=kronecker(D,n),error("symbol mismatch ",[D,n,v,piece]));
+      S+=n*v;
+      if(n>0 && n<=q\2,E+=v)
+    );
+    if(q*E!=(a-2)*S || w*S!=-2*q*h || w*abs(S)!=2*q*h,error("moment mismatch ",D));
+    my(c=if(D==-3 || D==-4,1,if(q%2==0,2,if(D%8==1,1,3))));
+    if(E!=c*h,error("half period mismatch ",D));
+    my(u=D%2,v=(u^2-D)/4,ideals=ideallist(model,normbound,4));
+    my(roots=vector(normbound,a,sum(t=0,a-1,(t^2+u*t+v)%a==0)));
+    for(n=1,normbound,
+      my(hnfcount=sum(c0=1,sqrtint(n),if(n%(c0^2)==0,roots[n/c0^2],0)));
+      my(divsum=sumdiv(n,j,registered(D,j)));
+      if(hnfcount!=#ideals[n] || divsum!=#ideals[n],error("ideal norm count ",[D,n,hnfcount,divsum,#ideals[n]]));
+      norms++
+    );
+    if(setsearch(Set([3,4,8,24,59]),q),listput(examples,[D,h,E,S]));
+    cases[kind]++;residues+=q;fields++
+  );
+  if(registered(-8,3)!=1 || kronecker(8,3)!=-1,error("wrong sign control at -8"));
+  if(registered(-24,7)!=1 || kronecker(-8,7)*kronecker(7,3)!=-1,error("wrong sign control at -24"));
+  if(registered(-3,2)!=-1,error("even argument at odd conductor"));
+  if(Vec(examples)!=[[-3,1,1,-1],[-4,1,1,-2],[-8,1,2,-8],
+    [-24,2,4,-48],[-59,3,9,-177]],error("example values ",examples));
+  print("bound, certified fields, four conductor counts, residue checks: ",[bound,fields,cases,residues]);
+  print("examples [D,h,E,S]: ",Vec(examples));
+  print("positive norm bound, triples of lattice, divisor and enumerated ideal counts: ",[normbound,norms]);
+  print("both wrong 2-parts rejected; even-argument control passed")
+};
+
+check_moments(4000,64);
