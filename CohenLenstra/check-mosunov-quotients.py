@@ -89,6 +89,59 @@ def euler_bounds(p, terms=32):
     return partial*(1-Fraction(1, (p-1)*p**terms)), partial
 
 
+def rank_excess_history(path):
+    """Read the p=3 columns of Tables 6.21 and 6.24 at every published cutoff."""
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == THESIS_SHA
+    labels = {f"10{e}": 10**e for e in range(7, 13)}
+    labels.update({f"{j}·1011": j*10**11 for j in range(2, 10)})
+    labels["240"] = BOUND
+
+    def extract(text):
+        rows = {}
+        for line in text.splitlines():
+            parts = line.split()
+            label = "".join(parts[:-8])
+            if label in labels and all(t.isdigit() for t in parts[-8:]):
+                bound = labels[label]
+                assert bound not in rows
+                rows[bound] = tuple(map(int, parts[-8:]))
+        assert sorted(rows) == sorted(labels.values())
+        return rows
+
+    reader = PdfReader(path)
+    with pdfplumber.open(path) as other:
+        tables = []
+        for page in (107, 110):
+            rows = extract(reader.pages[page].extract_text(extraction_mode="layout"))
+            assert rows == extract(other.pages[page].extract_text())
+            tables.append(rows)
+    divisibility, ranks = tables
+    gamma_low, gamma_high = euler_bounds(3)
+    total_previous, excess_previous = 0, 0
+    print("cutoff fields rank2 rank3 rank4 excess marks deficit cumulative shell share-of-deficit")
+    for cutoff in sorted(ranks):
+        population = fundamental_count(cutoff-1)
+        rank2, rank3, rank4 = (ranks[cutoff][i] for i in (0, 4, 7))
+        nontrivial = divisibility[cutoff][0]
+        trivial = population-nontrivial
+        rank1 = nontrivial-rank2-rank3-rank4
+        marks = 2*rank1 + 8*rank2 + 26*rank3 + 80*rank4
+        excess = 6*rank2 + 24*rank3 + 78*rank4
+        assert rank1 > 0 and 2*trivial == 2*population-marks+excess
+        deficit = population-marks
+        assert deficit > 0
+        observed = Fraction(excess, population)
+        window = Fraction(excess-excess_previous, population-total_previous)
+        share_low, share_high = ((2*c-1-observed)*population/deficit
+                                 for c in (gamma_low, gamma_high))
+        assert 0 < share_low <= share_high < 1
+        assert share_high-share_low < Fraction(1, 10**11)
+        print(cutoff, population, rank2, rank3, rank4, excess, marks, deficit,
+              f"{float(observed):.9f}", f"{float(window):.9f}", f"{float(share_low):.9f}")
+        total_previous, excess_previous = population, excess
+    assert (total_previous, excess_previous, marks) == (334211458670, 38127851988, 329722393752)
+
+
 def total_variation_bounds(p, population, shapes, cyclic):
     """The only unresolved block consists of cyclic groups of order at least p^3."""
     eta_lo, eta_hi = euler_bounds(p)
@@ -108,7 +161,12 @@ def total_variation_bounds(p, population, shapes, cyclic):
 def report():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("thesis", type=Path)
+    parser.add_argument("--rank-excess", action="store_true",
+                        help="measure the missing rank excess at all 15 published cutoffs")
     args = parser.parse_args()
+    if args.rank_excess:
+        rank_excess_history(args.thesis)
+        return
     hist, divisor, ranks = read_tables(args.thesis)
     population = fundamental_count(BOUND-1)
     print(f"{population} imaginary quadratic fields. {sum(map(len, hist.values()))} noncyclic types listed.")

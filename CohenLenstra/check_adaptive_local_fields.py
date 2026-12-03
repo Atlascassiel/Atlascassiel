@@ -55,6 +55,33 @@ def census(fields):
     return signatures
 
 
+def alternate_ranks(fields, primes):
+    """Realize both endpoint assignments on the same discriminants and local algebras."""
+    cells = defaultdict(list)
+    for d, _, torsion in fields:
+        assert torsion in (1, 3, 9)
+        cells[tuple(local_type(-d, p) for p in primes)].append((d, torsion-1))
+    zeros = [0, 0]
+    for rows in cells.values():
+        rows.sort()
+        n = len(rows)
+        actual_marks = sum(w for _, w in rows)
+        s, remainder = divmod(actual_marks, 2)
+        assert remainder == 0
+        least = max(0, (s-n+2)//3)
+        greatest = s//4
+        assert least <= sum(w == 8 for _, w in rows) <= greatest
+        for index, j in enumerate((least, greatest)):
+            one = s-4*j
+            zero = n-one-j
+            # In order of |D| give the first zero fields rank 0, the next one rank 1.
+            assigned = [0]*zero + [2]*one + [8]*j
+            assert min(zero, one, j) >= 0 and len(assigned) == n
+            assert sum(w for _, w in zip(rows, assigned, strict=True)) == actual_marks
+            zeros[index] += zero
+    print("Exact alternatives on", primes, "cells", len(cells), "possible trivial counts", *zeros)
+
+
 def best_local_tests(signatures, pooled, *, report_reversal=False):
     subsets = [s for k in range(len(PRIMES)+1) for s in combinations(range(len(PRIMES)), k)
                if prod(PRIMES[j] for j in s) <= BUDGET]
@@ -151,6 +178,8 @@ def main():
     assert len(yes) + len(no) == len(inert) and yes and no
     print("Inert at 2, 5, 11: trivial, nontrivial, first discriminant of each",
           len(yes), len(no), -yes[0], -no[0])
+    for probes in (PRIMES[:4], PRIMES):
+        alternate_ranks(fields, probes)
 
 
 if __name__ == "__main__":
