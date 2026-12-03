@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+In the first missing two-generator moment at 3, at least two thirds of the cubic fields need a correction at the primes over three. Four local tests give the multiplier $1$, $3$ or $9$. A related bounded weight has unconditional mean $2/3$. The still-open weight must have mean four. Through discriminant 10,000 the class groups and local tests gave the correction for 1,000 of 1,062 cubics. [Proof, exact means and reproducible arithmetic](MirrorCupFibers.md)
+
 Three rational norm signs give an exact size test for the generators in the first missing two-generator moment at 3. Counting pairs of cubic integers is now enough to evaluate its weighted sum. A direct search through discriminant 10,000 checked 4,120,093 candidate pairs across 1,062 cubic fields and matched the independently constructed degree-nine fields. The main term with growing radius remains open. [Proof, exact search and finite census](CubicHeightSigns.md)
 
 Every degree-nine field in the first two-generator moment at 3 now has an explicit weight. It comes from its integral elements of relative trace zero and applies at all order indices. After weighting, the number of such fields through quadratic discriminant $X$ is recovered with relative error $O(1/\log(2X))$. The missing arithmetic estimate is that the weighted sum divided by the quadratic field count tends to $1/12$. For $D=-4027$ the largest tested ball estimates the four known fields as 4.004643. [Uniform count, explicit field test and worked example](IntegralTraceFibers.md)

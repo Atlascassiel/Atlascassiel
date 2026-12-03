@@ -1,0 +1,196 @@
+\\ Four local tests for the minus part of the sextic 3-class group.
+\\ Run with PARI/GP and galdata. All group and residue operations are exact.
+
+as_element(K,u) = nfbasistoalg(K,u);
+minus_unit(K,bar,u) = as_element(K,u)/as_element(K,nfgaloisapply(K,bar,u));
+three_rank(cyc) = sum(i=1,#cyc,cyc[i]%3==0);
+
+local_unit(K,u,places) = {
+  my(vals=vector(#places,k,nfeltval(K,u,places[k])));
+  if(select(v->v%3,vals)!=[],error("nonvirtual input"));
+  if(vals!=vector(#places),
+    my(spec=matrix(#places,2,i,j,if(j==1,places[i],vals[i]/3)));
+    my(v=as_element(K,idealappr(K,spec)));
+    u=u/v^3
+  );
+  if(sum(i=1,#places,abs(nfeltval(K,u,places[i]))),error("valuation correction"));
+  u
+}
+
+mirror_record(pol,D,certify=1,detail=0) = {
+  my(F=nfinit(pol),C=polcompositum(pol,y^2+y+1,1)[1],K=bnfinit(C[1],1));
+  if(certify && !bnfcertify(K),error("sextic class certificate at ",D));
+  my(base=C[2],zeta=C[3],s=1+2*zeta,pr=idealprimedec(K,3));
+  if(K.sign!=[0,3] || sum(i=1,#pr,pr[i].f)!=3 || select(p->p.e!=2,pr)!=[],error("wild ramification indices"));
+  my(autos=select(a->as_element(K,nfgaloisapply(K,a,base))==base && as_element(K,nfgaloisapply(K,a,zeta))==zeta^2,nfgaloisconj(K)));
+  if(#autos!=1,error("sextic involution"));my(bar=autos[1]);
+  my(B=idealstar(K,s^3,2,3));
+  if(B.cyc!=[3,3,3,3,3,3],error("wrong local cube quotient ",B.cyc));
+  my(logz=ideallog(K,zeta,B)*Mod(1,3));
+  my(res=List([logz]));
+  for(i=1,#B.gen,listput(res,ideallog(K,minus_unit(K,bar,B.gen[i]),B)*Mod(1,3)));
+  my(loc=matconcat(Vec(res)),idx=matindexrank(loc)[2]);
+  if(#idx!=3 || idx[1]!=1,error("minus local dimension or cyclotomic class"));
+  my(basis=matrix(6,3,i,j,loc[i,idx[j]]),units=List([logz]));
+  for(i=1,#K.fu,listput(units,ideallog(K,minus_unit(K,bar,K.fu[i]),B)*Mod(1,3)));
+  my(unitrank=matrank(matconcat(Vec(units))),cols=List(Vec(units)),clcols=List());
+  my(threes=select(i->K.cyc[i]%3==0,[1..#K.cyc]));
+  for(i=1,#threes,
+    my(j=threes[i],I=idealpow(K,K.gen[j],K.cyc[j]/3),J=idealdiv(K,I,nfgaloisapply(K,bar,I)));
+    my(ex=bnfisprincipal(K,J,0),v=vector(#threes));
+    for(k=1,#threes,
+      my(g=threes[k],stride=K.cyc[g]/3);
+      if(ex[g]%stride,error("order-three ideal coordinate"));
+      v[k]=(ex[g]/stride)%3
+    );
+    if(sum(k=1,#K.cyc,if(K.cyc[k]%3,ex[k],0)),error("prime-to-three coordinate"));
+    listput(clcols,v~*Mod(1,3));
+    my(principal=bnfisprincipal(K,idealpow(K,I,3),3));
+    if(principal[1]!=vector(#K.cyc,k,0)~,error("class cube"));
+    my(u=local_unit(K,minus_unit(K,bar,as_element(K,principal[2])),pr));
+    listput(cols,ideallog(K,u,B)*Mod(1,3))
+  );
+  my(r=if(#clcols,matrank(matconcat(Vec(clcols))),0));
+  my(loccols=matconcat(Vec(cols)),image_rank=matrank(loccols));
+  my(coord=matrix(3,#cols));
+  for(i=1,#cols,
+    my(v=matinverseimage(basis,cols[i]));
+    if(#v!=3 || basis*v!=cols[i],error("minus coordinates"));
+    coord[,i]=v
+  );
+  my(rows=coord[2..3,],normals=[[1,0],[0,1],[1,1],[1,-1]],pass=vector(4));
+  for(i=1,4,pass[i]=(lift(normals[i]*rows)==vector(#cols)));
+  my(m=vecsum(pass),e=2-unitrank,ob=image_rank-unitrank);
+  if(!setsearch([0,1,4],m) || !setsearch([0,1],e) || ob>1+e || r<ob,error("rank constraints"));
+  my(total=3^r*(1+2*m));
+  my(Fcheck=bnfinit(pol,1));if(certify && !bnfcertify(Fcheck),error("cubic class certificate"));
+  my(rF=three_rank(Fcheck.cyc));
+  if(three_rank(K.cyc)!=r+rF || total!=3^(1+rF),error("independent cubic rank at ",D));
+  if((total/3-1)/2!=e+3^e*(3^(r-ob)-1)/2,error("unit and ideal field counts"));
+  if(detail,print("F=",pol," D=",D," minus rank=",r," local m=",m," unit e=",e," obstruction=",ob," signs=",pass," quadratic T=",total));
+  [r,m,e,ob,total,pass]
+}
+
+certified_rank(D) = {
+  my(B=bnfinit(quadpoly(D,y),1));
+  if(!bnfcertify(B),error("quadratic class certificate at ",D));
+  three_rank(B.cyc)
+}
+
+check_fiber(D,records) = {
+  my(r=certified_rank(D),s=certified_rank(quaddisc(-3*D)),z=0,unitlines=0);
+  if(#records!=(3^r-1)/2,error("cubic field fiber at ",D));
+  for(i=1,#records,
+    my(v=records[i]);if(v[5]!=3^r || (v[1]!=s && v[1]!=s-1),error("mirror rank at ",D));
+    if(v[1]==s,z++);unitlines+=v[3]
+  );
+  my(u=2*z+1,dim=valuation(u,3),b=r-dim);
+  if(u!=3^dim || b<0 || b>min(r,s),error("cup-kernel fiber count at ",D));
+  [r,s,b,z,unitlines]
+}
+
+complete_scan(bound) = {
+  my(cubics=nflist("S3",[1,bound],1),fib=Map(),bins=Map(),types=Map(),nF=0,principal=0,idcount=0,totalT=0,uncorrected=0,affected=0);
+  my(firsts=Map());
+  for(i=1,#cubics,
+    my(D=nfdisc(cubics[i]));if(!isfundamental(D),next);
+    my(F=subst(cubics[i],x,y),v=mirror_record(F,D),data);
+    if(!mapisdefined(fib,D,&data),data=List());listput(data,v);mapput(fib,D,data);
+    my(key=[v[1],v[2],v[3],v[4]]);mapput(bins,key,if(mapisdefined(bins,key),mapget(bins,key),0)+1);
+    if(!mapisdefined(firsts,key),mapput(firsts,key,[D,F]));
+    nF++;uncorrected+=3^v[1];affected+=(v[2]>0);totalT+=v[5];principal+=v[3];idcount+=(v[5]/3-1)/2-v[3]
+  );
+  my(bounded_sum=0,quadratic_difference=0);
+  foreach(Vec(fib),D,
+    my(rows=Vec(mapget(fib,D)),v=check_fiber(D,rows),key=v[1..3],sub=0);
+    for(j=1,#rows,
+      my(row=rows[j],wild=1+2*row[2],cup_rank=v[2]-row[1]);
+      my(g=3^row[1]*(wild-3^cup_rank)/(row[5]-1));
+      if(g<0 || g>1 || (row[2]==0 && g!=0),error("bounded weight"));
+      sub+=g
+    );
+    if(2*sub!=3^v[1]-3^v[2],error("finite reflected mean"));
+    bounded_sum+=sub;
+    mapput(types,key,if(mapisdefined(types,key),mapget(types,key),0)+1)
+  );
+  for(d=4,bound,if(isfundamental(-d),
+    quadratic_difference+=3^certified_rank(-d)-3^certified_rank(quaddisc(3*d))
+  ));
+  if(2*bounded_sum!=quadratic_difference || (bound==10000 && bounded_sum!=818),error("all quadratic fields"));
+  print("Bounded weight sum, cubic count, independent quadratic difference: ",[bounded_sum,nF,quadratic_difference]);
+  print("Bound, cubic fields, quadratic discriminants with cubic fields, sum of corrected mirror sizes, unit extensions, nonunit extensions: ",
+        [bound,nF,#Vec(fib),totalT,principal,idcount]);
+  print("Uncorrected minus sizes and fields with nontrivial correction: ",[uncorrected,affected]);
+  if(bound==10000 && [nF,#Vec(fib),totalT,principal,idcount,uncorrected,affected]!=[1062,1041,3354,22,6,1200,1000],error("complete census"));
+  print("Field counts by [minus rank, passing lines, unit bit, residual rank]: ",Mat(bins));
+  print("Discriminant counts by [imaginary rank, mirror real rank, pairing rank]: ",Mat(types));
+  print("First field in each local class: ",Mat(firsts));
+  [nF,#Vec(fib),totalT,principal,idcount]
+}
+
+
+cup_ideal(D,f,B,verbose=0) = {
+  my(C=polcompositum(quadpoly(D,y),y^2+y+1,1)[1],r=C[2],zeta=C[3]);
+  if(B.pol!=C[1],error("common class basis"));
+  my(NK=rnfisnorminit(B,f,1),nt=rnfisnorm(NK,zeta^-1));
+  if(nt[2]!=1,error("relative norm equation"));
+  my(R=rnfinit(B,f),L=nfinit(R),a=rnfeltreltoabs(R,nt[1]),Y=rnfeltup(R,Mod(y,B.pol)));
+  if(rnfeltnorm(R,nt[1])!=zeta^-1,error("norm verification"));
+  my(autos=select(g->as_element(L,nfgaloisapply(L,g,Y))==Y && Mod(g,L.pol)!=Mod(x,L.pol),nfgaloisconj(L)));
+  if(#autos!=2,error("relative cyclic generators"));
+  my(g=autos[1],fac=idealfactor(L,a),vals=Map(),visited=Map(),I=matid(12));
+  for(i=1,matsize(fac)[1],mapput(vals,Str(idealhnf(L,fac[i,1])),fac[i,2]));
+  for(i=1,matsize(fac)[1],
+    my(H0=idealhnf(L,fac[i,1]),key0=Str(H0));if(mapisdefined(visited,key0),next);
+    my(H1=idealhnf(L,nfgaloisapply(L,g,H0)),H2=idealhnf(L,nfgaloisapply(L,g,H1)));
+    my(k1=Str(H1),k2=Str(H2),v0=fac[i,2],v1=if(mapisdefined(vals,k1),mapget(vals,k1),0),v2=if(mapisdefined(vals,k2),mapget(vals,k2),0));
+    if(H1==H0 || v0+v1+v2!=0,error("norm-one divisor orbit"));
+    mapput(visited,key0,1);mapput(visited,k1,1);mapput(visited,k2,1);
+    I=idealmul(L,I,idealmul(L,idealpow(L,H1,-v1),idealpow(L,H2,v0)))
+  );
+  if(idealdiv(L,nfgaloisapply(L,g,I),I)!=idealhnf(L,a),error("ideal Hilbert 90 equation"));
+  my(J=rnfidealnormrel(R,rnfidealabstorel(R,I)));
+  my(c=select(g->as_element(B,nfgaloisapply(B,g,r))==r && as_element(B,nfgaloisapply(B,g,zeta))==zeta^2,nfgaloisconj(B))[1]);
+  my(ex=bnfisprincipal(B,idealdiv(B,J,nfgaloisapply(B,c,J)),0));
+  my(threes=select(k->B.cyc[k]%3==0,[1..#B.cyc]),v=vector(#threes,k,ex[threes[k]]%3));
+  my(nonzero=(v!=vector(#v)));
+  if(verbose,print("Cup ideal D=",D," F=",f," primes in the norm solution=",matsize(fac)[1]," projected norm class coordinates=",v," nonzero=",nonzero));
+  if(nonzero,for(i=1,#v,if(v[i],if(v[i]==2,v=vector(#v,k,(2*v[k])%3));break)));
+  v
+}
+
+test_cup_fiber(D) = {
+  my(C=polcompositum(quadpoly(D,y),y^2+y+1,1)[1],B=bnfinit(C[1],1));
+  if(!bnfcertify(B),error("biquadratic class certificate"));
+  my(fs=nflist("S3",-D,1),s=certified_rank(quaddisc(-3*D)),r=certified_rank(D));
+  my(tally=Map(),cols=List(),zero=0);
+  for(j=1,#fs,
+    my(v=cup_ideal(D,fs[j],B,0),nonzero=(v!=vector(#v)),m=mirror_record(subst(fs[j],x,y),D));
+    if(m[1]!=s-nonzero,error("explicit ideal disagrees with the sextic group"));
+    listput(cols,v~*Mod(1,3));
+    if(nonzero,mapput(tally,v,if(mapisdefined(tally,v),mapget(tally,v),0)+1),zero++)
+  );
+  my(b=matrank(matconcat(Vec(cols))));
+  if(zero!=(3^(r-b)-1)/2 || #Vec(tally)!=(3^b-1)/2,error("projective image"));
+  foreach(Vec(tally),v,if(mapget(tally,v)!=3^(r-b),error("projective multiplicity")));
+  print("Direct cup ideal test ",[D,r,s,b,zero,Mat(tally)]);
+  [b,zero,#Vec(tally)]
+}
+
+run_mirror_checks() = {
+  complete_scan(10000);
+  for(i=1,4,
+    my(D=[-687,-3299,-4027,-34603][i],v=test_cup_fiber(D));
+    if(v!=[[1,0,1],[1,1,1],[1,1,1],[2,0,4]][i],error("direct cup fiber at ",D))
+  );
+  my(D=-3321607,fs=nflist("S3",-D,1),v=List());
+  for(i=1,#fs,listput(v,mirror_record(subst(fs[i],x,y),D)));
+  my(big=check_fiber(D,Vec(v)));
+  if(big!=[3,2,2,1,12],error("rank-three field fiber"));
+  print("Higher-rank check [imaginary rank, mirror rank, pairing rank, zero rows, unit lines]: ",big)
+}
+
+default(realprecision,75);
+default(parisizemax,850000000);
+iferr(run_mirror_checks(),err,print("FAILED: ",err);quit(1));
+quit(0);
