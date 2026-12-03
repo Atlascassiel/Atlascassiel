@@ -1,0 +1,72 @@
+DONE: Every target unramified degree-nine field at p=3 occurs in the two-parameter torus family. Each has exactly six normalized cube classes. An unramified cubic character has three lifts because the kernel is C3; both nonzero characters define the same field. Hasse's cyclic norm result over a field of degree two or four gives norm-one representatives. At an inert 3, a degree-one local coordinate is a noncube exactly when its 3-adic valuation is -1 or 2. A local center extends the X^(1/3)/log X lower bound to every choice of at most k primes, including 2 and 3, whose product is at most X^(1/2-eps). At D=-18555 six explicit traces gave the same certified class field. At D=-4027 all four cubics had noncubes at both 2 and 3. The required linear-scale mean is open. Syxtek with Codex; inputs include Hasse, Hilbert, Gerth and class field theory. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/NormOneNonics.md
+
+import Mathlib.Algebra.Group.Hom.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+
+namespace Syxtek.CohenLenstra.NormOneNonics
+
+variable {A B : Type*} [CommGroup A] [CommGroup B]
+
+/-- The norm of a cube root is independent of the root when the norm kills 3-torsion. -/
+theorem cube_root_norm (N : A →* B) (ht : ∀ t : A, t^3 = 1 → N t = 1)
+    (x y : A) (h : x^3 = y^3) : N x = N y := by
+  have hq : (x/y)^3 = 1 := by rw [div_pow, h, div_self']
+  have hn := ht (x/y) hq
+  rwa [map_div, div_eq_one] at hn
+
+/-- Two cubes give the same normalized marking exactly when their roots have equal norms. -/
+theorem same_marking_iff (N : A →* B) (ht : ∀ t : A, t^3 = 1 → N t = 1)
+    (x y : A) : (∃ r : A, N r = 1 ∧ x^3 = y^3 * r^3) ↔ N x = N y := by
+  constructor
+  · rintro ⟨r, hr, h⟩
+    have hp : x^3 = (y*r)^3 := by rwa [mul_pow]
+    simpa [map_mul, hr] using cube_root_norm N ht x (y*r) hp
+  · intro h
+    refine ⟨x/y, ?_, ?_⟩
+    · rw [map_div, h, div_self']
+    · rw [← mul_pow, mul_comm y (x/y), div_mul_cancel]
+
+def kernelMarkingSetoid (N : A →* B) (ht : ∀ t : A, t^3 = 1 → N t = 1) :
+    Setoid {x : A // (N x)^3 = 1} where
+  r x y := ∃ r : A, N r = 1 ∧ x.val^3 = y.val^3 * r^3
+  iseqv := {
+    refl := fun x => (same_marking_iff N ht x.val x.val).2 rfl
+    symm := fun {x y} h => (same_marking_iff N ht y.val x.val).2
+      ((same_marking_iff N ht x.val y.val).1 h).symm
+    trans := fun {x y z} h k => (same_marking_iff N ht x.val z.val).2
+      (((same_marking_iff N ht x.val y.val).1 h).trans ((same_marking_iff N ht y.val z.val).1 k)) }
+
+def markingNorm (N : A →* B) (ht : ∀ t : A, t^3 = 1 → N t = 1) :
+    Quotient (kernelMarkingSetoid N ht) → {b : B // b^3 = 1} :=
+  Quotient.lift (fun x => ⟨N x.val, x.property⟩)
+    (fun x y h => Subtype.ext ((same_marking_iff N ht x.val y.val).1 h))
+
+/-- The kernel classes are in bijection with the base cube roots of unity. -/
+theorem markingNorm_bijective (N : A →* B) (ht : ∀ t : A, t^3 = 1 → N t = 1)
+    (hs : ∀ b : B, b^3 = 1 → ∃ x : A, N x = b) :
+    Function.Bijective (markingNorm N ht) := by
+  constructor
+  · intro v w
+    refine Quotient.inductionOn₂ v w ?_
+    intro x y h
+    apply Quotient.sound
+    apply (same_marking_iff N ht x.val y.val).2
+    exact congrArg Subtype.val h
+  · rintro ⟨b, hb⟩
+    obtain ⟨x, hx⟩ := hs b hb
+    refine ⟨Quotient.mk _ ⟨x, by simpa [hx] using hb⟩, ?_⟩
+    exact Subtype.ext hx
+
+/-- For the three conjugates, norm one fixes the linear coefficient of the monic cubic. -/
+theorem cubic_norm_difference {R : Type*} [CommRing R] (x y z s : R) (hs : s^2 = -3) :
+    (x+s)*(y+s)*(z+s) - (x-s)*(y-s)*(z-s) =
+      2*s*(x*y+x*z+y*z-3) := by
+  linear_combination 2*s*hs
+
+/-- At three the divided cube equation reduces to the separable Artin–Schreier map. -/
+theorem cube_at_three {R : Type*} [CommRing R] (s x : R) (hs : s^2 = -3) :
+    (1+s*x)^3 = 1+s^3*(x^3-x-s*x^2) := by
+  linear_combination (s*x+s^2*x^2)*hs
+
+end Syxtek.CohenLenstra.NormOneNonics

@@ -1,0 +1,103 @@
+# Every field in the degree-nine count has six norm-one markings
+
+Let $D<0$ be a fundamental quadratic discriminant. Let $F$ be any cubic field of discriminant $D$. **Every unramified cyclic cubic extension $L/F$** occurs as a degree-nine field in the two-parameter family below. After quotienting the norm-one representatives by cubes taken within the norm-one group, exactly **six** classes represent each $L/F$. Three give either one of its two nontrivial characters. This accounts for every degree-nine field in the $p=3$, $C_3^2$ moment, beyond the fixed-parameter family used for the lower bound. [Degree-nine counting problem](NonicSecondMoment.md) · [Fixed-prime lower bound](FixedPrimeTorus.md)
+
+For example, at $D=-18{,}555$ the cubic defined by $t^3-t^2+19t+66$ has class group $C_6$. PARI built its unique unramified cyclic cubic extension, then matched six explicit pairs of rational coefficients to that same field. Its degree-nine discriminant is $-6{,}388{,}264{,}303{,}875$. The first inert rational prime with residue degrees three and six is 11. [Reproduce the class-field and field-isomorphism checks](check-norm-one-nonics.gp)
+
+## The norm-one representatives
+
+Set $E=\mathbf Q(\sqrt{-3})$, $s=\sqrt{-3}$, and $T=\operatorname{Res}^{1}_{E/\mathbf Q}\mathbf G_m$. For a number field $k$, $T(k)$ consists of norm-one elements in the quadratic algebra $k\otimes E$. The cubic-field norm on this torus will be denoted by $N:T(F)\to T(\mathbf Q)$. Define
+
+$$R_F=\ker N,\qquad U_F=\{[\alpha]\in R_F/R_F^3:\text{adjoining a torus cube root gives an unramified character of }F\}.$$
+
+Here adjoining a cube root gives the trivial character when a cube root already lies in $T(F)$. Choose a generator $\zeta=(-1+s)/2$ of $T[3]$ to identify it with the constant group $C_3$. Write $\delta_k$ for the map which sends $\alpha$ to the Galois translations of any of its torus cube roots. It induces an isomorphism
+
+$$T(k)/T(k)^3\simeq H^1(k,C_3)=\operatorname{Hom}_{\rm cont}(\operatorname{Gal}(\bar k/k),C_3).$$
+
+Indeed the cube map on $T(\bar k)$ is onto, with kernel $C_3$. Hilbert 90 identifies $H^1(k,T)$ with $k^\times/N((k\otimes E)^\times)$, a group killed by two. Its three-torsion is zero, giving the displayed Kummer isomorphism. The isomorphism intertwines the norm with corestriction. One can see this by multiplying the conjugates of a chosen cube root: the translation of the product is the transferred character.
+
+We claim there is an exact sequence of finite groups
+
+$$1\longrightarrow C_3\longrightarrow U_F
+  \xrightarrow{\delta_F}\operatorname{Hom}(\mathrm{Cl}(F),C_3)
+  \longrightarrow1.$$
+
+First let $\chi$ be an unramified cubic character of $F$. Its corestriction to $\mathbf Q$ is unramified. In idelic language, restrict its class-field character to the ideles of $\mathbf Q$. Local rational units map into products of local units. The sign at infinity has no quotient of order three. Since $\mathbf Q$ has class number one, this corestriction vanishes. Choose $\alpha\in T(F)$ representing $\chi$. We now know $N\alpha=\beta^3$ for some $\beta\in T(\mathbf Q)$. To normalize $\alpha$ we must show that $\beta$ itself is a norm.
+
+Let $K=\mathbf Q(\sqrt D)$ and $B=EK$. Its degree over $\mathbf Q$ is two or four. The compositum $FB/B$ is cyclic cubic and unramified at finite places. Indeed $FK/K$ is the cyclic cubic extension attached to the cubic field of fundamental discriminant, and unramifiedness is preserved by base change. Also $F$ and $B$ are linearly disjoint by coprime degrees. Over $B$ the torus splits, so evaluate one coordinate and use the ordinary field norm. At a split place of $FB/B$ every element is a local norm. At an inert finite place it is an unramified extension of degree three. Every unit is a norm and the norm valuations are precisely the multiples of three. Write $w$ for the unique place above $v$. The norm equation gives $3v(\beta)=3w(\alpha)$. The Kummer extension given by $\alpha$ over $FB$ is unramified, being a base change of the one for $\chi$. Thus $w(\alpha)$ is divisible by three, including in residue characteristic three, since its cube root lies in an extension with unchanged value group. This verifies the local norm condition for $\beta$ everywhere. All infinite places of $B$ are complex.
+
+By the cyclic Hasse norm theorem, $\beta=N_{FB/B}v$ for some $v\in T(FB)$. Taking torus norms down to $\mathbf Q$ shows that $\beta^{[B:\mathbf Q]}$ is in $N T(F)$. So is $\beta^3$. Their exponents are coprime, hence $\beta=N\gamma$ for some $\gamma\in T(F)$. The element $\alpha/\gamma^3$ has norm exactly one and still represents $\chi$. This proves surjectivity. [Hasse norm theorem, Chapter VIII, §3](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=243) · [Norm correction in Lean](NormOneNonics.lean)
+
+For the kernel, suppose $\alpha\in R_F$ is a cube $\gamma^3$ in $T(F)$. Its cube root has norm in $T(\mathbf Q)[3]$. Every other cube root differs by a rational torus cube root of unity. The cubic norm of such a root of unity is one. Hence $[\gamma^3]\mapsto N\gamma$ is a well-defined injection of the kernel into $T(\mathbf Q)[3]$, with trivial image element exactly when $\gamma\in R_F$. It is onto. In the same cyclic extension $FB/B$, the element $\zeta$ is a unit everywhere, so it is everywhere locally a norm and hence globally a norm. Descend as above using $\zeta^3=1$ and $[B:\mathbf Q]$ coprime to three. Thus $N\gamma=\zeta$ is soluble in $T(F)$, and $[\gamma^3]$ generates the kernel. Each nontrivial character has precisely three representatives in $U_F$. Each unramified cyclic cubic extension has two such characters. The trivial character also has three classes.
+
+## Recovering the two rational parameters
+
+For any representative $\alpha\in R_F$ of a nontrivial unramified character, the rational torus coordinate $x=s(\alpha+1)/(\alpha-1)$ belongs to $F$ and generates it. To see why it cannot be rational, a rational torus point would give the restriction of a cubic character of $\mathbf Q$. Any prime ramified in its cyclic cubic field stays ramified over $F$ because all the ramification indices of $F/\mathbf Q$ divide two. With fundamental discriminant this follows from the unramified extension $FK/K$. A rational character that restricts unramified must therefore be trivial. The identity torus point is excluded for the same reason.
+
+The three conjugates of $\alpha$ have product one. Their sum lies in $E$ and has the form $A=a+bs$ for unique $a,b\in\mathbf Q$. The sum of their pairwise products is $\bar A$, since it is the sum of their inverses. Thus the roots have cubic $z^3-Az^2+\bar A z-1$. If $b=0$, one root would be one, forcing $\alpha=1$. Cubing and the rational change of variable give
+
+$$g_{a,b}(x)=b x^3+(a-3)x^2+3b x+3(a+1),\qquad
+P_{a,b}(y)=v^3 g_{a,b}(u/v),\quad u=y(y^2-9),\ v=3(y^2-1).$$
+
+The monic minimal polynomial of $x$ is $x^3+c_2x^2+3x+c_0$. Indeed, the difference of the products of $x_i+s$ and $x_i-s$ is $2s(\sum_{i<j}x_ix_j-3)$, and norm one makes the difference zero. One recovers $b=12/(c_0-3c_2)$ and $a=3+bc_2$. The denominator cannot be zero because the cubic is irreducible and would otherwise vanish at $s$. The coordinate of any torus cube root generates $L$ over $F$. Its rational cube map recovers $x$, so it also generates $L$ over $\mathbf Q$ and $P_{a,b}$ is irreducible. Conversely every irreducible member for which the base has negative fundamental field discriminant $D$ and the nonic has field discriminant $D^3$ gives one of the target fields. The cube torsor has cyclic Galois group over $F$, and the discriminant tower formula forces the relative discriminant to be trivial. [Coordinate identities](FixedPrimeTorus.lean) · [Unique cubic subfield of each target nonic](NonicSecondMoment.md#why-the-group-is-9t12)
+
+The six classes count representatives **modulo $R_F^3$**. Coordinates $a,b$ themselves can repeat the same class infinitely often. For example, replacing $\alpha$ by $\alpha^4$ multiplies it by its own cube in $R_F$. The new trace is $A^4-4A^2\bar A+2\bar A^2+4A$, by Newton's identities. The two trace pairs $(-17,12)$ and $(-430269,82944)$ give the same normalized class. A nontrivial unramified representative has infinite order: the only roots of unity in $FE$ are the sixth roots. Indeed any larger cyclotomic subfield, when composed with $E$, would have degree six and would make $FE$ abelian, contradicting its non-Galois cubic subfield. All six roots are rational torus points and have already been excluded. The powers $\alpha^{4^n}$ therefore give infinitely many traces, since each trace accounts for at most three conjugates.
+
+## Local membership and the exact moment
+
+One can test membership in $U_F$ without constructing a class field. At places of $FE$ away from 3, require every valuation of the ordinary representative $\alpha$ to be divisible by three. This is equivalent to unramifiedness there. In the split coordinate, after removing a cubed power of a uniformizer, cube roots of units generate unramified extensions in residue characteristic different from three. Passing between a field and its quadratic extension containing $s$ preserves detection of ramification of order three.
+
+At a place $v\mid3$ let $U/F_v$ be its unramified cubic extension. The local character is unramified exactly when its restriction to $U$ is zero. Test whether $\alpha$ is an ordinary cube in $W=U(s)$ using one split coordinate. If $s\notin U$, an ordinary cube root automatically has norm one: its norm is a cube root of unity in $U$, and $U$ then has only the trivial one. If $s\in U$, the two split coordinates are inverse and either suffices. The field $W$ has absolute ramification index two. At 3 the completion $F_v$ is unramified or ramified quadratic, since the cubic has fundamental discriminant. The compositum of two ramified quadratic extensions of $\mathbf Q_3$ has ramification index two, as their defining squareclasses differ by a unit giving a trivial or unramified quadratic extension. Adjoining an unramified extension preserves that index.
+
+There is a shorter test entirely in $W_0=F_v(s)$. Its uniformizer is $s$ and its residue field is a finite field $k$ of characteristic three. First require $3\mid v_{W_0}(\alpha)$ and remove the corresponding cubed power of $s$. For the resulting unit $u$, choose a unit $t$ lifting the unique cube root of its residue in $k$. The local character is unramified exactly when $u/t^3\equiv1\bmod s^3$. If this passes, write $u/t^3=1+s^3c$. The character is trivial exactly when $\operatorname{Tr}_{k/\mathbf F_3}(\bar c)=0$.
+
+Indeed $(1+sx)^3=1+s^3(x^3-x-sx^2)$. Once the quotient is $1\bmod s^3$, taking its cube root is equivalent to solving $x^3-x-sx^2=c$. The derivative reduces to $-1$, so a residue solution lifts by Hensel. The residue equation has a root over $k$ exactly when $\bar c$ has trace zero. It always has a root in the cubic extension of $k$, since the trace of a base-field element is there multiplied by three. A change of lift $t$ changes $\bar c$ by an Artin–Schreier value and leaves the test invariant. This proves both assertions, including necessity of the congruence after unramified base change. [Cube identity in Lean](NormOneNonics.lean)
+
+In particular, when 3 is inert in $K$ and $F_{\mathfrak l}=\mathbf Q_3$ at the degree-one place, there is a valuation-only test. For a globally unramified representative with local coordinate $x=s(\alpha+1)/(\alpha-1)$, its class is a **noncube exactly when $v_3(x)=-1$ or $v_3(x)=2$**. For $v_3(x)\le0$, the relevant residue lift is $t=1$ and $v_{W_0}(\alpha-1)=1-2v_3(x)$. For $v_3(x)\ge1$ use $t=-1$ and $v_{W_0}(-\alpha-1)=2v_3(x)-1$. In the base residue field $\mathbf F_3$, a nonzero $\bar c$ has nonzero trace. Thus valuation three gives a nontrivial unramified class, valuation greater than three gives the trivial class, and valuation one would give ramification. The torus points at $x=0,\infty$ are cubes.
+
+Now fix a rational prime $\ell$ inert in $K$. In each cubic $F$ of discriminant $D$ it has a unique prime $\mathfrak l$ of degree one. Write
+
+$$u_F(\ell)=\#\{[\alpha]\in U_F:\alpha\text{ is not a cube in }T(F_{\mathfrak l})\}.$$
+
+For $\ell\ne3$ remove any cubed valuation in the split case. The resulting torus unit reduces to the cyclic group $T(\mathbf F_\ell)$ of order $\ell-\chi_{-3}(\ell)$, where $\chi_{-3}$ is the quadratic character of $E$. The local value is nonzero exactly when this residue raised to $(\ell-\chi_{-3}(\ell))/3$ is not one. This works at $\ell=2$ as well. At $\ell=3$ use the finite unit test above. The local test is constant on each normalized class.
+
+Let $A(\ell,X)$ count the target nonics with $|D|\le X$ and splitting type $(3,6)$ at $\ell$. The first count is exact at every cutoff:
+
+$$6A(\ell,X)=
+\sum_{\substack{D<0\ {\rm fundamental},\ |D|\le X\\\ell\ {\rm inert\ in}\ \mathbf Q(\sqrt D)}}
+ \ \sum_{F:\operatorname{disc}F=D} u_F(\ell).$$
+
+Each such nonic has exactly one cubic subfield up to isomorphism. Its two characters and their three lifts each pass the local test precisely when the degree-one prime is inert in the cyclic cubic extension, equivalently when the nonic has type $(3,6)$. Conversely a passing class is already nontrivial and constructs one of those nonics. By Gerth's cubic rank formula, if $r$ is the quadratic 3-rank and a cubic exists, $|U_F|=3|\operatorname{Hom}(\mathrm{Cl}(F),C_3)|=3^r$. A nonzero local functional therefore gives $u_F(\ell)=2\cdot3^{r-1}$, and a zero one gives zero. This also recovers the earlier cubic-only count. [Degree-nine identity and prime range](CommonInertNonics.md) · [Cubic rank formula and sources](CubicClassDescent.md)
+
+Let $N(X)$ count all negative fundamental quadratic discriminants through $X$. For the common-prime formulation of the $C_3^2$ moment the outstanding estimate is that the double sum divided by $N(X)$ tends to **$1/6$** in prime probability in the specified growing intervals. This is because $36A/N$ must tend to one. The local congruence and exact factor six identify which equivalence classes to count. An asymptotic for those classes over all $F$ is still missing. The other group shapes and odd primes also remain open.
+
+## The lower bound now includes all rational primes
+
+Fix $k$ and $0<\epsilon<1/2$. For **every set of at most $k$ rational primes**, including 2 and 3, with product at most $X^{1/2-\epsilon}$, at least $c_{k,\epsilon}X^{1/3}/\log X$ distinct negative fundamental discriminants through $X$ have four cubics whose degree-one prime ideals are noncubes at every specified prime. The same four cubics work at every prime in a set. Each of these quadratic fields can have a bounded number of ramified primes, with the bound depending only on $k,\epsilon$. Here is the additional construction at 2 and 3. [Counting, sieve uniformity, and height bounds for the good primes](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)
+
+In $T(\mathbf Q)$ take $u$ with coordinate $x=1/3$, so $u=(-13+3s)/14$. At 3 it gives a nontrivial unramified character by the valuation test above. At 2, $u=(-5+3\zeta)/7$ reduces to $\zeta^2$ in $T(\mathbf F_2)$ of order three, again giving a nontrivial unramified character. Let $K_0=\mathbf Q(\sqrt5)$, in which 2 and 3 are inert. Set $w=(\sqrt5+s)/(\sqrt5-s)$ in $T(K_0)$. Its quadratic conjugate on the torus is $w^{-1}$. The three points
+
+$$u^{-2},\qquad uw^6,\qquad uw^{-6}$$
+
+have product one. The last two are conjugate and distinct since $w+w^{-1}=1/2$ is not an algebraic integer. Their cube roots use the same local character as $u$ over $K_0$, since $w^{\pm6}$ is a cube there. Likewise $u^{-2}/u$ is a rational torus cube. At both 2 and 3 the single block gives an unramified cubic field. The conjugate blocks together give the compositum of the unramified quadratic and cubic fields, of degree six. The trace is
+
+$$A_*=u^{-2}-7u/64,\qquad (a_*,b_*)=(5181/6272,\ 2349/6272),$$
+
+since $w^6+w^{-6}=-7/64$. PARI factors the center polynomial over $\mathbf Q$ into fields of degrees three and six with respective discriminants 49 and 300125. Both primes are unramified and inert in both factors. This center serves as a local model. To get full fields, impose independent group-generating congruences as in the construction below. Separability gives open neighborhoods of $(a_*,b_*)$ in $\mathbf Q_2^2$ and in $\mathbf Q_3^2$ preserving these factorization types. Indeed Hensel lifts one root in each of disjoint small disks in the unramified sextic local field, and Frobenius permutes those disks as before. [Exact arithmetic at the center](check-norm-one-nonics.gp)
+
+For completeness, the constants can still be made independent of the prescribed primes. Choose $k+1$ rational values $b_j\in\mathbf Z[1/6]$ inside the two local $b$-neighborhoods and congruent to 9 at every prime from 5 to 2500. For each line its exceptional primes above 2500 divide the numerator of $b_j(4b_j^2-9)$. Ensure $b_j\ne0,\pm3/2$. Choose two more good primes above 2500 as its auxiliary primes for generating the full group. The union of these exceptional and auxiliary primes can be made disjoint for the different lines: when choosing each new $b_j$, avoid the three residues $0,\pm3/2$ at all previous primes in those unions, then choose fresh auxiliary primes. These are finitely many compatible conditions by weak approximation or by clearing powers of two and three and applying the Chinese remainder theorem. At least one line's union avoids the given set of at most $k$ primes.
+
+On that line take $a=m/(d e^3)$, with fixed $d$ supported on $\{2,3\}$ clearing the denominators of $b_j$ and sufficiently divisible at 2 and 3 to meet the local $a$-neighborhoods. Impose fixed congruences on $m$ and $e$, with $e\equiv1$ at the required prime powers. At all primes from 5 through 2500 impose one of the previously verified residues for type $(3,6)$. At each large exceptional prime exclude the triple-root residue or residues, and at the two auxiliary primes impose the two generating types. For all other prescribed primes the regular genus-19 cover and its additive bounds apply. Use a fixed positive real interval on each line where $\Delta_{b_j}(a)>0$.
+
+The new integral polynomial $(d e^3)^4\Delta_{b_j}(m/(d e^3))$ is monic of degree four in $m$. At $e=1$ it is irreducible modulo 11, since $b_j\equiv9$ and $d$ is a unit there. The same local pair densities, level of distribution, and genus-one twist multiplicity estimate therefore apply. At primes dividing $e$ outside the fixed modulus, the root valuations are still $-3v_q(e),0,3v_q(e)$ and all three cube-root lifts are unramified. The number of fixed lines and moduli depends only on $k$. This proves the stated uniform bound for all primes. At $D=-4027$, all four cubic fields have noncube prime classes at 2 and 3. PARI independently verified the eight ideal classes and the eight degree-nine splittings. [Four-field check](check-norm-one-nonics.gp)
+
+## Two worked checks
+
+At $D=-59$, take $F=\mathbf Q(t)$ with $t^3+2t+1=0$. Put $\gamma=(t+s)/(t-s)$. If $h$ is the monic cubic of $t$, then $N\gamma=h(-s)/h(s)=\zeta$. Thus $\gamma^3$ represents a nonidentity element of the three-element kernel, even though it is a cube in $T(F)$. Its trace pair is $(543,324)$. The nonic factors as three cubics, each defining $F$. PARI also certifies that $F$ has trivial ideal class group.
+
+At $D=-18{,}555$, let $t^3-t^2+19t+66=0$. In torus coordinates take $x(\alpha)=(2-t)/3$ and $x(\gamma)=(-5-2t)/3$. The first has norm one and $N\gamma=\zeta$. The elements $\alpha\gamma^{3j}$ for $j=-1,0,1$ give the three classes above one unramified character. Taking inverses gives the three above the other. The trace pairs have $(a,b)$ equal to
+
+$$(-213/64,\ \pm81/32),\qquad (-17,\ \pm12),\qquad
+(7847/64,\ \pm1569/32).$$
+
+PARI certified the cubic class group $C_6$, constructed its index-three class field, and proved all six resulting nonics isomorphic to it. The Lean source includes the kernel bijection for a norm map satisfying the torsion hypotheses, together with the descent and local cube identities. The arithmetic verification of its hypotheses and the asymptotic counting question are separate. Syxtek (GitHub **Atlascassiel**), working with Codex. The argument uses Hasse's cubic correspondence and cyclic norm theorem, Hilbert 90, Gerth's rank formula, and local and global class field theory. [Reproducible PARI calculations](check-norm-one-nonics.gp) · [Formal identities and bijection](NormOneNonics.lean) · [Full conjecture](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)

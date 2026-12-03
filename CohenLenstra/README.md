@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Every degree-nine field in the missing $C_3^2$ count occurs in the two-parameter torus family, with exactly six normalized classes per field. At the prime 3 the noncube test reduces to two possible valuations. The uniform lower bound for four noncube cubic classes now includes 2 and 3. At $D=-4027$ all four cubics passed at both primes. The full average remains open. [Converse, six explicit traces, and the small primes](NormOneNonics.md)
+
 The prescribed primes can grow with the discriminant cutoff. For any fixed $k$ and $0<\epsilon<1/2$, the four-cubic lower bound holds uniformly for every set of at most $k$ primes at least five with product at most $X^{1/2-\epsilon}$. Nine primes worked simultaneously in the certified example. [Uniform estimate and its proof](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)
 
 For any finite list of primes at least five, at least $c_S X^{1/3}/\log X$ distinct imaginary quadratic discriminants through $X$ have the same four cubic fields of that discriminant witnessing a noncube ideal class at every listed prime. At $D=-29{,}185{,}143$ and prime 5, all four cubic class groups have order three. The predicted linear-scale count remains open. [Construction, distinct-field bound, and certified example](FixedPrimeTorus.md)
