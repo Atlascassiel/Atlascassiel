@@ -43,7 +43,27 @@ The monic minimal polynomial of $x$ is $x^3+c_2x^2+3x+c_0$. Indeed, the differen
 
 The six classes count representatives **modulo $R_F^3$**. Coordinates $a,b$ themselves can repeat the same class infinitely often. For example, replacing $\alpha$ by $\alpha^4$ multiplies it by its own cube in $R_F$. The new trace is $A^4-4A^2\bar A+2\bar A^2+4A$, by Newton's identities. The two trace pairs $(-17,12)$ and $(-430269,82944)$ give the same normalized class. A nontrivial unramified representative has infinite order: the only roots of unity in $FE$ are the sixth roots. Indeed any larger cyclotomic subfield, when composed with $E$, would have degree six and would make $FE$ abelian, contradicting its non-Galois cubic subfield. All six roots are rational torus points and have already been excluded. The powers $\alpha^{4^n}$ therefore give infinitely many traces, since each trace accounts for at most three conjugates.
 
+## Computing the normalized classes on a rational plane
+
+For $t\in F$, write $e_2(t)$ for the sum of the three pairwise products of its conjugates. Choose a rational basis of the cubic. Then $\mathbf P(F)(\mathbf Q)$ consists simply of nonzero rational triples up to common scaling. On the directions with $\mathrm{Tr}(t)e_2(t)\ne0$, set
+
+$$x(t)=1-\frac{2\,\mathrm{Tr}(t)}{e_2(t)}\,t.$$
+
+This gives a bijection to $\{x\in F:e_2(x)=3,\ x\ne1\}$. Indeed $e_2(1+\lambda t)=3+2\lambda\,\mathrm{Tr}(t)+\lambda^2e_2(t)$. Its second intersection with $e_2(x)=3$ gives the formula, and the inverse direction is $[x-1]$. For surjectivity the possible obstruction would be a nonzero $t$ with both $\mathrm{Tr}(t)=0$ and $e_2(t)=0$. Such a $t$ is nonrational and satisfies $t^3\in\mathbf Q$. It would make $F$ pure cubic with quadratic resolvent $\mathbf Q(\sqrt{-3})$. This would require a cubic of fundamental discriminant $-3$, impossible since the quadratic field of discriminant $-3$ has class number one. The excluded coordinate $x=1$ is a rational torus point, so it cannot represent a nontrivial unramified character here. [Line identity](NormOneNonics.lean)
+
+There is a finite test for when two directions give the same normalized class. Let $x,y$ be their coordinates. Equal coordinates pass. Otherwise form the cubic in $F[t]$
+
+$$(y-x)t(t^2-9)+3(xy+3)(t^2-1).$$
+
+The classes agree exactly when this polynomial has a root $t\in F$ with $e_2(t)=3$. To compare the underlying oriented cubic characters, allow every root in $F$. Indeed the torus quotient of $y$ by $x$ has coordinate $(xy+3)/(x-y)$ and must equal the cube coordinate $t(t^2-9)/(3(t^2-1))$. For distinct $x,y$ the identity cube and the coordinates $t=\pm1$ cannot give a spurious solution. The norm-one condition on the cube root is precisely $e_2(t)=3$, including rational $t$ by the same product identity. Testing $y$ and $-y$ covers both possible character orientations for a nontrivial cyclic cubic extension.
+
+In the example with $D=-18{,}555$, using the basis $(1,t,t^2)$ of the worked cubic, six primitive triples are $(9,1,1),(45,1,1),(5,-1,0),(1,1,0),(3071,91,299),(719,7,23)$. Factoring the displayed cubic on all 36 ordered pairs recovered six distinct normalized classes and two sets of three ordinary character classes. The fourth-power representative matched its original normalized class. These formulas give a direct enumeration and duplicate test. A uniform bound for the smallest direction in each class, and the average number of surviving classes over all cubic fields, remain open in this argument. [Exact direction and equivalence checks](check-norm-one-nonics.gp)
+
 ## Local membership and the exact moment
+
+The six least heights in the power basis of the example are **9, 45, 5, 1, 659, 49**, in the order of the six trace pairs below. Height means the largest absolute coefficient of the primitive triple with first nonzero coefficient positive. The last two minimum triples are $(659,-161,31)$ and $(49,21,-13)$. To certify the minima, reduce at simple degree-one places of the cubic over split primes of $\mathbf Q(\sqrt{-3})$. Wherever the torus coordinate reduces to a unit, equal characters give the same cubic residue symbol. At a zero or pole the sieve keeps the candidate. It tests both orientations, then factors the quotient cubic above over the exact number field for each survivor in increasing height. The negative search left 17 candidates through height 967. The positive search left four through height 49. All three normalized classes of each orientation occurred. The direct and bit-mask enumerations also agreed through height eight. [Reproduce the minima](check-norm-one-direction-height.py)
+
+Two integer descriptions now reduce the local work. In the plane coordinates, a cubic order index detects ramification away from the order discriminant. In trace coordinates, one ideal in the Eisenstein integers detects every tame obstruction. A family passing these tests gives a lower bound for the number of distinct cubic fields with a common noncube witness. [Index and trace criteria, field count, and remaining gap](TraceDenominators.md)
 
 One can test membership in $U_F$ without constructing a class field. At places of $FE$ away from 3, require every valuation of the ordinary representative $\alpha$ to be divisible by three. This is equivalent to unramifiedness there. In the split coordinate, after removing a cubed power of a uniformizer, cube roots of units generate unramified extensions in residue characteristic different from three. Passing between a field and its quadratic extension containing $s$ preserves detection of ramification of order three.
 
@@ -60,6 +80,8 @@ Now fix a rational prime $\ell$ inert in $K$. In each cubic $F$ of discriminant 
 $$u_F(\ell)=\#\{[\alpha]\in U_F:\alpha\text{ is not a cube in }T(F_{\mathfrak l})\}.$$
 
 For $\ell\ne3$ remove any cubed valuation in the split case. The resulting torus unit reduces to the cyclic group $T(\mathbf F_\ell)$ of order $\ell-\chi_{-3}(\ell)$, where $\chi_{-3}$ is the quadratic character of $E$. The local value is nonzero exactly when this residue raised to $(\ell-\chi_{-3}(\ell))/3$ is not one. This works at $\ell=2$ as well. At $\ell=3$ use the finite unit test above. The local test is constant on each normalized class.
+
+At inert 2, the test at the degree-one place is simply **$v_2(x)=0$**. For $v_2(x)\ne0$, $(x+s)/(x-s)$ reduces to one in the unramified quadratic extension. If $x=2h+1$ is a unit, then $s=1+2\zeta$ gives the reduction of $(h+1+\zeta)/(h-\zeta)$. It is $\bar\zeta$ or $\bar\zeta^2$ according to the parity of $h$. These are the two noncubes in the reduction group of order three. PARI checked the actual local fields for 27 rational coordinates with 2-adic valuations from $-4$ to $4$, and for 18 coordinates over the same 3-adic valuation range. [Local field checks](check-norm-one-nonics.gp)
 
 Let $A(\ell,X)$ count the target nonics with $|D|\le X$ and splitting type $(3,6)$ at $\ell$. The first count is exact at every cutoff:
 

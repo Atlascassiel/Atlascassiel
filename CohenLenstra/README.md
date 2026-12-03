@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For any fixed list of primes, at least $c_S\sqrt X$ distinct cubic fields through discriminant $X$ have a common unramified cubic extension witnessing all the requested noncube ideal classes. A single denominator ideal detects every obstruction away from 3. In one worked field the six minimum projective heights are $9,45,5,1,659,49$. The limit over quadratic discriminants is open. [Field count, denominator test and exact examples](TraceDenominators.md)
+
 Every degree-nine field in the missing $C_3^2$ count occurs in the two-parameter torus family, with exactly six normalized classes per field. At the prime 3 the noncube test reduces to two possible valuations. The uniform lower bound for four noncube cubic classes now includes 2 and 3. At $D=-4027$ all four cubics passed at both primes. The full average remains open. [Converse, six explicit traces, and the small primes](NormOneNonics.md)
 
 The prescribed primes can grow with the discriminant cutoff. For any fixed $k$ and $0<\epsilon<1/2$, the four-cubic lower bound holds uniformly for every set of at most $k$ primes at least five with product at most $X^{1/2-\epsilon}$. Nine primes worked simultaneously in the certified example. [Uniform estimate and its proof](FixedPrimeTorus.md#allowing-the-primes-to-grow-with-the-cutoff)

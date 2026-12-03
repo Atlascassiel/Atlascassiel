@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Group.Hom.Basic
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 namespace Syxtek.CohenLenstra.NormOneNonics
@@ -80,5 +82,59 @@ theorem cubic_norm_difference {R : Type*} [CommRing R] (x y z s : R) (hs : s^2 =
 theorem cube_at_three {R : Type*} [CommRing R] (s x : R) (hs : s^2 = -3) :
     (1+s*x)^3 = 1+s^3*(x^3-x-s*x^2) := by
   linear_combination (s*x+s^2*x^2)*hs
+
+/-- Intersect a line through the rational point with the norm-one quadric. -/
+theorem quadric_line {R : Type*} [CommRing R] (a b c d : R) :
+    (1+d*a)*(1+d*b) + (1+d*a)*(1+d*c) + (1+d*b)*(1+d*c) - 3 =
+      d*(2*(a+b+c)+d*(a*b+a*c+b*c)) := by ring
+
+/-- Cleared formula for the rational coordinate of a quotient of two torus points. -/
+theorem quotient_coordinate {R : Type*} [CommRing R] (x y s : R) (hs : s^2 = -3) :
+    (x-y)*s*((y+s)*(x-s)+(y-s)*(x+s)) =
+      (x*y+3)*((y+s)*(x-s)-(y-s)*(x+s)) := by
+  linear_combination (-2*s*(x-y))*hs
+
+/-- Over the splitting field each numerator of the plane coordinate is a product of two lines. -/
+theorem boundary_factor {R : Type*} [CommRing R] (a b c w : R) (hw : w^2-w+1=0) :
+    (2*w)*(a*b+b*c+c*a)-2*(a+b+c)*a = (2*w)*(b+w*a)*(c+w*a) := by
+  linear_combination (-2*a*(b+c+(w+1)*a))*hw
+
+/-- The cubic order index is the norm of a quadratic expression in the generator. -/
+theorem index_product {R : Type*} [CommRing R] (a b c : R) :
+    let S := a+b+c
+    let P := a*b+b*c+c*a
+    (S^2-P-S*a)*(S^2-P-S*b)*(S^2-P-S*c) =
+      (a^2+a*b+b^2)*(b^2+b*c+c^2)*(c^2+c*a+a^2) := by
+  dsimp
+  ring
+
+/-- When two cycle valuations agree, their sum detects equality modulo three. -/
+theorem cycle_mod_three : ∀ a b c : ZMod 3, a=b ∨ b=c ∨ c=a →
+    (a+b+c=0 ↔ a=b ∧ b=c) := by decide
+
+/-- The two extreme root valuations are determined even when one coefficient cancels. -/
+theorem trace_valuation_extrema (u v m n : ℚ) (hm0 : 0 ≤ m) (hn0 : 0 ≤ n)
+    (hm : m ≤ u) (hn : n ≤ v)
+    (hu : u ≤ 2*v) (hv : v ≤ 2*u) (hmin : m=u ∨ v=2*u)
+    (hmax : n=v ∨ u=2*v) : max (2*m) n = 2*u ∧ max (2*n) m = 2*v := by
+  constructor
+  · apply le_antisymm (max_le (by linarith) (by linarith))
+    rcases hmin with h|h
+    · calc 2*u = 2*m := by linarith
+           _ ≤ max (2*m) n := le_max_left _ _
+    · rcases hmax with h'|h'
+      · calc 2*u = n := by linarith
+             _ ≤ max (2*m) n := le_max_right _ _
+      · calc 2*u ≤ 2*m := by linarith
+             _ ≤ max (2*m) n := le_max_left _ _
+  · apply le_antisymm (max_le (by linarith) (by linarith))
+    rcases hmax with h|h
+    · calc 2*v = 2*n := by linarith
+           _ ≤ max (2*n) m := le_max_left _ _
+    · rcases hmin with h'|h'
+      · calc 2*v = m := by linarith
+             _ ≤ max (2*n) m := le_max_right _ _
+      · calc 2*v ≤ 2*n := by linarith
+             _ ≤ max (2*n) m := le_max_left _ _
 
 end Syxtek.CohenLenstra.NormOneNonics

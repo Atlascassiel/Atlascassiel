@@ -1,0 +1,88 @@
+# Which traces can give an unramified cubic extension?
+
+Fix a finite set $S$ of rational primes. For all sufficiently large $X$ there are at least **$c_S\sqrt X$ distinct cubic fields** of negative fundamental discriminant $D$, $|D|\le X$, with one unramified cyclic cubic extension in which the same degree-one primes above every $\ell\in S$ are inert. Each $\ell$ is inert in $\mathbf Q(\sqrt D)$. Thus its degree-one ideal in the cubic represents a noncube class. There are also at least $c_S\sqrt X/4$ distinct sets of four cubics arising from the corresponding Heisenberg extensions. Several sets can have the same quadratic discriminant. The separate lower bound on distinct quadratic discriminants is $\gg_{S}X^{1/3}/\log X$. The target remains a linear-scale count over the full quadratic population. [Four-field correspondence](CommonInertNonics.md) · [Distinct discriminant bound](FixedPrimeTorus.md) · [Exact moment](NormOneNonics.md)
+
+For example, let $\zeta^2+\zeta+1=0$. The trace $(48273+9153\zeta)/8000$ gives a cubic of discriminant $-62{,}920{,}144{,}938{,}667$. Its degree-nine field has group 9T12 and discriminant exactly $D^3$. Both 2 and 3 have residue degrees three and six there. The same two primes pass in each of the four associated cubic fields. [Reproduce the discriminants and prime decompositions](check-norm-one-nonics.gp)
+
+## One denominator ideal detects every tame obstruction
+
+Put $E=\mathbf Q(\zeta)$, $s=1+2\zeta$ and $A=a+bs$. The three torus points $z_i$ have product one and satisfy
+
+$$Z^3-AZ^2+\bar A Z-1=0.$$
+
+For this criterion assume their cubic field $F$ has negative fundamental discriminant. Let $\mathfrak d$ be the denominator ideal of $A$ in $\mathbf Z[\zeta]$, so its exponent at $\mathfrak p$ is $\max(0,-v_{\mathfrak p}(A))$. Form the integral ideal
+
+$$\mathfrak c=\mathfrak d^{\,2}\cap\overline{\mathfrak d}.$$
+
+At every rational $q\ne3$, the extension obtained by taking a torus cube root is unramified over $F$ above $q$ **exactly when** the exponents of $\mathfrak c$ over $q$ are divisible by three. At 3 the same divisibility is necessary. The additional unit test there is the congruence modulo $s^3$ in the earlier proof. This gives an exact test for global unramifiedness. [Local cube criterion at 3](NormOneNonics.md#local-membership-and-the-exact-moment)
+
+Here is the valuation argument. Normalize the valuation on $E$ to take integer values. Let $w_1\le w_2\le w_3$ be its extensions evaluated on the three roots at one place of their splitting field. Their sum is zero. Put $u=-w_1$, $v=w_3$, $m=\max(0,-v_{\mathfrak p}(A))$ and $n=\max(0,-v_{\mathfrak p}(\bar A))$. For zero trace take both denominator exponents to be zero. Then
+
+$$2u=\max(2m,n),\qquad 2v=\max(2n,m).$$
+
+Indeed $m\le u$, with equality for a unique smallest valuation. The inverse roots give $n\le v$, with equality for a unique largest valuation. When the two smallest tie, $v=2u$ and the largest is unique unless all vanish. A tie at the top gives $u=2v$. These cases give both equalities. The splitting field over $E$ has local ramification index one or two. The normal closure of $F$ is unramified over its quadratic resolvent, and adjoining $E$ preserves unramified extensions. Thus $2w_i$ are integers. Divisibility of all normalized local valuations by three is equivalent to divisibility of both $2u$ and $2v$ by three. The second maximum is the first one at the conjugate prime. Away from 3 a cube root of a unit gives an unramified extension, while a valuation prime to three forces ramification. This proves the criterion.
+
+Write $A=(m_0+n_0\zeta)/h$ with $h>0$ and $\gcd(m_0,n_0,h)=1$. At a split prime $q\mid h$ the larger denominator exponent equals $v_q(h)$. The two maxima show it must be divisible by three. At an inert prime the two exponents coincide and give the same conclusion. At 3, if $3\mid h$, the numerator has Eisenstein valuation $\lambda=0$ or $1$ by primitivity. The condition is $3\mid 2v_3(h)-\lambda$. Consequently every everywhere-unramified marking has
+
+$$\boxed{h=d^3\quad\text{or}\quad h=9d^3.}$$
+
+This denominator shape alone leaves local restrictions. At a split prime whose exponents are $m\ge n$, $3\mid m$ is enough if $m>2n$. If $m\le2n$ both exponents must be multiples of three. In the second denominator shape the numerator has valuation one at the prime above 3.
+
+## Size of the set passing the ideal test
+
+Order traces by $\max(|m_0|,|n_0|,h)\le H$. The number passing the ideal cube test at **all** primes is asymptotic to $C H^{7/3}$. This count tests only the ideal. It includes reducible cubics and traces that can still fail at the unit test above 3. An explicit constant is
+
+$$C=4\left(\frac89+\frac{2}{9\sqrt[3]9}\right)
+\prod_{q\ne3}(1-1/q)\left(1+\sum_{e\ge1}\frac{f_q(e)}{q^e}\right).$$
+
+For $q\equiv2\bmod3$, set $f_q(e)=1-q^{-2}$. For $q\equiv1\bmod3$, set $y=1/q$, $T=\lfloor3e/2\rfloor$, and
+
+$$ f_q(e)=(1-y)^2+2(1-y)\left[(1-y)
+\sum_{\substack{1\le r\le T\\3\mid r}}y^r+y^{T+1}\right].$$
+
+To derive these factors, take $q^e\Vert d$. At an inert prime the numerator must be a unit. At a split prime its two coordinates are independent in $\mathbf Z_q$. Both can be units. If one has positive valuation $r$, the other must be a unit. The maxima above allow precisely $r>T$ or $3\mid r$ for $r\le T$. At 3, for $h=d^3$ there is no restriction if $3\nmid d$, and the numerator must be a unit if $3\mid d$. Its mean local factor is $8/9$. For $h=9d^3$, valuation exactly one gives density $2/9$ at 3, and the upper limit for $d$ is $(H/9)^{1/3}$.
+
+For each $d$, all numerator conditions are periodic modulo an integer at most $3d^2$. At a split prime we need at most $q^{T+1}$, which divides $q^{2e}$. Counting full residue boxes and their edges gives an error $O(Hd^2+d^4)$ per $d$, hence $O(H^2)$ in total. For the main term extend the factors multiplicatively with $f_q(0)=1$. At $q\ne3$ they lie between $(1-1/q)^2$ and one for every $e\ge1$. The absolute sum of the prime-power differences divided by $q^e$ therefore converges over all primes. Convolution with the constant-one function and dominated convergence give the displayed product for the mean. Every factor is positive, and the product is positive. Counting unrepeated normalized classes and ordering by field discriminant are further requirements for the conjecture.
+
+As a finite check, height 80 gives 92,127 qualifying primitive traces with denominators $1,8,9,27,64,72$. The Euler product through 2,000 gives $3.25920660$ for the coefficient with that truncation. Exact residue counts test the split, inert and ramified local factors independently. [Density checks and reproducible truncation](check-trace-denominators.py)
+
+## Counting distinct cubic fields
+
+Take $p_0\ge5$ outside $S$ and the finite auxiliary primes used below. Let $h=64p_0^{3j}$ and choose integer numerators in the rectangle $6h\le m_0\le7h$, $h\le n_0\le2h$. Then $3<|A|\le9$. Three real torus coordinates would give three roots $z_i$ of absolute value one and hence $|A|\le3$. An irreducible cubic in this rectangle has negative discriminant.
+
+At 2 and 3 use the open neighborhoods of the trace $A_*=(3765+2349\zeta)/3136$ which give residue degrees $(3,6)$. The denominator of $A_*$ at 2 is $2^6$, with unit numerator. At 3 the trace is integral. Thus these neighborhoods give nonempty congruence classes on the numerator for every $j$ under consideration, with fixed modulus. At all other primes in $S$ impose the previously constructed integral residues of type $(3,6)$. At two additional primes impose the cubic-irreducible and translation conditions from the group calculation. Together with type $(3,6)$ at 2, these force group 9T12. All these local conditions occupy a fixed positive fraction of the box. At $p_0$ require the numerator to be one modulo $p_0\mathbf Z[\zeta]$. [Small-prime neighborhoods](NormOneNonics.md#the-lower-bound-now-includes-all-rational-primes) · [Auxiliary residues and full-group argument](FixedPrimeTorus.md#the-cubic-and-its-degree-nine-cover)
+
+At every $q\nmid3h$ the two coefficients of the monic cubic in $Z$ are integral and its constant term is a unit. Its roots are units. To prevent total ramification in the base cubic, exclude just the three congruences
+
+$$m_0+n_0\zeta\equiv3h\zeta^i\pmod{q\mathbf Z[\zeta]},\qquad i=0,1,2.$$
+
+Indeed an inertia group acting transitively on the base roots forces their reductions over $E$ to agree. Their common residue is a cube root of unity. Their sum reduces to $3\zeta^i$ and the sum of their inverses to $3\zeta^{-i}$. At a split $q$, the second congruence supplies the conjugate component of the first. At an inert $q$, reduction already takes place in the quadratic residue field. This proves the required exclusion. At $p_0$, $A$ and $\bar A$ both have denominator exponent $3j$. The three root valuations are $-3j,0,3j$, all different. Galois preserves the valuation, so each root is in the local Eisenstein field. The base cubic is unramified at $p_0$, and the cube roots are unramified there as well. The imposed neighborhoods handle 2 and 3. At every remaining prime the cubic is unramified or locally the product of the base field and a ramified quadratic field. Its field discriminant therefore equals the fundamental discriminant of its quadratic resolvent.
+
+These exclusions leave $\gg_S h^2$ integer pairs. For a fixed cutoff $P$, use the Chinese remainder theorem. At an unrestricted prime outside $3h$ the three forbidden points are distinct and remove $3/q^2$ of all residues. Their product of surviving densities converges to a positive number. For $q>P$, each bad pair lies at one of three fixed translates of $q\mathbf Z^2$. The bound is uniform in $j$. Only $q\ll h$ occur because the two differences are $O(h)$ and cannot both vanish in the rectangle. Summing $O((h/q+1)^2)$ gives $O(h^2/P+h\log h+h)$ per translate. First choose $P$ large enough, then let $j$ grow. All surviving nonics are unramified cyclic cubics over their base fields and have the required local types.
+
+It remains to bound how many traces can give the same cubic $F$ at this fixed $h$. One of the roots $\alpha$ belongs to $FE$. Its fractional ideal is supported above 2 and $p_0$. At either prime $q$, $A$ and $\bar A$ have equal negative valuation $-v_q(h)$. The three possible exponents of $\alpha$ are $-v_q(h),0,v_q(h)$, since $FE$ is unramified there. The degree of $FE$ is six, so there are at most $3^{12}$ possible ideals, independent of $j$ and $F$. Two generators of the same ideal differ by a unit. The cubic and its reciprocal have coefficients of absolute value at most nine at every complex embedding. The roots and their inverses have absolute value at most ten. Thus the quotient is an algebraic integer of degree at most six with every conjugate bounded by 100. Its monic minimal polynomial has bounded integer coefficients, so the number of possibilities is uniformly bounded. Each $\alpha$ determines its trace. This gives $\gg_S h^2$ different cubic fields.
+
+After clearing a fixed factor and the denominator $h$, the rational cubic $g_{a,b}$ has integer coefficients $O(h)$. For a cubic $Ax^3+Bx^2+Cx+D_0=0$, the lattice with basis $1,Ax,Ax^2+Bx$ is a ring by the cubic equation, and its discriminant equals the polynomial discriminant. The field discriminant divides it and is $O(h^4)$ here. Consecutive $h$ have fixed ratio $p_0^3$. Taking the largest usable $h$ below a constant multiple of $X^{1/4}$ gives the claimed $\gg_S\sqrt X$ distinct cubic fields.
+
+## An integer test in plane coordinates
+
+For a nonrational integral direction $t$ in the earlier plane, write $t_1,t_2,t_3$ for its conjugates, $S_1=\mathrm{Tr}(t)$ and $S_2=\sum_{i<j}t_it_j$. Cubing preserves the degree since the cubic is not pure. Define
+
+$$I=[\mathbf Z[t]:\mathbf Z[t^3]]
+=\left|\prod_{i<j}(t_i^2+t_i t_j+t_j^2)\right|
+=\left|N_{F/\mathbf Q}(S_1^2-S_2-S_1t)\right|.$$
+
+The Vandermonde determinant gives the first product. Each conjugate in the norm gives one of its factors. Let $d_1\mid d_2\mid d_3$ be the positive Smith invariant factors of multiplication by $t$ on the maximal order of $F$, and set $B=d_1^2d_2$. If the class is everywhere unramified, **$I/B^2$ is a cube away from $3D$**. This means that removing the primes dividing $3D$ leaves a rational cube. Also, at every $q\nmid3\,\mathrm{disc}(t)$ the exponent of the norm of the relative discriminant is **four if $3\nmid v_q(I)$ and zero otherwise**. Here $\mathrm{disc}(t)$ is the discriminant of the power basis. [Plane map and duplicate test](NormOneNonics.md#computing-the-normalized-classes-on-a-rational-plane) · [Formal factor identities](NormOneNonics.lean)
+
+To prove these assertions take $q\nmid3D$ and an unramified local field splitting $F$ and $E$. Write $k_i=v(t_i)$, $m_{ij}=\min(k_i,k_j)$ and $e_{ij}=v(t_j-\zeta t_i)-m_{ij}$. The six $e_{ij}$ are nonnegative. Substituting the plane formula into the torus point gives
+
+$$z_i=\zeta\prod_{j\ne i}\frac{t_j-\zeta^2 t_i}{t_j-\zeta t_i},
+\qquad v(z_i)=\sum_{j\ne i}(e_{ji}-e_{ij}).$$
+
+An edge $i\to j$ of positive weight $e_{ij}$ requires $k_i=k_j$, and the leading residues of $t_j$ and $t_i$ differ by the factor $\zeta$. In each connected component assign a color in $\mathbf Z/3$ to each residue by its exponent relative to a chosen residue. The color increases by one on each directed edge. Multiplying the three displayed valuations by their colors and summing gives $\sum e_{ij}$ modulo three. If the class is unramified, all three valuations are divisible by three. Therefore $v_q(I)\equiv2\sum_{i<j}m_{ij}\pmod3$. Over the unramified splitting ring the integral multiplication matrix diagonalizes with entries $t_i$. Its three Smith valuations are the sorted $k_i$. Hence $v_q(B)=\sum_{i<j}m_{ij}$ as required.
+
+If $q\nmid3\,\mathrm{disc}(t)$ the three residues are distinct. At most one vanishes. The positive edges are empty, a single edge, or a directed triangle with three distinct nonzero residues. In a triangle the three differences satisfy a linear relation with unit coefficients. Two minimum valuations must tie, so the sum is divisible by three exactly when all three agree modulo three. In a single edge the same test reduces to its weight. Failure gives precisely two torus valuations nonzero modulo three. Over the unramified splitting field the two corresponding blocks are tame ramified cubics, each of discriminant exponent two. The third is unramified. This gives the exact exponent four. More generally a prime $q\nmid3D$ with $v_q(I)=1$ has just one vanishing linear factor of valuation one, so it also has exponent four.
+
+At $D=-18{,}555$, all six least-height representatives passed the corrected-index test. Their cube roots after removing primes above $3D$ were $4,44,14,4,4906,944$. Actual relative discriminants agreed with the exact prime-to-order-discriminant formula on all 48 eligible primitive directions through height two. The direction $(9,-8,-2)$ shows the limit of the cube test. Its corrected index away from $3D$ is $31^3$, while the norm of its relative discriminant is $3^{10}$. The missing local condition at 3 detects this field. [Arithmetic checks](check-norm-one-nonics.gp) · [Six minimum-height certificates](check-norm-one-direction-height.py)
+
+Syxtek (GitHub account Atlascassiel), with Codex. The argument uses the earlier torus parametrization, the unramified class-field correspondence and the cited four-field group calculation. The main term for distinct normalized classes over all cubic fields, the other group shapes and all remaining odd primes are open here. [Exact site statement and contributor Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
