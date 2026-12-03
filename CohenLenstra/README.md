@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Every degree-nine field in the first two-generator moment at 3 now has an explicit weight. It comes from its integral elements of relative trace zero and applies at all order indices. After weighting, the number of such fields through quadratic discriminant $X$ is recovered with relative error $O(1/\log(2X))$. The missing arithmetic estimate is that the weighted sum divided by the quadratic field count tends to $1/12$. For $D=-4027$ the largest tested ball estimates the four known fields as 4.004643. [Uniform count, explicit field test and worked example](IntegralTraceFibers.md)
+
 For the first missing count at 3, fields admitting a representative with cubic order index at most $X^\gamma$ contribute $o(X)$ for every fixed $\gamma<91/214$. An exact Fourier transform modulo $q^2$ and an eighth-moment estimate over the cube denominators give the improvement. The remaining inequivalent globally unramified markings still need a linear main term. [Large-prime proof, worked frequency and exact checks](TraceTangentSieve.md)
 
 At the endpoint $J\le X^{2/5}$ the eligible fields now contribute only $O(X/\log(2X))$ to the first missing count at 3. This follows by bounding the multiplicity of the trace polynomial's roots for primitive coordinates. [Endpoint estimate and proof](TraceIndexSieve.md#the-endpoint-using-primitive-traces)
