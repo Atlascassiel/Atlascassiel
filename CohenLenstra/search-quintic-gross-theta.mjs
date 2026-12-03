@@ -44,6 +44,30 @@ function squarefreeTable(n) {
 
 const a2 = shells(false), b2 = shells(true), squarefree = squarefreeTable(bound);
 const squares11 = new Set([1, 3, 4, 5, 9]);
+
+// The conductor-two principal form represents the good primes with identity Frobenius.
+// A nonsquare modulo eleven gives transposition Frobenius. Both have even trace.
+function evenTraceDivisorCounts(limit) {
+  const principal = new Uint8Array(limit + 1);
+  const composite = new Uint8Array(limit + 1);
+  const counts = new Uint8Array(limit + 1);
+  for (let y = 0; 11 * y * y <= limit; y++) {
+    const term = 11 * y * y;
+    for (let x = 0; term + x * x <= limit; x++) principal[term + x * x] = 1;
+  }
+  for (let p = 2; p <= limit; p++) {
+    if (composite[p]) continue;
+    for (let n = p * p; n <= limit; n += p) composite[n] = 1;
+    if (p === 2 || p === 5 || p === 11 || (squares11.has(p % 11) && !principal[p])) continue;
+    for (let n = p; n <= limit; n += p) counts[n]++;
+  }
+  return counts;
+}
+
+const powers = process.argv.includes("--two-adic");
+const evenTrace = powers ? evenTraceDivisorCounts(bound) : null;
+const detected = [0, 0, 0, 0];
+let tested = 0, largestWitness = null;
 const candidates = [];
 let fields = 0;
 for (let n = 3; n <= bound; n++) {
@@ -53,13 +77,28 @@ for (let n = 3; n <= bound; n++) {
   fields++;
   const a = a2[n] / 2, b = b2[n] / 2, m = b - a;
   if (!Number.isInteger(a) || !Number.isInteger(b)) throw new Error("Unpaired lattice point.");
+  if (powers && n > 11) {
+    tested++;
+    const k = evenTrace[n];
+    const ramified = Number(n % 11 === 0);
+    const central = 2 ** (1 + ramified) * m * m;
+    if (!Number.isSafeInteger(central) || central % (2 ** k) !== 0) throw new Error("Modular-symbol divisibility failed at " + n);
+    if (m !== 0) {
+      for (let j = 0; j < detected.length; j++) {
+        if (m % (2 ** (j + 1)) !== 0) detected[j]++;
+      }
+      if (largestWitness === null || k > largestWitness[1]) largestWitness = [-n, k, m, ramified];
+    }
+  }
   if (m === 0 || m % 25 !== 0) continue;
   const k11 = n % 11 === 0 ? 0 : -1;
   const h = (n === 3 ? 3 : n === 4 ? 2 : 1) * (3 * a + 2 * b) / (3 * (1 - k11));
   if (!Number.isInteger(h)) throw new Error("Nonintegral class number.");
   if (h % 25 === 0 && h % 125 !== 0) candidates.push([-n, k11, a, b, h]);
 }
-if (!process.argv.includes("--pari")) {
+if (powers) {
+  console.log(JSON.stringify({bound, tested, detected, largestWitness}));
+} else if (!process.argv.includes("--pari")) {
   console.log(JSON.stringify({bound, fields, candidates}));
 } else {
   console.log("rows=" + JSON.stringify(candidates) + ";");

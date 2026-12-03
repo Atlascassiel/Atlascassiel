@@ -11,6 +11,8 @@ has zero image. This uses the elliptic curve's usual Selmer groups, which encode
 
 The signed coefficient is provably odd on a family whose counting function is asymptotic to a positive constant times $X/(\log X)^{2/3}$. Among eligible prime discriminants, the odd coefficients have relative density two thirds. [Parity criterion, asymptotic proof and counts](QuinticThetaParity.md)
 
+For any fixed power of two, a nonzero residue detects only a zero-density set of fields in this local family. The proof gives the same logarithmic exponent $2/3$ at every fixed precision. [Modular-symbol divisibility, proof and numerical example](QuinticThetaParity.md#what-any-fixed-power-of-two-can-detect)
+
 ## The two integer coefficients
 
 Write $n=|D|$. Let $a$ be half the number of integer triples solving $x^2+11y^2+11z^2=n$ with $x\equiv y\bmod 2$. Let $b$ be half the number solving $x^2+11y^2+33z^2=3n$ with $x\equiv y\bmod3$ and $y\equiv z\bmod2$. Set $m=b-a$. These are Gross's two maximal-order theta coefficients and their signed difference. If $\epsilon=(D/11)$ and $u=\#\mathcal O_K^\times/2$, Gross's Eisenstein identity gives

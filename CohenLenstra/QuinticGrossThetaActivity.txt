@@ -1,5 +1,7 @@
 DONE: For negative fundamental D with 5 inert and 11 nonsplit, 5^r divides Gross's theta difference m for 5-class rank r. If 25 exactly divides h and m is nonzero, the group is C5 x C5 iff the elliptic Selmer map from level 5^v5(m) to five vanishes. D=-432323 and -449003 have (h,a,b)=(175,200,225) but different groups. An exact parity test counts ~c X/(log X)^(2/3) odd coefficients. On this family, Balog-Ono with fixed M=97 produces classes of every fixed order 5^k. Three certified fields have identical full 5-primary Sha and cyclic 5-class parts of orders 5,25,125. The target frequency is open. Syxtek (Atlascassiel), building on Gross, Fisher, Cassels, Castella-Grossi-Skinner, Ono, Zhai, Balog-Ono and Loughran-Matthiesen.
 
+Every fixed power of two divides m on a density-one subset of the local family. For k distinct even-trace primes dividing D, 2^k divides 2^(1+delta)*m^2, where delta records ramified 11. The proof sums all choices of quadratic characters and applies the Hecke relations.
+
 namespace Syxtek.CohenLenstra.GrossTheta
 
 theorem square_order_subgroup {S : Type*} [Group S] (T : Subgroup S)
@@ -57,5 +59,22 @@ theorem cubic_pair_idempotent {R : Type*} [CommRing R] [CharP R 2]
   calc
     (u+u^2)^2 = u^2+(2:R)*u^3+u^4 := by ring
     _ = u+u^2 := by rw [show (2:R) = 0 by exact_mod_cast CharP.cast_eq_zero R 2, four]; ring
+
+theorem character_weight_divisible (signs : List ℤ)
+    (hs : ∀ e ∈ signs, e = 1 ∨ e = -1) :
+    (2 : ℤ)^signs.length ∣ (signs.map (fun e => 1+e)).prod := by
+  induction signs with
+  | nil => simp
+  | cons a tail ih =>
+    have ht : ∀ e ∈ tail, e = 1 ∨ e = -1 :=
+      fun e he => hs e (List.mem_cons_of_mem _ he)
+    rcases hs a (by simp) with ha | ha
+    · subst a
+      obtain ⟨c, hc⟩ := ih ht
+      refine ⟨c, ?_⟩
+      simp only [List.length_cons, List.map_cons, List.prod_cons, pow_succ]
+      rw [hc]
+      ring
+    · simp [ha]
 
 end Syxtek.CohenLenstra.GrossTheta

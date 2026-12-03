@@ -1,5 +1,5 @@
 \\ Gross's two level-11 ternary theta series and the exact 5-class group.
-\\ Run with: gp -q check-quintic-gross-theta.gp
+\\ Run with: gp -q -s 128M check-quintic-gross-theta.gp
 demand(ok,msg)=if(!ok,error(msg));
 
 \\ Keep y,z nonnegative. Sign change of (x,y) preserves both congruences.
@@ -74,13 +74,14 @@ check_parity(bound,a,b,h)={
   demand(apply(P->[P.e,P.f],idealprimedec(cubic,2))==[[3,1]] && apply(P->[P.e,P.f],idealprimedec(sextic,2))==[[6,1]],"unique dyadic prime");
   my(Q=Qfb(3,-2,15),id=Qfb(1,0,44));
   demand(qfbclassno(-176)==6 && Q^6==id && Q^3!=id && Q^2!=id,"ring class and inverse");
-  my(bin=binary_parity(bound),allowed=vector(bound,i,1),primeCount=0);
+  my(bin=binary_parity(bound),evenTraceDivisors=vector(bound),primeCount=0);
+  my(fixedPrecision=vector(4),witness=[],largest=-1);
   forprime(q=3,bound,
     if(q==5 || q==11,next);
     my(irred=polisirreducible(Mod(1,q)*g));
     demand((ellap(E,q)%2)==irred,"odd trace and irreducible cubic");
     primeCount++;
-    if(!irred,forstep(n=q,bound,q,allowed[n]=0))
+    if(!irred,forstep(n=q,bound,q,evenTraceDivisors[n]++))
   );
   my(fund=0,oddFund=0,eligible=0,oddEligible=0,eligiblePrime=0,oddPrime=0);
   my(allLocal=0,bytype=matrix(2,3));
@@ -92,14 +93,20 @@ check_parity(bound,a,b,h)={
     demand(bin[n]%2==parity,"ternary parity from one binary form");
     if(kronecker(-n,5)==-1 && kronecker(-n,11)!=1,
       my(s=if(n%4,n,n/4),t=if(s%11,s,s/11));
-      my(predicted=if(s%2,allowed[t],0));
+      my(predicted=(s%2 && !evenTraceDivisors[t]));
       demand(predicted==parity,"all local splitting and 2-adic types");
+      my(m=b[n]-a[n],k=evenTraceDivisors[n],ramified=(n%11==0));
+      demand((2^(1+ramified)*m^2)%2^k==0,"integral modular-symbol divisibility");
+      if(m,
+        for(j=0,3,if(m%2^(j+1),fixedPrecision[j+1]++));
+        if(k>largest,largest=k;witness=[-n,k,m,ramified])
+      );
       allLocal++;
       bytype[1+(s%11==0),if(n%2,1,if(s%2,2,3))]+=parity
     );
     if(gcd(n,110)!=1,next);
     oddFund++;
-    demand(allowed[n]==parity,"all prime factors have odd Frobenius trace");
+    demand((evenTraceDivisors[n]==0)==parity,"all prime factors have odd Frobenius trace");
     if(kronecker(-n,5)!=-1 || kronecker(-n,11)!=-1,next);
     eligible++;oddEligible+=parity;
     if(isprime(n),eligiblePrime++;oddPrime+=parity)
@@ -107,7 +114,8 @@ check_parity(bound,a,b,h)={
   print("Residual cubic and sextic discriminants / class numbers / dyadic indices: ",[cubic.disc,sextic.disc,cubic.no,sextic.no,3,6]);
   print("Binary parity / squarefree prime-factor parity / good prime traces: ",[fund,oddFund,primeCount]);
   print("Eligible odd fields / odd coefficient / eligible prime fields / odd coefficient: ",[eligible,oddEligible,eligiblePrime,oddPrime]);
-  print("All local tests above 11 / odd counts by 11 and 2: ",[allLocal,bytype])
+  print("All local tests above 11 / odd counts by 11 and 2: ",[allLocal,bytype]);
+  print("Counts detected modulo 2,4,8,16 / witness [D,k,m,11 ramified]: ",[fixedPrecision,witness])
 };
 
 audit(bound)={
@@ -176,6 +184,36 @@ audit(bound)={
 twisted_symbol(data,D)={
   my(n=-D);
   2*sum(j=1,(n-1)\2,my(c=kronecker(D,j));if(c,c*mseval(data[1],data[2],[oo,j/n]),0))
+};
+
+\\ Sum an integral minus symbol over all units, allowing an imprimitive character.
+integral_symbol(data,M,D)={
+  2*sum(j=1,M,if(gcd(j,M)==1,kronecker(D,j)*mseval(data[1],data[2],[oo,j/M]),0))
+};
+
+check_hecke_symbols()={
+  my(E=ellinit([0,-1,1,-10,-20]),data=msfromell(E,-1),relations=0,compared=0);
+  demand(2*mseval(data[1],data[2])==[0,1,-1],"integral values on all Manin generators");
+  demand(integral_symbol(data,3,-3)==2,"primitive discriminant -3 calibration");
+  foreach([-3,-4,-7,-8,-11,-15,-20,-23,5,8,13],D,
+    foreach([1,5,7],u,
+      if(gcd(abs(D),u)>1,next);
+      my(M=abs(D)*u,old=integral_symbol(data,M,D));
+      foreach([3,5,7,13,17],q,
+        if(M%q==0,next);
+        my(factor=ellap(E,q)-2*kronecker(D,q));
+        demand(integral_symbol(data,M*q,D)==factor*old,"imprimitive Hecke recurrence");
+        relations++
+      )
+    )
+  );
+  for(n=3,2000,
+    if(!isfundamental(-n) || kronecker(-n,5)!=-1 || kronecker(-n,11)==1,next);
+    my(m=theta_at(n,2)-theta_at(n,1));
+    demand(integral_symbol(data,n,-n)==2^(1+(n%11==0))*m^2,"all small primitive central symbols");
+    compared++
+  );
+  print("Hecke recurrences / primitive integral symbols through 2000: ",[relations,compared])
 };
 
 check_witnesses()={
@@ -247,5 +285,6 @@ check_fixed_elementary()={
 
 check_fixed_elementary();
 check_deep_witnesses();
+check_hecke_symbols();
 audit(100000);
 check_witnesses();

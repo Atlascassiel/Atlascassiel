@@ -95,4 +95,22 @@ theorem cubic_pair_idempotent {R : Type*} [CommRing R] [CharP R 2]
     (u+u^2)^2 = u^2+(2:R)*u^3+u^4 := by ring
     _ = u+u^2 := by rw [show (2:R) = 0 by exact_mod_cast CharP.cast_eq_zero R 2, four]; ring
 
+/-- In a sum over all quadratic-character choices, each complete residue weight has this divisor. -/
+theorem character_weight_divisible (signs : List ℤ)
+    (hs : ∀ e ∈ signs, e = 1 ∨ e = -1) :
+    (2 : ℤ)^signs.length ∣ (signs.map (fun e => 1+e)).prod := by
+  induction signs with
+  | nil => simp
+  | cons a tail ih =>
+    have ht : ∀ e ∈ tail, e = 1 ∨ e = -1 :=
+      fun e he => hs e (List.mem_cons_of_mem _ he)
+    rcases hs a (by simp) with ha | ha
+    · subst a
+      obtain ⟨c, hc⟩ := ih ht
+      refine ⟨c, ?_⟩
+      simp only [List.length_cons, List.map_cons, List.prod_cons, pow_succ]
+      rw [hc]
+      ring
+    · simp [ha]
+
 end Syxtek.CohenLenstra.GrossTheta
