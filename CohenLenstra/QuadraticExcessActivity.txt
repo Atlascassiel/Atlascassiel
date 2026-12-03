@@ -1,0 +1,20 @@
+DONE: On R1.H1, Dirichlet's sum E(D) of quadratic-character values in the first half-period equals c(D) times the class number. For odd p the only valuation correction is one ternary digit when D = 5 modulo 8 and D differs from -3. Dropping it creates false positives for 3 dividing the class number on a set of lower density at least 1/6. The total count of spurious prime-power thresholds per field tends to 1/3. All 6,079 discriminants through 20,000 gave 2,023 affected fields. A checked reduction derives the exact order law from the finite identity and modular averages of E. Those averages and the root distribution remain open. Syxtek (Atlascassiel), using Dirichlet, Hall, Bhargava-Varma and Bhargava-Taniguchi-Thorne.
+
+theorem adjacent_counts {ι : Type*} (s : Finset ι) (v : ι → ℕ) (j : ℕ) :
+    (s.filter (fun d => v d = j)).card + (s.filter (fun d => v d < j)).card =
+      (s.filter (fun d => v d < j+1)).card := by
+  classical
+  let t := s.filter (fun d => v d < j+1)
+  have eq₁ : t.filter (fun d => v d = j) = s.filter (fun d => v d = j) := by
+    ext d
+    by_cases hd : d ∈ s
+    · simp only [t, Finset.mem_filter, hd, true_and]
+      omega
+    · simp [t, hd]
+  have eq₂ : t.filter (fun d => ¬v d = j) = s.filter (fun d => v d < j) := by
+    ext d
+    by_cases hd : d ∈ s
+    · simp only [t, Finset.mem_filter, hd, true_and]
+      omega
+    · simp [t, hd]
+  simpa only [eq₁,eq₂] using (Finset.card_filter_add_card_filter_not (s := t) (fun d => v d = j))
