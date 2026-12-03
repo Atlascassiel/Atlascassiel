@@ -28,6 +28,8 @@ check_moments(bound,normbound)={
     my(c=if(D==-3 || D==-4,1,if(q%2==0,2,if(D%8==1,1,3))));
     if(E!=c*h,error("half period mismatch ",D));
     my(u=D%2,v=(u^2-D)/4,ideals=ideallist(model,normbound,4));
+    if(quadpoly(D)!=x^2-u*x+v || model.index!=1 || model.disc!=D || model.tu[1]!=w,
+      error("integral basis, field discriminant or roots of unity ",D));
     my(roots=vector(normbound,a,sum(t=0,a-1,(t^2+u*t+v)%a==0)));
     for(n=1,normbound,
       my(hnfcount=sum(c0=1,sqrtint(n),if(n%(c0^2)==0,roots[n/c0^2],0)));
@@ -57,6 +59,7 @@ check_moments(bound,normbound)={
   print("bound, certified fields, four conductor counts, residue checks: ",[bound,fields,cases,residues]);
   print("examples [D,h,E,S]: ",Vec(examples));
   print("positive norm bound, triples of lattice, divisor and enumerated ideal counts: ",[normbound,norms]);
+  print("maximal power bases, field discriminants and unit torsion orders checked: ",fields);
   print("both wrong 2-parts rejected; even-argument control passed")
 };
 

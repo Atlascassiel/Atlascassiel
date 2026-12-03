@@ -33,11 +33,17 @@ THEOREMS = {
     "QuadraticIdealIndex": ("unique_representative", "reduce_to_rectangle", "quotient_card"),
     "QuadraticIdealNormalForm": ("exists_normal", "normal_unique", "normal_card"),
     "QuadraticIdealParameters": ("Parameters.card", "parameters_bijective", "ideal_count"),
+    "QuadraticIntegralCoordinates": ("denominator_one", "trace_norm_integers", "coordinates"),
+    "QuadraticIntegerBasis": (
+        "basisMap_injective", "integral_iff_in_range", "integerMap_bijective",
+        "field_ideal_count", "lvalue_of_root_counts",
+    ),
 }
 NAMESPACES = {
     "QuadraticIdealIndex": "QuadraticIdealLattice",
     "QuadraticIdealNormalForm": "QuadraticIdealLattice",
     "QuadraticIdealParameters": "QuadraticIdealLattice",
+    "QuadraticIntegerBasis": "QuadraticIntegralCoordinates",
 }
 
 

@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Lean identifies the full ring of integers in the registry’s field and counts its ideals of every positive norm by quadratic congruence roots. This gives the exact coefficient of the Dedekind zeta function before any local simplification. At discriminant −59, the proof recovers the two integral ideals of norm 12. [Ring isomorphism and field ideal count](QuadraticIntegerBasis.lean) · [Proof, reproduction and remaining gap](QuadraticExcessFirstMoment.md)
+
 Every ideal of positive index in an integral quadratic order now has a unique description by the roots of one quadratic congruence. Lean proves both directions, including the exact index. For discriminant −59 there are exactly two ideals of index 12. [Bijection](QuadraticIdealParameters.lean) · [Worked example, full proof and target-specific gap](QuadraticExcessFirstMoment.md)
 
 Lean now proves that the registered half-period class-number step is equivalent to the magnitude of Dirichlet’s weighted sum. The proof covers all four conductor forms and both exceptional fields. It also specializes the analytic residue to the exact class group and characterizes quadratic ideals given in triangular lattice coordinates. [Proof, worked example and remaining gap](QuadraticExcessFirstMoment.md) · [Reproduce the Lean checks](check-quadratic-excess-first-moment.py)
