@@ -74,3 +74,46 @@ principal_sequences(top,primecut) = {
 };
 
 principal_sequences(100000,10000);
+
+represented_count(limit) = {
+  my(fields=Map(),nonprincipal=Map(),raw=0,good=0,marked=0);
+  my(top=sqrtnint(limit^2,3));
+  for(A=1,top,
+    my(v=12*A^3,lo=if(v<=limit,0,1+sqrtint((v-limit-1)\9)),hi=sqrtint((v-1)\9));
+    for(B=lo,hi,
+      my(f=4*A^3-3*B^2,d=3*f);
+      if(d<=0 || d>limit,error("boundary ",[limit,A,B,d]));
+      raw++;
+      if(f<=1 || !isfundamental(-d),next);
+      good++;mapput(fields,d,1);
+      if(abs(f-3*A)!=1,marked++;mapput(nonprincipal,d,1))));
+  if(limit<=2^16,
+    my(reverse=Map(),proper=Map(),ng=0,nm=0);
+    for(B=0,sqrtint((4*top^3)\3),
+      my(lo=1+sqrtnint((9*B^2)\12,3),hi=min(top,sqrtnint((limit+9*B^2)\12,3)));
+      for(A=lo,hi,
+        my(d=9*B^2-12*A^3);
+        my(ok=if(d%4==1,issquarefree(-d),d%4==0 && (d/4)%4>=2 && issquarefree((-d)/4)));
+        if(d>= -3 || !ok,next);
+        ng++;mapput(reverse,-d,1);
+        if(component(qfbred(Qfb(3*A,3*B,A^2)),1)!=1,nm++;mapput(proper,-d,1))));
+    if(ng!=good || nm!=marked || Vec(reverse)!=Vec(fields) || Vec(proper)!=Vec(nonprincipal),
+       error("reversed census and form reduction ",limit)));
+  print("represented cutoff ",limit," raw ",raw," fundamental representations ",good,
+        " distinct ",#fields," nonprincipal representations ",marked,
+        " distinct with nonprincipal mark ",#nonprincipal)
+};
+
+foreach([2^12,2^16,2^20,2^22],x,represented_count(x));
+
+represented_constant(cut) = {
+  my(density=5/12,area=gamma(1/6)*gamma(1/2)/(15*12^(1/3)*gamma(2/3)));
+  forprime(p=5,cut,density*=1-2/p^2+1/p^3);
+  forprime(p=5,13,
+    my(bad=0);
+    for(a=0,p^2-1,for(b=0,p^2-1,bad+=((4*a^3-3*b^2)%p^2==0)));
+    if(bad!=2*p^2-p,error("local density ",p)));
+  print("represented leading constant approximations ",[area*density*(1-2/cut),area*density])
+};
+
+represented_constant(10000);

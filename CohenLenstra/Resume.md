@@ -4,6 +4,8 @@
 
 ## The first open implication to work on
 
+The number of distinct fields through $X$ with a nonprincipal mark $I=(3A,(3B+\sqrt D)/2)$ and $A\le X^{2/3}$ is asymptotic to $C_* X^{5/6}$, with explicit $C_*\simeq0.07434$. This counts actual fields; repeated bounded-height representations and the principal exceptions are lower order. The result still leaves the leading-scale frequency and the number of independent characters of a single field open. [Distinct-field count and proof](SexticSectorClasses.md#counting-distinct-fields-with-a-nonprincipal-mark)
+
 For any $F=4A^3-3B^2>1$ with $D=-3F$ fundamental, the explicit ideal class has exact order three unless $F=3A\pm1$. The principal exceptions are now counted by two explicit quadratic sequences. Thus, up to $O(\sqrt X)$ distinct discriminants through $X$, any represented field has a nonprincipal mark. Count pairs of independent marks of the same field and the proportion of fields admitting these representations. On 44,590 representations through $A=150$, exactly 11 marks were principal. [Criterion, exceptional constants and verification](SexticSectorClasses.md#exact-criterion-without-a-sector-or-a-height-condition)
 
 The entire original sextic family, with all allowed slopes at once, contributes $o(X^{2/3})$ to the higher-rank excess. The enlarged sector with arbitrary $m\ge3n$ still contributes $o(X^{5/6})$. Every fundamental discriminant in it has a proven ideal class of order three. The example $D=-8979$ has rank one, so a second independent character requires further conditions. To advance the original frequency, count same-discriminant characters outside these sectors. [Arithmetic proof, exact order checks and remaining limit](SexticSectorClasses.md)

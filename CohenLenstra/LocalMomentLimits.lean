@@ -62,4 +62,12 @@ theorem principal_mark_factors {R : Type*} [CommRing R] (a : R) :
     4*a^3-3*a+1 = (a+1)*(2*a-1)^2 := by
   constructor <;> ring
 
+theorem represented_collision (a b c d : ℤ)
+    (h : 4*a^3-3*b^2 = 4*c^3-3*d^2) :
+    3*(b-d)*(b+d) = 4*(a^3-c^3) := by
+  linarith only [h]
+
+theorem represented_unit_param {R : Type*} [CommRing R] (a t : R) :
+    4*a^3-3*(a*t)^2 = a^2*(4*a-3*t^2) := by ring
+
 end Syxtek.CohenLenstra.LocalMomentLimits

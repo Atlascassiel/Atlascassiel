@@ -2,6 +2,8 @@
 
 There is an exact test without any slope restriction. If $F=4A^3-3B^2>1$ and $-3F$ is fundamental, the marked ideal constructed below has exact order three except on the two branches $F=3A\pm1$. Those branches have an explicit count of order $\sqrt X$. I verified the test on 44,590 representations, with both signs of the exception present. [Full criterion and count](#exact-criterion-without-a-sector-or-a-height-condition)
 
+Through discriminant $X$, the number of distinct fields carrying a nonprincipal mark with $A\le X^{2/3}$ is asymptotic to $C_*X^{5/6}$, where $C_*\simeq0.07434$. The count extends to a range of coefficient cutoffs. [Distinct-field theorem and four finite counts](#counting-distinct-fields-with-a-nonprincipal-mark)
+
 Take **any** positive integers $m,n,s$ with $m\ge3n$ and $n\le s\le12n/5$. Put
 
 $$ F=(m^3-n^3-s^3)^2-4n^3s^3,\qquad D=-3F. $$
@@ -44,6 +46,32 @@ Every odd $k$ passes the test at two. For even $k$, the fundamental-discriminant
 For $k\le Y$ first sieve the primes through $P=\log Y$. Inclusion–exclusion and the Chinese remainder theorem give the finite product times $Y$ with error $O(3^{\pi(P)})=Y^{o(1)}$. Larger square divisors have prime $p\le3Y+2$. Their union costs $O(Y\sum_{p>P}p^{-2}+\pi(3Y+2))=O(Y/\log Y)$ by Chebyshev's prime bound. The tail of the main product has the same error or smaller. Replacing $Y$ by the last parameter satisfying $27k^2+12e\le X$ proves the formula. In particular, among distinct fields admitting any representation $4A^3-3B^2=F$, at most $O(\sqrt X)$ can lack a nonprincipal mark. Counting all fields admitting a representation, and counting the fields with independent marks, remain arithmetic questions.
 
 The verifier tested all 44,590 eligible pairs with $A\le150$ on 43,987 distinct fields, including 8,887 even-discriminant representations. Exactly 11 marks were principal, five on the minus branch and six on the plus branch. The other 44,579 had exact order three. Through $k=100{,}000$ the two branches gave 62,225 and 67,111 fundamental discriminants respectively. Taking the rational finite product through 10,000 and bounding the remaining loss by $2/10{,}000$ gives $0.6221106\le c_-\le0.6222352$ and $0.6710032\le c_+\le0.6711375$. For example $A=2,B=3$ gives the principal mark at $D=-15$, and $A=4,B=9$ gives the principal mark at $D=-39$. The test concerns the marked ideal, so other representations of the same field may still supply a nonprincipal class. [Exact form, sieve and parameter checks](check-sextic-sector.gp)
+
+## Counting distinct fields with a nonprincipal mark
+
+Write $R(X,T)$ for the number of **distinct** negative fundamental discriminants $D=-3(4A^3-3B^2)$ with $3<|D|\le X$ that have a nonprincipal mark of this form with $1\le A\le T$ and $B\ge0$. For every cutoff function satisfying
+
+$$ X^{1/3}=o(T),\qquad T=o(X^{5/6}), $$
+
+there is an asymptotic for these actual quadratic fields,
+
+$$ R(X,T)\sim C_*X^{5/6},\qquad
+C_*=\frac5{12}\prod_{p\ge5}\left(1-\frac2{p^2}+\frac1{p^3}\right)
+       \frac{\mathrm B(1/6,1/2)}{15\sqrt[3]{12}}, $$
+
+where the product runs over primes and $\mathrm B$ is the Euler beta function. The constant is approximately 0.07434. For example, $T=X^{2/3}$ qualifies. All but $o(X^{5/6})$ of the represented fields have just one such representation within this cutoff, taking $B\ge0$. Other ideal classes in those fields can exist.
+
+First restrict to $A\le L X^{1/3}$ for fixed $L$. Scale $A=X^{1/3}a$, $B=X^{1/2}b$. The bounded plane region is $0<a\le L$, $b\ge0$, $0<12a^3-9b^2\le1$. Its boundary has area zero. In each fixed pair of residue classes modulo a fixed modulus the lattice-point count divided by $X^{5/6}$ therefore tends to the region's area divided by the square of the modulus.
+
+The fundamental-discriminant factor at three is $2/3$, since $3\nmid A$ is necessary and sufficient there. At two, odd $B$ always works. For $B=2h$, the condition is $A^3+h^2\equiv2,3\bmod4$. It holds for $A\equiv1\bmod4$ and odd $h$, or $A\equiv3\bmod4$ and even $h$. This gives the factor $5/8$. For $p\ge5$, among pairs modulo $p^2$ there are $p^2$ singular pairs $p\mid A,B$ and $p^2-p$ unit pairs with $p^2\mid4A^3-3B^2$. The latter are parametrized by the unit $t=B/A$ through $A=3t^2/4$, $B=3t^3/4$. This proves the local product.
+
+To justify the infinite sieve, discard $B=0$, at a cost $O_L(X^{1/3})$. For $p>P$ dividing both coefficients, the count is $O_L(X^{5/6}\sum_{p>P}p^{-2})$. For $p\nmid 6A$, each $A$ admits at most two prohibited $B$ classes modulo $p^2$. Since $0<F\le X/3$, only $p\le\sqrt X$ occur. Summing $O_L(X^{1/2}/p^2+1)$ per $A,p$ gives $O_L(X^{5/6}(P^{-1}+1/\log X))$. Thus fixed prime sieves recover the full product on taking $X\to\infty$ and then $P\to\infty$.
+
+Two different representations of one field must have $A_1\ne A_2$, and satisfy $3(B_1-B_2)(B_1+B_2)=4(A_1^3-A_2^3)$. For each pair of $A$ values the divisor bound gives $O_{L,\epsilon}(X^\epsilon)$ choices for the $B$ values. In the bounded region all such ordered collisions together number $O_{L,\epsilon}(X^{2/3+\epsilon})$. The explicit principal exceptions cost only $O(\sqrt X)$. The main term therefore counts distinct fields with nonprincipal marks.
+
+For $A>L X^{1/3}$ with $L\ge1$, the admissible interval of $B$ has length $O(X A^{-3/2})$, by taking the difference of the two square roots of the endpoints for $B^2$. Its integer count is at most this length plus one. Through $A\le T$ the total is $O(X^{5/6}/\sqrt L+T)$. Taking $L\to\infty$ proves the growing-cutoff claim, for representations and for distinct fields. To evaluate the limiting area, substitute $u=\sqrt[3]{12}\,a$, $v=3b$ and integrate the strip $0<u^3-v^2\le1$. Substitution of $t=u^3-v^2$ reduces the integral to $\tfrac12\int_0^1t^{-1/6}\,dt\int_1^\infty(w^3-1)^{-1/2}\,dw$. The remaining integral is $\mathrm B(1/6,1/2)/3$. Including the Jacobian gives the displayed factor.
+
+With $T=\lfloor X^{2/3}\rfloor$ the finite counts of distinct fields with a nonprincipal mark are 42, 555, 6,419 and 21,149 for $X=2^{12},2^{16},2^{20},2^{22}$. For the first two cutoffs I reversed the search, fixed $B$ first, and tested principality by form reduction. Both field sets matched exactly. The script also enumerates every pair modulo $p^2$ at $p=5,7,11,13$. The full proof still needs counts of independent characters in the same field and a limiting proportion on the larger scale $X$. [Enumeration and independent checks](check-sextic-sector.gp) · [Earlier count ordered by the smallest norm in each class](SharpCubicNormCount.md)
 
 ## How much of the full family this construction reaches
 
