@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+On eight of the nine residue branches below, the class number and the order of one prime ideal recover the full 3-primary group whenever the two known classes generate a subgroup of index one or three. Two residues select the prime, either 2 or 5. This recovered 7,976 of the 8,154 eligible groups in the certified census without a prior rank calculation. The other 178 had larger index. [Proof, selection rule and reproducible counts](GaussianMirror.md#one-small-prime-recovers-7976-groups)
+
 On the sextic family, two small congruences now force the class number to be divisible by 27 on a set of limiting proportion $1/9$. In the other eight residue cases an explicit ideal class splits off a factor of order three. For a rank-two field in those cases the class number determines the full 3-primary group. Both cubic-character readings agreed with the congruence formula on all 9,172 certified fields. The distribution of the remaining class-number valuations is open. [Proof, worked example and checks](GaussianMirror.md)
 
 For $p=3$, I can now test whether the ideal above a marked prime is a ninth power by listing real cubic fields on just two discriminants and reading their trace forms. The unfiltered lists have limiting means $1/3$ and $2/3$ on the specified squarefree family. Counting the cube trace classes selects the ninth powers. For the sextic census the test confirmed 716 of 1,113 fields at seven and 346 of 527 at thirteen. Two explicit character readings alone gave 21 false positives. [Proof, two-prime extension, data and checks](RamifiedMirrorRoots.md)

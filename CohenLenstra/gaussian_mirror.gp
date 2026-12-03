@@ -20,6 +20,11 @@ gaussian_mark(s,v,D,{checktrace=0}) = {
 
 gaussian_case(s,v,D,orders,raw) = {
   my(mark=apply(z->z[1],gaussian_mark(s,v,D)),idx=select(j->orders[j]%3==0,[1..#orders]));
+  my(primeforms=apply(q->Vec(qfbprimeform(-D,q)),[2,5]));
+  my(pair=matrix(2,2,i,j,my(n=if(i==1,1,3)*s*v,h=s^3+if(i==1,-26,26)*v^3);
+    cubic_form_reading([x^3-3*n*x-h,0,-3*n,-3*h,3],D,primeforms[j][1],primeforms[j][2])[1]));
+  if(!pair[1,1] || pair[1,1]!=pair[2,1] || !pair[1,2] || pair[2,2],
+    error("oriented readings above two and five"));
   my(a=s^2+4*s*v+13*v^2,b=s^3+8*s^2*v+26*s*v^2+52*v^3,R=Qfb(3*a,3*b,a^2));
   my(one=Qfb(1,1,(D+1)/4),powers=vector(#idx,j,3^valuation(orders[idx[j]],3)));
   my(base=vector(#idx,j,my(k=idx[j],z=raw[k]);

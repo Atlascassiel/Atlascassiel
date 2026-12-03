@@ -20,6 +20,14 @@ def prediction(s, v):
     return -w % 3, (u + w) % 3
 
 
+def three_part(n):
+    result = 1
+    while n % 3 == 0:
+        n //= 3
+        result *= 3
+    return result
+
+
 def pari(commands):
     libraries = ["check-mirror-trace-powers.gp", "check-trace-form-classes.gp",
                  "sextic_prime_witness.gp", "gaussian_mirror.gp"]
@@ -54,7 +62,11 @@ def main():
         commands.append(f"print(gaussian_case({arguments}));")
     results = pari(commands)
     counts, heights, rank_two = Counter(), Counter(), Counter()
-    for row, (marks, height) in zip(cases, results, strict=True):
+    indices, selected_counts = Counter(), Counter()
+    with (HERE / "SexticPrimeWitnesses.tsv").open(encoding="utf-8") as stream:
+        witnesses = list(csv.DictReader(stream, delimiter="\t"))
+    for row, witness, (marks, height) in zip(cases, witnesses, results, strict=True):
+        assert row["absD"] == witness["absD"]
         s, v, h = (int(row[k]) for k in ("s", "v", "h"))
         orders = json.loads(row["invariants"])
         rank = sum(n % 3 == 0 for n in orders)
@@ -67,6 +79,23 @@ def main():
             if pair != (0, 0):
                 assert sum(n % 9 == 0 for n in orders) <= 1
             rank_two[pair != (0, 0)] += 1
+        if pair != (0, 0):
+            u, w = cubic_log(s + 2 * v, 9), cubic_log(s, 13)
+            prime = 2 if u != w else 5
+            order = int(witness[f"order_{prime}"])
+            index, remainder = divmod(three_part(h), 3 * order)
+            assert remainder == 0 and index % (3 ** (rank - 2)) == 0
+            assert (index == 1) == (rank == 2)
+            indices[index, rank] += 1
+            if index in (1, 3):
+                expected = [3, order] if index == 1 else [3, 3, order]
+                factors = [three_part(n) for n in orders if n % 3 == 0]
+                assert sorted(expected) == sorted(factors)
+            if rank == 2:
+                selected_counts[prime] += 1
+                if order >= 9:
+                    assert (int(witness["order_2"]) == order) == (u != w)
+                    assert (int(witness["order_5"]) == order) == ((u + w) % 3 != 0)
         counts[pair] += 1
         heights[pair == (0, 0), height] += 1
     assert len(cases) == 9172 and counts[0, 0] == 1018 and len(counts) == 9
@@ -74,6 +103,11 @@ def main():
     print("Readings and counts", sorted(counts.items()))
     print("Zero readings, divisibility height, and counts", sorted(heights.items()))
     print("Rank two with zero and nonzero readings", rank_two[False], rank_two[True])
+    assert indices[1, 2] == 6771 and indices[3, 3] == 1205
+    assert selected_counts == {2: 5094, 5: 1677}
+    print("Index, rank, and counts", sorted(indices.items()))
+    print("Full group recovered from one prime order and the class number:",
+          indices[1, 2] + indices[3, 3], "of", sum(indices.values()))
 
 
 if __name__ == "__main__":
