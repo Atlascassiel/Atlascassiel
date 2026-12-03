@@ -44,4 +44,23 @@ theorem indistinguishable_leaf {K O : Type*} (s : Finset K) (trace : K → O)
     obtain ⟨hs, he, ht⟩ := Finset.mem_filter.mp hk
     exact Finset.mem_filter.mpr ⟨hs, by simp [he, hp, ht]⟩
 
+theorem majority_is_optimal {I : Type*} (s : Finset I) (yes no : I → ℕ)
+    (chooseYes : I → Bool) (h : ∀ i ∈ s, no i ≤ yes i) :
+    ∑ i ∈ s, no i ≤ ∑ i ∈ s, if chooseYes i then no i else yes i := by
+  apply Finset.sum_le_sum
+  intro i hi
+  cases chooseYes i with
+  | false => exact h i hi
+  | true => exact le_rfl
+
+theorem rank_excess_identity (r : ℕ) :
+    2 * (if r = 0 then (1 : ℤ) else 0) =
+      2 - ((3 : ℤ)^r-1) + (if 2 ≤ r then (3 : ℤ)^r-3 else 0) := by
+  rcases r with _ | (_ | r)
+  · norm_num
+  · norm_num
+  · have h : 2 ≤ r+1+1 := by omega
+    simp [h]
+    ring
+
 end Syxtek.CohenLenstra.AdaptiveLocalFields

@@ -55,7 +55,7 @@ def census(fields):
     return signatures
 
 
-def best_local_tests(signatures, pooled):
+def best_local_tests(signatures, pooled, *, report_reversal=False):
     subsets = [s for k in range(len(PRIMES)+1) for s in combinations(range(len(PRIMES)), k)
                if prod(PRIMES[j] for j in s) <= BUDGET]
     catalog = set(subsets)
@@ -96,6 +96,13 @@ def best_local_tests(signatures, pooled):
     adaptive = minimize((), ())
     base = min(cells[()][()])
     assert 0 <= adaptive <= fixed <= base
+    if report_reversal:
+        # A single observed cell on which nontrivial wins also improves a fixed-list rule.
+        reversals = [(prod(PRIMES[j] for j in s), -(no-yes), tuple(PRIMES[j] for j in s),
+                      labels, no, yes) for s in subsets for labels, (no, yes) in cells[s].items()
+                     if no > yes]
+        print("First strict reversal by prime product (product, negative margin, primes, types, nontrivial, trivial)",
+              min(reversals) if reversals else None)
     # Replay one optimal rule on the original field signatures.
     tree = realize((), ())
     errors = Counter()
@@ -131,7 +138,13 @@ def main():
     for pooled in (True, False):
         print("Pooled" if pooled else "Full local types",
               "adaptive errors, fixed errors, fixed primes, no-test errors, root, false positives, false negatives",
-              best_local_tests(signatures, pooled))
+              best_local_tests(signatures, pooled, report_reversal=True))
+    extremes = Counter()
+    for (signature, trivial, elementary, marks_d), count in signatures.items():
+        if trivial or marks_d >= 8:
+            extremes[signature, marks_d >= 8, elementary, marks_d] += count
+    print("Distinguish rank at least two from rank zero, ignoring rank one (full algebras)",
+          best_local_tests(extremes, False))
     inert = [row for row in fields if all(local_type(-row[0], p) == "I" for p in (2, 5, 11))]
     yes = [d for d, _, t in inert if t == 1]
     no = [d for d, _, t in inert if t != 1]
