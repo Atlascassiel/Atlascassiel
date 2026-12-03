@@ -39,4 +39,13 @@ theorem cell_mark_reassignment (n s j : ℕ) (hs : s ≤ n + 3*j)
       2*(s - 4*j) + 8*j = 2*s := by
   omega
 
+theorem sextic_sector_height (a b u : ℝ) (hb : 0 ≤ b)
+    (ha : 27*b ≤ a) (hu : u ≤ 14*b) :
+    88*a^2 ≤ 729*((a-b-u)^2-4*b*u) := by
+  have h₁ : 0 ≤ 9*(a-b-u)-4*a := by linarith
+  have h₂ : 0 ≤ 9*(a-b-u)+4*a := by linarith
+  have h₃ : 0 ≤ a-27*b := by linarith
+  have h₄ : 0 ≤ a+27*b := by linarith
+  nlinarith [mul_nonneg h₁ h₂, mul_nonneg h₃ h₄, mul_nonneg hb (sub_nonneg.mpr hu)]
+
 end Syxtek.CohenLenstra.LocalMomentLimits

@@ -57,6 +57,8 @@ Thus the replacement fits inside the published first-moment error for $\sigma\le
 
 One assignment can even retain the true groups at all sufficiently large fields on **each of countably many fixed slopes**. Write $C_iX^{1/3}$ for the count on slope $i$, increasing $C_i$ to cover small cutoffs. Choose increasing cutoffs $X_j\to\infty$ with $\sum_{i\le j}(C_i+1)\le X_j^{1/j}$. Keep the groups on slope $i$ above its own cutoff $X_i$. For $X_j\le X<X_{j+1}$ the union kept through $X$ has size at most $X^{1/3+1/j}$. Hence it has size $X^{1/3+o(1)}$ as an upper bound and the mark error is $o(X^{2/3})$. Every asymptotic frequency already proved on an individual slope survives the finitely many omitted fields there. Obtaining evidence on a set this thin and knowing all the local first moments together still leaves the global frequency undetermined.
 
+For this specific sextic construction there is a stronger uniform statement. All slopes $m=3n+10$ together, from the start of each slope, give $O(X^{1/3}\log(2X))$ distinct fields. Their entire true groups can be preserved within the published first-moment error. Allowing all positive $m\ge3n$ in the same sector gives $O(X^{1/2})$ fields. On this larger set, retaining their actual groups changes the totals by $o(X^{5/6})$. Each has a proven class of exact order three. [Uniform count, proof of exact order and examples](SexticSectorClasses.md)
+
 ## What the published fields do
 
 For actual fields put $H_X=\sum_{|D|\le X}(3^{r(D)}-3)\mathbf1_{r(D)\ge2}$, $\gamma=\prod_{j\ge1}(1-3^{-j})$, and $\Delta_X=N-\sum_D(3^{r(D)}-1)$. At any cutoff with $\Delta_X>0$ the quantity
