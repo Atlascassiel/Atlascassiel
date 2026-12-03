@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Adding small prime ideals to the height-three search recovered 23 of the 25 previously missed fields with two independent order-three classes between discriminants 250,000 and 500,000 in absolute value. At height 16 the upper limiting error falls to 0.03475 percentage points. A separate result applies to all odd Sylow groups. The limiting frequencies are open. [Proof, two worked classes and reproducible checks](PrimeIdealTranslations.md)
+
 Every order-three subgroup in a field with fundamental discriminant divisible by three has a bounded norm-equation witness. Through $|D|=65,536$ the search recovered all 1,922 subgroups and found all 41 fields with two independent classes. The proof extends to odd prime powers. Counting the proportion of fields with each group as the bound grows remains open. [Proof, six explicit examples and complete finite check](RamifiedThreeMarks.md)
 
 For $A\le X^{2/3}$, the number of distinct quadratic fields of absolute discriminant at most $X$ carrying the explicit nonprincipal order-three mark below is asymptotic to $C_*X^{5/6}$, with $C_*$ approximately 0.07434. At $X=2^{22}$ the count is 21,149. The conjecture asks for frequencies on the larger scale $X$. [Distinct-field count and verification](SexticSectorClasses.md#counting-distinct-fields-with-a-nonprincipal-mark)
