@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+There are more than any fixed multiple of $X^{1/3}$ distinct imaginary quadratic discriminants in $(X,2X]$ by absolute value whose class number is divisible by 27 and whose four marked cubic fields have first inert primes $2,2,2,5$. The calculation at primes 11 and 29 makes the class-number condition hold for one ninth of squarefree parameter pairs on each selected slope. The all-field frequency of an exact group remains open. [Proof, four Lean lemmas and a 27-element certificate](SexticTransferLaw.md)
+
 On eight of the nine residue branches below, the class number and the order of one prime ideal recover the full 3-primary group whenever the two known classes generate a subgroup of index one or three. Two residues select the prime, either 2 or 5. This recovered 7,976 of the 8,154 eligible groups in the certified census without a prior rank calculation. The other 178 had larger index. [Proof, selection rule and reproducible counts](GaussianMirror.md#one-small-prime-recovers-7976-groups)
 
 On the sextic family, two small congruences now force the class number to be divisible by 27 on a set of limiting proportion $1/9$. In the other eight residue cases an explicit ideal class splits off a factor of order three. For a rank-two field in those cases the class number determines the full 3-primary group. Both cubic-character readings agreed with the congruence formula on all 9,172 certified fields. The distribution of the remaining class-number valuations is open. [Proof, worked example and checks](GaussianMirror.md)
