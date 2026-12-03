@@ -25,6 +25,14 @@ theorem specialized_constants {R : Type*} [CommRing R] (m n l : R)
     (-l)^3-n^3+m^3 = 2*m*(m^2+m*n+n^2)-m*n*l := by
   constructor <;> linear_combination -(l+m+n)*h
 
+theorem scaled_marked_cubic {R : Type*} [CommRing R] (k h s v t z : R) :
+    (t*z)^3 - 3*(k*(t*s)*(t*v))*(t*z) - ((t*s)^3 + h*(t*v)^3) =
+      t^3 * (z^3 - 3*k*s*v*z - (s^3 + h*v^3)) := by ring
+
+theorem scaled_real_cubic {R : Type*} [CommRing R] (a b t z : R) :
+    (t*z)^3 - 9*(t^2*a)*(t*z) - 9*(t^3*b) =
+      t^3 * (z^3 - 9*a*z - 9*b) := by ring
+
 theorem equal_translated_fibers {X A : Type*} [AddGroup A] (e : X ≃ X)
     (f : X → A) (u t : A) (h : ∀ x, f (e x) = f x + t) :
     Nat.card {x : X // f x = u} = Nat.card {x : X // f x = u + t} := by

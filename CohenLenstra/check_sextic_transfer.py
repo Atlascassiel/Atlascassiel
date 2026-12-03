@@ -21,6 +21,21 @@ def three_part(n):
     return power
 
 
+def splitting_signature(disc, s, v, primes):
+    """Return root counts at successive unramified primes for the two marked cubics."""
+    m, n = 313, 101
+    signature = []
+    for q in primes:
+        if disc % q == 0:
+            break
+        row = []
+        for k, delta in ((n, n**3 - m**3), (m, m**3 - n**3)):
+            u, h = s*k*v, s**3 + delta*v**3
+            row.append(sum((t**3 - 3*u*t - h) % q == 0 for t in range(q)))
+        signature.append(tuple(row))
+    return signature
+
+
 def main():
     gp = subprocess.run(
         ["gp", "-fq", "-s", "256M"], cwd=HERE, text=True, capture_output=True,
@@ -41,6 +56,8 @@ def main():
     branch = Counter()
     indices = Counter()
     selected = Counter()
+    primes = (7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)
+    zero_examples, elementary_examples = [], []
     for (disc, s, v, (x, y), factors, orders), bound in zip(cases, bounds, strict=True):
         h = prod(factors)
         # GP certified a subgroup of this order and proved its index is odd.
@@ -50,9 +67,12 @@ def main():
         branch[(x, y, shape == (3, 3))] += 1
         if (x, y) == (0, 0):
             assert h % 27 == 0
+            zero_examples.append((disc, splitting_signature(disc, s, v, primes)))
             if (s, v) == (3937, 33):
                 print("Zero-reading example", -disc, "class number", h, "3-primary factors", shape)
             continue
+        if shape == (3, 3):
+            elementary_examples.append((disc, splitting_signature(disc, s, v, primes)))
         assert 3 in shape
         prime, order = (2, orders[0]) if x != y else (5, orders[1])
         index, rem = divmod(three_part(h), 3 * order)
@@ -73,6 +93,18 @@ def main():
     print("Subgroup indices and counts", sorted(indices.items()))
     print("Recovered using index one or three", indices[1] + indices[3])
     print("Row-wise elementary counts", [[branch[(x, y, True)] for y in range(3)] for x in range(3)])
+    best_length, best_pair = 0, None
+    for a, first in zero_examples:
+        for b, second in elementary_examples:
+            length = 0
+            for u, v in zip(first, second):
+                if u != v:
+                    break
+                length += 1
+            if length > best_length:
+                best_length, best_pair = length, (-a, -b)
+    assert best_length > 0
+    print("Zero and elementary fields", best_pair, "same cubic root counts at", primes[:best_length])
 
 
 if __name__ == "__main__":
