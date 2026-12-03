@@ -70,4 +70,23 @@ theorem represented_collision (a b c d : ℤ)
 theorem represented_unit_param {R : Type*} [CommRing R] (a t : R) :
     4*a^3-3*(a*t)^2 = a^2*(4*a-3*t^2) := by ring
 
+theorem ramified_odd_power {M : Type*} [CommMonoid M] (t j n z : M) (k : ℕ)
+    (ht : t^2 = n) (hz : t*j^(2*k+1) = z) :
+    (t*j)^(2*k+1) = n^k*z := by
+  calc
+    (t*j)^(2*k+1) = (t^2)^k * (t*j^(2*k+1)) := by
+      rw [mul_pow, pow_add t (2*k) 1, pow_one, pow_mul]
+      ac_rfl
+    _ = n^k*z := by rw [ht, hz]
+
+theorem ramified_cubic_height (a b y d : ℝ) (ha : 0 < a) (hred : 3*a^2 ≤ d)
+    (hnorm : 9*b^2+d*y^2 = 12*a^3) : 3*y^4 ≤ 16*d := by
+  have h₁ := mul_nonneg (sub_nonneg.mpr hred) (sq_nonneg y)
+  have h₂ : y^2 ≤ 4*a := by
+    by_contra! h
+    have hp := mul_pos (sq_pos_of_pos ha) (sub_pos.mpr h)
+    nlinarith only [hnorm, h₁, sq_nonneg b, hp]
+  have h₃ : 0 ≤ 4*a+y^2 := by nlinarith [sq_nonneg y]
+  nlinarith [mul_nonneg (sub_nonneg.mpr h₂) h₃]
+
 end Syxtek.CohenLenstra.LocalMomentLimits

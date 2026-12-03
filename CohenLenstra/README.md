@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Every order-three subgroup in a field with fundamental discriminant divisible by three has a bounded norm-equation witness. Through $|D|=65,536$ the search recovered all 1,922 subgroups and found all 41 fields with two independent classes. The proof extends to odd prime powers. Counting the proportion of fields with each group as the bound grows remains open. [Proof, six explicit examples and complete finite check](RamifiedThreeMarks.md)
+
 For $A\le X^{2/3}$, the number of distinct quadratic fields of absolute discriminant at most $X$ carrying the explicit nonprincipal order-three mark below is asymptotic to $C_*X^{5/6}$, with $C_*$ approximately 0.07434. At $X=2^{22}$ the count is 21,149. The conjecture asks for frequencies on the larger scale $X$. [Distinct-field count and verification](SexticSectorClasses.md#counting-distinct-fields-with-a-nonprincipal-mark)
 
 For a fundamental discriminant $D=-3(4A^3-3B^2)<-3$, the marked ideal is principal exactly when $4A^3-3B^2=3A\pm1$. Its class has order three in every other case. The two exceptional sequences have explicit asymptotic counts. Exact quadratic forms verified both outcomes in 44,590 representations. [Proof, exceptional sequences and examples](SexticSectorClasses.md#exact-criterion-without-a-sector-or-a-height-condition)

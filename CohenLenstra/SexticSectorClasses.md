@@ -81,6 +81,8 @@ The finite checker reduces a form and its inverse and keeps one representative o
 
 ## How much of the full family this construction reaches
 
+A second coefficient in the norm equation now recovers all six missed examples. Over every negative fundamental discriminant divisible by three through 65,536, the bounded search recovers all 1,922 order-three subgroups. [General argument and explicit pairs of witnesses](RamifiedThreeMarks.md)
+
 The previous binary sextic with variables $s,v$ gives the same $F$ after replacing $m,n$ by $mv,nv$. Conversely $v=1$ realizes all positive triples in the stated sector. The height inequality implies $m\le Y=(729X/264)^{1/6}$ when $|D|\le X$. Each $m$ then allows at most $O(m)$ choices of $n$ and $O(m)$ choices of $s$. Counting triples gives the asserted upper bound $O(Y^3)=O(X^{1/2})$ for distinct fundamental discriminants.
 
 For the original family $m=3n+10$ before absorption, the sharper bound is $O(X^{1/3}\log(2X))$ for **all** allowed slopes together. Indeed $nv\le Y$ and $s\le(12/5)nv$. For each $w=nv$ there are at most $\tau(w)$ choices of $(n,v)$, where $\tau$ counts positive divisors. The number of triples is at most $(12/5)\sum_{w\le Y}w\tau(w)\ll Y^2\log(2Y)$, by summing over the first divisor. Earlier work gives more than any fixed multiple of $X^{1/3}$ distinct discriminants in a dyadic window within the indicated subfamilies. These bounds allow a slowly increasing factor. [Lower bound from explicit slopes](SexticTransferLaw.md)
