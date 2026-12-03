@@ -9,6 +9,7 @@ registered(D,n)={
 check_moments(bound,normbound)={
   my(fields=0,cases=vector(4),residues=0,examples=List(),norms=0);
   my(powerchecks=0,powers_at_two=vector(3),higher_ramified=0);
+  my(lvalues=0);
   for(q=3,bound,
     my(D=-q);
     if(!isfundamental(D),next);
@@ -26,6 +27,9 @@ check_moments(bound,normbound)={
       if(n>0 && n<=q\2,E+=v)
     );
     if(q*E!=(a-2)*S || w*S!=-2*q*h || w*abs(S)!=2*q*h,error("moment mismatch ",D));
+    my(L=lfun(D,1),residue=2*Pi*h/(w*sqrt(q)),fourier=Pi*abs(S)/(q*sqrt(q)));
+    if(max(abs(L-residue),abs(L-fourier))>10^-38,error("L-value mismatch ",D));
+    lvalues++;
     my(c=if(D==-3 || D==-4,1,if(q%2==0,2,if(D%8==1,1,3))));
     if(E!=c*h,error("half period mismatch ",D));
     my(u=D%2,v=(u^2-D)/4,ideals=ideallist(model,normbound,4));
@@ -73,7 +77,9 @@ check_moments(bound,normbound)={
   print("prime-power root and ideal pairs, two by sign [-1,0,1], higher ramified powers: ",
     [powerchecks,powers_at_two,higher_ramified]);
   print("maximal power bases, field discriminants and unit torsion orders checked: ",fields);
+  print("L(1) numerical checks against residue and first moment, tolerance 1e-38: ",lvalues);
   print("both wrong 2-parts rejected; even-argument control passed")
 };
 
+default(realprecision,50);
 check_moments(4000,64);

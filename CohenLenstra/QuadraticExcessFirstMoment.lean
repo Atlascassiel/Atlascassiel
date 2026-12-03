@@ -14,7 +14,8 @@ namespace CohenLenstraWork.QuadraticExcessFirstMoment
 open CohenLenstraWork.KroneckerArithmetic CohenLenstraWork.HalfPeriodMoment NumberField
 open scoped Classical BigOperators NumberField
 
-private theorem conductor_cases (d : ℤ) (hs : Squarefree d) (hd : d < 0) :
+/-- The three possible shapes of a negative fundamental discriminant. -/
+theorem conductor_cases (d : ℤ) (hs : Squarefree d) (hd : d < 0) :
     (∃ s : ℕ, s % 4 = 3 ∧ quadFundDisc d = -(s : ℤ)) ∨
     (∃ s : ℕ, s % 4 = 1 ∧ quadFundDisc d = -4*(s : ℤ)) ∨
     (∃ s : ℕ, Odd s ∧ quadFundDisc d = -8*(s : ℤ)) := by

@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For every negative squarefree radicand, Lean constructs the registered character and proves the analytic class-number formula with every field constant identified. The registered class-number step is now exactly equivalent to one explicit evaluation of the finite first moment. [Equivalence with the registered step](QuadraticAnalyticFirstMoment.lean) · [Explanation and worked example](QuadraticExcessFirstMoment.md#the-remaining-finite-character-evaluation)
+
 Lean now counts ideals of every positive norm in the exact quadratic field used by the conjecture. The count equals the sum of the registered character over all divisors of the norm. The proof includes powers of two and primes dividing the discriminant. [All-norm theorem](QuadraticIdealDivisorSum.lean) · [Worked example and remaining gap](QuadraticExcessFirstMoment.md#how-many-ideals-have-each-norm)
 
 Lean identifies the full ring of integers in the registry’s field and counts its ideals of every positive norm by quadratic congruence roots. This gives the exact coefficient of the Dedekind zeta function before any local simplification. At discriminant −59, the proof recovers the two integral ideals of norm 12. [Ring isomorphism and field ideal count](QuadraticIntegerBasis.lean) · [Proof, reproduction and remaining gap](QuadraticExcessFirstMoment.md)

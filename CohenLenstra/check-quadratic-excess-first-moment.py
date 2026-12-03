@@ -23,7 +23,7 @@ THEOREMS = {
     ),
     "HalfPeriodMoment": ("odd_half_moment", "even_half_moment"),
     "QuadraticExcessFirstMoment": (
-        "registered_symbol_moment", "registered_h1", "registered_h1_iff_absolute",
+        "conductor_cases", "registered_symbol_moment", "registered_h1", "registered_h1_iff_absolute",
     ),
     "ImaginaryQuadraticResidue": (
         "totally_complex", "signature", "unit_rank", "regulator_one", "residue",
@@ -60,6 +60,15 @@ THEOREMS = {
         "symbol_one", "symbol_mul", "symbol_pow", "parameters_divisor_sum",
         "field_ideals_divisor_sum", "lvalue_of_registered_character",
     ),
+    "QuadraticRegisteredCharacter": (
+        "registered_periodic", "symbol_zero_of_not_coprime", "negative_value", "modulus_ne_zero",
+        "character_nat", "character_nontrivial", "character_lvalue", "character_factorization",
+    ),
+    "QuadraticFieldDiscriminant": (
+        "order_trace", "order_discriminant", "field_discriminant", "character_lvalue_discriminant",
+    ),
+    "QuadraticFieldUnits": ("unit_norm_one", "unit_coordinate_bounds", "field_torsion_order", "character_lvalue_explicit"),
+    "QuadraticAnalyticFirstMoment": ("cancel_constants", "registered_h1_iff_finite_value"),
 }
 NAMESPACES = {
     "QuadraticIdealIndex": "QuadraticIdealLattice",
@@ -120,7 +129,9 @@ def main():
             compile_source(source, "OMAReductions/" + registered_name, registered_parent=True)
         for module in THEOREMS:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
-        for index, filename in enumerate(("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt")):
+        notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
+                 "QuadraticAnalyticFirstMomentActivity.txt")
+        for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
         names = [
@@ -140,7 +151,7 @@ def main():
             if {item.strip() for item in axioms.split(",")} - allowed:
                 raise SystemExit("Unexpected axiom in " + name)
         print(version)
-        print(f"{len(names)} theorems checked, two exact parent blobs verified, two Activity snippets checked.")
+        print(f"{len(names)} theorems checked, two exact parent blobs verified, {len(notes)} Activity snippets checked.")
 
 
 if __name__ == "__main__":

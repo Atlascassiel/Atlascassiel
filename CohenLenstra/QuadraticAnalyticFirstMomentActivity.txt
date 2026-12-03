@@ -1,0 +1,56 @@
+DONE: Lean constructs the registered nontrivial quadratic character, factors the field zeta function, proves the field discriminant and all unit counts, and reduces R1.H1.R2.H1 exactly to the finite first-moment evaluation of L(1). That evaluation and the original distribution remain open. These reusable lemmas compute the trace determinant and cancel the field constants.
+
+import Mathlib
+
+namespace CohenLenstraWork.QuadraticIdealLattice
+
+abbrev Order (u v : ℤ) := QuadraticAlgebra ℤ (-v) u
+
+end CohenLenstraWork.QuadraticIdealLattice
+
+namespace CohenLenstraWork.QuadraticFieldDiscriminant
+
+open CohenLenstraWork.QuadraticIdealLattice
+
+private noncomputable abbrev basis (u v : ℤ) := QuadraticAlgebra.basis (-v) u
+
+private theorem basis_zero (u v : ℤ) : basis u v 0 = (1 : Order u v) := by
+  apply (basis u v).repr.injective
+  ext i
+  rw [Module.Basis.repr_self]
+  fin_cases i <;> simp [basis] <;> rfl
+
+private theorem basis_one (u v : ℤ) : basis u v 1 = (⟨0,1⟩ : Order u v) := by
+  apply (basis u v).repr.injective
+  ext i
+  rw [Module.Basis.repr_self]
+  fin_cases i <;> simp [basis]
+
+theorem order_trace (u v : ℤ) (x : Order u v) :
+    Algebra.trace ℤ (Order u v) x = 2*x.re+u*x.im := by
+  rw [Algebra.trace_eq_matrix_trace (basis u v),Matrix.trace,Fin.sum_univ_two]
+  simp only [Matrix.diag_apply,Algebra.leftMulMatrix_eq_repr_mul,basis_zero,basis_one,mul_one]
+  simp [basis]
+  ring
+
+theorem order_discriminant (u v : ℤ) : Algebra.discr ℤ (QuadraticAlgebra.basis (-v) u) = u^2-4*v := by
+  change Algebra.discr ℤ (basis u v) = _
+  rw [Algebra.discr_def,Matrix.det_fin_two]
+  simp only [Algebra.traceMatrix_apply,Algebra.traceForm_apply,basis_zero,basis_one,order_trace]
+  simp [show (1 : Order u v).re=1 from rfl,show (1 : Order u v).im=0 from rfl]
+  ring
+
+end CohenLenstraWork.QuadraticFieldDiscriminant
+
+namespace CohenLenstraWork.QuadraticAnalyticFirstMoment
+
+theorem cancel_constants (h m w q r : ℝ) (hw : w ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) :
+    2*Real.pi*h/(w*r) = Real.pi*m/(q*r) ↔ w*m=2*q*h := by
+  rw [div_eq_div_iff (mul_ne_zero hw hr) (mul_ne_zero hq hr)]
+  calc
+    2*Real.pi*h*(q*r) = Real.pi*m*(w*r) ↔
+      (Real.pi*r)*(2*q*h) = (Real.pi*r)*(w*m) := by
+        constructor <;> intro e <;> linear_combination e
+    _ ↔ _ := by rw [mul_right_inj' (mul_ne_zero Real.pi_ne_zero hr)]; exact eq_comm
+
+end CohenLenstraWork.QuadraticAnalyticFirstMoment
