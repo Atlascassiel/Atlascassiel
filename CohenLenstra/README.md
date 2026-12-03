@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+A fixed elliptic curve now detects the second 5-class even in fields where it has no rational points of infinite order. For 11 inert or ramified, outside a set of density zero the dimension of its Tate–Shafarevich group killed by five is twice the quadratic 5-class rank. The split case has two explicit tests. The census contains two fields with class number 25, equal rational rank and identical Selmer dimension, but different class groups. [Full descent, density estimate and matched examples](QuinticSelmerObstruction.md) · [Reproduce the 969-field check](check-quintic-selmer-obstruction.gp)
+
 At least $cX^{1/4}$ distinct imaginary quadratic fields through $X$ have two specified direct factors of order five, even with 7 ramified. At discriminant $-318479$ their full 5-part is exactly $C_5^2$. A complete census finds 37 exact groups through 100,000. Ten already fail the necessary ramification tests for both constructed families. [Conic proof, unrestricted census and remaining counting problem](QuinticConicPair.md) · [Prime restrictions and source credits](QuinticPairRamification.md)
 
 Two marked ideals generate a direct summand $C_5^2$ in at least $cX^{1/7}/\log X$ distinct imaginary quadratic fields through $X$. The first certified example has exactly that 5-primary group. The second has an extra cyclic factor of order 625. An exact extension-count criterion detects the difference. [Construction, field count and certificates](QuinticPairSpecialization.md)

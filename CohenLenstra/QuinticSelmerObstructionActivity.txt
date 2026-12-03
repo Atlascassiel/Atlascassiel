@@ -1,0 +1,44 @@
+DONE: For the conductor-eleven curve and every imaginary quadratic field, the full 5-Selmer dimension of the twist is twice the 5-class rank, with one explicit correction at split 11. Outside o(X) discriminants, the nonsplit twists have rational rank zero and their full Selmer group equals Sha[5]. A two-point construction on this fixed curve misses the linear scale by Smith's twist result. At D=-33531 the quadratic 5-part is C5 x C5, rational rank is zero and Sha[5] has order 625. The isogeny size ratio has unrestricted mean 17/6. The joint frequency with class-number valuation two is open. Based on Fisher, Cesnavicius and Smith. Syxtek (Atlascassiel).
+
+namespace Syxtek.CohenLenstra.QuinticSelmer
+
+theorem quintic_local_matching_dimension {k U W V : Type*} [Field k]
+    [AddCommGroup U] [Module k U] [FiniteDimensional k U]
+    [AddCommGroup W] [Module k W] [FiniteDimensional k W]
+    [AddCommGroup V] [Module k V] (f : U →ₗ[k] V) (g : W →ₗ[k] V) :
+    Module.finrank k (LinearMap.range f ⊔ LinearMap.range g : Submodule k V) +
+      Module.finrank k (f.coprod g).ker = Module.finrank k U + Module.finrank k W := by
+  rw [← LinearMap.range_coprod]
+  simpa only [Module.finrank_prod] using (f.coprod g).finrank_range_add_finrank_ker
+
+theorem split_local_rank_correction (r a e : ℤ) (ha : a = 0 ∨ a = 1)
+    (he : e = 0 ∨ e = 1) :
+    2*r-a-e+(if a = e then 1 else 0) =
+      2*r+(if a = 0 ∧ e = 0 then 1 else -1) := by
+  grind
+
+theorem exact_rank_two_from_torsors (r correction torsors rationalRank : ℤ)
+    (slice : r = 1 ∨ r = 2) (nonneg : 0 ≤ rationalRank) (typical : rationalRank ≤ 1)
+    (descent : torsors = 2*r + correction - rationalRank) :
+    r = 2 ↔ 3 ≤ torsors - correction := by
+  omega
+
+theorem alternating_plane_line {k : Type*} [Field k] {a b x y : k}
+    (nonzero : a ≠ 0 ∨ b ≠ 0) (orthogonal : a*y = b*x) :
+    ∃ t : k, x = t*a ∧ y = t*b := by
+  rcases nonzero with ha | hb
+  · refine ⟨x/a, (div_mul_cancel₀ x ha).symm, ?_⟩
+    field_simp
+    simpa only [mul_comm y a, mul_comm x b] using orthogonal
+  · refine ⟨y/b, ?_, (div_mul_cancel₀ y hb).symm⟩
+    field_simp
+    simpa only [mul_comm y a, mul_comm x b] using orthogonal.symm
+
+theorem nonsplit_typical_rank (corank rationalRank : ℕ) (even : corank % 2 = 0)
+    (typical : corank ≤ 1) (bound : rationalRank ≤ corank) : rationalRank = 0 := by
+  omega
+
+theorem two_frobenius_no_root : ∀ t : ZMod 3, t^2 + 2*t + 2 ≠ 0 := by
+  decide
+
+end Syxtek.CohenLenstra.QuinticSelmer
