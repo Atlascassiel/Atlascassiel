@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+The first missing two-generator count at 3 can discard every field admitting a trace with $|A|\ge4$ and cubic order index at most $X^{2/5-\delta}$ for a fixed $\delta>0$. A sieve for a large prime, a squarefree divisor or a cube proves the bound. The remaining large-index fields still require a linear-scale count. [Index sieve, exact local density and checks](TraceIndexSieve.md)
+
 Every target degree-nine field has a trace $A$ with $|A|\ge4$. At most $O(X^{7/12}Y^{7/6})$ such fields through quadratic discriminant $X$ admit one of these traces with cubic order index at most $Y$. Two ideal tests and one local root calculation decide field membership from a trace. [Exact exponents and quartic equation](TraceDenominators.md#the-field-count-requires-cubic-orders-of-large-index) · [Complete field test](TraceDenominators.md#finishing-the-test-at-3-in-one-fixed-field)
 
 The $\sqrt X$ lower bound for distinct cubic fields holds uniformly for at most $k$ test primes with product at most $\eta_k\sqrt X/(\log(2X))^2$. An exact two-parameter count gives the local splitting density at every prime greater than three. [Uniform estimate and local count](TraceDenominators.md#the-uniform-bound-when-the-test-primes-grow)
