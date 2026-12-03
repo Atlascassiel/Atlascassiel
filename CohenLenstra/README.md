@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Three rational norm signs give an exact size test for the generators in the first missing two-generator moment at 3. Counting pairs of cubic integers is now enough to evaluate its weighted sum. A direct search through discriminant 10,000 checked 4,120,093 candidate pairs across 1,062 cubic fields and matched the independently constructed degree-nine fields. The main term with growing radius remains open. [Proof, exact search and finite census](CubicHeightSigns.md)
+
 Every degree-nine field in the first two-generator moment at 3 now has an explicit weight. It comes from its integral elements of relative trace zero and applies at all order indices. After weighting, the number of such fields through quadratic discriminant $X$ is recovered with relative error $O(1/\log(2X))$. The missing arithmetic estimate is that the weighted sum divided by the quadratic field count tends to $1/12$. For $D=-4027$ the largest tested ball estimates the four known fields as 4.004643. [Uniform count, explicit field test and worked example](IntegralTraceFibers.md)
 
 For the first missing count at 3, fields admitting a representative with cubic order index at most $X^\gamma$ contribute $o(X)$ for every fixed $\gamma<91/214$. An exact Fourier transform modulo $q^2$ and an eighth-moment estimate over the cube denominators give the improvement. The remaining inequivalent globally unramified markings still need a linear main term. [Large-prime proof, worked frequency and exact checks](TraceTangentSieve.md)
