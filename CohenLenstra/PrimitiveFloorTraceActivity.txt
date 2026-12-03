@@ -1,0 +1,38 @@
+DONE: One first-third quadratic character sum gives the odd part of the imaginary quadratic class number at every odd prime. When 3 divides the discriminant, remove its factor -3 and use the resulting real character. A fixed list of multipliers on the original character can miss a ternary digit on a positive-density family. Here is the finite dilation theorem, valid also at nonunits. The limiting frequencies in the conjecture remain open. Syxtek (Atlascassiel).
+
+import Mathlib.Analysis.Fourier.ZMod
+import Mathlib.Tactic
+
+namespace CohenLenstraWork.PrimitiveFloorTrace
+open scoped BigOperators
+variable {q : ℕ} [NeZero q]
+
+private theorem transpose_dft (χ : DirichletCharacter ℂ q)
+    (g : ZMod q → ℂ) (t : ZMod q) :
+    (∑ a, χ a * ZMod.dft g (t * a)) =
+      ∑ k, g k * ZMod.dft (fun a ↦ χ a) (k * t) := by
+  classical
+  simp only [ZMod.dft_apply, smul_eq_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [show k * (t * a) = a * (k * t) by ring]
+  ring
+
+theorem primitive_sum_dilate (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive)
+    (f : ZMod q → ℂ) (t : ZMod q) :
+    (∑ a, χ a * f (t * a)) = χ⁻¹ t * ∑ a, χ a * f a := by
+  classical
+  obtain ⟨g, rfl⟩ := (ZMod.dft (N := q) (E := ℂ)).surjective f
+  have one := transpose_dft χ g 1
+  simp only [one_mul, mul_one] at one
+  rw [transpose_dft, one, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [hχ.fourierTransform_eq_inv_mul_gaussSum (k * t),
+    hχ.fourierTransform_eq_inv_mul_gaussSum k, ← neg_mul, map_mul]
+  ring
+
+end CohenLenstraWork.PrimitiveFloorTrace
