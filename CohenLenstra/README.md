@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+One explicit family now gives three independent unramified classes, with a separate residue test for each. At least nine of its thirteen planes require two independent real ideal classes. There are $\gg X^{1/12}/(\log X)^2$ distinct imaginary quadratic fields with these markings. A second family gives two identified ideal classes even though the ordinary real unit fails at three. [Construction, field counts and the remaining mean](TransverseConicPlanes.md)
+
 Each of the two inert-at-three families contains at least a constant times $X^{1/3-\epsilon}$ **distinct quadratic base fields** in the upper half of the discriminant interval. In these fields the real fundamental unit is explicit. Two smaller subfamilies have computable asymptotic constants, and their squarefree parameter densities are about 91.47% and 89.22%. [Distinct-field proof and certified density intervals](SquarefreeUnitPlanes.md)
 
 Two families show how an ideal class can change the local test at three. One produces genuine unramified extensions with group $C_3\times C_3$. The other produces real cubic fields where the fundamental unit passes and an ideal class fails. Each family gives at least a constant times $X^{1/3-\epsilon}$ distinct marked objects through imaginary quadratic discriminant $X$, for every $\epsilon>0$. Each also gives at least a constant times $X^{1/4}$ distinct quadratic base fields. The linear mean remains open. [Construction, proof and certified fields](RealUnitPlanes.md)
