@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Each of the two inert-at-three families contains at least a constant times $X^{1/3-\epsilon}$ **distinct quadratic base fields** in the upper half of the discriminant interval. In these fields the real fundamental unit is explicit. Two smaller subfamilies have computable asymptotic constants, and their squarefree parameter densities are about 91.47% and 89.22%. [Distinct-field proof and certified density intervals](SquarefreeUnitPlanes.md)
+
 Two families show how an ideal class can change the local test at three. One produces genuine unramified extensions with group $C_3\times C_3$. The other produces real cubic fields where the fundamental unit passes and an ideal class fails. Each family gives at least a constant times $X^{1/3-\epsilon}$ distinct marked objects through imaginary quadratic discriminant $X$, for every $\epsilon>0$. Each also gives at least a constant times $X^{1/4}$ distinct quadratic base fields. The linear mean remains open. [Construction, proof and certified fields](RealUnitPlanes.md)
 
 The first missing moment also has a count using only real quadratic arithmetic. A real cubic field receives an integer computed from the quadratic 3-class rank and congruences modulo 3 or 9. The open target is a mean of $1/2$. Through discriminant 100,000 the count was 856 across 3,337 real cubics. Testing only the fundamental unit would have given 761 false positives. [Real-field proof and reproducible tests](MirrorCupFibers.md#the-same-open-count-from-totally-real-cubic-fields)
