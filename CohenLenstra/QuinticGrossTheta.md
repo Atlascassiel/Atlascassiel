@@ -9,6 +9,8 @@ $$
 $$
 has zero image. This uses the elliptic curve's usual Selmer groups, which encode multiplication on the curve. The level comes from a computable integer and can vary with the field. The separate test using unramified class-group lifts applies also at $m=0$ and outside these local conditions. [Unramified lift criterion](QuinticLiftFiltration.md)
 
+The signed coefficient is provably odd on a family whose counting function is asymptotic to a positive constant times $X/(\log X)^{2/3}$. Among eligible prime discriminants, the odd coefficients have relative density two thirds. [Parity criterion, asymptotic proof and counts](QuinticThetaParity.md)
+
 ## The two integer coefficients
 
 Write $n=|D|$. Let $a$ be half the number of integer triples solving $x^2+11y^2+11z^2=n$ with $x\equiv y\bmod 2$. Let $b$ be half the number solving $x^2+11y^2+33z^2=3n$ with $x\equiv y\bmod3$ and $y\equiv z\bmod2$. Set $m=b-a$. These are Gross's two maximal-order theta coefficients and their signed difference. If $\epsilon=(D/11)$ and $u=\#\mathcal O_K^\times/2$, Gross's Eisenstein identity gives

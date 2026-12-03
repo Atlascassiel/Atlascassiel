@@ -53,10 +53,58 @@ class_numbers(bound)={
 };
 primary5(cyc)=select(t->t>1,apply(t->5^valuation(t,5),cyc));
 
+\\ Count 3u^2-2uv+15v^2 independently by enumerating both signed variables.
+binary_parity(bound)={
+  my(out=vector(bound));
+  for(v=-sqrtint(3*bound\44),sqrtint(3*bound\44),
+    my(tmax=sqrtint(3*bound-44*v^2));
+    forstep(t=-tmax+(-v+tmax)%3,tmax,3,
+      my(u=(t+v)/3,n=3*u^2-2*u*v+15*v^2);
+      if(n,out[n]++)
+    )
+  );
+  out/2
+};
+
+check_parity(bound,a,b,h)={
+  my(g=x^3-x^2+x+1,f=x^3-2*x^2-40*x-158,E=ellinit([0,-1,1,-10,-20]));
+  my(cubic=bnfinit(g,1),sextic=bnfinit(polredabs(polcompositum(g,x^2+1)[1]),1));
+  demand(subst(f,x,Mod(3*x^2-7*x+4,g))==0 && polisirreducible(g) && cubic.disc==-44,"two-division cubic");
+  demand(bnfcertify(cubic) && cubic.no==1 && bnfcertify(sextic) && sextic.no==1 && sextic.disc==-30976,"residual field certificates");
+  demand(apply(P->[P.e,P.f],idealprimedec(cubic,2))==[[3,1]] && apply(P->[P.e,P.f],idealprimedec(sextic,2))==[[6,1]],"unique dyadic prime");
+  my(Q=Qfb(3,-2,15),id=Qfb(1,0,44));
+  demand(qfbclassno(-176)==6 && Q^6==id && Q^3!=id && Q^2!=id,"ring class and inverse");
+  my(bin=binary_parity(bound),allowed=vector(bound,i,1),primeCount=0);
+  forprime(q=3,bound,
+    if(q==5 || q==11,next);
+    my(irred=polisirreducible(Mod(1,q)*g));
+    demand((ellap(E,q)%2)==irred,"odd trace and irreducible cubic");
+    primeCount++;
+    if(!irred,forstep(n=q,bound,q,allowed[n]=0))
+  );
+  my(fund=0,oddFund=0,eligible=0,oddEligible=0,eligiblePrime=0,oddPrime=0);
+  for(n=12,bound,
+    if(!h[n],next);
+    fund++;
+    my(parity=(b[n]-a[n])%2);
+    demand(bin[n]%2==parity,"ternary parity from one binary form");
+    if(gcd(n,110)!=1,next);
+    oddFund++;
+    demand(allowed[n]==parity,"all prime factors have odd Frobenius trace");
+    if(kronecker(-n,5)!=-1 || kronecker(-n,11)!=-1,next);
+    eligible++;oddEligible+=parity;
+    if(isprime(n),eligiblePrime++;oddPrime+=parity)
+  );
+  print("Residual cubic and sextic discriminants / class numbers / dyadic indices: ",[cubic.disc,sextic.disc,cubic.no,sextic.no,3,6]);
+  print("Binary parity / squarefree prime-factor parity / good prime traces: ",[fund,oddFund,primeCount]);
+  print("Eligible odd fields / odd coefficient / eligible prime fields / odd coefficient: ",[eligible,oddEligible,eligiblePrime,oddPrime])
+};
+
 audit(bound)={
   my(a=theta_shells(bound,1),b=theta_shells(bound,2),h=class_numbers(bound));
   my(table=[[3,1],[4,-1],[11,-1],[12,-1],[15,1],[16,2],[20,1],[23,-1],[27,-1],[31,-1],[36,0],[44,1],[47,0],[48,0],[55,1],[56,2],[59,-1],[60,-3],[64,-2],[67,3],[71,1]]);
   foreach(table,row,my(n=row[1]);demand(b[n]-a[n]==row[2] && a[n]==theta_at(n,1) && b[n]==theta_at(n,2),"Gross section 13 and independent norm enumeration"));
+  check_parity(bound,a,b,h);
   my(total=0,scope=0,cert=0,unit=0,once=0,deep=0,zero=0,order25=0,excludes=0,planes=0,hit0=0);
   my(bygroup=Map(),records=Map(),collision=Map(),cycex=Map(),planeex=Map(),opposite=Map());
   for(n=3,bound,

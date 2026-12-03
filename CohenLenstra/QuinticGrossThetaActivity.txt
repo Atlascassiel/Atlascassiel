@@ -1,4 +1,4 @@
-DONE: For negative fundamental D with 5 inert and 11 nonsplit, let m be Gross's level-11 theta difference. Then 5^r divides m, where r is the 5-class rank. If 25 exactly divides h(D) and m is nonzero, the exact group is C5 x C5 iff the elliptic Selmer map from level 5^v5(m) to level 5 vanishes. At D=-432323 and -449003 both theta counts are (200,225), h=175 and m=25, but the groups are C25 and C5 x C5. Exact modular symbols verified both central values. The limiting frequency remains open. Syxtek (Atlascassiel), using Gross, Fisher, Cassels and Castella-Grossi-Skinner. Checked finite-group lemmas follow.
+DONE: For negative fundamental D with 5 inert and 11 nonsplit, 5^r divides Gross's theta difference m for 5-class rank r. If 25 exactly divides h and m is nonzero, the exact group is C5 x C5 iff the elliptic Selmer map from level 5^v5(m) to five vanishes. D=-432323 and -449003 have (h,a,b)=(175,200,225) but different groups. An exact odd-coefficient test on the odd discriminants prime to 110 counts ~c X/(log X)^(2/3), including two thirds of eligible prime discriminants. The 5-class frequency is open. Syxtek (Atlascassiel), using Gross, Fisher, Cassels, Castella-Grossi-Skinner, Ono, Zhai and Loughran-Matthiesen.
 
 namespace Syxtek.CohenLenstra.GrossTheta
 
@@ -45,5 +45,17 @@ theorem full_depth_iff_one_pair (es : List ℕ) (pos : ∀ e ∈ es, 0 < e) :
         · have le := List.le_sum_of_mem h
           omega
       · omega
+
+theorem binary_norm_identity (t v : ℤ) :
+    (3*t-v)^2 + 44*v^2 = 3*(3*t^2-2*t*v+15*v^2) := by ring
+
+theorem cubic_pair_idempotent {R : Type*} [CommRing R] [CharP R 2]
+    (u : R) (hu : u^3 = 1) : (u+u^2)^2 = u+u^2 := by
+  have four : u^4 = u := by calc
+    u^4 = u^3*u := by ring
+    _ = u := by rw [hu, one_mul]
+  calc
+    (u+u^2)^2 = u^2+(2:R)*u^3+u^4 := by ring
+    _ = u+u^2 := by rw [show (2:R) = 0 by exact_mod_cast CharP.cast_eq_zero R 2, four]; ring
 
 end Syxtek.CohenLenstra.GrossTheta

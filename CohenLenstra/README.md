@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For odd discriminants coprime to 110, factoring the discriminant now determines the parity of the level 11 theta coefficient. On the local family with 5 and 11 inert, the odd coefficients occur for a limiting two thirds of the prime discriminants and for an explicitly counted family of composite discriminants. This proves an asymptotic for the domain of the elliptic test. The frequency of the exact 5-class group within it remains open. [Parity proof and field count](QuinticThetaParity.md)
+
 A single elliptic descent distinguishes the two possible 5-class groups of order 25 when 5 is inert, 11 is nonsplit and the level 11 theta coefficient is nonzero. Two prime fields have the same class number 175 and the same two theta coefficients, yet their 5-class groups are different. Both twists have rank zero. Exact modular symbols independently check their central values. [Proof and four prime witnesses](QuinticGrossTheta.md) · [Reproduce the two-million-discriminant search](search-quintic-gross-theta.mjs)
 
 Two unramified lift tests now recognize the exact group $C_5\times C_5$ over every negative fundamental discriminant, with no class-number restriction. Further levels recover all the cyclic factors of the 5-primary group. The new verification counted every one of the 30,392 fields through 100,000 and checked the group powers independently by composing 668,270 quadratic forms. [Proof, lower bounds and worked examples](QuinticLiftFiltration.md) · [Reproducible census](check-quintic-lift-filtration.gp)

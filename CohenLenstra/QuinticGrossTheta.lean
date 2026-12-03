@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace Syxtek.CohenLenstra.GrossTheta
 
@@ -79,5 +80,19 @@ theorem full_depth_iff_one_pair (es : List ℕ) (pos : ∀ e ∈ es, 0 < e) :
         · have le := List.le_sum_of_mem h
           omega
       · omega
+
+/-- The surviving coordinate plane is a binary form of discriminant -176. -/
+theorem binary_norm_identity (t v : ℤ) :
+    (3*t-v)^2 + 44*v^2 = 3*(3*t^2-2*t*v+15*v^2) := by ring
+
+/-- In the group ring in characteristic two, each nontrivial cubic pair is idempotent. -/
+theorem cubic_pair_idempotent {R : Type*} [CommRing R] [CharP R 2]
+    (u : R) (hu : u^3 = 1) : (u+u^2)^2 = u+u^2 := by
+  have four : u^4 = u := by calc
+    u^4 = u^3*u := by ring
+    _ = u := by rw [hu, one_mul]
+  calc
+    (u+u^2)^2 = u^2+(2:R)*u^3+u^4 := by ring
+    _ = u+u^2 := by rw [show (2:R) = 0 by exact_mod_cast CharP.cast_eq_zero R 2, four]; ring
 
 end Syxtek.CohenLenstra.GrossTheta
