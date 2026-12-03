@@ -47,6 +47,24 @@ Keep that same nonvanishing construction and apply their Theorem 1 with $\ell=5^
 
 This family also has a density obstruction. With the nonvanishing data held fixed, every prime outside the divisors of $22M$ that ramifies in a constructed quadratic field has the same prescribed quadratic character at 11. The primes of the opposite character have divergent sum of reciprocals by Dirichlet's theorem on primes in progressions. For any finite set of such primes, the upper density of integers divisible by none is bounded by the product of $1-1/p$. These products tend to zero. The entire union of these constructed families over all $k$ therefore has density zero. For every $k\ge2$ the certified long lift itself excludes exact group $C_5^2$.
 
+## Three arithmetic estimates that would give positive density
+
+There is a finite test for progress on the limiting frequency, valid for **every odd prime** $p$. For a quadratic field let $P_2$, $P_3$ and $M$ count distinct unramified abelian extensions over that field with Galois groups $C_p^2$, $C_p^3$ and $C_{p^2}\times C_p$, respectively. Count each extension once. Class field theory identifies these counts with the corresponding quotient kernels of the class group. For every field individually,
+$$
+P_2-(p^2+p+1)P_3-M\ \le\ \mathbf1_{A_p\simeq C_p^2}\ \le\ P_2 .
+$$
+
+To prove it, identify $P_j$ with the number of $j$-dimensional subspaces of the character space $\operatorname{Hom}(A,\mathbf F_p)$. At rank below two all three counts vanish. At rank two there is one plane. If the exponent is $p$ the group is exactly $C_p^2$. If the exponent exceeds $p$, the group admits a quotient $C_{p^2}\times C_p$. At rank three or higher every plane lies in some three-dimensional subspace and each such space contains $p^2+p+1$ planes. This proves the lower bound. A field with exact group $C_p^2$ has one plane, proving the upper bound. Among bounds of this displayed form the two subtracted coefficients are individually smallest possible on abstract class groups. The groups $C_p^3$ and $C_{p^2}\times C_p$ force them separately.
+
+This gives a quantitative intermediate goal. Suppose the three **arithmetic** mean numbers of surjections to the displayed groups tend to one. Each kernel gives exactly as many surjections as its quotient has automorphisms. The three automorphism counts are $|\mathrm{GL}_2(\mathbf F_p)|$, $|\mathrm{GL}_3(\mathbf F_p)|$ and $p^3(p-1)^2$. For the last count, choose the image of the order-$p^2$ generator and then a point outside its order-$p$ line in the subgroup killed by $p$. Averaging the displayed inequality gives
+$$
+\liminf_{X\to\infty}\Pr_X(A_p\simeq C_p^2)
+\ \ge\ \frac{p-2}{p(p-1)^3(p+1)} .
+$$
+The matching upper bound on the limsup is $1/|\mathrm{GL}_2(\mathbf F_p)|$. Here $\Pr_X$ weights all negative fundamental discriminants of magnitude at most $X$ equally. At $p=5$ the three hypothetical means would give a lower bound of $1/640$ and an upper bound of $1/480$. The exact predicted frequency is about one in 631.3. The arithmetic moment assumptions remain unproved here. More generally, proving just a positive lower limit for the average of the single signed combination in the display would already prove positive lower density. [Wood on surjection moments and the Cohen–Lenstra model](https://arxiv.org/abs/1504.04391)
+
+For all 30,392 fields in the census the sums of $(P_2,P_3,M)$ are $(39,0,2)$ at five. The unconditional lower bound gives $39-31\cdot0-2=37$, equal to the independently counted exact total. The verifier also tested the inequality on 180 pairs of first and second ranks at five odd primes and checked both optimal coefficients. [Reproduce the quotient counts](check-quintic-lift-filtration.gp)
+
 ## Checks and remaining estimate
 
 PARI counted class numbers by primitive reduced binary quadratic forms through $|D|=100000$. Of all 30,392 fields, 23,667 had class number coprime to 5. For all other 6,725 it certified the whole class group. At each of the 3,145 split fields in this latter set it computed the Artin values of a prime over 11, the residue coordinates of generators of principal ideal powers, and the nullity of the resulting row for all four possible nonzero Tate scalars. Reconstructing the cyclic factors from these dimensions agreed with the certified group in every case. The certificate supplies a basis for this local calculation. It is a finite consistency check on the written proof. [Verifier and worked examples](check-quintic-lift-filtration.gp)

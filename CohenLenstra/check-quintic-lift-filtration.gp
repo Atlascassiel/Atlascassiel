@@ -98,9 +98,36 @@ check_by_form_powers(bound,h,flags)={
   print("Independent form composition: ",forms," forms in ",checked," fields, checked through level ",depth,".")
 };
 
+\\ Count distinct kernels with quotients C_p^2, C_p^3 and C_(p^2) x C_p.
+\\ The first two are subspace counts. For the last count choose an element of
+\\ order p^2 in the dual, then an order-p element outside its order-p line.
+plane_quotients(p,r,s)={
+  my(n=p^r,aut2=(p^2-1)*(p^2-p),aut3=(p^3-1)*(p^3-p)*(p^3-p^2));
+  my(a=if(r>=2,(n-1)*(n-p)/aut2,0));
+  my(b=if(r>=3,(n-1)*(n-p)*(n-p^2)/aut3,0));
+  my(m=if(r>=2 && s,(p^(r+s)-n)*(n-p)/(p^3*(p-1)^2),0));
+  [a,b,m]
+};
+
+check_plane_bounds()={
+  my(count=0);
+  foreach([3,5,7,11,13],p,
+    my(lines=p^2+p+1,aut2=(p^2-1)*(p^2-p),aut3=(p^3-1)*(p^3-p)*(p^3-p^2));
+    my(lower=1/aut2-lines/aut3-1/(p^3*(p-1)^2));
+    demand(lower==(p-2)/(p*(p-1)^3*(p+1)) && lower>0,"three moment bound");
+    demand(plane_quotients(p,3,0)==[lines,1,0] && plane_quotients(p,2,1)==[1,0,1],"necessary coefficients");
+    for(r=0,7,for(s=0,r,
+      my(row=plane_quotients(p,r,s),indicator=(r==2 && s==0));
+      demand(denominator(row)==1 && row[1]-lines*row[2]-row[3]<=indicator && indicator<=row[1],"two-sided indicator bound");
+      count++
+    ))
+  );
+  print("Three quotient counts bound the exact elementary event in ",count," rank pairs across five odd primes.")
+};
+
 all_fields(bound)={
   my(h=reduced_counts(bound),total=0,certified=0,classes=Map(),shapes=Map(),examples=Map());
-  my(elementary=0,above25=0,split=0,zero=0,flags=vector(bound));
+  my(elementary=0,above25=0,split=0,zero=0,flags=vector(bound),quotients=[0,0,0]);
   for(n=3,bound,
     if(!h[n],next);
     total++;
@@ -111,6 +138,7 @@ all_fields(bound)={
     flags[n]=flag;
     demand(found==actual,"all invariant factors from local kernels");
     my(d1=flag[1],d2=flag[2],hit=(d1>=3 && d1<=4 && !d2));
+    quotients+=plane_quotients(5,(d1+1)\2,(d2+1)\2);
     demand(hit==(actual==[5,5]),"exact elementary event without selecting by class number");
     elementary+=hit;
     if(h[n]%125==0,above25++);
@@ -128,6 +156,8 @@ all_fields(bound)={
   print("Local matching flags and their counts: ",Mat(classes));
   print("First local examples: ",Mat(examples));
   check_by_form_powers(bound,h,flags);
+  print("Unramified quotient counts [C5^2,C5^3,C25 x C5]: ",quotients);
+  if(bound==100000,demand(quotients==[39,0,2] && quotients[1]-31*quotients[2]-quotients[3]==elementary,"unrestricted field count reaches the lower bound"));
   if(bound==100000,demand(total==30392 && elementary==37 && above25>0 && total==zero+certified,"unrestricted totals"))
 };
 
@@ -143,6 +173,6 @@ worked_rank_zero()={
   )
 };
 
-iferr(all_fields(100000);worked_rank_zero(),err,print("FAIL ",err);quit(1));
+iferr(check_plane_bounds();all_fields(100000);worked_rank_zero(),err,print("FAIL ",err);quit(1));
 print("All unramified lift checks passed.");
 quit;
