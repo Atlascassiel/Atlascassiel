@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+One inert prime tests all the cubic fields of a given fundamental discriminant. In the rank-two case either all four degree-one prime ideals represent cubes or none do. Across fields, three weighted outcomes recover the fraction with trivial 3-Sylow up to 0.000121 percentage points of limiting prime-mean bias. Evaluating the main term remains open. [Proof, independent field and matrix checks, and small-prime example](InertCubicRadicals.md)
+
 Adding small prime ideals to the height-three search recovered 23 of the 25 previously missed fields with two independent order-three classes between discriminants 250,000 and 500,000 in absolute value. At height 16 the upper limiting error falls to 0.03475 percentage points. A separate result applies to all odd Sylow groups. The limiting frequencies are open. [Proof, two worked classes and reproducible checks](PrimeIdealTranslations.md)
 
 Every order-three subgroup in a field with fundamental discriminant divisible by three has a bounded norm-equation witness. Through $|D|=65,536$ the search recovered all 1,922 subgroups and found all 41 fields with two independent classes. The proof extends to odd prime powers. Counting the proportion of fields with each group as the bound grows remains open. [Proof, six explicit examples and complete finite check](RamifiedThreeMarks.md)
