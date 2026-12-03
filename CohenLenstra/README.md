@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+A single elliptic descent distinguishes the two possible 5-class groups of order 25 when 5 is inert, 11 is nonsplit and the level 11 theta coefficient is nonzero. Two prime fields have the same class number 175 and the same two theta coefficients, yet their 5-class groups are different. Both twists have rank zero. Exact modular symbols independently check their central values. [Proof and four prime witnesses](QuinticGrossTheta.md) · [Reproduce the two-million-discriminant search](search-quintic-gross-theta.mjs)
+
 Two unramified lift tests now recognize the exact group $C_5\times C_5$ over every negative fundamental discriminant, with no class-number restriction. Further levels recover all the cyclic factors of the 5-primary group. The new verification counted every one of the 30,392 fields through 100,000 and checked the group powers independently by composing 668,270 quadratic forms. [Proof, lower bounds and worked examples](QuinticLiftFiltration.md) · [Reproducible census](check-quintic-lift-filtration.gp)
 
 A fixed elliptic curve now detects the second 5-class even in fields where it has no rational points of infinite order. For 11 inert or ramified, outside a set of density zero the dimension of its Tate–Shafarevich group killed by five is twice the quadratic 5-class rank. The split case has two explicit tests. The census contains two fields with class number 25, equal rational rank and identical Selmer dimension, but different class groups. [Full descent, density estimate and matched examples](QuinticSelmerObstruction.md) · [Reproduce the 969-field check](check-quintic-selmer-obstruction.gp)

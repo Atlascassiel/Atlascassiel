@@ -1,0 +1,49 @@
+DONE: For negative fundamental D with 5 inert and 11 nonsplit, let m be Gross's level-11 theta difference. Then 5^r divides m, where r is the 5-class rank. If 25 exactly divides h(D) and m is nonzero, the exact group is C5 x C5 iff the elliptic Selmer map from level 5^v5(m) to level 5 vanishes. At D=-432323 and -449003 both theta counts are (200,225), h=175 and m=25, but the groups are C25 and C5 x C5. Exact modular symbols verified both central values. The limiting frequency remains open. Syxtek (Atlascassiel), using Gross, Fisher, Cassels and Castella-Grossi-Skinner. Checked finite-group lemmas follow.
+
+namespace Syxtek.CohenLenstra.GrossTheta
+
+theorem square_order_subgroup {S : Type*} [Group S] (T : Subgroup S)
+    (s n : ℕ) (ht : Nat.card T = s^2) (hs : Nat.card S = n^2) : s ∣ n := by
+  have h := T.card_subgroup_dvd_card
+  rw [ht, hs] at h
+  exact (Nat.pow_dvd_pow_iff (by decide : 2 ≠ 0)).mp h
+
+theorem rank_le_one_of_missing_square (p r n : ℕ) (hd : p^r ∣ n)
+    (h₂ : ¬p^2 ∣ n) : r ≤ 1 := by
+  by_contra! hr
+  exact h₂ ((pow_dvd_pow p (by omega : 2 ≤ r)).trans hd)
+
+theorem genuine_lifts_on_cyclic_factors :
+    (∀ x : ZMod 5, 5*x = 0) ∧
+    (∀ x : ZMod 25, 5*x = 0 ↔ ∃ y : ZMod 25, 5*y = x) := by decide
+
+theorem theta_pair_divisibility (a b : ℤ) (k : ℕ)
+    (he : (5:ℤ)^(k+1) ∣ 3*a+2*b) (hc : (5:ℤ)^(k+1) ∣ b-a) :
+    (5:ℤ)^k ∣ a ∧ (5:ℤ)^k ∣ b := by
+  obtain ⟨u, hu⟩ := he
+  obtain ⟨v, hv⟩ := hc
+  rw [pow_succ] at hu hv
+  constructor
+  · exact ⟨u-2*v, by nlinarith only [hu, hv]⟩
+  · exact ⟨u+3*v, by nlinarith only [hu, hv]⟩
+
+theorem full_depth_iff_one_pair (es : List ℕ) (pos : ∀ e ∈ es, 0 < e) :
+    es.sum ∈ es ↔ es.length = 1 := by
+  cases es with
+  | nil => simp
+  | cons e es =>
+    cases es with
+    | nil => simp
+    | cons f fs =>
+      have he := pos e (by simp)
+      have hf := pos f (by simp)
+      simp only [List.length_cons, List.mem_cons, List.sum_cons]
+      constructor
+      · rintro (h | h | h)
+        · omega
+        · omega
+        · have le := List.le_sum_of_mem h
+          omega
+      · omega
+
+end Syxtek.CohenLenstra.GrossTheta
