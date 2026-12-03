@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For any finite list of primes at least five, at least $c_S X^{1/3}/\log X$ distinct imaginary quadratic discriminants through $X$ have the same four cubic fields of that discriminant witnessing a noncube ideal class at every listed prime. At $D=-29{,}185{,}143$ and prime 5, all four cubic class groups have order three. The predicted linear-scale count remains open. [Construction, distinct-field bound, and certified example](FixedPrimeTorus.md)
+
 For almost every common prime in a growing interval, one third of the selected degree-nine fields have prime ideals of residue degrees three and six. All five limiting splitting proportions are determined. The total number of the selected fields is still open and gives the first missing two-generator moment at three. [Proof, size of the prime range and certified examples](CommonInertNonics.md)
 
 One inert prime tests all the cubic fields of a given fundamental discriminant. In the rank-two case either all four degree-one prime ideals represent cubes or none do. Across fields, three weighted outcomes recover the fraction with trivial 3-Sylow up to 0.000121 percentage points of limiting prime-mean bias. Evaluating the main term remains open. [Proof, independent field and matrix checks, and small-prime example](InertCubicRadicals.md)
