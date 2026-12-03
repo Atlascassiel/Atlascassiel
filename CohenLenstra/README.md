@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For the first missing count at 3, fields admitting a representative with cubic order index at most $X^\gamma$ contribute $o(X)$ for every fixed $\gamma<91/214$. An exact Fourier transform modulo $q^2$ and an eighth-moment estimate over the cube denominators give the improvement. The remaining inequivalent globally unramified markings still need a linear main term. [Large-prime proof, worked frequency and exact checks](TraceTangentSieve.md)
+
 At the endpoint $J\le X^{2/5}$ the eligible fields now contribute only $O(X/\log(2X))$ to the first missing count at 3. This follows by bounding the multiplicity of the trace polynomial's roots for primitive coordinates. [Endpoint estimate and proof](TraceIndexSieve.md#the-endpoint-using-primitive-traces)
 
 The first missing two-generator count at 3 can discard every field admitting a trace with $|A|\ge4$ and cubic order index at most $X^{2/5-\delta}$ for a fixed $\delta>0$. A sieve for a large prime, a squarefree divisor or a cube proves the bound. The remaining large-index fields still require a linear-scale count. [Index sieve, exact local density and checks](TraceIndexSieve.md)
