@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+A new pair of slopes permits any prescribed quadratic behavior at a fixed finite set of good primes while keeping three independent unramified classes. For example, the imaginary field can split at 11, remain inert at 19 and ramify at both 23 and 47. The earlier slope families have zero density and a quantitative bound for their 3-torsion. [Prime prescriptions, sieve and full census](ConicRamification.md)
+
 One explicit family now gives three independent unramified classes, with a separate residue test for each. At least nine of its thirteen planes require two independent real ideal classes. There are $\gg X^{1/12}/(\log X)^2$ distinct imaginary quadratic fields with these markings. A second family gives two identified ideal classes even though the ordinary real unit fails at three. [Construction, field counts and the remaining mean](TransverseConicPlanes.md)
 
 Each of the two inert-at-three families contains at least a constant times $X^{1/3-\epsilon}$ **distinct quadratic base fields** in the upper half of the discriminant interval. In these fields the real fundamental unit is explicit. Two smaller subfamilies have computable asymptotic constants, and their squarefree parameter densities are about 91.47% and 89.22%. [Distinct-field proof and certified density intervals](SquarefreeUnitPlanes.md)
