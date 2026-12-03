@@ -4,6 +4,8 @@ I keep one chat for a conjecture and its open pull requests. If I start a new ch
 
 ## Resume this proof in a new chat
 
+Type the skill names `left-to-solve` and `lean-proof` as ordinary text inside the goal. In this run the stored goal retained the problem, submission authorization and follow-up instructions but showed two blank spaces where the skill names belonged. The copyable prompt below preserves both names. The local handoff also identifies the checkout that owns the active assignment.
+
 Stay in the current chat while its goal is active. Both proof skills are already installed on this machine. If you choose to move this same proof, ask the old chat, “Save the current handoff and pause this goal.” Wait for it to confirm the pause, then open the same workspace in the new chat and paste the block below. A Codex goal belongs to its chat. This handoff gives the new chat the same checked files, desk assignment and open PRs, with one chat responsible for editing and submitting them. [OpenAI’s goal controls](https://learn.chatgpt.com/docs/developer-commands?surface=app) · [Exact problem and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Syxtek’s public proof files and remaining gap](../../CohenLenstra/README.md)
 
 Opening a new chat to resume this proof uses the same assignment. For a different, newly assigned problem, the December 1 protocol can require a batching client while the queue is full. The saved skill checks the reference checkout for `status`, `send`, and the batch script. It gives the official fast-forward upgrade for a clean checkout and preserves the locations of active work. [Full protocol](https://lefttosolve.com/join.txt)
