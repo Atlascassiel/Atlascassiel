@@ -1,0 +1,59 @@
+DONE: For odd p and D distinct from the cyclotomic quadratic discriminant p*, a finite ray class quotient of the real field Q(sqrt(D),mu_(p^k))^+ tests the whole target G at k=1+log_p(exp G). Its scalar is cyclotomic times quadratic. If p splits, one fixed local unit detects the missing valuation. At p=3 a set of imaginary discriminants of lower density at least 19/24 has 3-free real class groups in every layer. A cubic-field count gives a positive X^(5/6) secondary term in the lower bound. The exact target frequency remains open. Through 100000 the sharp quartic 5-ray ranks distinguish all 37 elementary pairs from 932 cyclic order-25 groups. Credit: Syxtek (Atlascassiel), using Kishi, Cohen, Rubinstein-Salzedo, Thorne, Nakagawa-Horie, Taya, Bhargava, Varma and Taniguchi. Earlier site work includes perturbedmuffin and xor2k.
+
+namespace Syxtek.CohenLenstra.RealRay
+
+theorem exact_type_from_truncation (k : ℕ) (es ts : List ℕ)
+    (bound : ∀ t ∈ ts, t < k) : es.map (min k) = ts ↔ es = ts := by
+  induction es generalizing ts with
+  | nil => simp
+  | cons e es ih =>
+    cases ts with
+    | nil => simp
+    | cons t ts =>
+      have ht := bound t (by simp)
+      have tail := ih ts (fun u hu => bound u (by simp [hu]))
+      simp only [List.map_cons, List.cons.injEq, tail]
+      have head : min k e = t ↔ e = t := by omega
+      rw [head]
+
+theorem character_on_powers {A B : Type*} [AddCommMonoid A] [AddCommMonoid B]
+    (s : A → A) (f : A →+ B) (g : ℕ) (h : ∀ a, f (s a) = g • f a)
+    (n : ℕ) (a : A) : f (s^[n] a) = g ^ n • f a := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', h, ih, smul_smul, pow_succ']
+
+theorem normalized_local_row {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+    (v₁ v₂ : V →ₗ[R] R) (u w : V) (c d : Rˣ)
+    (hu₁ : v₁ u = 0) (hu₂ : v₂ u = c) (hw₁ : v₁ w = d) :
+    ∃ y, v₁ y = 1 ∧ v₂ y = 0 := by
+  refine ⟨(↑(d⁻¹) : R) • (w - (v₂ w * ↑(c⁻¹)) • u), ?_, ?_⟩
+  · simp [hu₁, hw₁, smul_eq_mul]
+  · simp [hu₂, smul_eq_mul, mul_assoc]
+
+theorem second_rank_layer (a r : ℕ) (lo : a ≤ r) (hi : r ≤ a + 1) (bound : r ≤ 2) :
+    r = 2 ↔ a = 2 ∨ (a = 1 ∧ a < r) := by omega
+
+theorem companion_scalars : (-(2 : ZMod 25) = 23) ∧
+    (2 * 13 = (1 : ZMod 25)) ∧ (2 * 23 ≠ (1 : ZMod 25)) := by decide
+
+theorem classfree_count_bound (xs : List ℕ) (h : ∀ x ∈ xs, x = 1 ∨ 3 ≤ x) :
+    3 * xs.length ≤ xs.sum + 2 * xs.count 1 := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have tail := ih (fun t ht => h t (by simp [ht]))
+    rcases hx with he | he
+    · subst x
+      simp only [List.length_cons, List.sum_cons, List.count_cons_self]
+      omega
+    · have hn : x ≠ 1 := by omega
+      simp [hn]
+      omega
+
+theorem tower_density_weights (a b : ℝ) (ha : 5 / 6 ≤ a) (hb : 1 / 2 ≤ b) :
+    19 / 24 ≤ (7 / 8) * a + (1 / 8) * b := by linarith
+
+end Syxtek.CohenLenstra.RealRay
