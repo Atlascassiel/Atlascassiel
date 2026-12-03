@@ -225,6 +225,27 @@ check_deep_witnesses()={
   )
 };
 
+\\ The same 97q1q2 family also contains the exact elementary group of order 25.
+check_fixed_elementary()={
+  my(p=881,q=19661,s=97*p*q,D=-4*s,g=x^3-x^2+x+1);
+  foreach([p,q],v,demand(isprime(v) && v%20==1 && polisirreducible(Mod(1,v)*g),"elementary witness primes"));
+  my(K=bnfinit(quadpoly(D),1),theta=even_norm_counts(s),m=theta[2]-theta[1]);
+  demand(bnfcertify(K) && K.no==21800 && K.cyc==[1090,10,2],"full class certificate");
+  demand(theta==[26070,26295] && m==225 && 3*theta[1]+2*theta[2]==6*K.no,"elementary witness theta coefficients");
+  demand(kronecker(D,5)==-1 && kronecker(D,11)==-1 && K.zk==[1,x],"field and coordinate basis");
+  my(rows=[[40126,161,[208019555708,6013116]~],[38773,13766,[-98334561385,-6811722]~]]);
+  my(forms=List(),neutral=Qfb(1,0,s));
+  for(i=1,2,
+    my(A=rows[i][1],u=rows[i][2],I=idealhnf(K,[A,u;0,1]),v=bnfisprincipal(K,I,0));
+    demand(v==if(i==1,[218,0,0]~,[0,2,0]~) && idealpow(K,I,5)==idealhnf(K,rows[i][3]),"independent ideal coordinates and principal powers");
+    my(F=Qfb(A,2*u,(u^2+s)/A));demand(F^5==neutral,"order five under form composition");listput(forms,F)
+  );
+  my(products=Set(concat(vector(5,i,vector(5,j,qfbred(forms[1]^(i-1)*forms[2]^(j-1)))))));
+  demand(#products==25,"all 25 products have distinct reduced forms");
+  print("Elementary 97-family witness [D,h,a,b,m,distinct form products]: ",[D,K.no,theta[1],theta[2],m,#products])
+};
+
+check_fixed_elementary();
 check_deep_witnesses();
 audit(100000);
 check_witnesses();
