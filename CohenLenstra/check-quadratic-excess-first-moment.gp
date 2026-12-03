@@ -35,6 +35,17 @@ check_moments(bound,normbound)={
       if(hnfcount!=#ideals[n] || divsum!=#ideals[n],error("ideal norm count ",[D,n,hnfcount,divsum,#ideals[n]]));
       norms++
     );
+    if(D==-59,
+      my(P=List(),n=12);
+      for(c0=1,sqrtint(n),
+        if(n%(c0^2)==0,
+          my(a=n/c0^2);
+          for(t=0,a-1,if((t^2+u*t+v)%a==0,listput(P,[c0,a,t])))
+        )
+      );
+      if(Vec(P)!=[[2,3,0],[2,3,2]] || #ideals[12]!=2,error("normal form example ",P));
+      print("D=-59, index 12, all [c,a,t]: ",Vec(P))
+    );
     if(setsearch(Set([3,4,8,24,59]),q),listput(examples,[D,h,E,S]));
     cases[kind]++;residues+=q;fields++
   );

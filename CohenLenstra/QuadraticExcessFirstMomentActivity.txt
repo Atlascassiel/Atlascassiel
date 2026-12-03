@@ -1,4 +1,4 @@
-DONE: For every negative fundamental discriminant the registered integer character satisfies q E = (chi(2)-2) S. E sums the first half of a period; S is the signed first moment. Below is the complete even-period lemma. The companion code checks all odd/even conductor forms and proves the exact R1.H1.R2.H1 equivalent to w |S| = 2 q h. Dirichlet supplied the classical class number formula. The limiting group law stays open. Syxtek (@Atlascassiel).
+DONE: The registered quadratic character satisfies q E = (chi(2)-2) S, with E its half-period sum and S its first moment. This gives exact R1.H1.R2.H1 from the magnitude of the Dirichlet class number formula. Lean also constructs a bijection from ideals of index n>0 in the quadratic order Z[w], w^2=u*w-v, to c,a>0 and 0<=t<a with a*c^2=n and a dividing t^2+u*t+v. Two reusable lemmas follow. The field integral basis, character divisor counts and group distribution remain open in this proof. Syxtek (@Atlascassiel).
 
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
@@ -31,3 +31,16 @@ theorem even_half_moment (k : ℕ) (f : ℕ → ℤ) (f0 : f 0 = 0)
   ring
 
 end CohenLenstraWork.HalfPeriodMoment
+
+namespace CohenLenstraWork.QuadraticIdealLattice
+
+def member (r b c x y : ℤ) : Prop :=
+  ∃ i j : ℤ, x = r*i + b*j ∧ y = c*j
+
+theorem reduce_to_rectangle (r b c x y : ℤ) :
+    member r b c (x - ((x-b*(y/c))%r)) (y-y%c) := by
+  refine ⟨(x-b*(y/c))/r,y/c,?_,?_⟩
+  · linarith only [Int.emod_add_mul_ediv (x-b*(y/c)) r]
+  · linarith only [Int.emod_add_mul_ediv y c]
+
+end CohenLenstraWork.QuadraticIdealLattice

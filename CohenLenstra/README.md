@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Every ideal of positive index in an integral quadratic order now has a unique description by the roots of one quadratic congruence. Lean proves both directions, including the exact index. For discriminant −59 there are exactly two ideals of index 12. [Bijection](QuadraticIdealParameters.lean) · [Worked example, full proof and target-specific gap](QuadraticExcessFirstMoment.md)
+
 Lean now proves that the registered half-period class-number step is equivalent to the magnitude of Dirichlet’s weighted sum. The proof covers all four conductor forms and both exceptional fields. It also specializes the analytic residue to the exact class group and characterizes quadratic ideals given in triangular lattice coordinates. [Proof, worked example and remaining gap](QuadraticExcessFirstMoment.md) · [Reproduce the Lean checks](check-quadratic-excess-first-moment.py)
 
 One first-third character sum gives the entire odd part of an imaginary quadratic class number. If three ramifies, the sum uses a real character of one-third the conductor. The same integer tests every odd prime power at its original precision. All 6,079 certified class numbers through discriminant size 20,000 agreed. The limiting frequencies of these sums and the group structure at each order remain open. [Proof, attribution and reproduction](PrimitiveFloorTrace.md)

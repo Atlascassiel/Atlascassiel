@@ -30,6 +30,14 @@ THEOREMS = {
         "lvalue_of_factorization", "factorization_of_counts", "lvalue_of_counts",
     ),
     "QuadraticIdealLattice": ("stable_iff", "ideal_iff"),
+    "QuadraticIdealIndex": ("unique_representative", "reduce_to_rectangle", "quotient_card"),
+    "QuadraticIdealNormalForm": ("exists_normal", "normal_unique", "normal_card"),
+    "QuadraticIdealParameters": ("Parameters.card", "parameters_bijective", "ideal_count"),
+}
+NAMESPACES = {
+    "QuadraticIdealIndex": "QuadraticIdealLattice",
+    "QuadraticIdealNormalForm": "QuadraticIdealLattice",
+    "QuadraticIdealParameters": "QuadraticIdealLattice",
 }
 
 
@@ -81,7 +89,7 @@ def main():
         note = (ROOT / "QuadraticExcessFirstMomentActivity.txt").read_text(encoding="utf-8")
         compile_source(note[note.index("import Mathlib") :], "StandaloneActivity")
         names = [
-            f"CohenLenstraWork.{module}.{theorem}"
+            f"CohenLenstraWork.{NAMESPACES.get(module, module)}.{theorem}"
             for module, theorems in THEOREMS.items() for theorem in theorems
         ]
         audit = ["import " + module for module in THEOREMS]
