@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+For almost every common prime in a growing interval, one third of the selected degree-nine fields have prime ideals of residue degrees three and six. All five limiting splitting proportions are determined. The total number of the selected fields is still open and gives the first missing two-generator moment at three. [Proof, size of the prime range and certified examples](CommonInertNonics.md)
+
 One inert prime tests all the cubic fields of a given fundamental discriminant. In the rank-two case either all four degree-one prime ideals represent cubes or none do. Across fields, three weighted outcomes recover the fraction with trivial 3-Sylow up to 0.000121 percentage points of limiting prime-mean bias. Evaluating the main term remains open. [Proof, independent field and matrix checks, and small-prime example](InertCubicRadicals.md)
 
 Adding small prime ideals to the height-three search recovered 23 of the 25 previously missed fields with two independent order-three classes between discriminants 250,000 and 500,000 in absolute value. At height 16 the upper limiting error falls to 0.03475 percentage points. A separate result applies to all odd Sylow groups. The limiting frequencies are open. [Proof, two worked classes and reproducible checks](PrimeIdealTranslations.md)
