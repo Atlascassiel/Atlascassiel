@@ -76,6 +76,31 @@ certificate(t,expected_disc,expected_group,expected_matrix)={
         ", elementary extensions containing both marks=",extension_planes,", cyclic quintic extensions=",quintic_extensions)
 };
 
+certify_conic_pair()={
+  my(t=-26,k=-(6+5*t)/(1+t+t^2),xx=[8/3+k,5/3+t*k]);
+  require(xx==[20/7,-23/7] && cubic(xx[1])==cubic(xx[2]),"conic specialization");
+  my(D=quaddisc(cubic(xx[1])),K=bnfinit(quadpoly(D),1),eq=K.pol,ss);
+  require(D==-318479 && valuation(D,7)==1 && bnfcertify(K)==1 && K.cyc==[140,5],"certified entire conic seed group");
+  require(issquare(cubic(xx[1])/D,&ss),"conic ordinate");
+  my(y0=(ss*(2*Mod(x,eq)+polcoef(eq,1))-1)/2,M=matrix(2,2),coords=vector(2));
+  for(j=1,2,
+    my(z=xx[j],f=(z-4)*y0-(4*z^2-30*z+55),fac=idealfactor(K,f));
+    require(valuation(cubic(z),11)==0 && denominator(fac[,2]/5)==1,"unramified seed and integral ideal exponents");
+    my(I=idealfactorback(K,fac[,1],fac[,2]/5));
+    require(idealpow(K,I,5)==idealhnf(K,f),"conic ideal fifth power");
+    coords[j]=bnfisprincipal(K,I,0);
+    my(F=factor(abs(numerator(z)-5*denominator(z))));
+    for(k=1,matsize(F)[1],
+      my(q=F[k,1],v=vector(2));
+      for(i=1,2,v[i]=translation(q,lift(Mod(xx[i],q)),5%q);M[i,j]=(M[i,j]+F[k,2]*v[i])%5);
+      print("conic seed, ideal ",j,", q=",q,", Frobenius=",v)
+    )
+  );
+  require(matrank(Mod(1,5)*Mat(coords))==2,"conic ideals independent modulo fifth powers");
+  require(M==[2,0;3,3] && matdet(M)%5==1,"conic Artin determinant");
+  print("Conic seed D=",D,", class invariants=",K.cyc,", 5-part=[5,5], matrix=",M)
+};
+
 run_quintic_pairs()={
   my(z='x,t='y,ab=abscissae(t),h=h12(z,1),f=support_form(z,1));
   require(simplify(cubic(ab[1])-t^6*cubic(ab[2]))==0,"rational shared-square identity");
@@ -87,6 +112,7 @@ run_quintic_pairs()={
   require(abscissae(1)[1]==abscissae(1)[2],"diagonal specialization degenerates");
   certificate(2,-28066264254395,[5,5],[4,0;0,2]);
   certificate(5,-20603178316136,[625,5,5],[2,4;0,4]);
+  certify_conic_pair();
   print("All paired quintic checks passed.")
 };
 iferr(run_quintic_pairs(),err,print("FAIL ",err);quit(1));

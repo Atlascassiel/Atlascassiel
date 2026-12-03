@@ -6,6 +6,8 @@ At discriminant $-28{,}066{,}264{,}254{,}395$ the two classes generate the whole
 
 ## Putting both points in one quadratic field
 
+The two abscissae below are the specialization of Jean-François Mestre's rank-two twist construction given by Karl Rubin and Alice Silverberg in Theorem 3.7. Mestre and Michel Raynaud also supplied the earlier unramified-isogeny method for quadratic class groups. Here the additional calculation pairs two such characters with two *ideal classes* and checks that the pairing splits both classes off as direct factors. The family has an exact restriction on its possible ramification primes. [Mestre on twists](https://arxiv.org/abs/alg-geom/9206007) · [Rubin and Silverberg, Theorem 3.7](https://www.math.uci.edu/~asilverb/bibliography/ranksQt.pdf#page=6) · [Mestre's class-group paper and Raynaud's lemma](https://arxiv.org/pdf/alg-geom/9206006) · [Which primes can ramify](QuinticPairRamification.md)
+
 Use the isogeny $\phi:X_1(11)\to X_0(11)=E$ and the point $T=(5,5)$ from the single-point proof. Write $Y=2y+1$, $d(x)=4x^3-4x^2-40x-79$. The equation of $E$ is $Y^2=d(x)$. Translating $x=z+1/3$ gives $4z^3-(124/3)z-2501/27$. For $t=r/s\ne0$ in lowest terms put
 $$
  L=-\frac{2501(t^4+t^2+1)}{1116(t^2+1)},\qquad

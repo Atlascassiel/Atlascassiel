@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+At least $cX^{1/4}$ distinct imaginary quadratic fields through $X$ have two specified direct factors of order five, even with 7 ramified. At discriminant $-318479$ their full 5-part is exactly $C_5^2$. A complete census finds 37 exact groups through 100,000. Ten already fail the necessary ramification tests for both constructed families. [Conic proof, unrestricted census and remaining counting problem](QuinticConicPair.md) · [Prime restrictions and source credits](QuinticPairRamification.md)
+
 Two marked ideals generate a direct summand $C_5^2$ in at least $cX^{1/7}/\log X$ distinct imaginary quadratic fields through $X$. The first certified example has exactly that 5-primary group. The second has an extra cyclic factor of order 625. An exact extension-count criterion detects the difference. [Construction, field count and certificates](QuinticPairSpecialization.md)
 
 A numerator modulo 11 detects a direct factor of order five in four of five equally frequent branches of a quadratic-field family of size asymptotic to $c\sqrt X$. The zero reading admits both a cyclic group of order 25 and a group $C_5^2$ with neither marked lift. I independently checked all 317 full groups through $10^{12}$. The frequency of a second independent class on the other four branches is open. [Artin calculation, counting proof and complete checks](QuinticDirectFactor.md)
