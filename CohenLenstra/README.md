@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Two marked ideals generate a direct summand $C_5^2$ in at least $cX^{1/7}/\log X$ distinct imaginary quadratic fields through $X$. The first certified example has exactly that 5-primary group. The second has an extra cyclic factor of order 625. An exact extension-count criterion detects the difference. [Construction, field count and certificates](QuinticPairSpecialization.md)
+
 A numerator modulo 11 detects a direct factor of order five in four of five equally frequent branches of a quadratic-field family of size asymptotic to $c\sqrt X$. The zero reading admits both a cyclic group of order 25 and a group $C_5^2$ with neither marked lift. I independently checked all 317 full groups through $10^{12}$. The frequency of a second independent class on the other four branches is open. [Artin calculation, counting proof and complete checks](QuinticDirectFactor.md)
 
 For every fixed odd $m\ge3$, two explicit independent ideal classes of order $m$ occur under arbitrary quadratic local prescriptions, including at 2 and primes dividing $m$. For $m=3,5,7,9$ the distinct-field lower bound is $cX^{1/m}$. At $D=-8656203$ the two ideals generate the entire 5-Sylow group $C_5\times C_5$. [Proof, sources and a certified exact example](LocalOddClassPairs.md)
