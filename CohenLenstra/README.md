@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Every target degree-nine field has a trace $A$ with $|A|\ge4$. At most $O(X^{7/12}Y^{7/6})$ such fields through quadratic discriminant $X$ admit one of these traces with cubic order index at most $Y$. Two ideal tests and one local root calculation decide field membership from a trace. [Exact exponents and quartic equation](TraceDenominators.md#the-field-count-requires-cubic-orders-of-large-index) · [Complete field test](TraceDenominators.md#finishing-the-test-at-3-in-one-fixed-field)
+
 The $\sqrt X$ lower bound for distinct cubic fields holds uniformly for at most $k$ test primes with product at most $\eta_k\sqrt X/(\log(2X))^2$. An exact two-parameter count gives the local splitting density at every prime greater than three. [Uniform estimate and local count](TraceDenominators.md#the-uniform-bound-when-the-test-primes-grow)
 
 For any fixed list of primes, at least $c_S\sqrt X$ distinct cubic fields through discriminant $X$ have a common unramified cubic extension witnessing all the requested noncube ideal classes. A single denominator ideal detects every obstruction away from 3. In one worked field the six minimum projective heights are $9,45,5,1,659,49$. The limit over quadratic discriminants is open. [Field count, denominator test and exact examples](TraceDenominators.md)

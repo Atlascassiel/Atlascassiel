@@ -105,8 +105,34 @@ def partial_product(bound):
     return 4*(8/9+2/(9*9**(1/3)))*prod(factors)
 
 
+def check_cusp_coordinates():
+    for q in (5,7,11):
+        modulus = q**3
+        inverse_three = pow(3,-1,modulus)
+        images = set()
+        forced = 0
+        for i in range(q*q):
+            a = 3+q*i
+            inverse = pow(a+1,-1,modulus)
+            v = (a-3)*inverse*inverse_three % modulus
+            for j in range(q*q):
+                r = q*j*inverse % modulus
+                p = (v-r*r*inverse_three) % modulus
+                constant = (2*r**3*inverse_three**3-r*v*inverse_three+r*inverse_three) % modulus
+                assert p%q == constant%q == 0
+                images.add((p,constant))
+                if constant:
+                    vp = valuation(p,q) if p else 3
+                    vc = valuation(constant,q)
+                    forced += 3*vp>2*vc and vc%3!=0
+        assert len(images) == q**4
+        assert forced == (q-1)*(q**3+q)
+
+
 if __name__ == "__main__":
     check_local_factors()
+    check_cusp_coordinates()
+    print("Cusp coordinates give the predicted ramification counts modulo 5^3, 7^3 and 11^3.")
     print("Local densities agree with residue counts at 2, 3, 5, 7, 13 and 19.")
     for h in (16,36,80):
         count,allowed = denominator_census(h)

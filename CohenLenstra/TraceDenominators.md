@@ -86,6 +86,54 @@ Exclude $n_0\equiv0,\pm3h\bmod q$ for $q\mid Q$. On every progression whose step
 
 Fix a cutoff $P$ in the three-point exclusion sieve and combine the safe residue pairs at $q\le P$ outside the prescribed primes and fixed conditions. Their density is bounded below independently of $P$ by the positive product of $1-3/q^2$. The fixed congruences and the bounded small prescribed primes also have a positive lower bound depending only on $k$. On each resulting residue pair, apply the two interval estimates. There are a bounded number of such pairs for fixed $k,P$. This gives a main lower bound $\gg_k h^2$ and total endpoint error $O_{k,P}(h(\sqrt Q\log(2Q)+1))$. The earlier absolute bound for excluded primes above $P$ still applies after restricting the box. First fix $P$ large enough in terms of $k$, then take $\eta_k$ small enough. Since the chosen $h\asymp_k X^{1/4}$, the total errors leave a positive multiple of $h^2$. The same bounded-ideal argument converts this to distinct cubic fields.
 
+## A second ideal tests the base cubic
+
+There is also an exact test for the base-field condition at every prime $q\ne3$, even when the cubic field discriminant is not yet known. Write $u=m+n\zeta$, $A=u/h$. Assume the cubic is irreducible and separable, and form
+
+$$P_0=3h\bar u-u^2,\qquad Q_0=-2u^3+9h u\bar u-27h^3,\qquad
+\mathfrak g=(P_0^3,Q_0^2)\ \text{in }\mathbf Z[\zeta].$$
+
+The base cubic has **no totally ramified prime over $q$ exactly when $\mathfrak g$ is a cube at every prime above $q$**. Thus away from 3, the base and relative unramifiedness conditions for the degree-nine count can be checked on the two explicit Eisenstein ideals $\mathfrak g$ and $\mathfrak c$.
+
+Translate $Z$ by $A/3$. The cubic becomes $W^3+P W+Q$ with $P=P_0/(3h^2)$ and $Q=Q_0/(27h^3)$. For a local field of residue characteristic different from three, this cubic has transitive inertia exactly when $3v(P)>2v(Q)$ and $3\nmid v(Q)$. If inertia is transitive, all roots have the same valuation $v(Q)/3$. If this were an integer, scaling by a power of the base uniformizer would give three units with the same nonzero residue. Their sum is zero, impossible in this characteristic. Conversely, the stated inequality puts all three roots on one Newton-polygon segment of slope $-v(Q)/3$. The denominator three forces total ramification. The equality case cannot have $3\nmid v(Q)$. Base change to the quadratic Eisenstein field preserves the presence of inertia of order three. Clearing $h$ preserves the inequality and the residue of $v(Q)$ modulo three. The valuation of $\mathfrak g$ is $\min(3v(P_0),2v(Q_0))$, proving the claim. At 3 the wild local checks remain necessary.
+
+For $q\ge5$ and $q\nmid h$, the exact density of integral trace pairs giving total ramification is
+
+$$3(1-q^{-1})\frac{q^{-2}+q^{-4}}{1-q^{-5}}.$$
+
+There are three possible triple-root residues. Multiply the torus roots by a rational torus cube root of unity to move each to the center $A=3$. This rotates the trace by a unit and preserves the base cubic. In that residue class take the reciprocal of the rational torus coordinate. Its monic cubic is $y^3+ry^2+vy+r/3$, where $r=b/(a+1)$ and $v=(a-3)/(3(a+1))$. These two functions give invertible local coordinates near $(a,b)=(3,0)$. After depressing this cubic, the coefficients are $P'=v-r^2/3$ and $Q'=2r^3/27-rv/3+r/3$. Their Jacobian determinant is a unit there. Hensel lifting therefore takes the cusp residue class bijectively and measure-preservingly to $(q\mathbf Z_q)^2$. For $v(Q')=j\ge1$ with $3\nmid j$, total ramification requires $v(P')\ge\lfloor2j/3\rfloor+1$. The two possible residues of $j$ modulo three give the geometric series in the formula. The remaining local measure includes both unramified cubics and cubics with quadratic ramification, as required for fundamental field discriminants. [Finite residue and number-field checks](check-trace-denominators.py) · [Actual tame inertia in cubic fields](check-norm-one-nonics.gp)
+
+## Finishing the test at 3 in one fixed field
+
+Let $W=\mathbf Q_3(\zeta_{21})$. For an irreducible degree-nine trace polynomial $P_{a,b}$ with negative quadratic resolvent, it belongs to the target count exactly when **both Eisenstein ideals are cubes away from 3 and $P_{a,b}$ has nine roots in $W$**. These tests use only the trace, its irreducibility and the fixed local field. The quadratic discriminant is the fundamental discriminant of $\mathbf Q(\sqrt{-3T})$, with $T$ given below.
+
+The two ideal criteria prove the claim away from 3. At 3 the base cubic is allowed ramification index at most two and the relative extension must be unramified. If those conditions hold, all nine local conjugates lie in tame extensions of ramification index at most two. Their normal compositum still has ramification index at most two, since tame inertia is cyclic and its order is the least common multiple of its orders on the conjugates. The ramified quadratic extension $\mathbf Q_3(\zeta_3)$ removes this inertia. Over that quadratic base the remaining Galois extension is unramified and cyclic, with group a subgroup of the trace cover group $\Gamma$. Every element of $\Gamma$ has order dividing six. Its even subgroup has exponent three and the square of every odd element lies in it. The unramified extension of degree six of $\mathbf Q_3(\zeta_3)$ therefore contains all the roots. This extension is $W$, since 3 has multiplicative order six modulo seven. Conversely $W/\mathbf Q_3$ has ramification index two. Nine roots there exclude cubic ramification in both towers. This proves the equivalence. [Cover and exponent calculation](FixedPrimeTorus.md#the-cubic-and-its-degree-nine-cover)
+
+The exact check lifts roots in the residue field of size 729, with uniformizer $\sqrt{-3}$. A simple residue root contributes one Hensel lift. At a repeated root it substitutes the residue lift plus the uniformizer times a new variable and removes the common valuation of the coefficients. The reciprocal chart with residue zero covers the nonintegral roots. The input is separable, so different roots separate at finite precision. Direct cubic ideal decomposition agreed with the base ideal on all 642 irreducible trace triples tested, including 449 instances of total tame ramification across 392 triples. For the full test, 38 of 168 irreducible negative-resolvent traces passed both tame checks and eight passed the local test at 3 as well. The actual absolute degree-nine field discriminant equaled $D^3$ in exactly those eight cases. [Joint membership check](check-norm-one-nonics.gp)
+
+## The field count requires cubic orders of large index
+
+Every nontrivial normalized class has a representative with $|A|\ge4$. Among the three torus roots there is one on the unit circle and a pair of absolute values $r,r^{-1}$ with $r>1$. Indeed the nonrational coordinate generates a cubic with one real embedding. At either complex embedding $(x+s)/(x-s)$ has modulus one only if $x$ is real. Replacing $\alpha$ by $\alpha^{4^j}$ preserves its normalized class, and the absolute trace is at least $r^{4^j}-1-r^{-4^j}$. Thus restricting the search to $|A|\ge4$ still represents every target field.
+
+For a primitive trace $(m+n\zeta)/h$ let $J$ be the index in the cubic maximal order of the ring from the integral binary cubic $2h\,g_{a,b}$. This index differs from the direction index $I$ below. Put
+
+$$U=m^2-mn+n^2,\quad V=2m^3-3m^2n-3mn^2+2n^3,\qquad
+T=U^2-4hV+18h^2U-27h^4.$$
+
+The integral cubic coefficients are $n,\,2m-n-6h,\,3n,\,3(2m-n+2h)$. Its discriminant therefore gives the exact identity
+
+$$D J^2=-192T.$$
+
+For $|A|\ge4$, $|T|\asymp H^4$ with absolute constants and $H=\max(|m|,|n|,h)$. Indeed $T/h^4$ is the discriminant of $Z^3-AZ^2+\bar A Z-1$. Any repeated root must have modulus one. Otherwise the inverse conjugate would be a different repeated root of a cubic. Its third root then has modulus one as well, so a repeated root forces $|A|\le3$. On $|A|\ge4$ the discriminant is consequently bounded away from zero on compact sets, and its leading term as $|A|\to\infty$ is $|A|^4$. The norms $h(1+|A|)$ and $H$ are comparable. [Formal discriminant identity](NormOneNonics.lean)
+
+It follows that the number of target degree-nine fields with $|D|\le X$ that admit **any** such representative of index $J\le Y$ is
+
+$$\ll X^{7/12}Y^{7/6},\qquad X,Y\ge1.$$
+
+Each of those fields has a trace of height $O(X^{1/4}Y^{1/2})$, and each trace determines at most one nonic. Apply the $O(H^{7/3})$ bound for admissible traces. Imposing further prime splitting tests can only decrease the count. For any $\omega(X)\to\infty$, the fields admitting $J\le X^{5/14}/\omega(X)$ contribute $O(X/\omega(X)^{7/6})$ uniformly in the test prime. One may discard **all** of them in the linear-scale moment. Conversely, the unconditional lower bound of Lee, Lee and Yoo gives $\gg X^{2/3}$ target fields via the plane correspondence. Hence a proportion tending to one of all actual target nonics has no such representative with $J\le X^{1/14}/\omega(X)$. This identifies a concrete arithmetic obstruction to searches restricted to small orders. The missing task is to count distinct classes from traces for which the quartic $T$ has a large square divisor. At primes $q\ge5$, $v_q(J)=\lfloor v_q(T)/2\rfloor$ because $D$ is fundamental. [Unconditional field lower bound and correspondence](NonicSecondMoment.md) · [Lee, Lee and Yoo](https://doi.org/10.1142/S1793042123500306)
+
+The six explicit traces at $D=-18{,}555$ give $J=5832,5832,64,64,9332856,9332856$, in the published trace order. The two-prime example with $h=8000$ gives $J=1944$. These indices refer to the chosen traces. Other traces can represent the same normalized class. [Exact discriminant checks](check-norm-one-nonics.gp)
+
 ## An integer test in plane coordinates
 
 For a nonrational integral direction $t$ in the earlier plane, write $t_1,t_2,t_3$ for its conjugates, $S_1=\mathrm{Tr}(t)$ and $S_2=\sum_{i<j}t_it_j$. Cubing preserves the degree since the cubic is not pure. Define

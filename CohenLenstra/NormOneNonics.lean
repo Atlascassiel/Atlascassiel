@@ -137,4 +137,15 @@ theorem trace_valuation_extrema (u v m n : ℚ) (hm0 : 0 ≤ m) (hn0 : 0 ≤ n)
       · calc 2*v ≤ 2*n := by linarith
              _ ≤ max (2*n) m := le_max_left _ _
 
+/-- Discriminant of the integral cubic form attached to a primitive Eisenstein trace. -/
+theorem integral_trace_discriminant {R : Type*} [CommRing R] (m n h : R) :
+    let U := m^2-m*n+n^2
+    let V := 2*m^3-3*m^2*n-3*m*n^2+2*n^3
+    let b := 2*m-n-6*h
+    let d := 3*(2*m-n+2*h)
+    b^2*(3*n)^2-4*n*(3*n)^3-4*b^3*d-27*n^2*d^2+18*n*b*(3*n)*d =
+      -192*(U^2-4*h*V+18*h^2*U-27*h^4) := by
+  dsimp
+  ring
+
 end Syxtek.CohenLenstra.NormOneNonics

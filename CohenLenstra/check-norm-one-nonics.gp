@@ -247,5 +247,83 @@ trace_pair_density() = {
   print("finite-plane splitting counts=",Vec(results),": ",good," good trace pairs among ",cases)
 }
 
-iferr(trivial_character();nontrivial_character();wild_three();prime_two();small_prime_center();check_index_forms();two_parameter_field();trace_pair_density(),E,print("FAILED: ",E);quit(1));
+integral_trace_index() = {
+  my(traces=[[-51,324,64],[-375,-324,64],[-29,-24,1],[-5,24,1],
+             [4709,-6276,64],[10985,6276,64],[48273,9153,8000]],idx=List());
+  foreach(traces,t,my(m=t[1],n=t[2],h=t[3],b=n/(2*h),a=m/h-b,g=2*h*base(a,b));
+    my(U=m^2-m*n+n^2,V=2*m^3-3*m^2*n-3*m*n^2+2*n^3,T=U^2-4*h*V+18*h^2*U-27*h^4);
+    my(D=nfdisc(g),J=0);
+    if(U<16*h^2 || !isfundamental(D) || poldisc(g)!=-192*T || !issquare(-192*T/D,&J),
+      error("cubic order index failed for ",t));
+    listput(idx,J)
+  );
+  if(Vec(idx)!=[5832,5832,64,64,9332856,9332856,1944],error("wrong trace order index"));
+  print("cubic order indices at the seven traces=",Vec(idx))
+}
+
+base_tame_primes(E,m,n,h) = {
+  my(z=Mod(variable(E.pol),E.pol),u=m+n*z,uc=m+n*(-1-z));
+  my(p0=3*h*uc-u^2,q0=-2*u^3+9*h*u*uc-27*h^3);
+  my(facs=idealfactor(E,idealadd(E,p0^3,q0^2)),out=List());
+  for(i=1,matsize(facs)[1],my(q=facs[i,1].p);if(q!=3 && facs[i,2]%3,listput(out,q)));
+  Set(Vec(out))
+}
+
+base_cube_check() = {
+  my(E=nfinit('z^2+'z+1),z=Mod('z,E.pol),total=0,badfields=0,pairs=0,byprime=Map());
+  foreach([1,2,3,5,7,8,9,11],h,for(m=-7,7,for(n=1,7,
+    if(gcd([m,n,h])!=1,next);
+    my(b=n/(2*h),a=m/h-b,g=base(a,b));
+    if(!polisirreducible(g),next);
+    my(K=nfinit(polredbest(g)),found=base_tame_primes(E,m,n,h),actual=List());
+    foreach(factor(abs(K.disc))[,1],q,if(q!=3 && vecmax(Vec(apply(v->v.e,idealprimedec(K,q))))==3,
+      listput(actual,q);mapput(byprime,q,1);pairs++));
+    if(found!=Set(Vec(actual)),error("base tame inertia disagrees for ",[m,n,h]));
+    if(#actual,badfields++);total++
+  )));
+  if(!mapisdefined(byprime,2) || !mapisdefined(byprime,5) || !mapisdefined(byprime,7),
+    error("expected both inert and split Eisenstein examples"));
+  print("base ideal matched tame inertia on ",total," irreducible trace triples; ",
+        badfields," have total tame ramification, with ",pairs," trace-prime pairs")
+}
+
+\\ Count integral roots in one residue disk at a time. A simple residue root
+\\ contributes one Hensel lift. Distinct roots of a separable input eventually separate.
+local_root_count(B,pr,redpr,s,f,onlyzero) = {
+  my(terms=select(v->v!=0,vector(poldegree(f)+1,i,polcoef(f,i-1))));
+  my(vmin=vecmin(apply(v->idealval(B,v,pr),terms)));f=f/s^vmin;
+  my(red=Polrev(vector(poldegree(f)+1,i,nfmodpr(B,polcoef(f,i-1),redpr)),x));
+  if(poldegree(red)==0,return(0));
+  my(num=0);
+  foreach(polrootsff(red),r,if(!onlyzero || r==0,
+    if(subst(deriv(red),x,r)!=0,num++,
+      my(r0=Mod(lift(nfmodprlift(B,r,redpr)),B.pol));
+      num+=local_root_count(B,pr,redpr,s,subst(f,x,r0+s*x),0)
+    )
+  ));
+  num
+}
+
+joint_trace_test() = {
+  my(B=nfinit(polcyclo(21,'z)),pr=idealprimedec(B,3)[1],s=Mod(1+2*'z^7,B.pol));
+  my(redpr=nfmodprinit(B,pr,'y),E=nfinit('z^2+'z+1),cases=List(),npassed=0,ntested=0,nwild=0);
+  if([pr.e,pr.f]!=[2,6] || s^2!=-3,error("wrong cyclotomic completion"));
+  foreach([1,2,3,5,8,9],h,for(m=-6,6,for(n=1,6,if(gcd([m,n,h])==1,listput(cases,[m,n,h])))));
+  foreach([[-51,324,64],[-375,-324,64],[-29,-24,1],[-5,24,1],
+           [4709,-6276,64],[10985,6276,64],[48273,9153,8000]],t,listput(cases,t));
+  foreach(cases,tr,my(m=tr[1],n=tr[2],h=tr[3],b=n/(2*h),a=m/h-b,P=lift9(a,b));
+    if(!polisirreducible(P),next);
+    my(g=2*h*base(a,b),D=quaddisc(poldisc(g)));if(D>=0,next);
+    my(tame=(base_tame_primes(E,m,n,h)==[] && setminus(trace_obstructions(E,a,b),[3])==[]),roots=0);
+    if(tame,roots=local_root_count(B,pr,redpr,s,P,0)+local_root_count(B,pr,redpr,s,polrecip(P),1);
+      nwild++);
+    my(pred=tame && roots==9,actual=nfdisc(P)==D^3);
+    if(pred!=actual,error("combined field-membership criterion failed for ",tr));
+    ntested++;npassed+=pred
+  );
+  print("two ideals and cyclotomic local root test agree with true degree-nine discriminants on ",
+        ntested," irreducible negative-resolvent traces; ",nwild," passed the tame tests and ",npassed," passed all")
+}
+
+iferr(trivial_character();nontrivial_character();wild_three();prime_two();small_prime_center();check_index_forms();two_parameter_field();trace_pair_density();integral_trace_index();base_cube_check();joint_trace_test(),E,print("FAILED: ",E);quit(1));
 quit(0);
