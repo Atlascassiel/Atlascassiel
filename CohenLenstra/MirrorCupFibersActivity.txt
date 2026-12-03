@@ -1,4 +1,4 @@
-DONE: For the first C3^2 moment, four wild-prime tests give each cubic field's mirror class group a multiplier 1, 3 or 9. At least two thirds of cubic fields need a correction. A bounded weight combining those tests with one norm-ideal test has unconditional mean 2/3. The target corrected mean of four remains open. The check through discriminant 10000 covered 1062 cubics and found 1000 requiring a correction. The pairing uses Ahlqvist and Carlson; the first moments use Bhargava and Varma. Syxtek with Codex. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/MirrorCupFibers.md
+DONE: For the first C3^2 moment, a bounded weight built from four local tests and one cup-product row has mean 2/3. More than two thirds of negative fundamental cubics need a local correction at every sufficiently large cutoff. Equivalently the open nonic count asks for a mean of 1/2 on paired real cubics. The real quadratic mirror gives its integer weight from the 3-rank and congruences modulo 3 or 9. Through 100000, the two terms gave 28+828=856 nonics over 3337 real cubics. A unit-only test falsely flagged 761 cubics. Inputs include Hasse, Scholz, Gerth, Ahlqvist and Carlson, Bhargava and Varma, and Bhargava, Taniguchi and Thorne. Syxtek with Codex. https://github.com/Atlascassiel/Atlascassiel/blob/main/CohenLenstra/MirrorCupFibers.md
 
 namespace Syxtek.CohenLenstra.MirrorCupFibers
 
@@ -55,5 +55,11 @@ theorem reflected_mean_limit {ι : Type*} {l : Filter ι} {a b : ι → ℝ}
     Filter.Tendsto (fun i => (a i-b i)/(a i-1)) l (nhds (2/3)) := by
   have hc : Filter.Tendsto (fun _ : ι => (1 : ℝ)) l (nhds 1) := tendsto_const_nhds
   convert (ha.sub hb).div (ha.sub hc) (by norm_num) using 1 <;> first | rfl | norm_num
+
+/-- Count the degree-nine fields using the real mirror and its rank jump. -/
+theorem real_nonic_fiber (s : ℚ) (jump : Bool) :
+    let t := if jump then 3*s else s
+    (t-1)*(t-3)/12 = ((s-1)/2)*((s-3)/6 + if jump then 4*s/3 else 0) := by
+  cases jump <;> dsimp <;> ring
 
 end Syxtek.CohenLenstra.MirrorCupFibers

@@ -177,8 +177,73 @@ test_cup_fiber(D) = {
   [b,zero,#Vec(tally)]
 }
 
+real_mirror_test(disc,detail=0) = {
+  my(R=bnfinit(quadpoly(disc,y),1));
+  if(!bnfcertify(R),error("real quadratic class certificate at ",disc));
+  my(places=idealprimedec(R,3));
+  my(modulus=if(disc%3,9,idealpow(R,places[1],3)),loc=idealstar(R,modulus,2,3));
+  my(cols=List(),u=as_element(R,R.fu[1]));
+  my(integer_mod=if(disc%3,9,3),power=if(disc%3,8,2),basis=List([u]));
+  listput(cols,ideallog(R,u,loc)*Mod(1,3));
+  my(unit_ok=(cols[1]==0*cols[1]),classes=select(i->R.cyc[i]%3==0,[1..#R.cyc]));
+  for(i=1,#classes,
+    my(j=classes[i],J=idealpow(R,R.gen[j],R.cyc[j]),principal=bnfisprincipal(R,J,3));
+    if(principal[1]!=vector(#R.cyc,k,0)~,error("real ideal power"));
+    u=local_unit(R,as_element(R,principal[2]),places);
+    listput(basis,u);
+    listput(cols,ideallog(R,u,loc)*Mod(1,3))
+  );
+  for(i=1,#basis,
+    my(coords=lift(nfalgtobasis(R,basis[i])*Mod(1,integer_mod)));
+    my(w=as_element(R,coords),res=lift(nfalgtobasis(R,w^power-1)*Mod(1,integer_mod)));
+    if((res==[0,0]~)!=(cols[i]==0*cols[i]),error("integer congruence at ",disc));
+    if(detail,print("Real generator [power, modulus, input, residue of powered input minus one]: ",
+       [power,integer_mod,coords,res]))
+  );
+  my(rho=matrank(matconcat(Vec(cols))));
+  if(rho>1,error("more than one real obstruction"));
+  [#classes,1-rho,unit_ok]
+}
+
+check_real_average(bound) = {
+  my(real_fields=0,base_weight=0,extra_weight=0,nonics=0,negative_cubics=0,g_sum=0);
+  my(real_disc=Map(),false_positive=0,first=0,tested=0);
+  for(d=4,bound,if(isfundamental(-d),
+    my(dp=quaddisc(3*d),v=real_mirror_test(dp),r=certified_rank(-d),s=v[1],jump=v[2]);
+    if(r!=s+jump,error("real local test at ",dp));
+    my(S=3^s,T=3^r,n=(S-1)/2);
+    if(n,
+      my(base=(S/3-1)/2,extra=4*(S/3)*jump);
+      if(denominator(base)!=1 || n*(base+extra)!=(T-1)*(T-3)/12,error("real cubic weight"));
+      mapput(real_disc,dp,n);base_weight+=n*base;extra_weight+=n*extra;
+      if(v[3] && !jump,false_positive+=n;if(!first,first=[-d,dp,n]))
+    );
+    real_fields+=n;nonics+=(T-1)*(T-3)/12;negative_cubics+=(T-1)/2;g_sum+=(T-S)/2;tested++
+  ));
+  if(nonics!=base_weight+extra_weight || negative_cubics-real_fields!=g_sum,error("real count totals"));
+  my(cubics=nflist("S3",[1,3*bound],0),found=Map());
+  for(i=1,#cubics,
+    my(dp=nfdisc(cubics[i]));if(!isfundamental(dp) || (dp%3 && 3*dp>bound),next);
+    mapput(found,dp,1+if(mapisdefined(found,dp),mapget(found,dp),0))
+  );
+  if(Mat(found)!=Mat(real_disc),error("independent real cubic field list"));
+  print("Real test [cutoff, quadratic pairs excluding -3, real cubics, baseline nonics, jump nonics, unit-only false positives]: ",
+        [bound,tested,real_fields,base_weight,extra_weight,false_positive]);
+  print("First positive-rank mirror passing the unit but failing a virtual unit: ",first);
+  print("Independent cubic counts [negative, paired real, difference]: ",[negative_cubics,real_fields,g_sum]);
+  if(bound==10000 && [negative_cubics,real_fields,g_sum,nonics,false_positive,first]!=[1062,244,818,28,53,[-107,321,1]],error("real census"));
+  if(bound==100000 && [tested,negative_cubics,real_fields,base_weight,extra_weight,false_positive]!=[30391,12142,3337,28,828,761],error("larger real census"));
+  my(big=real_mirror_test(quaddisc(3*3321607)));
+  if(big[1]!=2 || big[2]!=1,error("real higher-rank test"));
+  if((3^big[1]-1)/2*((3^(big[1]-1)-1)/2+4*3^(big[1]-1)*big[2])!=52,error("52 nonics"));
+  print("Higher-rank real test [rank, jump, fundamental unit passes]: ",big)
+}
+
 run_mirror_checks() = {
   complete_scan(10000);
+  check_real_average(10000);
+  check_real_average(100000);
+  if(real_mirror_test(321,1)!=[1,0,1],error("unit-only negative control"));
   for(i=1,4,
     my(D=[-687,-3299,-4027,-34603][i],v=test_cup_fiber(D));
     if(v!=[[1,0,1],[1,1,1],[1,1,1],[2,0,4]][i],error("direct cup fiber at ",D))

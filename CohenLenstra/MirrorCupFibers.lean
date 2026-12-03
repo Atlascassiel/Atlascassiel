@@ -58,4 +58,10 @@ theorem reflected_mean_limit {ι : Type*} {l : Filter ι} {a b : ι → ℝ}
   have hc : Filter.Tendsto (fun _ : ι => (1 : ℝ)) l (nhds 1) := tendsto_const_nhds
   convert (ha.sub hb).div (ha.sub hc) (by norm_num) using 1 <;> first | rfl | norm_num
 
+/-- Count the degree-nine fields using the real mirror and its rank jump. -/
+theorem real_nonic_fiber (s : ℚ) (jump : Bool) :
+    let t := if jump then 3*s else s
+    (t-1)*(t-3)/12 = ((s-1)/2)*((s-3)/6 + if jump then 4*s/3 else 0) := by
+  cases jump <;> dsimp <;> ring
+
 end Syxtek.CohenLenstra.MirrorCupFibers

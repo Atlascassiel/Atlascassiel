@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+The first missing moment also has a count using only real quadratic arithmetic. A real cubic field receives an integer computed from the quadratic 3-class rank and congruences modulo 3 or 9. The open target is a mean of $1/2$. Through discriminant 100,000 the count was 856 across 3,337 real cubics. Testing only the fundamental unit would have given 761 false positives. [Real-field proof and reproducible tests](MirrorCupFibers.md#the-same-open-count-from-totally-real-cubic-fields)
+
 In the first missing two-generator moment at 3, at least two thirds of the cubic fields need a correction at the primes over three. Four local tests give the multiplier $1$, $3$ or $9$. A related bounded weight has unconditional mean $2/3$. The still-open weight must have mean four. Through discriminant 10,000 the class groups and local tests gave the correction for 1,000 of 1,062 cubics. [Proof, exact means and reproducible arithmetic](MirrorCupFibers.md)
 
 Three rational norm signs give an exact size test for the generators in the first missing two-generator moment at 3. Counting pairs of cubic integers is now enough to evaluate its weighted sum. A direct search through discriminant 10,000 checked 4,120,093 candidate pairs across 1,062 cubic fields and matched the independently constructed degree-nine fields. The main term with growing radius remains open. [Proof, exact search and finite census](CubicHeightSigns.md)
