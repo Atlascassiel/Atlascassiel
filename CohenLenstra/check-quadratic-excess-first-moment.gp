@@ -10,6 +10,7 @@ check_moments(bound,normbound)={
   my(fields=0,cases=vector(4),residues=0,examples=List(),norms=0);
   my(powerchecks=0,powers_at_two=vector(3),higher_ramified=0);
   my(lvalues=0,witnesses=0,gaussfields=0,fourierfreq=0,sinevalues=0);
+  my(testprimes=[3,5,7],levels=4,freq=matrix(3,5));
   for(q=3,bound,
     my(D=-q);
     if(!isfundamental(D),next);
@@ -55,6 +56,11 @@ check_moments(bound,normbound)={
     );
     my(c=if(D==-3 || D==-4,1,if(q%2==0,2,if(D%8==1,1,3))));
     if(E!=c*h,error("half period mismatch ",D));
+    for(i=1,#testprimes,for(j=0,levels,
+      my(m=testprimes[i]^j, corrected=(E%(c*m)!=0));
+      if(corrected!=(h%m!=0),error("divisibility indicator ",[D,m]));
+      freq[i,j+1]+=corrected
+    ));
     my(u=D%2,v=(u^2-D)/4,ideals=ideallist(model,normbound,4));
     if(quadpoly(D)!=x^2-u*x+v || model.index!=1 || model.disc!=D || model.tu[1]!=w,
       error("integral basis, field discriminant or roots of unity ",D));
@@ -103,6 +109,19 @@ check_moments(bound,normbound)={
   print("L(1) numerical checks against residue and first moment, tolerance 1e-38: ",lvalues);
   print("prime-conductor witnesses; exact cyclotomic fields and Fourier frequencies; logarithm angles: ",
     [witnesses,gaussfields,fourierfreq,sinevalues]);
+  for(i=1,#testprimes,
+    my(p=testprimes[i],mass=prod(k=1,120,1-p^(-k)*1.),target=0,observed=0,weighted=0,eps=0);
+    for(n=1,levels,
+      my(newtarget=target+mass,newobserved=freq[i,n+1]/fields);
+      my(res=p*(newobserved-newtarget)-(observed-target));
+      weighted+=p^(n-1)*res;
+      eps=max(eps,abs(res));
+      if(abs(p^n*(newobserved-newtarget)-weighted)>10^-40,error("residual telescope ",[p,n]));
+      if((p-1)*p^n*abs(newobserved-newtarget)>(p^n-1)*eps+10^-40,error("residual bound ",[p,n]));
+      target=newtarget;observed=newobserved;mass/=p-p^(-(n-1))
+    );
+    print("prime and counts with valuation below 0 through 4: ",[p,Vec(freq[i,])])
+  );
   print("both wrong 2-parts rejected; even-argument control passed")
 };
 

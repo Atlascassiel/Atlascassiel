@@ -26,6 +26,27 @@ This is an elementary modular statistic of a signed sum. For an integer $h$, the
 
 Since $F_0=0$, induction gives $F_j(X)\to T_j$. The finite difference $F_{j+1}-F_j$ counts fields of valuation exactly $j$. This proves the stated reduction, including finite cutoffs with an empty denominator under Lean's division convention. The modular averages themselves remain open. The different filed reduction R1.H1.R1 uses ratios of valuation frequencies and a uniform tail hypothesis. [Earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/164777)
 
+## A finite error bound for the open modular average
+
+The class-number identity now proves that the corrected Fourier test at each field is exact. For $m\ge1$ let $A_m(t)=m^{-1}\sum_{a\bmod m}e^{2\pi iat/m}$. Additive character orthogonality gives $A_m(t)=1$ when $m\mid t$ and $0$ otherwise. With the registered absolute excess $|E|=c h$, Lean proves $A_{cm}(|E|)=A_m(h)$ for every field in the original sample. At $D=-59$, $c=3$ and $h=3$. The corrected test $A_{27}(9)$ is zero for divisibility of $h$ by nine. The raw test $A_9(9)$ is one. [Exact field-by-field Fourier test](QuadraticExcessFinitePrecision.lean) · [Completed class-number proof](ClassNumberStepCheck.json)
+
+At a fixed sample cutoff, put $\Delta_j=F_j-T_j$ and $R_j=p\Delta_{j+1}-\Delta_j$. Both observed and predicted cumulative counts start at zero. If $|R_j|\le\varepsilon$ at all $0\le j<n$, the bound on the cumulative error follows from a finite sum.
+
+$$
+p^n\Delta_n=\sum_{j=0}^{n-1}p^jR_j,\qquad
+|\Delta_n|\le\frac{1-p^{-n}}{p-1}\,\varepsilon .
+$$
+
+The second inequality follows by taking absolute values in the first and summing a geometric progression. It tells us exactly what an estimate for the modular averages would buy at each valuation precision. Proving such estimates as the discriminant bound grows is the remaining arithmetic problem. [Both finite identities in Lean](QuadraticExcessFinitePrecision.lean)
+
+For $|D|\le4{,}000$ the denominator is 1,217. Each entry counts fields with valuation $v_p(h)<j$. The program compares the character test against certified class numbers, then verifies the residual identity and bound through all four precisions. At $p=3$ and $j=1$ the observed fraction is $829/1217\approx0.68118$. The proposed limit is about $0.56013$. This is one finite cutoff. [PARI reproduction](check-quadratic-excess-first-moment.gp)
+
+| Prime | $j=1$ | $j=2$ | $j=3$ | $j=4$ |
+|---:|---:|---:|---:|---:|
+| 3 | 829 | 1,130 | 1,203 | 1,216 |
+| 5 | 991 | 1,210 | 1,217 | 1,217 |
+| 7 | 1,075 | 1,215 | 1,217 | 1,217 |
+
 ## How large the error at three is
 
 For $D\equiv5\bmod8$, $D\ne-3$, we have $v_3(E)=v_3(h)+1$. Every other eligible field has $v_3(E)=v_3(h)$. Write $N(X)$ for the total number of fields, $A_k(X)$ for the count with $3^k\mid E$, and $H_k(X)$ for the count with $3^k\mid h$. Then

@@ -88,6 +88,12 @@ THEOREMS = {
 }
 
 STEP = "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R1.H1.R2.H1"
+FOLLOWUP = {
+    "QuadraticExcessFinitePrecision": (
+        "divisor_average_exact", "corrected_average", "registered_divisor_average",
+        "cumulative_error", "cumulative_error_bound",
+    ),
+}
 
 
 def submission_source():
@@ -168,7 +174,8 @@ def main():
             if blob != expected_blob:
                 raise SystemExit("Registered source differs from its Git blob: " + filename)
             compile_source(source, "OMAReductions/" + registered_name, registered_parent=True)
-        for module in THEOREMS:
+        checked_modules = {**THEOREMS, **FOLLOWUP}
+        for module in checked_modules:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
                  "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt")
@@ -177,9 +184,9 @@ def main():
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
         names = [
             f"CohenLenstraWork.{NAMESPACES.get(module, module)}.{theorem}"
-            for module, theorems in THEOREMS.items() for theorem in theorems
+            for module, theorems in checked_modules.items() for theorem in theorems
         ]
-        audit = ["import " + module for module in THEOREMS]
+        audit = ["import " + module for module in checked_modules]
         audit.extend(["", "/-! Axiom dependencies of the quadratic class-number lemmas. -/", ""])
         audit.extend("#print axioms " + name for name in names)
         (build / "Audit.lean").write_text("\n".join(audit) + "\n", encoding="utf-8")
@@ -192,7 +199,9 @@ def main():
             if {item.strip() for item in axioms.split(",")} - allowed:
                 raise SystemExit("Unexpected axiom in " + name)
         print(version)
-        print(f"{len(names)} theorems checked, two exact parent blobs verified, {len(notes)} Activity snippets checked.")
+        proof_count = sum(map(len, THEOREMS.values()))
+        print(f"{proof_count} theorems checked, two exact parent blobs verified, {len(notes)} Activity snippets checked.")
+        print(f"{len(names) - proof_count} additional theorems checked for the open modular-average step.")
 
 
 if __name__ == "__main__":
