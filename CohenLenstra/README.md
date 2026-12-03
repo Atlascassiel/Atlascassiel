@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Lean now counts ideals of every positive norm in the exact quadratic field used by the conjecture. The count equals the sum of the registered character over all divisors of the norm. The proof includes powers of two and primes dividing the discriminant. [All-norm theorem](QuadraticIdealDivisorSum.lean) · [Worked example and remaining gap](QuadraticExcessFirstMoment.md#how-many-ideals-have-each-norm)
+
 Lean identifies the full ring of integers in the registry’s field and counts its ideals of every positive norm by quadratic congruence roots. This gives the exact coefficient of the Dedekind zeta function before any local simplification. At discriminant −59, the proof recovers the two integral ideals of norm 12. [Ring isomorphism and field ideal count](QuadraticIntegerBasis.lean) · [Proof, reproduction and remaining gap](QuadraticExcessFirstMoment.md)
 
 Every ideal of positive index in an integral quadratic order now has a unique description by the roots of one quadratic congruence. Lean proves both directions, including the exact index. For discriminant −59 there are exactly two ideals of index 12. [Bijection](QuadraticIdealParameters.lean) · [Worked example, full proof and target-specific gap](QuadraticExcessFirstMoment.md)

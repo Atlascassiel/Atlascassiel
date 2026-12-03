@@ -1,0 +1,55 @@
+DONE: For the registered quadratic field the number of ideals of every positive norm n is the divisor sum of its exact integer character. The local root formula includes ramification at two. The public proof also accounts for imprimitive ideals. These reusable pieces prove the lift criterion and complete multiplicativity of the character. The analytic first-moment identity and the original limiting distribution remain open.
+
+import Mathlib
+
+namespace CohenLenstraWork.QuadraticCongruence
+
+def value {R : Type*} [CommRing R] (u v : ℤ) (x : R) : R := x^2 + u*x + v
+
+theorem lift_digit_iff (u v t s q : ℤ) {p m : ℕ} (hm : m ≠ 0) (pm : p ∣ m)
+    (ht : value u v t = (m : ℤ)*q) :
+    ((p*m : ℕ) : ℤ) ∣ value u v (t+m*s) ↔ (p : ℤ) ∣ q+(2*t+u)*s := by
+  have expansion : value u v (t+m*s) = (m : ℤ)*(q+(2*t+u)*s+m*s^2) := by
+    unfold value at ht ⊢
+    linear_combination ht
+  have mne : (m : ℤ) ≠ 0 := by exact_mod_cast hm
+  rw [expansion,Nat.cast_mul,mul_comm (p : ℤ),mul_dvd_mul_iff_left mne]
+  exact dvd_add_left ((Int.ofNat_dvd.mpr pm).mul_right (s^2))
+
+end CohenLenstraWork.QuadraticCongruence
+
+namespace CohenLenstraWork.KroneckerArithmetic
+
+def atTwo (D : ℤ) : ℤ :=
+  if D % 2 = 0 then 0 else if D % 8 = 1 then 1 else -1
+
+def symbol (D : ℤ) (n : ℕ) : ℤ :=
+  if n = 0 then 0 else
+    (atTwo D) ^ (n.factorization 2) * jacobiSym D (n / 2^(n.factorization 2))
+
+end CohenLenstraWork.KroneckerArithmetic
+
+namespace CohenLenstraWork.QuadraticIdealCoefficients
+
+open CohenLenstraWork.KroneckerArithmetic
+
+theorem symbol_one (D : ℤ) : symbol D 1 = 1 := by simp [symbol]
+
+theorem symbol_mul (D : ℤ) (m n : ℕ) : symbol D (m*n) = symbol D m * symbol D n := by
+  by_cases hm : m=0
+  · simp [hm,symbol]
+  by_cases hn : n=0
+  · simp [hn,symbol]
+  have parts : m*n/2^((m*n).factorization 2) =
+      (m/2^(m.factorization 2))*(n/2^(n.factorization 2)) := Nat.ordCompl_mul m n 2
+  simp only [symbol,Nat.mul_ne_zero hm hn,hm,hn,if_false]
+  rw [parts,jacobiSym.mul_right' D (Nat.ordCompl_pos 2 hm).ne' (Nat.ordCompl_pos 2 hn).ne',
+    Nat.factorization_mul hm hn,Finsupp.add_apply,pow_add]
+  ring
+
+theorem symbol_pow (D : ℤ) (n k : ℕ) : symbol D (n^k) = symbol D n ^ k := by
+  induction k with
+  | zero => simp [symbol_one]
+  | succ k ih => rw [pow_succ,symbol_mul,ih,pow_succ]
+
+end CohenLenstraWork.QuadraticIdealCoefficients

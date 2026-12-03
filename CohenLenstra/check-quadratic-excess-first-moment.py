@@ -38,12 +38,40 @@ THEOREMS = {
         "basisMap_injective", "integral_iff_in_range", "integerMap_bijective",
         "field_ideal_count", "lvalue_of_root_counts",
     ),
+    "QuadraticCongruenceRoots": (
+        "value_mod_eq_zero", "value_dvd_remainder", "root_count_one", "root_count_coprime",
+        "square_discriminant", "root_count_odd_prime",
+    ),
+    "QuadraticRootLifting": (
+        "lift_digit_iff", "unique_lift_digit", "simple_root_count", "simple_of_discriminant",
+        "root_count_unramified_power",
+    ),
+    "QuadraticPrimeRoots": (
+        "generator_discriminant", "odd_prime_symbol", "symbol_at_two", "field_roots_prime",
+        "symbol_zero_iff", "unramified_sign", "field_roots_ramified", "field_roots_prime_power",
+    ),
+    "QuadraticIdealConvolution": (
+        "finite_parameters", "parameters_convolution", "root_multiplicative", "square_multiplicative",
+    ),
+    "QuadraticPrimeIdeals": (
+        "squarefree_index", "prime_recurrence", "parameters_prime_power", "field_ideals_prime_power",
+    ),
+    "QuadraticIdealDivisorSum": (
+        "symbol_one", "symbol_mul", "symbol_pow", "parameters_divisor_sum",
+        "field_ideals_divisor_sum", "lvalue_of_registered_character",
+    ),
 }
 NAMESPACES = {
     "QuadraticIdealIndex": "QuadraticIdealLattice",
     "QuadraticIdealNormalForm": "QuadraticIdealLattice",
     "QuadraticIdealParameters": "QuadraticIdealLattice",
     "QuadraticIntegerBasis": "QuadraticIntegralCoordinates",
+    "QuadraticCongruenceRoots": "QuadraticCongruence",
+    "QuadraticRootLifting": "QuadraticCongruence",
+    "QuadraticPrimeRoots": "QuadraticCongruence",
+    "QuadraticIdealConvolution": "QuadraticIdealCoefficients",
+    "QuadraticPrimeIdeals": "QuadraticIdealCoefficients",
+    "QuadraticIdealDivisorSum": "QuadraticIdealCoefficients",
 }
 
 
@@ -92,8 +120,9 @@ def main():
             compile_source(source, "OMAReductions/" + registered_name, registered_parent=True)
         for module in THEOREMS:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
-        note = (ROOT / "QuadraticExcessFirstMomentActivity.txt").read_text(encoding="utf-8")
-        compile_source(note[note.index("import Mathlib") :], "StandaloneActivity")
+        for index, filename in enumerate(("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt")):
+            note = (ROOT / filename).read_text(encoding="utf-8")
+            compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
         names = [
             f"CohenLenstraWork.{NAMESPACES.get(module, module)}.{theorem}"
             for module, theorems in THEOREMS.items() for theorem in theorems
@@ -111,7 +140,7 @@ def main():
             if {item.strip() for item in axioms.split(",")} - allowed:
                 raise SystemExit("Unexpected axiom in " + name)
         print(version)
-        print(f"{len(names)} theorems checked, two exact parent blobs verified, Activity snippet checked.")
+        print(f"{len(names)} theorems checked, two exact parent blobs verified, two Activity snippets checked.")
 
 
 if __name__ == "__main__":

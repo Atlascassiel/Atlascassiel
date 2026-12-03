@@ -8,6 +8,7 @@ registered(D,n)={
 
 check_moments(bound,normbound)={
   my(fields=0,cases=vector(4),residues=0,examples=List(),norms=0);
+  my(powerchecks=0,powers_at_two=vector(3),higher_ramified=0);
   for(q=3,bound,
     my(D=-q);
     if(!isfundamental(D),next);
@@ -31,6 +32,16 @@ check_moments(bound,normbound)={
     if(quadpoly(D)!=x^2-u*x+v || model.index!=1 || model.disc!=D || model.tu[1]!=w,
       error("integral basis, field discriminant or roots of unity ",D));
     my(roots=vector(normbound,a,sum(t=0,a-1,(t^2+u*t+v)%a==0)));
+    forprime(p=2,normbound,
+      my(chi=registered(D,p),pk=p,k=1);
+      while(pk<=normbound,
+        my(r=if(k==1,1+chi,(1+chi)*chi^(k-1)),count=sum(j=0,k,chi^j));
+        if(roots[pk]!=r || #ideals[pk]!=count,error("prime power roots or ideals ",[D,p,k,r,count]));
+        if(p==2,powers_at_two[chi+2]++);
+        if(chi==0 && k>=2,higher_ramified++);
+        powerchecks++;pk*=p;k++
+      )
+    );
     for(n=1,normbound,
       my(hnfcount=sum(c0=1,sqrtint(n),if(n%(c0^2)==0,roots[n/c0^2],0)));
       my(divsum=sumdiv(n,j,registered(D,j)));
@@ -59,6 +70,8 @@ check_moments(bound,normbound)={
   print("bound, certified fields, four conductor counts, residue checks: ",[bound,fields,cases,residues]);
   print("examples [D,h,E,S]: ",Vec(examples));
   print("positive norm bound, triples of lattice, divisor and enumerated ideal counts: ",[normbound,norms]);
+  print("prime-power root and ideal pairs, two by sign [-1,0,1], higher ramified powers: ",
+    [powerchecks,powers_at_two,higher_ramified]);
   print("maximal power bases, field discriminants and unit torsion orders checked: ",fields);
   print("both wrong 2-parts rejected; even-argument control passed")
 };
