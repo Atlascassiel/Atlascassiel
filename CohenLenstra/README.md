@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+A numerator modulo 11 detects a direct factor of order five in four of five equally frequent branches of a quadratic-field family of size asymptotic to $c\sqrt X$. The zero reading admits both a cyclic group of order 25 and a group $C_5^2$ with neither marked lift. I independently checked all 317 full groups through $10^{12}$. The frequency of a second independent class on the other four branches is open. [Artin calculation, counting proof and complete checks](QuinticDirectFactor.md)
+
 For every fixed odd $m\ge3$, two explicit independent ideal classes of order $m$ occur under arbitrary quadratic local prescriptions, including at 2 and primes dividing $m$. For $m=3,5,7,9$ the distinct-field lower bound is $cX^{1/m}$. At $D=-8656203$ the two ideals generate the entire 5-Sylow group $C_5\times C_5$. [Proof, sources and a certified exact example](LocalOddClassPairs.md)
 
 A new pair of slopes permits any prescribed quadratic behavior at a fixed finite set of good primes while keeping three independent unramified classes. For example, the imaginary field can split at 11, remain inert at 19 and ramify at both 23 and 47. The earlier slope families have zero density and a quantitative bound for their 3-torsion. [Prime prescriptions, sieve and full census](ConicRamification.md)
