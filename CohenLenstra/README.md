@@ -2,6 +2,8 @@
 
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
+Two unramified lift tests now recognize the exact group $C_5\times C_5$ over every negative fundamental discriminant, with no class-number restriction. Further levels recover all the cyclic factors of the 5-primary group. The new verification counted every one of the 30,392 fields through 100,000 and checked the group powers independently by composing 668,270 quadratic forms. [Proof, lower bounds and worked examples](QuinticLiftFiltration.md) · [Reproducible census](check-quintic-lift-filtration.gp)
+
 A fixed elliptic curve now detects the second 5-class even in fields where it has no rational points of infinite order. For 11 inert or ramified, outside a set of density zero the dimension of its Tate–Shafarevich group killed by five is twice the quadratic 5-class rank. The split case has two explicit tests. The census contains two fields with class number 25, equal rational rank and identical Selmer dimension, but different class groups. [Full descent, density estimate and matched examples](QuinticSelmerObstruction.md) · [Reproduce the 969-field check](check-quintic-selmer-obstruction.gp)
 
 At least $cX^{1/4}$ distinct imaginary quadratic fields through $X$ have two specified direct factors of order five, even with 7 ramified. At discriminant $-318479$ their full 5-part is exactly $C_5^2$. A complete census finds 37 exact groups through 100,000. Ten already fail the necessary ramification tests for both constructed families. [Conic proof, unrestricted census and remaining counting problem](QuinticConicPair.md) · [Prime restrictions and source credits](QuinticPairRamification.md)
