@@ -79,5 +79,4 @@ transfer_run(with_groups) = {
   print("first zero [s,v,D,[exponent,cofactor,distinct 3-power forms]] ",first)
 };
 
-iferr(transfer_run(emit_transfer_groups==1),e,print("FAIL ",e);quit(1));
-quit(0);
+if(transfer_library!=1, iferr(transfer_run(emit_transfer_groups==1),e,print("FAIL ",e);quit(1));quit(0));
