@@ -76,7 +76,7 @@ principal_sequences(top,primecut) = {
 principal_sequences(100000,10000);
 
 represented_count(limit) = {
-  my(fields=Map(),nonprincipal=Map(),raw=0,good=0,marked=0);
+  my(fields=Map(),nonprincipal=Map(),lines=Map(),raw=0,good=0,marked=0);
   my(top=sqrtnint(limit^2,3));
   for(A=1,top,
     my(v=12*A^3,lo=if(v<=limit,0,1+sqrtint((v-limit-1)\9)),hi=sqrtint((v-1)\9));
@@ -86,7 +86,12 @@ represented_count(limit) = {
       raw++;
       if(f<=1 || !isfundamental(-d),next);
       good++;mapput(fields,d,1);
-      if(abs(f-3*A)!=1,marked++;mapput(nonprincipal,d,1))));
+      if(abs(f-3*A)!=1,
+        marked++;mapput(nonprincipal,d,1);
+        my(q=Qfb(3*A,3*B,A^2),forward=Vec(qfbred(q)),backward=Vec(qfbred(qfbpow(q,-1))));
+        if(component(qfbred(qfbpow(q,3)),1)!=1 || forward[1]==1,error("marked line"));
+        my(key=Set([forward,backward])[1]);
+        mapput(lines,d,setunion(if(mapisdefined(lines,d),mapget(lines,d),[]),[key])))));
   if(limit<=2^16,
     my(reverse=Map(),proper=Map(),ng=0,nm=0);
     for(B=0,sqrtint((4*top^3)\3),
@@ -101,7 +106,22 @@ represented_count(limit) = {
        error("reversed census and form reduction ",limit)));
   print("represented cutoff ",limit," raw ",raw," fundamental representations ",good,
         " distinct ",#fields," nonprincipal representations ",marked,
-        " distinct with nonprincipal mark ",#nonprincipal)
+        " distinct with nonprincipal mark ",#nonprincipal);
+  my(independent=0,complete=0,first=0,ranktwo=0,witness=[]);
+  foreach(Vec(lines),d,
+    my(l=mapget(lines,d));
+    if(#l>=2,
+      independent++;
+      if(!first,first=d;witness=[l[1],l[2]]));
+    if(limit<=2^16,
+      my(k=bnfinit(quadpoly(-d),1));
+      if(!bnfcertify(k),error("independent rank certificate ",d));
+      my(r=sum(j=1,#k.cyc,k.cyc[j]%3==0),actual=(3^r-1)/2);
+      if(#l>actual || r==0,error("line count ",d));
+      ranktwo+=(r>=2); complete+=(#l==actual)));
+  print("two independent bounded marks ",independent," first ",-first," witnesses ",witness);
+  if(limit<=2^16,print("certified represented fields with rank at least two ",ranktwo,
+        " fields with every three-torsion line represented ",complete," of ",#nonprincipal))
 };
 
 foreach([2^12,2^16,2^20,2^22],x,represented_count(x));
