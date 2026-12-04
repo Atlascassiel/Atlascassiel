@@ -109,6 +109,10 @@ FOLLOWUP = {
         "conditional_frequency_eq", "registered_shape_iff_conditional_integer_laws",
         "marginal_frequency_eq", "registered_order_iff_marginal_integer_laws",
     ),
+    "SplitPowerCongruence": (
+        "simple_root_iff_discriminant", "lift_conjugate_root", "power_fits_iff_one_congruence",
+        "class_power_iff_lifted_norm", "discriminant_le_four_norm_power",
+    ),
     "NormOrientationExamples": (
         "same_norm_different_fifth_powers", "same_norm_different_third_powers",
     ),
@@ -205,7 +209,8 @@ def main():
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
                  "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt",
-                 "SmallIdealClassActivity.txt", "IdealPowerActivity.txt", "ConditionalPowerActivity.txt")
+                 "SmallIdealClassActivity.txt", "IdealPowerActivity.txt", "ConditionalPowerActivity.txt",
+                 "SplitPowerActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
@@ -233,6 +238,7 @@ def main():
         print(f"{len(FOLLOWUP['QuadraticPowerNormProfiles'])} theorems checked for the exact conjecture and its integer frequencies.")
         print(f"{len(FOLLOWUP['ConditionalPowerCounts'])} theorems checked for the registered order and conditional shape steps.")
         print(f"{len(FOLLOWUP['NormOrientationExamples'])} field examples checked for the failure of the norm-only test.")
+        print(f"{len(FOLLOWUP['SplitPowerCongruence'])} theorems checked for the single congruence at a simple root.")
 
 
 if __name__ == "__main__":

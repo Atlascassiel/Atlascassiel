@@ -115,6 +115,31 @@ def power_witness(q, u, v, ideal, exponent):
     return None
 
 
+def lifted_power_witness(q, u, v, ideal, exponent):
+    """Test a power at a simple quadratic root using one linear congruence."""
+    a, t = ideal
+    assert exponent >= 1 and math.gcd(a, 2*t+u) == 1
+    r = (t+u) % a
+    modulus = a
+    for _ in range(1, exponent):
+        residual, remainder = divmod(r*r-u*r+v, modulus)
+        assert remainder == 0
+        correction = -residual * pow(2*r-u, -1, a) % a
+        r += modulus*correction
+        modulus *= a
+    assert (r*r-u*r+v) % modulus == 0 and (r-t-u) % a == 0
+    for y in range(math.isqrt(4*modulus // q)+1):
+        square = 4*modulus-q*y*y
+        root = math.isqrt(square)
+        if root*root != square:
+            continue
+        for trace in (root, -root):
+            x, parity = divmod(trace-u*y, 2)
+            if parity == 0 and (x+r*y) % modulus == 0:
+                return x, y
+    return None
+
+
 def reduced_form(q, u, ideal):
     """Independent Gauss reduction, used solely to check each returned class."""
     a, t = ideal
@@ -242,15 +267,26 @@ def field(q):
         if certificate is not None:
             assert 729*certificate[1]**4 <= 1024*q
             cube_classes += 1
+    lifted = {}
     layers = {}
     exponents = (1, 2, 3, 5, 7, 9) if q <= 500 else (1, 2, 3, 5)
     for exponent in exponents:
         total = 0
+        simple_count = simple_killed = 0
         for ideal, order in zip(reps, orders):
             found = power_witness(q, u, v, ideal, exponent) is not None
             assert found == (exponent % order == 0), (q, ideal, exponent, order)
+            a, t = ideal
+            if math.gcd(a, 2*t+u) == 1:
+                single = lifted_power_witness(q, u, v, ideal, exponent) is not None
+                assert single == found, (q, ideal, exponent)
+                simple_count += 1
+                if single and a > 1:
+                    assert q <= 4*a**exponent, (q, ideal, exponent)
+                simple_killed += single
             total += found
         layers[exponent] = total
+        lifted[exponent] = (simple_count, simple_killed)
     assert layers[1] == 1 and layers[3] == cube_classes
     order_square = {}
     for p in (3, 5, 7):
@@ -267,7 +303,7 @@ def field(q):
         possible = {a for a in {ideal[0] for ideal in reps} if norm_equation_possible(q, u, a**p)}
         norm_only[p] = sum(a in possible for a, t in reps)
         assert norm_only[p] >= layers[p]
-    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers, order_square, norm_only
+    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers, order_square, norm_only, lifted
 
 
 def pari_groups(gp, qs):
@@ -308,11 +344,12 @@ def main():
     distribution = {p: Counter() for p in (3, 5, 7)}
     cubic = Counter()
     layer_totals = {}
+    lifted_totals = {}
     conditional = {p: Counter() for p in (3, 5, 7)}
     norm_only_counts = {p: Counter() for p in (3, 5)}
     shown = {}
     for q in qs:
-        h, primary, candidates, max_y, cube_classes, layers, order_square, norm_only = field(q)
+        h, primary, candidates, max_y, cube_classes, layers, order_square, norm_only, lifted = field(q)
         if expected:
             assert (h, primary) == expected[q], (q, h, primary, expected[q])
         stats["fields"] += 1
@@ -326,6 +363,10 @@ def main():
                 totals = layer_totals.setdefault(exponent, {"fields": 0, "classes_tested": 0, "killed": 0})
                 totals["fields"] += 1
                 totals["classes_tested"] += h
+                totals["killed"] += killed
+            for exponent, (tested, killed) in lifted.items():
+                totals = lifted_totals.setdefault(exponent, {"representatives_tested": 0, "killed": 0})
+                totals["representatives_tested"] += tested
                 totals["killed"] += killed
             for p, possible_count in norm_only.items():
                 extra = possible_count-layers[p]
@@ -353,6 +394,7 @@ def main():
                       "counts": stats, "primary_types_through_limit": distribution,
                       "cubic_witnesses_through_limit": cubic, "power_witnesses": layer_totals,
                       "order_square_by_one_layer": conditional, "norm_only_comparison": norm_only_counts,
+                      "lifted_simple_root": lifted_totals,
                       "examples": shown}, indent=2))
 
 

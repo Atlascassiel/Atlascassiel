@@ -1,0 +1,39 @@
+DONE: A primitive ideal with norm coprime to the quadratic discriminant admits a simple root lift to every power of its norm, including composite norms. This gives the root for the single congruence that selects the correct norm witnesses. The limiting count of field profiles remains open.
+
+import Mathlib
+
+namespace CohenLenstraWork.SplitPowerCongruence
+
+private theorem coprime_congr {a b c : ℤ} (h : IsCoprime a b) (eq : a ∣ c-b) :
+    IsCoprime a c := by
+  obtain ⟨s,t,hst⟩ := h
+  obtain ⟨j,hj⟩ := eq
+  refine ⟨s-t*j,t,?_⟩
+  linear_combination hst+t*hj
+
+theorem lift_conjugate_root (a t u v : ℤ) (h : a ∣ t^2+u*t+v)
+    (simpleRoot : IsCoprime a (2*t+u)) (n : ℕ) :
+    ∃ r : ℤ, a ∣ r-(t+u) ∧ a^(n+1) ∣ r^2-u*r+v := by
+  induction n with
+  | zero =>
+    refine ⟨t+u,by simp,?_⟩
+    simpa [show (t+u)^2-u*(t+u)+v = t^2+u*t+v by ring] using h
+  | succ n ih =>
+    obtain ⟨r,⟨j,hj⟩,⟨q,hq⟩⟩ := ih
+    have hd : IsCoprime a (2*r-u) := coprime_congr simpleRoot
+      ⟨2*j,by linear_combination 2*hj⟩
+    obtain ⟨s,b,hs⟩ := hd
+    let c := -b*q
+    have hc : q+c*(2*r-u) = a*(s*q) := by
+      dsimp [c]
+      linear_combination -q*hs
+    refine ⟨r+a^(n+1)*c,⟨j+a^n*c,?_⟩,⟨s*q+a^n*c^2,?_⟩⟩
+    · rw [pow_succ]
+      linear_combination hj
+    · calc
+        (r+a^(n+1)*c)^2-u*(r+a^(n+1)*c)+v =
+            (r^2-u*r+v)+a^(n+1)*(c*(2*r-u)+a^(n+1)*c^2) := by ring
+        _ = a^(n+1)*(q+c*(2*r-u)+a^(n+1)*c^2) := by rw [hq]; ring
+        _ = _ := by rw [hc,pow_succ a (n+1),pow_succ a n]; ring
+
+end CohenLenstraWork.SplitPowerCongruence

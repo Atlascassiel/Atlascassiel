@@ -101,6 +101,20 @@ At $D=-479$, the two ideals $(6,\omega)$ and $(6,2+\omega)$ have the same norm. 
 
 Across the 93,501 canonical classes, dropping the divisions selects 24,169 classes at five, while 5,511 pass the full test. At three, it selects 16,881 classes and 5,167 pass the full test. A count of norm values alone therefore includes 18,658 extra cases at five and 11,714 at three in this sample. An asymptotic argument needs to retain or estimate the divisibility conditions. [Independent comparison in the census](check-small-ideal-classes.py)
 
+### One lifted root when the ideal norm is coprime to the discriminant
+
+The norm equation needs one additional congruence for any ideal whose norm $a$ is coprime to the discriminant. Set $u=U(d)$ and $v=V(d)$. For $I=(a,t+\omega)$ and exponent $n\ge1$, lift $t+u$ modulo $a$ to a root $r$ of $r^2-ur+v$ modulo $a^n$. Then $[I]^n=1$ exactly when there are integers $x,y$ satisfying
+
+$$
+x^2+uxy+vy^2=a^n,\qquad x+ry\equiv0\pmod {a^n}.
+$$
+
+The two evaluations $\omega\mapsto r$ and $\omega\mapsto u-r$ explain the simplification. The difference of the two roots is invertible modulo $a$. At the first root, $t+r$ is invertible. At the second root, $t+u-r$ is divisible by $a$. Together, the evaluations detect both integer coordinates of every generator. The proof constructs the lift for composite $a$ as well as prime $a$. For other ideals the general power test above still applies. [Five Lean theorems](SplitPowerCongruence.lean) · [Reusable root-lifting lemma](SplitPowerActivity.txt)
+
+The congruence also rules out a fixed-small-norm approach. For $a>1$, every such ideal with $[I]^n=1$ satisfies $|D|\le4a^n$. If $y=0$, the norm equation gives $x^2=a^n$ and the congruence gives $a^n\mid x$. These two conditions contradict $a^n>1$. Thus $y^2\ge1$. Completing the square gives $4a^n=(2x+uy)^2+|D|y^2\ge|D|$. For any fixed bound $a\le A$, this rules out all these representatives as soon as $|D|>4A^n$. Ideals of increasing norm and ideals whose norm meets the discriminant still enter the full frequency. [Formal discriminant bound](SplitPowerCongruence.lean)
+
+For the two ideals at $D=-479$, the modulus is $6^5=7776$. The lifted root is 7689 for $t=2$, so $(87,1)$ passes because $87+7689=7776$. The other ideal has $t=0$ and root 2761. The two possible residues for $y=1$ are 2848 and 2673. Both are nonzero. In the uniform sample through absolute discriminant 10,000, 74,918 of the 93,501 chosen representatives had norm coprime to the discriminant. For these representatives the single-congruence test agreed with the full power test and the certified class orders in every case. It selected 4,803 at exponent three and 5,041 at exponent five. The asymptotic frequency of the full collection of prescribed counts remains open. [Reproducible census](check-small-ideal-classes.py)
+
 ## Selecting the exact group order with one power count
 
 One test also determines which fields belong in the denominator of the conditional shape law. Write $h$ for the class number. For every prime $p$ and $r\ge0$,
