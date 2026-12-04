@@ -88,9 +88,11 @@ h=\frac{xu+dyz}{2(rs)^3},\qquad k=\frac{t f_-}{2(rs)^3},\qquad
 h^2+d k^2=4\left(\frac{ab}{(rs)^2}\right)^3.                      \tag{3}
 $$
 
-Here $s=s_-$ for this sign. To check divisibility in the trace, use $m(xu+d m n t^2)=4na^3-x f_-$. Its right side is divisible by $(rs)^3$, since $r\mid x$. Also $m$ is coprime to $rs$ and $t f_-$ is divisible by $(rs)^3$. The factor two follows from the parity conditions of integral quadratic coordinates: for odd $d$ the trace and imaginary coordinate have the same parity, while for even $d$ the trace is even and $d$ is a multiple of four. The same reasoning with the other sign gives the relative product for $s_+$. Since $k\ne0$, each sign also satisfies $rs_\pm\le\sqrt{ab}(4/d)^{1/6}$. [Lean identity and trace divisibility](CommonFactorCollision.lean)
+Here $s=s_-$ for this sign. To check divisibility in the trace, use $m(xu+d m n t^2)=4na^3-x f_-$. Its right side is divisible by $(rs)^3$, since $r\mid x$. Also $m$ is coprime to $rs$ and $t f_-$ is divisible by $(rs)^3$. The factor two follows from the parity conditions of integral quadratic coordinates. For odd $d$ the trace and imaginary coordinate have the same parity, while for even $d$ the trace is even and $d$ is a multiple of four. The same reasoning with the other sign gives the relative product for $s_+$. Since $k\ne0$, each sign also satisfies $rs_\pm\le\sqrt{ab}(4/d)^{1/6}$. [Lean identity and trace divisibility](CommonFactorCollision.lean)
 
 For $D=-24340$, take $(a,x,y)=(65,700,5)$ and $(b,u,z)=(85,150,10)$. Then $r=5$, $s=1$, $t=5$ and $U=25$. At $X=16384$ this exceeds $X^{3/10}$, while $ab=5525$ exceeds the former $X^{5/6}$ cutoff. Formula (3) gives $h=5288$, $k=25$ and norm $221$. For a second example, $D=-27156$ has $a=49$, $b=70$, $r=1$, $s=7$ and $t=2$. It passes both $W_1,W_2$ thresholds with margin $1/60$, although $U=7<X^{1/4}$ and $ab>X^{5/6}$. [Exact data and witnesses](CommonFactorPairCheck.json)
+
+One can now count whole surviving planes with a power-saving error and bound what a short pair contributes to the three-generator average. [Incidence calculation and residual examples](ResidualPlanes.md)
 
 ## Checks, authorship and the open step
 

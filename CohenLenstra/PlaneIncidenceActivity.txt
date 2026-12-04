@@ -1,0 +1,26 @@
+DONE: A plane of order nine in a finite vector space over the field of three elements extends to exactly (card V - 9)/18 three-dimensional spaces, counted as projective directions in the quotient. Combining this incidence with the short-pair lattice estimate and the pointwise 3-torsion bound controls the three-generator moment on that subset. The surviving mean is open. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.GroupTheory.Coset.Card
+
+public section
+
+namespace Syxtek.CohenLenstra.ResidualPlanes
+
+theorem quotient_plane_incidence {V : Type*} [AddCommGroup V] [Module (ZMod 3) V] [Finite V]
+    (P : Submodule (ZMod 3) V) (nine : Nat.card P=9) :
+    18*Nat.card (Projectivization (ZMod 3) (V ⧸ P))=Nat.card V-9 := by
+  have whole : Nat.card V=Nat.card (V ⧸ P)*Nat.card P :=
+    P.toAddSubgroup.card_eq_card_quotient_mul_card_addSubgroup
+  rw [nine] at whole
+  let : Finite (V ⧸ P) := Finite.of_surjective P.mkQ P.mkQ_surjective
+  have quotient := Projectivization.card' (ZMod 3) (V ⧸ P)
+  have field : Nat.card (ZMod 3)=3 := by rw [Nat.card_eq_fintype_card, ZMod.card]
+  rw [field] at quotient
+  omega
+
+end Syxtek.CohenLenstra.ResidualPlanes

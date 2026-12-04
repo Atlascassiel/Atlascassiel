@@ -1,0 +1,147 @@
+{
+  "small_d_interval": [
+    1024,
+    131072
+  ],
+  "large_d_interval": [
+    2097152,
+    16777216
+  ],
+  "pari_certified_selected_fields": 370,
+  "totals": {
+    "small": {
+      "fields": 310,
+      "planes": 310,
+      "individual_pairs_keeping_all_tests": 689,
+      "whole_planes_retained": 16,
+      "short_pairs_for_triples": 75,
+      "three_spaces_hit": 0
+    },
+    "large": {
+      "fields": 60,
+      "planes": 780,
+      "individual_pairs_keeping_all_tests": 2686,
+      "whole_planes_retained": 170,
+      "short_pairs_for_triples": 74,
+      "three_spaces_hit": 29
+    }
+  },
+  "examples": {
+    "-45131": {
+      "D": -45131,
+      "X": 32768,
+      "lines": 4,
+      "planes": 1,
+      "kept_pairs_per_plane": {
+        "6": 1
+      },
+      "kept_planes": 1,
+      "first_kept_plane": [
+        [
+          69,
+          31
+        ],
+        [
+          87,
+          43
+        ],
+        [
+          93,
+          37
+        ],
+        [
+          111,
+          71
+        ]
+      ],
+      "short_pairs_for_triples": 0,
+      "three_spaces_hit": 0
+    },
+    "-3321607": {
+      "D": -3321607,
+      "X": 2097152,
+      "lines": 13,
+      "planes": 13,
+      "kept_pairs_per_plane": {
+        "0": 2,
+        "1": 4,
+        "2": 1,
+        "3": 3,
+        "4": 1,
+        "5": 2
+      },
+      "kept_planes": 0,
+      "first_kept_plane": null,
+      "short_pairs_for_triples": 2,
+      "three_spaces_hit": 1
+    },
+    "-3640387": {
+      "D": -3640387,
+      "X": 2097152,
+      "lines": 13,
+      "planes": 13,
+      "kept_pairs_per_plane": {
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 2,
+        "6": 4
+      },
+      "kept_planes": 4,
+      "first_kept_plane": [
+        [
+          337,
+          93
+        ],
+        [
+          521,
+          19
+        ],
+        [
+          787,
+          43
+        ],
+        [
+          941,
+          751
+        ]
+      ],
+      "short_pairs_for_triples": 0,
+      "three_spaces_hit": 0
+    },
+    "short_triple": {
+      "D": -4019207,
+      "X": 2097152,
+      "lines": 13,
+      "planes": 13,
+      "kept_pairs_per_plane": {
+        "1": 4,
+        "2": 1,
+        "3": 5,
+        "5": 2,
+        "6": 1
+      },
+      "kept_planes": 1,
+      "first_kept_plane": [
+        [
+          379,
+          35
+        ],
+        [
+          402,
+          85
+        ],
+        [
+          573,
+          31
+        ],
+        [
+          768,
+          181
+        ]
+      ],
+      "short_pairs_for_triples": 3,
+      "three_spaces_hit": 1
+    }
+  }
+}

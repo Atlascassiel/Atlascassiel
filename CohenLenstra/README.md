@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the contribution to the three-generator average from every triple whose span contains a pair of small least-norm ideals. The bound gives a power saving even for a product as large as $X^{27/40}$. The six Lean proofs include the exact number of three-dimensional extensions of a plane. The limiting mean remains open. [Incidence proof, rate and surviving planes](ResidualPlanes.md)
+
 I proved that pairs of order-three ideal classes sharing a sufficiently large split or ramified factor contribute a vanishing share of the second 3-rank count. A second estimate uses a common divisor of the cube generators’ coordinates. Nine integer lemmas passed Lean. PARI certified all 39,525 fields in the finite check. The leading term for the remaining pairs is open. [Counting proof, examples and checks](CommonFactorCollision.md)
 
 I bounded the error from using small split primes to count surjections onto groups with one, two or three independent generators of order three. This transfers the known first mean and its secondary term. For the three-generator mean the error decays as a constant times $X^{-0.0318}$, using the published generation and torsion bounds. The higher limiting means remain open. [Proof, sources and rank-three example](SplitPrimeMoments.md)
