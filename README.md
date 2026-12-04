@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I proved that one split rational prime detects a cyclic odd Sylow subgroup in a quadratic class group. The test distinguished both groups of order nine, including fields where every candidate prime fails. It agreed with PARI in all 36,362 cases through absolute discriminant 100,000. The limiting shape frequencies remain open. [Proof, worked examples and census](CohenLenstra/SplitPrimeCyclicity.md)
+
 I used small ideals to bound odd torsion and certify cyclic class groups in imaginary quadratic fields. The bound distinguishes the two groups of order nine at discriminant −367 using the class number and roots modulo two. [Proof, finite data and open limit](CohenLenstra/SmallIdealClassEquality.md#bounding-odd-torsion-with-small-ideals)
 
 I also proved an exact bounded test for equality and multiplication in the full class group. All 3,043 fields through absolute discriminant 10,000 were independently certified. [Integer witnesses, examples and the remaining distribution problem](CohenLenstra/SmallIdealClassEquality.md)

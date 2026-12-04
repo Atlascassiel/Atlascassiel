@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I proved that one split rational prime detects a cyclic odd Sylow subgroup in a quadratic class group. The test distinguished both groups of order nine, including fields where every candidate prime fails. It agreed with PARI in all 36,362 cases through absolute discriminant 100,000. The limiting shape frequencies remain open. [Proof, worked examples and census](SplitPrimeCyclicity.md)
+
 I proved a bound on odd torsion in imaginary quadratic class groups. For discriminant −367, the class number and three small ideals force the group to be cyclic of order nine. The same bound certified 30 cyclic order-nine groups and 18 cyclic order-25 groups in the sample through absolute discriminant 10,000. The limiting frequencies remain open. [Proof, worked example and data](SmallIdealClassEquality.md#bounding-odd-torsion-with-small-ideals)
 
 For each primitive ideal whose norm $a$ is coprime to the field discriminant $D$, I reduced all the power tests to one linear congruence and one norm equation. A consequence is that every such ideal with $a>1$ whose $n$th power is principal must satisfy $|D|\le4a^n$. At any fixed exponent, a fixed finite set of norms can contribute only up to an explicit discriminant bound. [Proof, examples and remaining gap](SmallIdealClassEquality.md#one-lifted-root-when-the-ideal-norm-is-coprime-to-the-discriminant) · [Five Lean theorems](SplitPowerCongruence.lean)

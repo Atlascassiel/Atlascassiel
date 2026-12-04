@@ -1,0 +1,572 @@
+{
+  "through": 100000,
+  "fields_through_limit": 30392,
+  "pari_certified": 30392,
+  "by_odd_prime": {
+    "3": {
+      "p_divides_class_number": 11500,
+      "cyclic": 11286,
+      "noncyclic": 214,
+      "largest_first_witness_prime": 59,
+      "order_p_squared": 2771,
+      "cyclic_order_p_squared": 2615,
+      "elementary_order_p_squared": 156
+    },
+    "5": {
+      "p_divides_class_number": 6725,
+      "cyclic": 6686,
+      "noncyclic": 39,
+      "largest_first_witness_prime": 41,
+      "order_p_squared": 969,
+      "cyclic_order_p_squared": 932,
+      "elementary_order_p_squared": 37
+    },
+    "7": {
+      "p_divides_class_number": 4504,
+      "cyclic": 4503,
+      "noncyclic": 1,
+      "largest_first_witness_prime": 37,
+      "order_p_squared": 313,
+      "cyclic_order_p_squared": 312,
+      "elementary_order_p_squared": 1
+    },
+    "11": {
+      "p_divides_class_number": 2610,
+      "cyclic": 2609,
+      "noncyclic": 1,
+      "largest_first_witness_prime": 61,
+      "order_p_squared": 53,
+      "cyclic_order_p_squared": 52,
+      "elementary_order_p_squared": 1
+    },
+    "13": {
+      "p_divides_class_number": 2146,
+      "cyclic": 2146,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 47,
+      "order_p_squared": 23,
+      "cyclic_order_p_squared": 23,
+      "elementary_order_p_squared": 0
+    },
+    "17": {
+      "p_divides_class_number": 1503,
+      "cyclic": 1503,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 37,
+      "order_p_squared": 4,
+      "cyclic_order_p_squared": 4,
+      "elementary_order_p_squared": 0
+    },
+    "19": {
+      "p_divides_class_number": 1274,
+      "cyclic": 1274,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 23,
+      "order_p_squared": 5,
+      "cyclic_order_p_squared": 5,
+      "elementary_order_p_squared": 0
+    },
+    "23": {
+      "p_divides_class_number": 960,
+      "cyclic": 960,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 37
+    },
+    "29": {
+      "p_divides_class_number": 656,
+      "cyclic": 656,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 23
+    },
+    "31": {
+      "p_divides_class_number": 606,
+      "cyclic": 606,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 19
+    },
+    "37": {
+      "p_divides_class_number": 461,
+      "cyclic": 461,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 13
+    },
+    "41": {
+      "p_divides_class_number": 385,
+      "cyclic": 385,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 13
+    },
+    "43": {
+      "p_divides_class_number": 357,
+      "cyclic": 357,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 11
+    },
+    "47": {
+      "p_divides_class_number": 301,
+      "cyclic": 301,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 11
+    },
+    "53": {
+      "p_divides_class_number": 239,
+      "cyclic": 239,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 11
+    },
+    "59": {
+      "p_divides_class_number": 207,
+      "cyclic": 207,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 7
+    },
+    "61": {
+      "p_divides_class_number": 222,
+      "cyclic": 222,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 7
+    },
+    "67": {
+      "p_divides_class_number": 159,
+      "cyclic": 159,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 7
+    },
+    "71": {
+      "p_divides_class_number": 149,
+      "cyclic": 149,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 7
+    },
+    "73": {
+      "p_divides_class_number": 122,
+      "cyclic": 122,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 5
+    },
+    "79": {
+      "p_divides_class_number": 142,
+      "cyclic": 142,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 5
+    },
+    "83": {
+      "p_divides_class_number": 94,
+      "cyclic": 94,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 5
+    },
+    "89": {
+      "p_divides_class_number": 92,
+      "cyclic": 92,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 5
+    },
+    "97": {
+      "p_divides_class_number": 64,
+      "cyclic": 64,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "101": {
+      "p_divides_class_number": 71,
+      "cyclic": 71,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "103": {
+      "p_divides_class_number": 67,
+      "cyclic": 67,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "107": {
+      "p_divides_class_number": 67,
+      "cyclic": 67,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "109": {
+      "p_divides_class_number": 64,
+      "cyclic": 64,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "113": {
+      "p_divides_class_number": 54,
+      "cyclic": 54,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "127": {
+      "p_divides_class_number": 41,
+      "cyclic": 41,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "131": {
+      "p_divides_class_number": 52,
+      "cyclic": 52,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "137": {
+      "p_divides_class_number": 30,
+      "cyclic": 30,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "139": {
+      "p_divides_class_number": 33,
+      "cyclic": 33,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "149": {
+      "p_divides_class_number": 26,
+      "cyclic": 26,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "151": {
+      "p_divides_class_number": 29,
+      "cyclic": 29,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "157": {
+      "p_divides_class_number": 15,
+      "cyclic": 15,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "163": {
+      "p_divides_class_number": 24,
+      "cyclic": 24,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "167": {
+      "p_divides_class_number": 30,
+      "cyclic": 30,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "173": {
+      "p_divides_class_number": 26,
+      "cyclic": 26,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "179": {
+      "p_divides_class_number": 19,
+      "cyclic": 19,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "181": {
+      "p_divides_class_number": 16,
+      "cyclic": 16,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "191": {
+      "p_divides_class_number": 16,
+      "cyclic": 16,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 3
+    },
+    "193": {
+      "p_divides_class_number": 12,
+      "cyclic": 12,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "197": {
+      "p_divides_class_number": 14,
+      "cyclic": 14,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "199": {
+      "p_divides_class_number": 13,
+      "cyclic": 13,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "211": {
+      "p_divides_class_number": 8,
+      "cyclic": 8,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "223": {
+      "p_divides_class_number": 8,
+      "cyclic": 8,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "227": {
+      "p_divides_class_number": 5,
+      "cyclic": 5,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "229": {
+      "p_divides_class_number": 10,
+      "cyclic": 10,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "233": {
+      "p_divides_class_number": 12,
+      "cyclic": 12,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "239": {
+      "p_divides_class_number": 8,
+      "cyclic": 8,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "241": {
+      "p_divides_class_number": 7,
+      "cyclic": 7,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "251": {
+      "p_divides_class_number": 4,
+      "cyclic": 4,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "257": {
+      "p_divides_class_number": 6,
+      "cyclic": 6,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "263": {
+      "p_divides_class_number": 6,
+      "cyclic": 6,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "269": {
+      "p_divides_class_number": 8,
+      "cyclic": 8,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "271": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "277": {
+      "p_divides_class_number": 7,
+      "cyclic": 7,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "281": {
+      "p_divides_class_number": 5,
+      "cyclic": 5,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "283": {
+      "p_divides_class_number": 7,
+      "cyclic": 7,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "293": {
+      "p_divides_class_number": 4,
+      "cyclic": 4,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "307": {
+      "p_divides_class_number": 7,
+      "cyclic": 7,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "311": {
+      "p_divides_class_number": 7,
+      "cyclic": 7,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "313": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "317": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "331": {
+      "p_divides_class_number": 5,
+      "cyclic": 5,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "337": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "347": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "349": {
+      "p_divides_class_number": 4,
+      "cyclic": 4,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "353": {
+      "p_divides_class_number": 6,
+      "cyclic": 6,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "359": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "367": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "373": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "379": {
+      "p_divides_class_number": 3,
+      "cyclic": 3,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "389": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "397": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "401": {
+      "p_divides_class_number": 2,
+      "cyclic": 2,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "409": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "421": {
+      "p_divides_class_number": 3,
+      "cyclic": 3,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "433": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "443": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "457": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "463": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    },
+    "487": {
+      "p_divides_class_number": 1,
+      "cyclic": 1,
+      "noncyclic": 0,
+      "largest_first_witness_prime": 2
+    }
+  },
+  "examples": {
+    "-367": {
+      "3": {
+        "class_number": 9,
+        "witness": {
+          "prime": 2,
+          "root": 0,
+          "power_class": [
+            8,
+            4
+          ]
+        }
+      }
+    },
+    "-4027": {
+      "3": {
+        "class_number": 9,
+        "witness": null
+      }
+    },
+    "-4372": {
+      "5": {
+        "class_number": 10,
+        "witness": {
+          "prime": 13,
+          "root": 5,
+          "power_class": [
+            29,
+            3
+          ]
+        }
+      }
+    },
+    "-12451": {
+      "5": {
+        "class_number": 25,
+        "witness": null
+      }
+    }
+  }
+}
