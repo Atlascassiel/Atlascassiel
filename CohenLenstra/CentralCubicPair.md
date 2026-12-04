@@ -1,5 +1,7 @@
 # Two independent classes at the square-root norm scale
 
+A second sector gives four explicit cubic representatives whose pairwise norm gcds and coordinate gcds are all uniformly bounded. An exact fraction of its fields has all twelve gcds equal to one. [New sector and proof](SurvivingOcticPlanes.md)
+
 Varying the ratio of the two cube conductors gives more fields than any fixed multiple of $X^{1/4}$. This holds even when the allowed ratio is restricted to an arbitrarily small open interval inside $(3.4,3.6)$. I also proved that this entire parameterization produces at most $O(X^{1/4}\log X)$ fields. [Construction and bounds for the varying ratio](#varying-the-conductor-ratio)
 
 I counted a family of distinct imaginary quadratic fields in which **two different order-three lines both have least ideal norm proportional to $\sqrt{|D|}$**. Their cube generators both have conductor proportional to $|D|^{1/4}$. The number of fields of this family with $X<|D|\le2X$ is asymptotic to $cX^{1/4}$, with $c>0$ given below. Both lines have height below three, so they lie inside the bounded search for the leading equal-discriminant count. The predicted count over all fields has order $X$. This family alone leaves its leading term open. [Required pair count](CubicCollisionFactors.md) · [Height cutoff and cubic coordinates](CubicHessianDistribution.md)

@@ -42,6 +42,8 @@ $$
 
 The remaining rank-two mean equals one precisely when $G_2(X)\sim X/(16\pi^2)$. For rank three the corresponding count, after the short-pair cutoff in the first paragraph, would need to be asymptotic to $X/(3744\pi^2)$. Both are open. The original statement asks for the limiting frequency of every finite abelian group at every odd prime. [Original problem](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Moment reduction](RankSliceMoments.md)
 
+There is now an explicit infinite family inside this remaining count. All six pairs survive for every sufficiently large field in its sector. [Counting proof and coprimality fraction](SurvivingOcticPlanes.md)
+
 ## The finite test
 
 For a pair of classes $x,y$, the four lines in its plane have representatives $x,y,x+y,x-y$ in additive notation. The other representatives are their negatives. The program computes $x+y$ and $x-y$ by exact ideal composition and Gauss reduction. To extend a plane by a line $z$ outside it, it takes $z$, the four old lines, and the eight lines represented by $x+z,x-z$ for the four old representatives $x$. This gives all thirteen lines of the three-dimensional space. It checks the multiplicities before counting. [Finite-space proof](ResidualPlanes.lean) · [Integer and PARI checks](check-residual-planes.py)

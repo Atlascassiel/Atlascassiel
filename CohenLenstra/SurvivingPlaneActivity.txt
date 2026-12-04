@@ -1,0 +1,25 @@
+DONE: In the marked order-three plane, all common factors of any two least norms, and of any two raw cube coordinates, are bounded by fixed integer resultants on primitive parameters. The Lean proof combines the two homogeneous Bézout identities and bounds the entire common divisor, including prime powers. The sector count and the distribution over all fields are separate analytic questions. Syxtek (GitHub Atlascassiel).
+
+module
+
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace Syxtek.CohenLenstra.SurvivingOcticPlanes
+
+/-- On a primitive parameter vector, every common divisor divides the fixed resultant. -/
+theorem common_divisor_in_resultant {d R s t a b u v w z : ℤ} {n : ℕ}
+    (prim : IsCoprime s t) (ha : d ∣ a) (hb : d ∣ b)
+    (atS : R*s^n=a*u+b*v) (atT : R*t^n=a*w+b*z) : d ∣ R := by
+  have hs : d ∣ R*s^n := atS ▸ dvd_add (dvd_mul_of_dvd_left ha u) (dvd_mul_of_dvd_left hb v)
+  have ht : d ∣ R*t^n := atT ▸ dvd_add (dvd_mul_of_dvd_left ha w) (dvd_mul_of_dvd_left hb z)
+  obtain ⟨i,j,h⟩ := (prim.pow : IsCoprime (s^n) (t^n))
+  have e : i*(R*s^n)+j*(R*t^n)=R := by
+    calc
+      i*(R*s^n)+j*(R*t^n) = R*(i*s^n+j*t^n) := by ring
+      _ = R := by rw [h, mul_one]
+  exact e ▸ dvd_add (dvd_mul_of_dvd_right hs i) (dvd_mul_of_dvd_right ht j)
+
+end Syxtek.CohenLenstra.SurvivingOcticPlanes
