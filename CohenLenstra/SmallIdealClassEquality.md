@@ -172,6 +172,8 @@ For the last column, $n$ is prime and $n^2$ exactly divides $h$. Whenever $h<Mn^
 
 I formalized this result as Syxtek with Codex. Ellenberg and Venkatesh describe the classical small-generator argument and its application to torsion in section 1.1. The proof uses Mathlib’s ideal factorization, quadratic norms and class groups. Run `python check-quadratic-excess-first-moment.py --odd-power-only --lean lean` in the pinned environment to check the 14 declarations, their axioms and the standalone Activity draft. [Ellenberg and Venkatesh](https://people.math.wisc.edu/~ellenberg/Scholz-submit-july17.pdf) · [Lean verification command](check-quadratic-excess-first-moment.py) · [Reusable declaration](OddPowerRigidityActivity.txt)
 
+For each fixed odd prime, this particular sufficient test can succeed in only finitely many fields. The integer proof and Tatuzawa’s class-number bound give an explicit cutoff apart from one possible field. [Exact bound and its hypotheses](SplitPrimeGeneration.md#a-limit-on-the-earlier-sufficient-test)
+
 The registered conjecture asks for a limiting frequency over discriminants. For groups of order nine, the next counting question is how often $T_3=9$ among the fields with $T_{27}=9$ that survive the bound. The conjectured conditional fraction over the entire order-nine family is $1/9$. These finite checks give no estimate for that limit. [Exact conditional counting problem](ConditionalPowerCounts.lean) · [Left to Solve statement](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
 
 ## What the finite computation checked

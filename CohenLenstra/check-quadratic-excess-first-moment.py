@@ -141,6 +141,20 @@ PRIME_CYCLICITY = {
 }
 
 
+
+SPLIT_GENERATION = {
+    "SmallIdealCyclicityLimit": ("normalized_pair_count_le_square", "small_ideal_success_forces_cube_bound",
+                                "discriminant_bound_of_class_number_lower"),
+    "OddTargetRestriction": ("undo_square", "restrictionEquiv", "restriction_surjective_iff",
+                             "surjectionEquiv", "odd_surjection_count"),
+    "SplitPrimeGeneration": (
+        "mem_iff_partner_mem", "class_squares_of_bounded_prime_squares", "squares_mem_of_bounded_split_pairs",
+        "mem_of_odd_power_eq_one", "oddPowerKernelEquiv", "quadratic_odd_torsion_count",
+        "quadratic_odd_surjection_count",
+    ),
+}
+
+
 def submission_source():
     parent = PARENTS[1][1]
     parts = [f"import OMAReductions.{parent}\nimport Mathlib\n",
@@ -178,8 +192,10 @@ def main():
                         help="check only the odd-power bounds, their axiom dependencies and their standalone note")
     group.add_argument("--prime-cyclicity-only", action="store_true",
                        help="check only the split-prime criterion, its axiom dependencies and its standalone note")
+    group.add_argument("--split-generation-only", action="store_true",
+                       help="check odd group shapes, surjections and the small-ideal cutoff")
     args = parser.parse_args()
-    focused = args.odd_power_only or args.prime_cyclicity_only
+    focused = args.odd_power_only or args.prime_cyclicity_only or args.split_generation_only
     if args.write_submission:
         args.write_submission.write_bytes(submission_source().encode("utf-8"))
         return
@@ -235,8 +251,10 @@ def main():
             checked_modules = ODD_POWER
         elif args.prime_cyclicity_only:
             checked_modules = PRIME_CYCLICITY
+        elif args.split_generation_only:
+            checked_modules = {**PRIME_CYCLICITY, **SPLIT_GENERATION}
         else:
-            checked_modules = {**THEOREMS, **FOLLOWUP, **ODD_POWER, **PRIME_CYCLICITY}
+            checked_modules = {**THEOREMS, **FOLLOWUP, **ODD_POWER, **PRIME_CYCLICITY, **SPLIT_GENERATION}
         for module in checked_modules:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
@@ -247,8 +265,11 @@ def main():
             notes = ("OddPowerRigidityActivity.txt",)
         elif args.prime_cyclicity_only:
             notes = ("PrimeCyclicityActivity.txt",)
+        elif args.split_generation_only:
+            notes = ("OddTargetRestrictionActivity.txt",)
         else:
-            notes = (*notes, "OddPowerRigidityActivity.txt", "PrimeCyclicityActivity.txt")
+            notes = (*notes, "OddPowerRigidityActivity.txt", "PrimeCyclicityActivity.txt",
+                     "OddTargetRestrictionActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             start = note.index("\nmodule\n") + 1 if "\nmodule\n" in note else note.index("import Mathlib")
@@ -264,13 +285,19 @@ def main():
         (build / "Audit.lean").write_text("\n".join(audit) + "\n", encoding="utf-8")
         output = run("Audit.lean")
         records = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)
-        if {name for name, _ in records} != set(names):
+        axiom_free = re.findall(r"'([^']+)' does not depend on any axioms", output)
+        if {name for name, _ in records} | set(axiom_free) != set(names):
             raise SystemExit("Incomplete Lean axiom audit.\n" + output)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         for name, axioms in records:
             if {item.strip() for item in axioms.split(",")} - allowed:
                 raise SystemExit("Unexpected axiom in " + name)
         print(version)
+        if args.split_generation_only or not focused:
+            print(f"{sum(map(len, SPLIT_GENERATION.values()))} declarations checked for odd group shapes, surjections and the small-ideal cutoff.")
+        if args.split_generation_only:
+            print("Eleven preceding declarations, the standalone odd-target Activity proof and all theorem axioms checked.")
+            return
         if not args.odd_power_only:
             print(f"{sum(map(len, PRIME_CYCLICITY.values()))} theorems checked for cyclic Sylow groups and split primes.")
         if args.prime_cyclicity_only:

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I proved that one ideal above each bounded split prime recovers the full odd part of a quadratic class group, including noncyclic shapes. The same subgroup preserves every surjection onto an odd-order abelian group. All 93,501 class squares in the uniform sample passed an independent check. I also proved that the earlier sufficient cyclicity bound can succeed only finitely often for each fixed prime, using Tatuzawa’s class-number estimate. The distribution of these groups remains open. [Proof, examples and limits](SplitPrimeGeneration.md)
+
 I proved that one split rational prime detects a cyclic odd Sylow subgroup in a quadratic class group. The test distinguished both groups of order nine, including fields where every candidate prime fails. It agreed with PARI in all 36,362 cases through absolute discriminant 100,000. The limiting shape frequencies remain open. [Proof, worked examples and census](SplitPrimeCyclicity.md)
 
 I proved a bound on odd torsion in imaginary quadratic class groups. For discriminant −367, the class number and three small ideals force the group to be cyclic of order nine. The same bound certified 30 cyclic order-nine groups and 18 cyclic order-25 groups in the sample through absolute discriminant 10,000. The limiting frequencies remain open. [Proof, worked example and data](SmallIdealClassEquality.md#bounding-odd-torsion-with-small-ideals)

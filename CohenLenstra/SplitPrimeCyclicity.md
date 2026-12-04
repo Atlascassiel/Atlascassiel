@@ -38,6 +38,8 @@ In the uniform sample through $|D|=10{,}000$, the test found all five elementary
 
 To reproduce the formal checks, use `python check-quadratic-excess-first-moment.py --prime-cyclicity-only --lean lean` in the pinned Lean 4.33.1 environment. To reproduce the table, use `python check-split-prime-cyclicity.py --limit 100000 --gp gp` with Python 3 and PARI/GP. The Lean run audits 11 named declarations and checks the standalone Activity draft. [Lean verification command](check-quadratic-excess-first-moment.py) · [Activity draft](PrimeCyclicityActivity.txt)
 
+The bounded split primes also generate every odd-order class. The new proof handles distinct noncyclic groups and surjections to every finite abelian group of odd order. [Full odd-primary group theorem](SplitPrimeGeneration.md)
+
 ## What remains open
 
 For exact Sylow order $p^2$, the two possible shapes are cyclic and elementary. At each cutoff the elementary count now equals the number of fields in that family where every tested split prime is killed by $h/p$. The conjecture predicts that the limiting elementary fraction is $1/p^2$. Proving that frequency requires controlling the split-prime powers and the varying class number in the same fields. For larger orders, distinct noncyclic shapes also have to be distinguished. [Registered conditional shape problem](OrderAndShape.lean) · [Exact Cohen–Lenstra statement](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)

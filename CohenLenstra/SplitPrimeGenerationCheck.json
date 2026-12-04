@@ -1,0 +1,120 @@
+{
+  "through": 10000,
+  "pari_certified_including_examples": 3044,
+  "uniform_sample": {
+    "fields": 3043,
+    "all_class_squares": 93501,
+    "subgroup_elements": 93150,
+    "nontrivial_odd_sylows": 2851,
+    "proper_subgroups": 79
+  },
+  "subgroup_index_histogram": {
+    "1": 2964,
+    "2": 60,
+    "4": 16,
+    "8": 3
+  },
+  "surjection_sums": {
+    "C3": 2124,
+    "C9": 1674,
+    "C3 x C3": 336,
+    "C5": 2468,
+    "C25": 980,
+    "C5 x C5": 0,
+    "C7": 2466,
+    "C49": 504,
+    "C7 x C7": 0
+  },
+  "first_noncyclic_odd_shapes": {
+    "9 x 3": -3299,
+    "3 x 3": -3896
+  },
+  "examples": {
+    "-23": {
+      "h": 3,
+      "subgroup_order": 3,
+      "index": 1,
+      "enlarging_generators_prime_root": [
+        [
+          2,
+          0
+        ]
+      ],
+      "odd_shapes": {
+        "3": [
+          3
+        ]
+      }
+    },
+    "-84": {
+      "h": 4,
+      "subgroup_order": 2,
+      "index": 2,
+      "enlarging_generators_prime_root": [
+        [
+          5,
+          2
+        ]
+      ],
+      "odd_shapes": {}
+    },
+    "-367": {
+      "h": 9,
+      "subgroup_order": 9,
+      "index": 1,
+      "enlarging_generators_prime_root": [
+        [
+          2,
+          0
+        ]
+      ],
+      "odd_shapes": {
+        "3": [
+          9
+        ]
+      }
+    },
+    "-4027": {
+      "h": 9,
+      "subgroup_order": 9,
+      "index": 1,
+      "enlarging_generators_prime_root": [
+        [
+          13,
+          4
+        ],
+        [
+          17,
+          5
+        ]
+      ],
+      "odd_shapes": {
+        "3": [
+          3,
+          3
+        ]
+      }
+    },
+    "-12451": {
+      "h": 25,
+      "subgroup_order": 25,
+      "index": 1,
+      "enlarging_generators_prime_root": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "odd_shapes": {
+        "5": [
+          5,
+          5
+        ]
+      }
+    }
+  }
+}
