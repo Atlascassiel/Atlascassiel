@@ -2,6 +2,8 @@
 
 I proved that pairs whose least ideal norms have product at most $X^{5/6-\delta}$ contribute $o(X)$ to the second 3-rank moment, for each fixed $0<\delta<5/6$. This is over **all** imaginary quadratic fields with $X<d\le2X$, where $-d$ is the fundamental discriminant. The previous signed-divisor argument reached $X^{4/5-\delta}$. The new estimate also gives a distinct-field asymptotic for larger norm intervals in Hough's subfamily. The main term for the pairs above the new cutoff remains open. [Exact divisor count and predicted limit](CubicPairDivisorCount.md) · [Earlier short-pair bound](CriticalTorsionNorms.md)
 
+A later rescaling also bounds independent pairs with large shared norm factors, including pairs above this product cutoff. The refined estimate retains the common divisor of the generator coordinates. [Shared-factor theorem and exact examples](CommonFactorCollision.md)
+
 ## The estimate
 
 Let $P(X,H)$ count unordered pairs of distinct order-three lines with product of least ideal norms at most $H$, summed over the fields in the interval. A line contains two inverse nonidentity classes. For $X\ge 2$, $H\ge 1$ and every $\epsilon>0$,

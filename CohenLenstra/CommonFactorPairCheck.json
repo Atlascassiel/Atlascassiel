@@ -1,0 +1,184 @@
+{
+  "lower_exclusive": 1024,
+  "upper_inclusive": 131072,
+  "pari_certified": 39525,
+  "totals": {
+    "fields": 39525,
+    "fields_with_independent_lines": 310,
+    "unordered_pairs": 1860,
+    "common_odd_ramification": 32,
+    "common_odd_split_part": 391,
+    "both_split_orientations_present": 26,
+    "threshold_at_one_quarter": 15,
+    "threshold_at_three_tenths": 5,
+    "two_thresholds_with_margin_1_over_60": 57,
+    "quarter_and_beyond_previous_norm_cutoff": 12,
+    "three_tenths_and_beyond_previous_norm_cutoff": 5,
+    "new_from_coordinate_gcd_and_beyond_both_prior_cutoffs": 26
+  },
+  "windows": {
+    "1024": {
+      "fields": 313
+    },
+    "2048": {
+      "fields": 620,
+      "fields_with_independent_lines": 3,
+      "unordered_pairs": 18,
+      "common_odd_ramification": 0,
+      "common_odd_split_part": 4,
+      "both_split_orientations_present": 1,
+      "threshold_at_one_quarter": 0,
+      "threshold_at_three_tenths": 0,
+      "two_thresholds_with_margin_1_over_60": 1
+    },
+    "4096": {
+      "fields": 1244,
+      "fields_with_independent_lines": 2,
+      "unordered_pairs": 12,
+      "common_odd_ramification": 0,
+      "common_odd_split_part": 1,
+      "both_split_orientations_present": 0,
+      "threshold_at_one_quarter": 0,
+      "threshold_at_three_tenths": 0,
+      "two_thresholds_with_margin_1_over_60": 0
+    },
+    "8192": {
+      "fields": 2490,
+      "fields_with_independent_lines": 7,
+      "unordered_pairs": 42,
+      "common_odd_ramification": 0,
+      "common_odd_split_part": 8,
+      "both_split_orientations_present": 1,
+      "threshold_at_one_quarter": 0,
+      "threshold_at_three_tenths": 0,
+      "two_thresholds_with_margin_1_over_60": 2
+    },
+    "16384": {
+      "fields": 4984,
+      "fields_with_independent_lines": 40,
+      "unordered_pairs": 240,
+      "common_odd_ramification": 5,
+      "common_odd_split_part": 41,
+      "both_split_orientations_present": 4,
+      "threshold_at_one_quarter": 2,
+      "threshold_at_three_tenths": 1,
+      "two_thresholds_with_margin_1_over_60": 8,
+      "quarter_and_beyond_previous_norm_cutoff": 2,
+      "three_tenths_and_beyond_previous_norm_cutoff": 1,
+      "new_from_coordinate_gcd_and_beyond_both_prior_cutoffs": 4
+    },
+    "32768": {
+      "fields": 9969,
+      "fields_with_independent_lines": 91,
+      "unordered_pairs": 546,
+      "common_odd_ramification": 7,
+      "common_odd_split_part": 119,
+      "both_split_orientations_present": 9,
+      "threshold_at_one_quarter": 4,
+      "threshold_at_three_tenths": 0,
+      "two_thresholds_with_margin_1_over_60": 15,
+      "quarter_and_beyond_previous_norm_cutoff": 4,
+      "new_from_coordinate_gcd_and_beyond_both_prior_cutoffs": 7
+    },
+    "65536": {
+      "fields": 19905,
+      "fields_with_independent_lines": 167,
+      "unordered_pairs": 1002,
+      "common_odd_ramification": 20,
+      "common_odd_split_part": 218,
+      "both_split_orientations_present": 11,
+      "threshold_at_one_quarter": 9,
+      "threshold_at_three_tenths": 4,
+      "two_thresholds_with_margin_1_over_60": 31,
+      "new_from_coordinate_gcd_and_beyond_both_prior_cutoffs": 15,
+      "quarter_and_beyond_previous_norm_cutoff": 6,
+      "three_tenths_and_beyond_previous_norm_cutoff": 4
+    }
+  },
+  "examples_beyond_previous_norm_cutoff": {
+    "split": {
+      "X": 16384,
+      "D": -17131,
+      "first_a_middle_trace_y": [
+        65,
+        17,
+        509,
+        7
+      ],
+      "second_a_middle_trace_y": [
+        65,
+        43,
+        46,
+        8
+      ],
+      "r": 1,
+      "s_minus": 5,
+      "s_plus": 13,
+      "t": 1,
+      "U": 13
+    },
+    "ramified": {
+      "X": 16384,
+      "D": -24340,
+      "first_a_middle_trace_y": [
+        65,
+        10,
+        700,
+        5
+      ],
+      "second_a_middle_trace_y": [
+        85,
+        70,
+        150,
+        10
+      ],
+      "r": 5,
+      "s_minus": 1,
+      "s_plus": 1,
+      "t": 5,
+      "U": 25
+    },
+    "coordinate_gcd": {
+      "X": 16384,
+      "D": -27156,
+      "first_a_middle_trace_y": [
+        49,
+        26,
+        190,
+        4
+      ],
+      "second_a_middle_trace_y": [
+        70,
+        2,
+        1124,
+        2
+      ],
+      "r": 1,
+      "s_minus": 7,
+      "s_plus": 1,
+      "t": 2,
+      "U": 7
+    },
+    "mixed": {
+      "X": 65536,
+      "D": -108744,
+      "first_a_middle_trace_y": [
+        105,
+        36,
+        846,
+        6
+      ],
+      "second_a_middle_trace_y": [
+        150,
+        84,
+        3096,
+        6
+      ],
+      "r": 3,
+      "s_minus": 5,
+      "s_plus": 1,
+      "t": 6,
+      "U": 45
+    }
+  }
+}
