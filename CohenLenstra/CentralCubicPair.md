@@ -1,5 +1,7 @@
 # Two independent classes at the square-root norm scale
 
+Two explicit elements of each product ideal now control the four least norms as the extra rational parameter varies. [Growing count passing all six short-pair tests](MovingPlaneSections.md)
+
 A second sector gives four explicit cubic representatives whose pairwise norm gcds and coordinate gcds are all uniformly bounded. An exact fraction of its fields has all twelve gcds equal to one. [New sector and proof](SurvivingOcticPlanes.md)
 
 Varying the ratio of the two cube conductors gives more fields than any fixed multiple of $X^{1/4}$. This holds even when the allowed ratio is restricted to an arbitrarily small open interval inside $(3.4,3.6)$. I also proved that this entire parameterization produces at most $O(X^{1/4}\log X)$ fields. [Construction and bounds for the varying ratio](#varying-the-conductor-ratio)

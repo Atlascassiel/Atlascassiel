@@ -1,0 +1,113 @@
+{
+  "parameters": 404,
+  "distinct_fundamental_fields": 125,
+  "slopes": {
+    "25/51": {
+      "fields": 7,
+      "six_norm_products_pass": 7,
+      "six_complete_pairs_pass": 7,
+      "first_pair_pass": 7
+    },
+    "26/53": {
+      "fields": 20,
+      "six_norm_products_pass": 20,
+      "six_complete_pairs_pass": 20,
+      "first_pair_pass": 20
+    },
+    "30/61": {
+      "fields": 14,
+      "six_norm_products_pass": 14,
+      "six_complete_pairs_pass": 14,
+      "first_pair_pass": 14
+    },
+    "36/73": {
+      "fields": 23,
+      "six_norm_products_pass": 23,
+      "six_complete_pairs_pass": 23,
+      "first_pair_pass": 23
+    },
+    "1/2": {
+      "fields": 5,
+      "six_norm_products_pass": 5,
+      "six_complete_pairs_pass": 5,
+      "first_pair_pass": 5
+    },
+    "37/73": {
+      "fields": 14,
+      "six_norm_products_pass": 14,
+      "six_complete_pairs_pass": 14,
+      "first_pair_pass": 14
+    },
+    "31/61": {
+      "fields": 18,
+      "six_norm_products_pass": 18,
+      "six_complete_pairs_pass": 18,
+      "first_pair_pass": 18
+    },
+    "27/53": {
+      "fields": 21,
+      "six_norm_products_pass": 21,
+      "six_complete_pairs_pass": 21,
+      "first_pair_pass": 21
+    },
+    "26/51": {
+      "fields": 3,
+      "six_norm_products_pass": 3,
+      "six_complete_pairs_pass": 3,
+      "first_pair_pass": 3
+    }
+  },
+  "totals": {
+    "fields": 125,
+    "six_norm_products_pass": 125,
+    "six_complete_pairs_pass": 125,
+    "first_pair_pass": 125
+  },
+  "examples": {
+    "all_pass": {
+      "slope": "25/51",
+      "x": 7807,
+      "y": 6,
+      "D": -4355931299647098270645602920794951421894272020,
+      "X": 2854495385411919762116571938898990272765493248,
+      "least_norms": [
+        14967861995523141171841,
+        14742071250861045970561,
+        8166838661749297552005,
+        1651617539461264586881
+      ],
+      "coordinates": [
+        17075970048,
+        5024835024,
+        22244218555,
+        468420000
+      ],
+      "pairs": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    }
+  }
+}

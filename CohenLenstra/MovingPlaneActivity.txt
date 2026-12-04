@@ -1,0 +1,36 @@
+DONE: The product and quotient ideals of the moving cubic family each contain two independent elements of controlled size after bounded denominator clearing at a fixed rational slope. Their determinant is an explicit nonzero multiple of the product of the two ideal norms. This gives lower bounds on all four least norms and hence passes every short-pair test eventually at each fixed slope. The other common-factor tests for the five remaining pairs are open. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace Syxtek.CohenLenstra.MovingPlaneSections
+
+variable {R : Type*} [CommRing R]
+
+def quartic (A k x y : R) := x^4 + A*x^2*y^2 + k^2*y^4
+def middle₁ (k x y : R) := 64*x*y*(x^2+k*y^2)
+def middle₂ (σ k x y : R) := -32*σ*x*y*(x^2-k*y^2)
+def L (σ : R) := 64+32*σ
+def M (σ : R) := 64-32*σ
+def P (σ k x y : R) := L σ*x^2+M σ*k*y^2
+def E (σ k x y : R) := M σ*x^2+L σ*k*y^2
+def U (σ C k : R) := (L σ^2+M σ^2)*k-L σ*M σ*C
+
+def K₀ (A C x y : R) := (A-C)*x*y
+def R₀ (σ A C k x y : R) :=
+  -64*(A-C)*x^2*y^2*(x^2+k*y^2)+P σ k x y*quartic A k x y
+def K₁ (σ A C k x y : R) := (A-C)*E σ k x y
+def R₁ (σ A C k x y : R) :=
+  x*y*(-64*(A-C)*(x^2+k*y^2)*E σ k x y+U σ C k*quartic A k x y)
+
+theorem section_determinant (σ A C k x y : R) :
+    R₀ σ A C k x y*K₁ σ A C k x y-R₁ σ A C k x y*K₀ A C x y=
+      (A-C)*L σ*M σ*quartic A k x y*quartic C k x y := by
+  unfold R₀ K₁ R₁ K₀ P E U L M quartic
+  ring
+
+end Syxtek.CohenLenstra.MovingPlaneSections
