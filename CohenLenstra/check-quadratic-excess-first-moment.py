@@ -119,6 +119,17 @@ FOLLOWUP = {
 }
 
 
+ODD_POWER = {
+    "IdealPowerRigidity": ("nonzero_ideal_pow_injective", "square_of_principal_power"),
+    "SmallPowerSeparation": ("scalar_of_small_norm", "normalized_scalar_witness", "normalized_pair_of_small_witness"),
+    "QuadraticOddPowerBound": (
+        "coordinate_norm", "scalar_generator", "square_class_of_small_power", "small_odd_power_is_principal",
+        "primitive_principal_bound", "odd_power_discriminant_bound", "powers_separate_small_classes",
+        "torsion_card_bound", "small_ideal_torsion_card_bound",
+    ),
+}
+
+
 def submission_source():
     parent = PARENTS[1][1]
     parts = [f"import OMAReductions.{parent}\nimport Mathlib\n",
@@ -151,12 +162,13 @@ def main():
     parser.add_argument("--lean", default="lean", help="Lean 4.33.1 executable")
     parser.add_argument("--write-submission", type=Path, metavar="FILE",
                         help="write the canonical single-file step proof and exit")
+    parser.add_argument("--odd-power-only", action="store_true",
+                        help="check only the odd-power bounds, their axiom dependencies and their standalone note")
     args = parser.parse_args()
-    proof = submission_source()
     if args.write_submission:
-        args.write_submission.write_bytes(proof.encode("utf-8"))
+        args.write_submission.write_bytes(submission_source().encode("utf-8"))
         return
-    if (ROOT / "proofs" / (STEP + ".lean")).read_bytes() != proof.encode("utf-8"):
+    if not args.odd_power_only and (ROOT / "proofs" / (STEP + ".lean")).read_bytes() != submission_source().encode("utf-8"):
         raise SystemExit("The submission file differs from its checked source modules.")
     lean = shutil.which(args.lean)
     if lean is None:
@@ -190,7 +202,7 @@ def main():
         if not re.search(r"Lean \(version 4\.33\.1(?:,|\))", version):
             raise SystemExit("Expected Lean 4.33.1. Found " + version)
         (build / "OMAReductions").mkdir()
-        for filename, registered_name, expected_blob in PARENTS:
+        for filename, registered_name, expected_blob in (() if args.odd_power_only else PARENTS):
             source = (ROOT / (filename + ".lean")).read_text(encoding="utf-8")
             data = source.encode("utf-8")
             blob = hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
@@ -202,23 +214,26 @@ def main():
             "MixedTorsionMoments", "TorsionCounts", "TorsionProfiles",
         )
         (build / "CohenLenstra").mkdir()
-        for module in profile_dependencies:
+        for module in (() if args.odd_power_only else profile_dependencies):
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), "CohenLenstra/" + module)
-        checked_modules = {**THEOREMS, **FOLLOWUP}
+        checked_modules = ODD_POWER if args.odd_power_only else {**THEOREMS, **FOLLOWUP, **ODD_POWER}
         for module in checked_modules:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
                  "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt",
                  "SmallIdealClassActivity.txt", "IdealPowerActivity.txt", "ConditionalPowerActivity.txt",
                  "SplitPowerActivity.txt")
+        notes = ("OddPowerRigidityActivity.txt",) if args.odd_power_only else (*notes, "OddPowerRigidityActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
-            compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
+            start = note.index("\nmodule\n") + 1 if "\nmodule\n" in note else note.index("import Mathlib")
+            compile_source(note[start:], f"StandaloneActivity{index}")
         names = [
             f"CohenLenstraWork.{NAMESPACES.get(module, module)}.{theorem}"
             for module, theorems in checked_modules.items() for theorem in theorems
         ]
-        audit = ["import " + module for module in checked_modules]
+        audit = ["module"] if args.odd_power_only else []
+        audit.extend("import " + module for module in checked_modules)
         audit.extend(["", "/-! Axiom dependencies of the quadratic class-number lemmas. -/", ""])
         audit.extend("#print axioms " + name for name in names)
         (build / "Audit.lean").write_text("\n".join(audit) + "\n", encoding="utf-8")
@@ -231,6 +246,10 @@ def main():
             if {item.strip() for item in axioms.split(",")} - allowed:
                 raise SystemExit("Unexpected axiom in " + name)
         print(version)
+        print(f"{sum(map(len, ODD_POWER.values()))} theorems checked for odd torsion and its class-number bound.")
+        if args.odd_power_only:
+            print("Standalone odd-power Activity proof and theorem axioms checked.")
+            return
         proof_count = sum(map(len, THEOREMS.values()))
         print(f"{proof_count} theorems checked, two exact parent blobs verified, {len(notes)} Activity snippets checked.")
         print(f"{len(FOLLOWUP['QuadraticExcessFinitePrecision'])} additional theorems checked for the open modular-average step.")

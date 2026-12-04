@@ -1,0 +1,335 @@
+{
+  "through": 10000,
+  "pari_certified": 3044,
+  "counts": {
+    "fields": 3044,
+    "classes": 93526,
+    "ideals": 119132,
+    "table_entries": 4544546,
+    "max_product_y": 7,
+    "fields_through_limit": 3043
+  },
+  "primary_types_through_limit": {
+    "3": {
+      "1": 2002,
+      "3": 761,
+      "9": 231,
+      "27": 35,
+      "9 x 3": 2,
+      "81": 7,
+      "3 x 3": 5
+    },
+    "5": {
+      "1": 2426,
+      "5": 568,
+      "25": 49
+    },
+    "7": {
+      "1": 2632,
+      "7": 399,
+      "49": 12
+    }
+  },
+  "cubic_witnesses_through_limit": {
+    "classes_killed_by_three": 5167,
+    "ordered_independent_pairs": 336,
+    "fields_with_three_part_of_order_nine": 236,
+    "classes_killed_by_three_in_these_fields": 738
+  },
+  "power_witnesses": {
+    "1": {
+      "fields": 3043,
+      "classes_tested": 93501,
+      "killed": 3043
+    },
+    "2": {
+      "fields": 3043,
+      "classes_tested": 93501,
+      "killed": 8365
+    },
+    "3": {
+      "fields": 3043,
+      "classes_tested": 93501,
+      "killed": 5167
+    },
+    "5": {
+      "fields": 3043,
+      "classes_tested": 93501,
+      "killed": 5511
+    },
+    "7": {
+      "fields": 153,
+      "classes_tested": 1026,
+      "killed": 231
+    },
+    "9": {
+      "fields": 153,
+      "classes_tested": 1026,
+      "killed": 259
+    }
+  },
+  "order_square_by_one_layer": {
+    "3": {
+      "selected_fields": 236,
+      "classes_killed_by_prime": 738,
+      "elementary_groups": 5
+    },
+    "5": {
+      "selected_fields": 49,
+      "classes_killed_by_prime": 245,
+      "elementary_groups": 0
+    },
+    "7": {
+      "selected_fields": 12,
+      "classes_killed_by_prime": 84,
+      "elementary_groups": 0
+    }
+  },
+  "norm_only_comparison": {
+    "3": {
+      "passed": 5167,
+      "norm_only": 16881,
+      "extra": 11714,
+      "fields_with_extra": 2139
+    },
+    "5": {
+      "passed": 5511,
+      "norm_only": 24169,
+      "extra": 18658,
+      "fields_with_extra": 2355
+    }
+  },
+  "lifted_simple_root": {
+    "1": {
+      "representatives_tested": 74918,
+      "killed": 3043
+    },
+    "2": {
+      "representatives_tested": 74918,
+      "killed": 3536
+    },
+    "3": {
+      "representatives_tested": 74918,
+      "killed": 4803
+    },
+    "5": {
+      "representatives_tested": 74918,
+      "killed": 5041
+    },
+    "7": {
+      "representatives_tested": 839,
+      "killed": 227
+    },
+    "9": {
+      "representatives_tested": 839,
+      "killed": 253
+    }
+  },
+  "all_ideal_norm_bound": {
+    "1": {
+      "below_bound": 90458,
+      "below_sharing_discriminant": 18583,
+      "killed_below": 0
+    },
+    "2": {
+      "below_bound": 86241,
+      "below_sharing_discriminant": 17783,
+      "killed_below": 4713
+    },
+    "3": {
+      "below_bound": 23808,
+      "below_sharing_discriminant": 5070,
+      "killed_below": 0
+    },
+    "5": {
+      "below_bound": 6945,
+      "below_sharing_discriminant": 1687,
+      "killed_below": 0
+    },
+    "7": {
+      "below_bound": 0,
+      "below_sharing_discriminant": 0,
+      "killed_below": 0
+    },
+    "9": {
+      "below_bound": 0,
+      "below_sharing_discriminant": 0,
+      "killed_below": 0
+    }
+  },
+  "odd_power_separation": {
+    "1": {
+      "fields": 3043,
+      "primitive_roots": 89282,
+      "strict_improvement_over_class_number": 3029,
+      "sharp_positive_bounds": 1365,
+      "max_primitive_roots": 133,
+      "proved_cyclic_order_p_squared": 0,
+      "example": {
+        "D": -9239,
+        "cutoff": 48,
+        "h": 139,
+        "kernel": 1
+      }
+    },
+    "3": {
+      "fields": 3043,
+      "primitive_roots": 8165,
+      "strict_improvement_over_class_number": 2424,
+      "sharp_positive_bounds": 42,
+      "max_primitive_roots": 5,
+      "proved_cyclic_order_p_squared": 30,
+      "example": {
+        "D": -2927,
+        "cutoff": 3,
+        "h": 31,
+        "kernel": 1
+      }
+    },
+    "5": {
+      "fields": 3043,
+      "primitive_roots": 4836,
+      "strict_improvement_over_class_number": 1197,
+      "sharp_positive_bounds": 35,
+      "max_primitive_roots": 3,
+      "proved_cyclic_order_p_squared": 18,
+      "example": {
+        "D": -4103,
+        "cutoff": 2,
+        "h": 42,
+        "kernel": 1
+      }
+    },
+    "7": {
+      "fields": 153,
+      "primitive_roots": 151,
+      "strict_improvement_over_class_number": 0,
+      "sharp_positive_bounds": 14,
+      "max_primitive_roots": 1,
+      "proved_cyclic_order_p_squared": 0,
+      "example": {
+        "D": -7,
+        "cutoff": 1,
+        "h": 1,
+        "kernel": 1
+      }
+    },
+    "9": {
+      "fields": 153,
+      "primitive_roots": 151,
+      "strict_improvement_over_class_number": 0,
+      "sharp_positive_bounds": 23,
+      "max_primitive_roots": 1,
+      "proved_cyclic_order_p_squared": 0,
+      "example": {
+        "D": -7,
+        "cutoff": 1,
+        "h": 1,
+        "kernel": 1
+      }
+    }
+  },
+  "examples": {
+    "-84": {
+      "h": 4,
+      "primary": {
+        "2": [
+          2,
+          2
+        ]
+      },
+      "candidates": 6,
+      "killed_by_power": {
+        "1": 1,
+        "2": 4,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "9": 1
+      },
+      "order_square_by_one_layer": {}
+    },
+    "-3896": {
+      "h": 36,
+      "primary": {
+        "2": [
+          4
+        ],
+        "3": [
+          3,
+          3
+        ]
+      },
+      "candidates": 48,
+      "killed_by_power": {
+        "1": 1,
+        "2": 2,
+        "3": 9,
+        "5": 1
+      },
+      "order_square_by_one_layer": {
+        "3": 9
+      }
+    },
+    "-3956": {
+      "h": 36,
+      "primary": {
+        "2": [
+          2,
+          2
+        ],
+        "3": [
+          9
+        ]
+      },
+      "candidates": 47,
+      "killed_by_power": {
+        "1": 1,
+        "2": 4,
+        "3": 3,
+        "5": 1
+      },
+      "order_square_by_one_layer": {
+        "3": 3
+      }
+    },
+    "-4027": {
+      "h": 9,
+      "primary": {
+        "3": [
+          3,
+          3
+        ]
+      },
+      "candidates": 11,
+      "killed_by_power": {
+        "1": 1,
+        "2": 1,
+        "3": 9,
+        "5": 1
+      },
+      "order_square_by_one_layer": {
+        "3": 9
+      }
+    },
+    "-12451": {
+      "h": 25,
+      "primary": {
+        "5": [
+          5,
+          5
+        ]
+      },
+      "candidates": 35,
+      "killed_by_power": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "5": 25
+      },
+      "order_square_by_one_layer": {
+        "5": 25
+      }
+    }
+  }
+}

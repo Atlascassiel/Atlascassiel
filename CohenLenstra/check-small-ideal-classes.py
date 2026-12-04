@@ -93,6 +93,8 @@ def power_witness(q, u, v, ideal, exponent):
     """A norm witness and all coordinate divisibilities for [ideal]^exponent = 1."""
     a, t = ideal
     norm = a**exponent
+    if exponent % 2 and a > 1 and 4*norm < q:
+        return None
     for y in range(math.isqrt(4*norm // q)+1):
         discriminant = 4*norm-q*y*y
         root = math.isqrt(discriminant)
@@ -268,15 +270,24 @@ def field(q):
             assert 729*certificate[1]**4 <= 1024*q
             cube_classes += 1
     lifted = {}
+    small_norm = {}
+    separation = {}
     layers = {}
     exponents = (1, 2, 3, 5, 7, 9) if q <= 500 else (1, 2, 3, 5)
     for exponent in exponents:
         total = 0
         simple_count = simple_killed = 0
+        below = shared_below = killed_below = 0
         for ideal, order in zip(reps, orders):
             found = power_witness(q, u, v, ideal, exponent) is not None
             assert found == (exponent % order == 0), (q, ideal, exponent, order)
             a, t = ideal
+            if a > 1 and 4*a**exponent < q:
+                below += 1
+                shared_below += math.gcd(a, q) > 1
+                if found:
+                    assert exponent % 2 == 0 and order in (1, 2), (q, ideal, exponent, order)
+                    killed_below += 1
             if math.gcd(a, 2*t+u) == 1:
                 single = lifted_power_witness(q, u, v, ideal, exponent) is not None
                 assert single == found, (q, ideal, exponent)
@@ -287,6 +298,16 @@ def field(q):
             total += found
         layers[exponent] = total
         lifted[exponent] = (simple_count, simple_killed)
+        small_norm[exponent] = (below, shared_below, killed_below)
+        if exponent % 2:
+            # Distinct normalized primitive roots in this range must have distinct powers.
+            cutoff = 0
+            while 4*(cutoff+1)**(2*exponent) < q:
+                cutoff += 1
+            small = [i for i in ideals if i[0] <= cutoff]
+            powers = [table_power(table, by_ideal[i], exponent) for i in small]
+            assert len(set(powers)) == len(small) and len(small)*total <= h, (q, exponent)
+            separation[exponent] = (cutoff, len(small), total)
     assert layers[1] == 1 and layers[3] == cube_classes
     order_square = {}
     for p in (3, 5, 7):
@@ -303,7 +324,7 @@ def field(q):
         possible = {a for a in {ideal[0] for ideal in reps} if norm_equation_possible(q, u, a**p)}
         norm_only[p] = sum(a in possible for a, t in reps)
         assert norm_only[p] >= layers[p]
-    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers, order_square, norm_only, lifted
+    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers, order_square, norm_only, lifted, small_norm, separation
 
 
 def pari_groups(gp, qs):
@@ -345,11 +366,13 @@ def main():
     cubic = Counter()
     layer_totals = {}
     lifted_totals = {}
+    small_norm_totals = {}
+    separation_totals = {}
     conditional = {p: Counter() for p in (3, 5, 7)}
     norm_only_counts = {p: Counter() for p in (3, 5)}
     shown = {}
     for q in qs:
-        h, primary, candidates, max_y, cube_classes, layers, order_square, norm_only, lifted = field(q)
+        h, primary, candidates, max_y, cube_classes, layers, order_square, norm_only, lifted, small_norm, separation = field(q)
         if expected:
             assert (h, primary) == expected[q], (q, h, primary, expected[q])
         stats["fields"] += 1
@@ -364,6 +387,25 @@ def main():
                 totals["fields"] += 1
                 totals["classes_tested"] += h
                 totals["killed"] += killed
+            for exponent, (cutoff, count, kernel) in separation.items():
+                totals = separation_totals.setdefault(exponent, {"fields": 0, "primitive_roots": 0,
+                    "strict_improvement_over_class_number": 0, "sharp_positive_bounds": 0,
+                    "max_primitive_roots": 0, "proved_cyclic_order_p_squared": 0, "example": None})
+                totals["fields"] += 1
+                totals["primitive_roots"] += count
+                totals["strict_improvement_over_class_number"] += count > 1
+                totals["sharp_positive_bounds"] += count*kernel == h
+                if exponent in (3, 5) and exponent in order_square and h < count*exponent**2:
+                    assert kernel == exponent and primary[exponent] == [exponent**2]
+                    totals["proved_cyclic_order_p_squared"] += 1
+                if count > totals["max_primitive_roots"]:
+                    totals["max_primitive_roots"] = count
+                    totals["example"] = {"D": -q, "cutoff": cutoff, "h": h, "kernel": kernel}
+            for exponent, (below, ramified, killed) in small_norm.items():
+                totals = small_norm_totals.setdefault(exponent, {"below_bound": 0, "below_sharing_discriminant": 0, "killed_below": 0})
+                totals["below_bound"] += below
+                totals["below_sharing_discriminant"] += ramified
+                totals["killed_below"] += killed
             for exponent, (tested, killed) in lifted.items():
                 totals = lifted_totals.setdefault(exponent, {"representatives_tested": 0, "killed": 0})
                 totals["representatives_tested"] += tested
@@ -394,7 +436,8 @@ def main():
                       "counts": stats, "primary_types_through_limit": distribution,
                       "cubic_witnesses_through_limit": cubic, "power_witnesses": layer_totals,
                       "order_square_by_one_layer": conditional, "norm_only_comparison": norm_only_counts,
-                      "lifted_simple_root": lifted_totals,
+                      "lifted_simple_root": lifted_totals, "all_ideal_norm_bound": small_norm_totals,
+                      "odd_power_separation": separation_totals,
                       "examples": shown}, indent=2))
 
 

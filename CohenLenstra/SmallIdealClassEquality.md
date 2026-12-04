@@ -137,6 +137,43 @@ For example, a field belongs to the order-nine sample precisely when $T_{27}=9$.
 
 For $D=-12451$, outside this uniform sample, $T_5=T_{125}=25$ and the entire 5-primary group is $C_5\times C_5$. The conjectured elementary fraction within the order-$p^2$ sample is $1/p^2$. A known unconditional result already forces $T_5\ge25$ in at least a constant times $X^{1/3}/(\log X)^2$ fields up to $X$. Bartz, Levin and Thamminana prove that rank lower bound. The joint condition $T_5=T_{125}=25$ still requires an estimate for the exact group size. [Bartz, Levin and Thamminana, Theorem 1.3](https://link.springer.com/article/10.1007/s11139-025-01184-6) · [Finite calculations](check-small-ideal-classes.py)
 
+## Bounding odd torsion with small ideals
+
+Let $h$ be the class number of an imaginary quadratic field of discriminant $D<0$. Write $T_n$ for the number of ideal classes $g$ satisfying $g^n=1$. I proved that for every positive odd $n$, a primitive ideal of norm $a>1$ with $[I]^n=1$ satisfies
+
+$$
+|D|\le 4a^n.
+$$
+
+The norm $a$ may share primes with $D$. The integer search can therefore skip every primitive representative with $a>1$ and $4a^n<|D|$ at every odd-prime power used by the registered conjecture. [Lean proof](QuadraticOddPowerBound.lean) · [Registered frequency in terms of these power counts](QuadraticPowerNormProfiles.lean)
+
+A stronger consequence bounds $T_n$ itself. Choose an integer $B\ge1$ with $4B^{2n}<|D|$. Use an integral basis $1,\omega$ with $\omega^2=u\omega-v$. Count the pairs $(a,t)$ with $1\le a\le B$, $0\le t<a$ and $t^2+ut+v\equiv0\bmod a$. If there are $M$ such pairs, then
+
+$$
+M T_n\le h.
+$$
+
+For example, $D=-367$ has $h=9$. At $n=3$ take $B=2$, since $4\cdot2^6=256<367$. Here $\omega^2=\omega-92$. The pairs are $(1,0),(2,0),(2,1)$, so $3T_3\le9$. A group of order nine has at least three elements killed by three. Thus $T_3=3$ and the class group is cyclic of order nine. This distinguishes the two groups of order nine using the class number and roots modulo two. [Cardinality proof](QuadraticOddPowerBound.lean) · [Field computation](check-small-ideal-classes.py)
+
+**Why the bound holds.** Suppose $I^n=(x+y\omega)$ and $\operatorname{Norm}(I)=a$. The identity $(2x+uy)^2+|D|y^2=4a^n$ forces $y=0$ when $4a^n<|D|$. Then $x^2=a^n$. Comparing positive $n$th powers gives $I^2=(a)$ by unique factorization of ideals. Its class is killed by both $2$ and $n$. If $n$ is odd, the class is trivial. A primitive ideal contains some $t+\omega$. If a rational integer $x$ generates this ideal, comparing the coefficient of $\omega$ gives $x\mid1$, so its norm is one. Applying the norm identity again at exponent one proves the bound for $a>1$. [Ideal factorization](IdealPowerRigidity.lean) · [Norm and principal-ideal arguments](QuadraticOddPowerBound.lean)
+
+For two pairs in the count, write $I,J$ for their ideals. If their $n$th powers are equal as classes, apply the same argument to $I\overline J$. Its norm is $ab\le B^2$, so $[I]=[J]$. The exact equality test gives a witness with $y=0$, $x^2=ab$, $a\mid x$, $b\mid x$ and $ab\mid x(s-t)$. Hence $a=b=|x|$. The last divisibility and the normalized residues give $s=t$. Thus different pairs have different $n$th powers. Their $M$ translates of the $T_n$-element kernel are disjoint subsets of the class group. [Exact field equality and conjugate ideals](SmallIdealClassEquality.lean) · [Uniqueness of normalized pairs](SmallPowerSeparation.lean) · [Bound for a finite family of ideals](QuadraticOddPowerBound.lean)
+
+Oddness matters. For $D=-68$, the ideal $(2,1+\sqrt{-17})$ has norm two and its square is $(2)$. It is nonprincipal because $x^2+17y^2=2$ has no integer solutions. Thus $4\cdot2^2=16<68$ at exponent two. The census found 4,713 nonidentity classes killed by two below their threshold. [Reproducible integer tests](check-small-ideal-classes.py)
+
+Across the 3,043 fields through $|D|=10{,}000$, the multiplication tables gave the following results. The second column counts canonical representatives with $a>1$ and $4a^n<|D|$. None was killed by the indicated odd power.
+
+| $n$ | Representatives below threshold | Of these, $\gcd(a,D)>1$ | Fields where $M>1$ | Order-$n^2$ groups certified cyclic by the bound |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 23,808 | 5,070 | 2,424 | 30 of 236 |
+| 5 | 6,945 | 1,687 | 1,197 | 18 of 49 |
+
+For the last column, $n$ is prime and $n^2$ exactly divides $h$. Whenever $h<Mn^2$, the bound excludes the elementary group $C_n\times C_n$. The census checked each classification against the computed group. It also checked the extra field $D=-12451$ outside the uniform sample. [Finite data](OddPowerBoundsCheck.json) · [Reproduction script](check-small-ideal-classes.py)
+
+I formalized this result as Syxtek with Codex. Ellenberg and Venkatesh describe the classical small-generator argument and its application to torsion in section 1.1. The proof uses Mathlib’s ideal factorization, quadratic norms and class groups. Run `python check-quadratic-excess-first-moment.py --odd-power-only --lean lean` in the pinned environment to check the 14 declarations, their axioms and the standalone Activity draft. [Ellenberg and Venkatesh](https://people.math.wisc.edu/~ellenberg/Scholz-submit-july17.pdf) · [Lean verification command](check-quadratic-excess-first-moment.py) · [Reusable declaration](OddPowerRigidityActivity.txt)
+
+The registered conjecture asks for a limiting frequency over discriminants. For groups of order nine, the next counting question is how often $T_3=9$ among the fields with $T_{27}=9$ that survive the bound. The conjectured conditional fraction over the entire order-nine family is $1/9$. These finite checks give no estimate for that limit. [Exact conditional counting problem](ConditionalPowerCounts.lean) · [Left to Solve statement](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)
+
 ## What the finite computation checked
 
 The complete sample $q\le10{,}000$ contains **3,043 fields**. At three the counts were as follows.
