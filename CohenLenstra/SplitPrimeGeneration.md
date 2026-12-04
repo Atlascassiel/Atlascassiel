@@ -33,6 +33,8 @@ $$256q<(400p^2)^{12}.$$
 
 Thus every possible success lies below this explicit cutoff apart from at most one field. The possible exception is common to all $p$. The three integer inequalities are machine-checked. The analytic lower bound comes from Tatuzawa’s published theorem. [Lean inequalities](SmallIdealCyclicityLimit.lean) · [Tatuzawa, formula (1) and Theorem 1](https://www.jstage.jst.go.jp/article/jjm1924/21/0/21_0_163/_pdf/-char/en)
 
+A smaller bound on the split primes suffices for three unbounded surjection averages. The weighted error tends to zero even for targets with three generators. [Quantitative comparison and arithmetic inputs](SplitPrimeMoments.md)
+
 ## What remains open
 
 The split-prime subgroup determines a field’s contribution at every discriminant. Cohen–Lenstra asks how often each resulting group occurs as the bound on the discriminant grows. A concrete unresolved case is the mean number of surjections onto $C_3\times C_3$. In the cubic-field formulation it asks for an asymptotic count of distinct cubic fields with exactly the same fundamental discriminant. Klagsbrun’s averages already control the proportion of fields in which a fixed set of small primes misses part of the 3-primary group. The relations among the generators still determine its shape. [Exact collision count and conjectured constant](CubicCollisionFactors.md) · [Klagsbrun’s Theorems 2 and 3](https://arxiv.org/pdf/1701.02834) · [Registered conjecture](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the error from using small split primes to count surjections onto groups with one, two or three independent generators of order three. This transfers the known first mean and its secondary term. For the three-generator mean the error decays as a constant times $X^{-0.0318}$, using the published generation and torsion bounds. The higher limiting means remain open. [Proof, sources and rank-three example](SplitPrimeMoments.md)
+
 I proved that one ideal above each bounded split prime recovers the full odd part of a quadratic class group, including noncyclic shapes. The same subgroup preserves every surjection onto an odd-order abelian group. All 93,501 class squares in the uniform sample passed an independent check. I also proved that the earlier sufficient cyclicity bound can succeed only finitely often for each fixed prime, using Tatuzawa’s class-number estimate. The distribution of these groups remains open. [Proof, examples and limits](SplitPrimeGeneration.md)
 
 I proved that one split rational prime detects a cyclic odd Sylow subgroup in a quadratic class group. The test distinguished both groups of order nine, including fields where every candidate prime fails. It agreed with PARI in all 36,362 cases through absolute discriminant 100,000. The limiting shape frequencies remain open. [Proof, worked examples and census](SplitPrimeCyclicity.md)

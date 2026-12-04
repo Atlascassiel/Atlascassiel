@@ -19,11 +19,14 @@ pari_groups = cyclicity["pari_groups"]
 IDENTITY = (1, 0)
 
 
-def split_subgroup(q, u, v):
+def split_subgroup(q, u, v, *, max_prime=None):
     """Use either root of each small split prime. No class number or group structure is supplied."""
     group = {IDENTITY}
     generators = []
-    for prime in primes_through(isqrt(4*q) // 3):
+    bound = isqrt(4*q) // 3
+    if max_prime is not None:
+        bound = min(bound, max_prime)
+    for prime in primes_through(bound):
         if q % prime == 0:
             continue
         roots = [t for t in range(prime) if (t*t + u*t + v) % prime == 0]
