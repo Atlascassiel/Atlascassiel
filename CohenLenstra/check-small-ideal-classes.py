@@ -168,6 +168,7 @@ def field(q):
             result = index_of(product)
             certificate = product_witness(q, u, v, left, reps[j], reps[result])
             assert certificate is not None
+            assert 729*certificate[1]**4 <= 1024*q
             max_y = max(max_y, certificate[1])
             table[i][j] = table[j][i] = result
     assert table[0] == list(range(h))
@@ -187,7 +188,14 @@ def field(q):
             raise AssertionError((q, i, "missing order"))
         assert h % order == 0
         orders.append(order)
-    return h, primary_from_orders(orders), len(ideals), max_y
+    cube_classes = 0
+    for i, (a, t) in enumerate(reps):
+        certificate = product_witness(q, u, v, (a, t), (a, t), (a, -t-u))
+        assert (certificate is not None) == (3 % orders[i] == 0)
+        if certificate is not None:
+            assert 729*certificate[1]**4 <= 1024*q
+            cube_classes += 1
+    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes
 
 
 def pari_groups(gp, qs):
@@ -226,9 +234,10 @@ def main():
     expected = pari_groups(args.gp, qs) if args.gp else {}
     stats = Counter()
     distribution = {p: Counter() for p in (3, 5, 7)}
+    cubic = Counter()
     shown = {}
     for q in qs:
-        h, primary, candidates, max_y = field(q)
+        h, primary, candidates, max_y, cube_classes = field(q)
         if expected:
             assert (h, primary) == expected[q], (q, h, primary, expected[q])
         stats["fields"] += 1
@@ -238,6 +247,11 @@ def main():
         stats["max_product_y"] = max(stats["max_product_y"], max_y)
         if q <= args.limit:
             stats["fields_through_limit"] += 1
+            cubic["classes_killed_by_three"] += cube_classes
+            cubic["ordered_independent_pairs"] += (cube_classes-1)*(cube_classes-3)
+            if h % 9 == 0 and h % 27:
+                cubic["fields_with_three_part_of_order_nine"] += 1
+                cubic["classes_killed_by_three_in_these_fields"] += cube_classes
             for p, counts in distribution.items():
                 kind = " x ".join(str(n) for n in primary.get(p, [])) or "1"
                 counts[kind] += 1
@@ -247,7 +261,7 @@ def main():
                for counts in distribution.values())
     print(json.dumps({"through": args.limit, "pari_certified": len(expected),
                       "counts": stats, "primary_types_through_limit": distribution,
-                      "examples": shown}, indent=2))
+                      "cubic_witnesses_through_limit": cubic, "examples": shown}, indent=2))
 
 
 if __name__ == "__main__":

@@ -458,4 +458,71 @@ theorem bounded_product_exists (hd : d < 0) (I J : Primitive d)
   push_cast at h
   linarith only [h]
 
+def Primitive.conjugate (I : Primitive d) : Primitive d where
+  a := I.a
+  t := -I.t-U d
+  positive := I.positive
+  root := by
+    convert I.root using 1
+    ring
+
+def identityIdeal (d : ℤ) : Primitive d := ⟨1,0,Nat.one_pos,by simp⟩
+
+private theorem identity_class : ClassGroup.mk0 (identityIdeal d).ideal = 1 := by
+  have h : ((identityIdeal d).ideal : Ideal (𝓞 (K d))) = ⊤ :=
+    Ideal.absNorm_eq_one_iff.mp (ideal_norm (identityIdeal d))
+  have e : (identityIdeal d).ideal = 1 := Subtype.ext (h.trans Ideal.one_eq_top.symm)
+  rw [e,map_one]
+
+theorem conjugate_class (hd : d < 0) (I : Primitive d) :
+    ClassGroup.mk0 I.conjugate.ideal = (ClassGroup.mk0 I.ideal)⁻¹ := by
+  obtain ⟨k,hk⟩ := I.root
+  have hfit : productFits I I.conjugate (identityIdeal d) I.a 0 := by
+    let a : ℤ := I.a
+    let t := I.t
+    let u := U d
+    let v := V d
+    have root : t^2+u*t+v=a*k := hk
+    have eqv : productFits I I.conjugate (identityIdeal d) I.a 0 ↔
+        (((a*a ∣ 0) ∧ (a*a ∣ a*a*a)) ∧ ((a*a ∣ a*a) ∧ (a*a ∣ a*a*(-t-u)))) ∧
+        (((a*a ∣ a*a) ∧ (a*a ∣ a*a*t)) ∧ ((a*a ∣ 0) ∧ (a*a ∣ -a*(t^2+u*t+v)))) := by
+      dsimp [productFits,scaledCoordinates,scalar,identityIdeal,Primitive.conjugate,a,t,u,v]
+      ring_nf
+    apply eqv.mpr
+    exact ⟨⟨⟨dvd_zero _,dvd_mul_right _ _⟩,⟨dvd_rfl,dvd_mul_right _ _⟩⟩,
+      ⟨⟨dvd_rfl,dvd_mul_right _ _⟩,⟨dvd_zero _,⟨-k,by rw [root]; ring⟩⟩⟩⟩
+  have product := (class_product_iff hd I I.conjugate (identityIdeal d)).mpr
+    ⟨I.a,0,by simp [normValue,identityIdeal,Primitive.conjugate,pow_two],hfit⟩
+  rw [identity_class] at product
+  apply eq_inv_iff_mul_eq_one.mpr
+  rw [mul_comm]
+  exact product
+
+/-- Cubic torsion in the actual class group has a single bounded norm witness. -/
+theorem cube_eq_one_iff (hd : d < 0) (I : Primitive d) :
+    (ClassGroup.mk0 I.ideal)^3 = 1 ↔
+      ∃ x y : ℤ, normValue (U d) (V d) x y = (I.a : ℤ)^3 ∧
+        productFits I I I.conjugate x y := by
+  have test := class_product_iff hd I I I.conjugate
+  rw [conjugate_class hd] at test
+  have one : (ClassGroup.mk0 I.ideal)^3 = 1 ↔
+      ClassGroup.mk0 I.ideal * ClassGroup.mk0 I.ideal = (ClassGroup.mk0 I.ideal)⁻¹ := by
+    rw [eq_inv_iff_mul_eq_one,pow_succ,pow_two]
+  rw [one,test]
+  simp only [Primitive.conjugate,Nat.cast_mul]
+  ring_nf
+
+theorem bounded_cube_eq_one_iff (hd : d < 0) (I : Primitive d)
+    (small : 9*(I.a : ℤ)^2 ≤ 4*(4*V d-(U d)^2)) :
+    (ClassGroup.mk0 I.ideal)^3 = 1 ↔
+      ∃ x y : ℤ, 729*y^4 ≤ 1024*(4*V d-(U d)^2) ∧
+        normValue (U d) (V d) x y = (I.a : ℤ)^3 ∧ productFits I I I.conjugate x y := by
+  rw [cube_eq_one_iff hd]
+  constructor
+  · rintro ⟨x,y,h,fit⟩
+    refine ⟨x,y,fourth_power_bound (abs_discriminant_pos hd) small small small ?_,h,fit⟩
+    nlinarith only [square_identity (U d) (V d) x y,h,sq_nonneg (2*x+U d*y)]
+  · rintro ⟨x,y,_,h,fit⟩
+    exact ⟨x,y,h,fit⟩
+
 end CohenLenstraWork.SmallIdealClassEquality

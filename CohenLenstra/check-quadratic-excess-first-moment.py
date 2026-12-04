@@ -98,6 +98,7 @@ FOLLOWUP = {
         "abs_discriminant_pos", "class_eq_iff", "class_eq_iff_three_rows",
         "primitive_representative", "covers_all_classes", "class_product_iff",
         "product_row_bound", "fourth_power_bound", "bounded_product_exists",
+        "conjugate_class", "cube_eq_one_iff", "bounded_cube_eq_one_iff",
     ),
 }
 

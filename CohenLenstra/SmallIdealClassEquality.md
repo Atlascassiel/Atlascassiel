@@ -43,6 +43,29 @@ $$
 
 For each possible $y$, test whether $4abc-qy^2=(2x+uy)^2$ and the eight divisibilities hold. The bound applies to every field.
 
+## A count with a known limiting mean
+
+At three, testing whether a class satisfies $[I]^3=1$ needs a single norm equation. Conjugation sends $I=(a,t)$ to $\overline I=(a,-t-u)$. Its class is $[I]^{-1}$. Thus $[I]^3=1$ is equivalent to $[I][I]=[\overline I]$. In the product test take both inputs equal to $I$ and take the output to be $\overline I$. The norm equation becomes
+
+$$
+(2x+uy)^2+qy^2=4a^3,\qquad 729y^4\le1024q.
+$$
+
+Use the four generator pairs as before. For each discriminant, order the candidate pairs by $(a,t)$ and retain the first representative of each class using the equality test. Let $T(q)$ count the retained representatives that pass this cubic test. The Lean theorems `conjugate_class` and `bounded_cube_eq_one_iff` prove the field-level equivalence. They give $T(q)=|\mathrm{Cl}(\mathbf Q(\sqrt{-q}))[3]|$. Each successful class contributes one, regardless of how many norm witnesses it has. [Cubic specialization](SmallIdealClassEquality.lean)
+
+This identifies one average of the integer test unconditionally. By Davenport–Heilbronn its mean over negative fundamental discriminants tends to 2. More precisely, Theorem 1.2 of Bhargava, Taniguchi and Thorne gives
+
+$$
+\sum_{\substack{0<q<X\\-q\ {\rm fundamental}}} T(q)
+=\frac{6}{\pi^2}X+B^-X^{5/6}+O_\epsilon(X^{2/3+\epsilon}),
+$$
+
+where $B^-<0$ is their explicit secondary coefficient. I use their analytic theorem here. The new formal calculation identifies exactly which bounded integer predicates its sum counts. [Bhargava, Taniguchi and Thorne, Theorem 1.2](https://arxiv.org/pdf/2107.12819) · [Normalization by the number of fields](SecondaryRankDeficit.md)
+
+The remaining distinction is visible among fields whose 3-primary group has order nine. The only possibilities are $C_9$ and $C_3\times C_3$, with $T(q)=3$ and $9$ respectively. At any cutoff with a nonempty sample, their conditional elementary-group fraction is exactly $(\operatorname{mean}T-3)/6$. The conjectured conditional fraction is $1/9$ because the two automorphism groups have orders 6 and 48. Thus this part of the conjecture requires the **conditional** mean to tend to $11/3$. The unconditional mean above gives a sum over all group orders.
+
+Through $q=10{,}000$, the cubic test counted 5,167 classes across 3,043 fields. In the order-nine sample it counted 738 classes in 236 fields. The conditional identity gives $(738/236-3)/6=5/236$, agreeing with the five elementary groups in the table. The same census gives 336 ordered independent pairs of three-torsion classes, all in seven fields. The arithmetic needed to estimate these restricted or paired counts remains open. [Direct per-class checks](check-small-ideal-classes.py)
+
 ## What the finite computation checked
 
 The complete sample $q\le10{,}000$ contains **3,043 fields**. At three the counts were as follows.
