@@ -525,4 +525,190 @@ theorem bounded_cube_eq_one_iff (hd : d < 0) (I : Primitive d)
   · rintro ⟨x,y,_,h,fit⟩
     exact ⟨x,y,h,fit⟩
 
+
+/-- Test a power of a two-generator ideal on its mixed products. -/
+theorem two_generator_power {R : Type*} [CommRing R] (g h : R) (L H : Ideal R)
+    (basis : L = Ideal.span {g} ⊔ Ideal.span {h}) (n : ℕ) (z : R) :
+    Ideal.span {z} * L^n ≤ H ↔
+      ∀ k ≤ n, z*g^(n-k)*h^k ∈ H := by
+  induction n generalizing z with
+  | zero => simp
+  | succ n ih =>
+    have step : Ideal.span {z} * L^(n+1) =
+        Ideal.span {z*g} * L^n ⊔ Ideal.span {z*h} * L^n := by
+      conv_lhs => rw [pow_succ',← mul_assoc]
+      have basic : Ideal.span {z} * L = Ideal.span {z*g} ⊔ Ideal.span {z*h} := by
+        rw [basis,Ideal.mul_sup,Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_mul_span_singleton]
+      rw [basic,Ideal.sup_mul]
+    rw [step,sup_le_iff,ih,ih]
+    constructor
+    · rintro ⟨left,right⟩ k hk
+      cases k with
+      | zero => simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using left 0 (Nat.zero_le n)
+      | succ k =>
+        have hk' : k ≤ n := by omega
+        simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using right k hk'
+    · intro hmem
+      constructor
+      · intro k hk
+        have q := hmem k (by omega)
+        rw [show n+1-k = (n-k)+1 by omega,pow_succ] at q
+        simpa [mul_assoc,mul_comm,mul_left_comm] using q
+      · intro k hk
+        have q := hmem (k+1) (by omega)
+        simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using q
+
+omit [Fact (Squarefree d)] [Fact (d ≠ 1)] in
+private theorem scalar_power (a : ℤ) (n : ℕ) :
+    (scalar d a)^n = scalar d (a^n) := by
+  induction n with
+  | zero => apply QuadraticAlgebra.ext <;> simp [scalar] <;> rfl
+  | succ n ih =>
+    rw [pow_succ,ih]
+    apply QuadraticAlgebra.ext <;> simp [scalar,pow_succ]
+
+private theorem scalar_member (n : ℕ) (w : A d) :
+    ringOfIntegersEquiv d w ∈ Ideal.span {ringOfIntegersEquiv d (scalar d n)} ↔
+      (n : ℤ) ∣ w.re ∧ (n : ℤ) ∣ w.im := by
+  have ht : ((identityIdeal d).ideal : Ideal (𝓞 (K d))) = ⊤ :=
+    Ideal.absNorm_eq_one_iff.mp (ideal_norm (identityIdeal d))
+  have q := scaled_mem (identityIdeal d) n w.re w.im
+  rw [ht,← Ideal.one_eq_top,mul_one] at q
+  simpa [identityIdeal,and_comm] using q
+
+private theorem cancel_power_factor {a w : ℤ} (ha : a ≠ 0) {k n : ℕ} (hk : k ≤ n) :
+    a^n ∣ a^(n-k)*w ↔ a^k ∣ w := by
+  have powers : a^n = a^(n-k)*a^k := by rw [← pow_add,Nat.sub_add_cancel hk]
+  rw [powers]
+  constructor
+  · rintro ⟨c,hc⟩
+    exact ⟨c,mul_left_cancel₀ (pow_ne_zero (n-k) ha) (by simpa only [mul_assoc] using hc)⟩
+  · rintro ⟨c,rfl⟩
+    exact ⟨c,by ring⟩
+
+/-- Integer divisibilities for powers of a single primitive ideal. -/
+def powerFits (I : Primitive d) (n : ℕ) (x y : ℤ) : Prop :=
+  ∀ k ≤ n,
+    let w : A d := (⟨x,y⟩ : A d)*(⟨I.t,1⟩ : A d)^k
+    (I.a : ℤ)^k ∣ w.re ∧ (I.a : ℤ)^k ∣ w.im
+
+/-- A single norm equation detects every torsion layer of the actual field class group. -/
+theorem pow_eq_one_iff (hd : d < 0) (I : Primitive d) (n : ℕ) :
+    (ClassGroup.mk0 I.ideal)^n = 1 ↔
+      ∃ x y : ℤ, normValue (U d) (V d) x y = (I.a : ℤ)^n ∧ powerFits I n x y := by
+  let e := ringOfIntegersEquiv d
+  let g := scalar d I.a
+  let h : A d := ⟨I.t,1⟩
+  let L : Ideal (𝓞 (K d)) := I.ideal
+  let H : Ideal (𝓞 (K d)) := Ideal.span {e (scalar d (I.a^n : ℕ))}
+  have fieldPower : e (scalar d (I.a^n : ℕ)) = (e g)^n := by
+    rw [← map_pow]
+    simp [g,scalar_power]
+  have mem : e (scalar d (I.a^n : ℕ)) ∈ L^n := by
+    rw [fieldPower]
+    exact Ideal.pow_mem_pow ((image_mem I I.a 0).mpr (by simp)) n
+  have nrm : Ideal.absNorm ((I.ideal^n : (Ideal (𝓞 (K d)))⁰) : Ideal (𝓞 (K d))) = I.a^n := by
+    change Ideal.absNorm ((I.ideal : Ideal (𝓞 (K d)))^n) = _
+    rw [map_pow,ideal_norm]
+  have eq := norm_and_inclusion hd 1 (I.ideal^n) 1 (I.a^n) Nat.one_pos (pow_pos I.positive n)
+    (by simp) nrm mem
+  rw [eq_comm,← map_pow]
+  convert eq using 1
+  · simp
+  simp only [Nat.cast_one,one_mul,Nat.cast_pow,OneMemClass.coe_one,mul_one]
+  apply exists_congr
+  intro x
+  apply exists_congr
+  intro y
+  apply and_congr_right
+  intro _
+  let z : A d := ⟨x,y⟩
+  change powerFits I n x y ↔ Ideal.span {e z} * L^n ≤ H
+  rw [two_generator_power (e g) (e h) L H (primitive_span I)]
+  apply forall_congr'
+  intro k
+  apply forall_congr'
+  intro hk
+  have form : e z*(e g)^(n-k)*(e h)^k =
+      e (scalar d ((I.a : ℤ)^(n-k)) * (z*h^k)) := by
+    rw [← map_pow,← map_pow,← map_mul,← map_mul,show g^(n-k) = scalar d ((I.a : ℤ)^(n-k)) from scalar_power _ _]
+    congr 1
+    ac_rfl
+  rw [form]
+  change _ ↔ _ ∈ Ideal.span {e (scalar d (I.a^n : ℕ))}
+  rw [scalar_member]
+  simp only [scalar,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,mul_zero,zero_mul,
+    add_zero,Nat.cast_pow]
+  rw [cancel_power_factor (by exact_mod_cast I.positive.ne') hk,
+    cancel_power_factor (by exact_mod_cast I.positive.ne') hk]
+
+theorem bounded_pow_eq_one_iff (hd : d < 0) (I : Primitive d) (n : ℕ) :
+    (ClassGroup.mk0 I.ideal)^n = 1 ↔ ∃ x y : ℤ,
+      (4*V d-(U d)^2)*y^2 ≤ 4*(I.a : ℤ)^n ∧
+      normValue (U d) (V d) x y = (I.a : ℤ)^n ∧ powerFits I n x y := by
+  rw [pow_eq_one_iff hd]
+  constructor
+  · rintro ⟨x,y,hn,hf⟩
+    exact ⟨x,y,by nlinarith only [square_identity (U d) (V d) x y,hn,sq_nonneg (2*x+U d*y)],hn,hf⟩
+  · rintro ⟨x,y,_,hn,hf⟩
+    exact ⟨x,y,hn,hf⟩
+
+
+/-- Bounded representatives passing the integer norm test at exponent n. -/
+def PowerCandidate (d : ℤ) (n : ℕ) :=
+  {I : Primitive d // 0 ≤ I.t ∧ I.t < I.a ∧
+    9*(I.a : ℤ)^2 ≤ 4*(4*V d-(U d)^2) ∧
+    ∃ x y : ℤ, (4*V d-(U d)^2)*y^2 ≤ 4*(I.a : ℤ)^n ∧
+      normValue (U d) (V d) x y = (I.a : ℤ)^n ∧ powerFits I n x y}
+
+def sameCandidate {n : ℕ} (I J : PowerCandidate d n) : Prop :=
+  ∃ x y : ℤ, (y = -1 ∨ y = 0 ∨ y = 1) ∧
+    (2*x+U d*y)^2 = 4*(I.val.a : ℤ)*J.val.a-(4*V d-(U d)^2)*y^2 ∧
+    fits (U d) (V d) I.val.a I.val.t J.val.a J.val.t x y
+
+private theorem sameCandidate_iff (hd : d < 0) {n : ℕ} (I J : PowerCandidate d n) :
+    sameCandidate I J ↔ ClassGroup.mk0 I.val.ideal = ClassGroup.mk0 J.val.ideal := by
+  have hI := I.property.2.2.1
+  have hJ := J.property.2.2.1
+  apply (class_eq_iff_three_rows hd I.val J.val ?_).symm
+  nlinarith only [hI,hJ,sq_nonneg ((I.val.a : ℤ)-(J.val.a : ℤ)),abs_discriminant_pos hd]
+
+def candidateSetoid (hd : d < 0) (n : ℕ) : Setoid (PowerCandidate d n) where
+  r := sameCandidate
+  iseqv := ⟨fun I => (sameCandidate_iff hd I I).mpr rfl,
+    fun {I J} h => (sameCandidate_iff hd J I).mpr ((sameCandidate_iff hd I J).mp h).symm,
+    fun {I J K} h k => (sameCandidate_iff hd I K).mpr
+      (((sameCandidate_iff hd I J).mp h).trans ((sameCandidate_iff hd J K).mp k))⟩
+
+/-- Count each equivalence class of successful bounded integer pairs once. -/
+noncomputable def arithmeticPowerCount (hd : d < 0) (n : ℕ) : ℕ :=
+  Nat.card (Quotient (candidateSetoid hd n))
+
+/-- The count defined from integers equals the torsion count in the actual field. -/
+theorem arithmetic_power_count_eq (hd : d < 0) (n : ℕ) :
+    arithmeticPowerCount hd n =
+      Nat.card (powMonoidHom n : ClassGroup (𝓞 (K d)) →* ClassGroup (𝓞 (K d))).ker := by
+  let A := ClassGroup (𝓞 (K d))
+  let L := (powMonoidHom n : A →* A).ker
+  let f (I : PowerCandidate d n) : L :=
+    ⟨ClassGroup.mk0 I.val.ideal, (bounded_pow_eq_one_iff hd I.val n).mpr I.property.2.2.2⟩
+  let F : Quotient (candidateSetoid hd n) → L := Quotient.lift f
+    (fun I J h => Subtype.ext ((sameCandidate_iff hd I J).mp h))
+  have inj : Function.Injective F := by
+    intro X Y
+    induction X using Quotient.inductionOn with
+    | _ I =>
+      induction Y using Quotient.inductionOn with
+      | _ J =>
+        intro h
+        apply Quotient.sound
+        exact (sameCandidate_iff hd I J).mpr (congrArg Subtype.val h)
+  have onto : Function.Surjective F := by
+    rintro ⟨C,h⟩
+    obtain ⟨I,he,ht,hta,hsmall⟩ := covers_all_classes hd C
+    have killed : (ClassGroup.mk0 I.ideal)^n = 1 := by rw [he]; exact h
+    let w : PowerCandidate d n := ⟨I,ht,hta,hsmall,(bounded_pow_eq_one_iff hd I n).mp killed⟩
+    exact ⟨Quotient.mk _ w,Subtype.ext he⟩
+  exact Nat.card_congr (Equiv.ofBijective F ⟨inj,onto⟩)
+
 end CohenLenstraWork.SmallIdealClassEquality

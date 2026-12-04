@@ -1,0 +1,38 @@
+DONE: Any power of a two-generator ideal can be tested on just n+1 mixed products. In the quadratic field this gives a norm equation and integer divisibility tests for every prime-power torsion layer. The distribution of the successful classes across fields is open.
+
+import Mathlib
+
+namespace CohenLenstraWork.SmallIdealClassEquality
+
+theorem two_generator_power {R : Type*} [CommRing R] (g h : R) (L H : Ideal R)
+    (basis : L = Ideal.span {g} ⊔ Ideal.span {h}) (n : ℕ) (z : R) :
+    Ideal.span {z} * L^n ≤ H ↔
+      ∀ k ≤ n, z*g^(n-k)*h^k ∈ H := by
+  induction n generalizing z with
+  | zero => simp
+  | succ n ih =>
+    have step : Ideal.span {z} * L^(n+1) =
+        Ideal.span {z*g} * L^n ⊔ Ideal.span {z*h} * L^n := by
+      conv_lhs => rw [pow_succ',← mul_assoc]
+      have basic : Ideal.span {z} * L = Ideal.span {z*g} ⊔ Ideal.span {z*h} := by
+        rw [basis,Ideal.mul_sup,Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_mul_span_singleton]
+      rw [basic,Ideal.sup_mul]
+    rw [step,sup_le_iff,ih,ih]
+    constructor
+    · rintro ⟨left,right⟩ k hk
+      cases k with
+      | zero => simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using left 0 (Nat.zero_le n)
+      | succ k =>
+        have hk' : k ≤ n := by omega
+        simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using right k hk'
+    · intro hmem
+      constructor
+      · intro k hk
+        have q := hmem k (by omega)
+        rw [show n+1-k = (n-k)+1 by omega,pow_succ] at q
+        simpa [mul_assoc,mul_comm,mul_left_comm] using q
+      · intro k hk
+        have q := hmem (k+1) (by omega)
+        simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using q
+
+end CohenLenstraWork.SmallIdealClassEquality

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I proved in Lean that, for every odd prime, every finite abelian target group and every discriminant cutoff, the registered field frequency equals a count defined by bounded integer norm equations. This gives an exact arithmetic statement of the remaining limit. The fifth-power test agreed with the certified class orders for all 93,501 classes in the 3,043 fields through absolute discriminant 10,000. It selected 5,511 classes. [Proof, worked example and reproducible census](SmallIdealClassEquality.md#every-torsion-layer-by-integer-tests) · [Equivalence with the registered conjecture](QuadraticPowerNormProfiles.lean)
+
 Syxtek proved an integer test for the entire multiplication table of every imaginary quadratic class group. The finite census through absolute discriminant 10,000 gives five groups of type C₃ × C₃ and 231 of type C₉ at three. The limiting frequency is open. [Field-level theorem, worked example and certified census](SmallIdealClassEquality.md)
 
 The test now identifies every class killed by three using one bounded cubic norm equation. The known unrestricted mean tends to 2. For the two groups of order nine, the conjecture instead requires the conditional mean to tend to 11/3. The exact counts through 10,000 are 5,167 over all 3,043 fields and 738 over 236 fields in the order-nine sample. [Cubic norm test and the open conditional average](SmallIdealClassEquality.md#a-count-with-a-known-limiting-mean)

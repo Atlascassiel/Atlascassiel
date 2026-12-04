@@ -79,6 +79,32 @@ def product_witness(q, u, v, left, right, target):
     return None
 
 
+def power_witness(q, u, v, ideal, exponent):
+    """A norm witness and all coordinate divisibilities for [ideal]^exponent = 1."""
+    a, t = ideal
+    norm = a**exponent
+    for y in range(math.isqrt(4*norm // q)+1):
+        discriminant = 4*norm-q*y*y
+        root = math.isqrt(discriminant)
+        if root*root != discriminant:
+            continue
+        for trace in (root, -root):
+            x, parity = divmod(trace-u*y, 2)
+            if parity:
+                continue
+            horizontal, vertical = x, y
+            for _ in range(exponent):
+                # Multiply by t+omega and divide by a at each level.
+                next_x, rem_x = divmod(t*horizontal-v*vertical, a)
+                next_y, rem_y = divmod(horizontal+(t+u)*vertical, a)
+                if rem_x or rem_y:
+                    break
+                horizontal, vertical = next_x, next_y
+            else:
+                return x, y
+    return None
+
+
 def reduced_form(q, u, ideal):
     """Independent Gauss reduction, used solely to check each returned class."""
     a, t = ideal
@@ -195,7 +221,17 @@ def field(q):
         if certificate is not None:
             assert 729*certificate[1]**4 <= 1024*q
             cube_classes += 1
-    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes
+    layers = {}
+    exponents = (1, 2, 3, 5, 7, 9) if q <= 500 else (1, 2, 3, 5)
+    for exponent in exponents:
+        total = 0
+        for ideal, order in zip(reps, orders):
+            found = power_witness(q, u, v, ideal, exponent) is not None
+            assert found == (exponent % order == 0), (q, ideal, exponent, order)
+            total += found
+        layers[exponent] = total
+    assert layers[1] == 1 and layers[3] == cube_classes
+    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers
 
 
 def pari_groups(gp, qs):
@@ -235,9 +271,10 @@ def main():
     stats = Counter()
     distribution = {p: Counter() for p in (3, 5, 7)}
     cubic = Counter()
+    layer_totals = {}
     shown = {}
     for q in qs:
-        h, primary, candidates, max_y, cube_classes = field(q)
+        h, primary, candidates, max_y, cube_classes, layers = field(q)
         if expected:
             assert (h, primary) == expected[q], (q, h, primary, expected[q])
         stats["fields"] += 1
@@ -247,6 +284,11 @@ def main():
         stats["max_product_y"] = max(stats["max_product_y"], max_y)
         if q <= args.limit:
             stats["fields_through_limit"] += 1
+            for exponent, killed in layers.items():
+                totals = layer_totals.setdefault(exponent, {"fields": 0, "classes_tested": 0, "killed": 0})
+                totals["fields"] += 1
+                totals["classes_tested"] += h
+                totals["killed"] += killed
             cubic["classes_killed_by_three"] += cube_classes
             cubic["ordered_independent_pairs"] += (cube_classes-1)*(cube_classes-3)
             if h % 9 == 0 and h % 27:
@@ -256,12 +298,12 @@ def main():
                 kind = " x ".join(str(n) for n in primary.get(p, [])) or "1"
                 counts[kind] += 1
         if q in examples:
-            shown[-q] = {"h": h, "primary": primary, "candidates": candidates}
+            shown[-q] = {"h": h, "primary": primary, "candidates": candidates, "killed_by_power": layers}
     assert all(sum(counts.values()) == stats["fields_through_limit"]
                for counts in distribution.values())
     print(json.dumps({"through": args.limit, "pari_certified": len(expected),
                       "counts": stats, "primary_types_through_limit": distribution,
-                      "cubic_witnesses_through_limit": cubic, "examples": shown}, indent=2))
+                      "cubic_witnesses_through_limit": cubic, "power_witnesses": layer_totals, "examples": shown}, indent=2))
 
 
 if __name__ == "__main__":

@@ -66,6 +66,35 @@ The remaining distinction is visible among fields whose 3-primary group has orde
 
 Through $q=10{,}000$, the cubic test counted 5,167 classes across 3,043 fields. In the order-nine sample it counted 738 classes in 236 fields. The conditional identity gives $(738/236-3)/6=5/236$, agreeing with the five elementary groups in the table. The same census gives 336 ordered independent pairs of three-torsion classes, all in seven fields. The arithmetic needed to estimate these restricted or paired counts remains open. [Direct per-class checks](check-small-ideal-classes.py)
 
+## Every torsion layer by integer tests
+
+For each exponent $n\ge0$, write $T_n(q)$ for the number of ideal classes whose $n$th power is the identity. For a bounded representative $I=(a,t)$, search for $x,y\in\mathbf Z$ with $x^2+uxy+vy^2=a^n$. The search is finite because $qy^2\le4a^n$ and $(2x+uy)^2=4a^n-qy^2$.
+
+Start from $(X,Y)=(x,y)$. Repeat the following operation $n$ times. Both quotients must be integers at every step.
+
+$$
+(X,Y)\longmapsto\left(\frac{tX-vY}{a},\frac{X+(t+u)Y}{a}\right).
+$$
+
+The step multiplies the current element by $(t+\omega)/a$. It tests the generators $a^{n-k}(t+\omega)^k$ of $I^n$ for $0\le k\le n$. Passing every test gives $(x+y\omega)I^n\subseteq(a^n)$. The norm equation makes the indices equal. Conversely, if $[I]^n=1$, the fixed-denominator theorem supplies such a witness. Count each successful class once using the three-row equality test above. The Lean theorem `arithmetic_power_count_eq` proves that this count equals the size of the power-map kernel in the actual class group. [Integer tests and count](SmallIdealClassEquality.lean) · [Standalone generator lemma](IdealPowerActivity.txt)
+
+For $D=-199$, take $\omega^2=\omega-50$ and $I=(2,0)$. The witness $21+\omega$ has norm $441+21+50=512=2^9$ and passes all nine divisions. For $n=3$ the bound $199y^2\le32$ forces $y=0$, and $x^2=8$ has no integer solution. This class therefore has order exactly nine. [Worked-example checker](check-small-ideal-classes.py)
+
+For a target group $G$ of order $p^m$, compare $T_{p^j}(q)$ with the number of elements of $G$ killed by $p^j$, through $j=m+1$. All comparisons pass exactly when the field has the target Sylow subgroup. Once two consecutive kernels agree, no subsequent layer grows. The theorem `integer_frequency_eq` proves equality of the two field frequencies **at every cutoff** in the registered statement. The theorem `exact_conjecture_iff_integer_norm_laws` keeps the original odd primes, finite abelian target groups, discriminant ordering and Cohen–Lenstra weights. The remaining problem is to prove the limiting joint frequencies of these integer tests. [Equivalence with the exact conjecture](QuadraticPowerNormProfiles.lean) · [Earlier group classification](TorsionProfiles.lean)
+
+| Exponent $n$ | Fields tested | Classes tested | Classes killed by $n$ |
+| ---: | ---: | ---: | ---: |
+| 1 | 3,043 | 93,501 | 3,043 |
+| 2 | 3,043 | 93,501 | 8,365 |
+| 3 | 3,043 | 93,501 | 5,167 |
+| 5 | 3,043 | 93,501 | 5,511 |
+| 7 | 153 | 1,026 | 231 |
+| 9 | 153 | 1,026 | 259 |
+
+The first four rows cover all fields through $q=10{,}000$. The last two cover every field through $q=500$. Each individual test agreed with the class order from the reconstructed table, and PARI certified the group for every field. The separate field $D=-12451$ has 25 classes and all 25 pass the fifth-power test. [Reproduction code](check-small-ideal-classes.py)
+
+One published bound now applies directly to the fifth-power test. Heath-Brown and Pierce's Theorem 1.1 gives $\sum_{q\le X}T_5(q)\ll_\epsilon X^{5/4+\epsilon}$ over negative fundamental discriminants. Their bound for squarefree radicands applies because each field here has a distinct radicand of absolute value at most $X$. This upper bound allows growth faster than the number of fields. It supplies neither a limiting mean nor the joint frequencies above. [Heath-Brown and Pierce, Theorem 1.1](https://arxiv.org/pdf/1409.3177)
+
 ## What the finite computation checked
 
 The complete sample $q\le10{,}000$ contains **3,043 fields**. At three the counts were as follows.
