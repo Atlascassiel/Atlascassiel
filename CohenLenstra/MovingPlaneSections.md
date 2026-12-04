@@ -1,5 +1,7 @@
 # Four large least norms as the cubic family varies
 
+The five common-factor cases left by this argument are now settled on a congruence class of slopes that retains the growing lower bound. Every sufficiently large specialization at each such fixed slope passes every pair test. [Two-prime proof](MovingPlaneSieve.md)
+
 I proved that allowing a third parameter to vary gives more than any fixed multiple of $X^{1/4}$ distinct imaginary quadratic fields with **all six norm products** above the short-pair cutoff. Each field contains a plane of order-three ideal classes. A plane is a subgroup isomorphic to $C_3\times C_3$. Its eight nonidentity classes give four lines when each class is paired with its inverse. The previous moving-family count controlled the first two lines. The calculation below controls the product and quotient lines as well. [Earlier moving family](CentralCubicPair.md#varying-the-conductor-ratio) · [The six tests](ResidualPlanes.md)
 
 More precisely, fix $\epsilon>0$ and a nonempty open interval $I\subset(17/5,18/5)$. Count the distinct fields produced below with $X<|D|\le2X$, original conductor ratio in $I$, and all four least norms greater than $|D|^{1/2-\epsilon}$. Also require the original pair to pass its complete rank-two test. Write this count as $S_{I,\epsilon}(X)$. Then

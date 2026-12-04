@@ -1,5 +1,7 @@
 # Short pairs in the three-generator moment
 
+The count $G_2(X)$ below now exceeds every fixed multiple of $X^{1/4}$ as $X$ grows. Each plane in the new lower bound passes every pair cutoff. [Surviving-plane theorem](MovingPlaneSieve.md)
+
 I prove a power-saving estimate for the mean number of surjections from imaginary quadratic class groups onto $C_3^3$. Remove every ordered independent triple whose span contains a pair of distinct order-three lines with product of least ideal norms at most $X^{27/40}$. On $X<|D|\le2X$, the removed contribution to the mean is $O_\epsilon(X^{-43/30000+\epsilon})$. Here $C_3^3$ is a product of three cyclic groups of order three. The mean of the surviving triples remains open. [Short-pair estimate](PairLatticeBound.md) · [Chan and Koymans, Theorem 1.1](https://arxiv.org/pdf/2505.00611) · [Lean lemmas](ResidualPlanes.lean)
 
 At two generators, a different cutoff gives an exact counting target with a power-saving error. It keeps a two-dimensional space only if every one of its six line pairs passes. The finite check constructs those spaces directly from ideals, including in fields where several such spaces intersect. [Shared-factor estimate](CommonFactorCollision.md) · [Reproduction](check-residual-planes.py)
