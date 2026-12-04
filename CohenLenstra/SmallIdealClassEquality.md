@@ -93,7 +93,35 @@ For a target group $G$ of order $p^m$, compare $T_{p^j}(q)$ with the number of e
 
 The first four rows cover all fields through $q=10{,}000$. The last two cover every field through $q=500$. Each individual test agreed with the class order from the reconstructed table, and PARI certified the group for every field. The separate field $D=-12451$ has 25 classes and all 25 pass the fifth-power test. [Reproduction code](check-small-ideal-classes.py)
 
-One published bound now applies directly to the fifth-power test. Heath-Brown and Pierce's Theorem 1.1 gives $\sum_{q\le X}T_5(q)\ll_\epsilon X^{5/4+\epsilon}$ over negative fundamental discriminants. Their bound for squarefree radicands applies because each field here has a distinct radicand of absolute value at most $X$. This upper bound allows growth faster than the number of fields. It supplies neither a limiting mean nor the joint frequencies above. [Heath-Brown and Pierce, Theorem 1.1](https://arxiv.org/pdf/1409.3177)
+One published bound now applies directly to the fifth-power test. Heath-Brown and Pierce's Theorem 1.1 gives $\sum_{q\le X}T_5(q)\ll_\epsilon X^{5/4+\epsilon}$ over negative fundamental discriminants. Their bound for squarefree radicands applies because each field here has a distinct radicand of absolute value at most $X$. This upper bound allows growth faster than the number of fields. The limiting mean and joint frequencies require sharper estimates. [Heath-Brown and Pierce, Theorem 1.1](https://arxiv.org/pdf/1409.3177)
+
+### The norm equation alone gives false positives
+
+At $D=-479$, the two ideals $(6,\omega)$ and $(6,2+\omega)$ have the same norm. The class of the second is killed by five. The first is not. Their common norm equation is $x^2+xy+120y^2=6^5$. Up to simultaneous change of sign, all its solutions are $(87,1)$ and $(-88,1)$. For the first ideal the initial division requires $6\mid x+y$, which fails for both solutions. The second ideal accepts $(87,1)$ through all five divisions. At $D=-239$, the two norm-six ideals also differ at exponent three. Lean verifies both examples in the actual fields. [Two field-level proofs](NormOrientationExamples.lean)
+
+Across the 93,501 canonical classes, dropping the divisions selects 24,169 classes at five, while 5,511 pass the full test. At three, it selects 16,881 classes and 5,167 pass the full test. A count of norm values alone therefore includes 18,658 extra cases at five and 11,714 at three in this sample. An asymptotic argument needs to retain or estimate the divisibility conditions. [Independent comparison in the census](check-small-ideal-classes.py)
+
+## Selecting the exact group order with one power count
+
+One test also determines which fields belong in the denominator of the conditional shape law. Write $h$ for the class number. For every prime $p$ and $r\ge0$,
+
+$$
+v_p(h)=r \quad\Longleftrightarrow\quad T_{p^{r+1}}(q)=p^r.
+$$
+
+Here $v_p(h)$ is the exponent of $p$ in $h$. If the Sylow subgroup has order $p^r$, the power $p^{r+1}$ kills all its elements. Conversely, suppose its $p^{r+1}$-power kernel has exactly $p^r$ elements. Lagrange's theorem shows that $p^r$ already kills every element in this kernel. Each element of the Sylow subgroup has some $p$-power order. Successively applying the kernel equality shows that $p^r$ kills every element of the subgroup. Thus the subgroup is the kernel and has order $p^r$. The standalone lemma proves this for arbitrary finite abelian $p$-groups. [Standalone proof](ConditionalPowerActivity.txt)
+
+Theorem `marginal_frequency_eq` identifies the order frequency at each cutoff. Theorem `conditional_frequency_eq` identifies the numerator and denominator of the conditional shape frequency, including cutoffs where the denominator is zero. I also proved equivalence to the two exact registered steps R1.H1 and R1.H2 with their original limiting constants. [Proofs for both registered steps](ConditionalPowerCounts.lean) · [Registered order and shape definitions](OrderAndShape.lean)
+
+For example, a field belongs to the order-nine sample precisely when $T_{27}=9$. Its group is elementary precisely when $T_3=9$ within that sample. I tested the denominator independently by exponentiating each class in its integer-verified multiplication table and comparing the resulting selection with divisibility of the certified class number. Across all 3,043 fields through $q=10{,}000$ the results were as follows.
+
+| Exact order | Test selecting the fields | Fields selected | Elementary groups |
+| ---: | --- | ---: | ---: |
+| 9 | $T_{27}=9$ | 236 | 5 |
+| 25 | $T_{125}=25$ | 49 | 0 |
+| 49 | $T_{343}=49$ | 12 | 0 |
+
+For $D=-12451$, outside this uniform sample, $T_5=T_{125}=25$ and the entire 5-primary group is $C_5\times C_5$. The conjectured elementary fraction within the order-$p^2$ sample is $1/p^2$. A known unconditional result already forces $T_5\ge25$ in at least a constant times $X^{1/3}/(\log X)^2$ fields up to $X$. Bartz, Levin and Thamminana prove that rank lower bound. The joint condition $T_5=T_{125}=25$ still requires an estimate for the exact group size. [Bartz, Levin and Thamminana, Theorem 1.3](https://link.springer.com/article/10.1007/s11139-025-01184-6) · [Finite calculations](check-small-ideal-classes.py)
 
 ## What the finite computation checked
 

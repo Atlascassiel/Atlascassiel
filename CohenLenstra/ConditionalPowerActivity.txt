@@ -1,0 +1,41 @@
+DONE: The conditioning sample of the shape step can be selected by one layer. A finite abelian p-group has order p^r exactly when its elements killed by p^(r+1) number p^r. Applying this to the Sylow subgroup and using the integer norm test gives the denominator at every cutoff. Its limiting joint frequency with the numerator is open.
+
+import Mathlib
+
+namespace CohenLenstraWork.ConditionalPowerCounts
+
+theorem pgroup_order_iff_one_layer (P : Type*) [CommGroup P] [Finite P]
+    (p r : ℕ) (hp : IsPGroup p P) :
+    Nat.card P = p^r ↔ Nat.card (powMonoidHom (p^(r+1)) : P →* P).ker = p^r := by
+  let L := (powMonoidHom (p^(r+1)) : P →* P).ker
+  have full (h : ∀ x : P, x^(p^(r+1)) = 1) : Nat.card L = Nat.card P := by
+    have top : L = ⊤ := top_unique fun x _ => h x
+    rw [top,Subgroup.card_top]
+  change _ ↔ Nat.card L = p^r
+  constructor
+  · intro hc
+    apply (full ?_).trans hc
+    intro x
+    have hx : x^(Nat.card P) = 1 := pow_card_eq_one'
+    rw [pow_succ,pow_mul,← hc,hx,one_pow]
+  · intro hl
+    have reduce (x : P) (hx : x^(p^(r+1)) = 1) : x^(p^r) = 1 := by
+      let y : L := ⟨x,hx⟩
+      have hy : y^(Nat.card L) = 1 := pow_card_eq_one'
+      rw [hl] at hy
+      exact congrArg Subtype.val hy
+    have descend (n : ℕ) (x : P) (hx : x^(p^(r+n)) = 1) : x^(p^r) = 1 := by
+      induction n generalizing x with
+      | zero => simpa using hx
+      | succ n ih =>
+        apply reduce
+        rw [pow_succ',pow_mul]
+        apply ih (x^p)
+        simpa only [← pow_mul,← pow_succ',Nat.add_succ] using hx
+    have all (x : P) : x^(p^(r+1)) = 1 := by
+      obtain ⟨n,hn⟩ := hp x
+      have h : x^(p^(r+n)) = 1 := by rw [Nat.add_comm,pow_add,pow_mul,hn,one_pow]
+      rw [pow_succ,pow_mul,descend n x h,one_pow]
+    exact (full all).symm.trans hl
+
+end CohenLenstraWork.ConditionalPowerCounts

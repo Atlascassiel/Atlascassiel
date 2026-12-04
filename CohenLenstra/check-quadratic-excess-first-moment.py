@@ -104,6 +104,14 @@ FOLLOWUP = {
     "QuadraticPowerNormProfiles": (
         "integer_layers_iff_sylow", "integer_frequency_eq", "exact_conjecture_iff_integer_norm_laws",
     ),
+    "ConditionalPowerCounts": (
+        "pgroup_order_iff_one_layer", "exact_order_iff_one_layer", "integer_order_iff",
+        "conditional_frequency_eq", "registered_shape_iff_conditional_integer_laws",
+        "marginal_frequency_eq", "registered_order_iff_marginal_integer_laws",
+    ),
+    "NormOrientationExamples": (
+        "same_norm_different_fifth_powers", "same_norm_different_third_powers",
+    ),
 }
 
 
@@ -197,7 +205,7 @@ def main():
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
                  "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt",
-                 "SmallIdealClassActivity.txt", "IdealPowerActivity.txt")
+                 "SmallIdealClassActivity.txt", "IdealPowerActivity.txt", "ConditionalPowerActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
@@ -223,6 +231,8 @@ def main():
         print(f"{len(FOLLOWUP['QuadraticExcessFinitePrecision'])} additional theorems checked for the open modular-average step.")
         print(f"{len(FOLLOWUP['SmallIdealClassEquality'])} theorems checked for ideal classes and power-map kernels.")
         print(f"{len(FOLLOWUP['QuadraticPowerNormProfiles'])} theorems checked for the exact conjecture and its integer frequencies.")
+        print(f"{len(FOLLOWUP['ConditionalPowerCounts'])} theorems checked for the registered order and conditional shape steps.")
+        print(f"{len(FOLLOWUP['NormOrientationExamples'])} field examples checked for the failure of the norm-only test.")
 
 
 if __name__ == "__main__":

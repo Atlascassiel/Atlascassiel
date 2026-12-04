@@ -79,6 +79,16 @@ def product_witness(q, u, v, left, right, target):
     return None
 
 
+def norm_equation_possible(q, u, norm):
+    """Check only for an integral element of this norm in the maximal order."""
+    for y in range(math.isqrt(4*norm // q)+1):
+        square = 4*norm-q*y*y
+        root = math.isqrt(square)
+        if root*root == square and (root-u*y) % 2 == 0:
+            return True
+    return False
+
+
 def power_witness(q, u, v, ideal, exponent):
     """A norm witness and all coordinate divisibilities for [ideal]^exponent = 1."""
     a, t = ideal
@@ -153,6 +163,17 @@ def primary_from_orders(orders):
                              for _ in range(ranks[k-1] - ranks[k])), reverse=True)
     assert math.prod(n for group in primary.values() for n in group) == h
     return primary
+
+
+def table_power(table, base, exponent):
+    """Raise a class to an integer power in the certified multiplication table."""
+    result = 0
+    while exponent:
+        if exponent % 2:
+            result = table[result][base]
+        base = table[base][base]
+        exponent //= 2
+    return result
 
 
 def field(q):
@@ -231,7 +252,22 @@ def field(q):
             total += found
         layers[exponent] = total
     assert layers[1] == 1 and layers[3] == cube_classes
-    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers
+    order_square = {}
+    for p in (3, 5, 7):
+        deep_count = sum(table_power(table, i, p**3) == 0 for i in range(h))
+        selected = deep_count == p*p
+        assert selected == (h % (p*p) == 0 and h % (p**3) != 0)
+        if selected:
+            shallow_count = sum(table_power(table, i, p) == 0 for i in range(h))
+            assert shallow_count in (p, p*p)
+            assert p not in layers or shallow_count == layers[p]
+            order_square[p] = shallow_count
+    norm_only = {}
+    for p in (3, 5):
+        possible = {a for a in {ideal[0] for ideal in reps} if norm_equation_possible(q, u, a**p)}
+        norm_only[p] = sum(a in possible for a, t in reps)
+        assert norm_only[p] >= layers[p]
+    return h, primary_from_orders(orders), len(ideals), max_y, cube_classes, layers, order_square, norm_only
 
 
 def pari_groups(gp, qs):
@@ -272,9 +308,11 @@ def main():
     distribution = {p: Counter() for p in (3, 5, 7)}
     cubic = Counter()
     layer_totals = {}
+    conditional = {p: Counter() for p in (3, 5, 7)}
+    norm_only_counts = {p: Counter() for p in (3, 5)}
     shown = {}
     for q in qs:
-        h, primary, candidates, max_y, cube_classes, layers = field(q)
+        h, primary, candidates, max_y, cube_classes, layers, order_square, norm_only = field(q)
         if expected:
             assert (h, primary) == expected[q], (q, h, primary, expected[q])
         stats["fields"] += 1
@@ -289,6 +327,16 @@ def main():
                 totals["fields"] += 1
                 totals["classes_tested"] += h
                 totals["killed"] += killed
+            for p, possible_count in norm_only.items():
+                extra = possible_count-layers[p]
+                norm_only_counts[p]["passed"] += layers[p]
+                norm_only_counts[p]["norm_only"] += possible_count
+                norm_only_counts[p]["extra"] += extra
+                norm_only_counts[p]["fields_with_extra"] += int(extra != 0)
+            for p, killed in order_square.items():
+                conditional[p]["selected_fields"] += 1
+                conditional[p]["classes_killed_by_prime"] += killed
+                conditional[p]["elementary_groups"] += int(killed == p*p)
             cubic["classes_killed_by_three"] += cube_classes
             cubic["ordered_independent_pairs"] += (cube_classes-1)*(cube_classes-3)
             if h % 9 == 0 and h % 27:
@@ -298,12 +346,14 @@ def main():
                 kind = " x ".join(str(n) for n in primary.get(p, [])) or "1"
                 counts[kind] += 1
         if q in examples:
-            shown[-q] = {"h": h, "primary": primary, "candidates": candidates, "killed_by_power": layers}
+            shown[-q] = {"h": h, "primary": primary, "candidates": candidates, "killed_by_power": layers, "order_square_by_one_layer": order_square}
     assert all(sum(counts.values()) == stats["fields_through_limit"]
                for counts in distribution.values())
     print(json.dumps({"through": args.limit, "pari_certified": len(expected),
                       "counts": stats, "primary_types_through_limit": distribution,
-                      "cubic_witnesses_through_limit": cubic, "power_witnesses": layer_totals, "examples": shown}, indent=2))
+                      "cubic_witnesses_through_limit": cubic, "power_witnesses": layer_totals,
+                      "order_square_by_one_layer": conditional, "norm_only_comparison": norm_only_counts,
+                      "examples": shown}, indent=2))
 
 
 if __name__ == "__main__":
