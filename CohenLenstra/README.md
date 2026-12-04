@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+Syxtek proved an integer test for the entire multiplication table of every imaginary quadratic class group. The finite census through absolute discriminant 10,000 gives five groups of type C₃ × C₃ and 231 of type C₉ at three. The limiting frequency is open. [Field-level theorem, worked example and certified census](SmallIdealClassEquality.md)
+
 To continue the proof, the [public checkpoint](Resume.md) has the exact open question, the checked submissions and their credit receipts.
 
 Syxtek proved the class-number identity for every negative squarefree radicand in step R1.H1.R2.H1. For discriminant −59 the half-period sum is 9, its correction factor is 3, and the class number is 3. The original limiting frequencies of group orders and group shapes remain open. [Proof and worked example](QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Official local acceptance](ClassNumberStepCheck.json)

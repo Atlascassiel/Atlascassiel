@@ -93,6 +93,12 @@ FOLLOWUP = {
         "divisor_average_exact", "corrected_average", "registered_divisor_average",
         "cumulative_error", "cumulative_error_bound",
     ),
+    "SmallIdealClassEquality": (
+        "fixed_denominator", "square_identity", "field_norm", "ideal_norm",
+        "abs_discriminant_pos", "class_eq_iff", "class_eq_iff_three_rows",
+        "primitive_representative", "covers_all_classes", "class_product_iff",
+        "product_row_bound", "fourth_power_bound", "bounded_product_exists",
+    ),
 }
 
 
@@ -178,7 +184,8 @@ def main():
         for module in checked_modules:
             compile_source((ROOT / (module + ".lean")).read_text(encoding="utf-8"), module)
         notes = ("QuadraticExcessFirstMomentActivity.txt", "QuadraticIdealDivisorSumActivity.txt",
-                 "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt")
+                 "QuadraticAnalyticFirstMomentActivity.txt", "QuadraticCharacterFourierActivity.txt",
+                 "SmallIdealClassActivity.txt")
         for index, filename in enumerate(notes):
             note = (ROOT / filename).read_text(encoding="utf-8")
             compile_source(note[note.index("import Mathlib") :], f"StandaloneActivity{index}")
@@ -201,7 +208,8 @@ def main():
         print(version)
         proof_count = sum(map(len, THEOREMS.values()))
         print(f"{proof_count} theorems checked, two exact parent blobs verified, {len(notes)} Activity snippets checked.")
-        print(f"{len(names) - proof_count} additional theorems checked for the open modular-average step.")
+        print(f"{len(FOLLOWUP['QuadraticExcessFinitePrecision'])} additional theorems checked for the open modular-average step.")
+        print(f"{len(FOLLOWUP['SmallIdealClassEquality'])} theorems checked for equality, coverage and multiplication of actual ideal classes.")
 
 
 if __name__ == "__main__":

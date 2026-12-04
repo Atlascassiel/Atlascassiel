@@ -1,0 +1,17 @@
+DONE: In the actual imaginary quadratic field of discriminant -q, every class has a primitive ideal of norm a with 9a² ≤ 4q. The class product of two such representatives has a bounded output. Its integer norm witness satisfies 729y⁴ ≤ 1024q. Testing a product uses four generator pairs. This determines a field's group structure. The limiting count of fields for each prescribed type is open. The standalone inequality below is used by the full Lean proof.
+
+import Mathlib
+
+namespace CohenLenstraWork.SmallIdealClassEquality
+
+theorem fourth_power_bound {q a b c y : ℤ} (hq : 0 < q) (ha : 9*a^2 ≤ 4*q)
+    (hb : 9*b^2 ≤ 4*q) (hc : 9*c^2 ≤ 4*q) (hw : q*y^2 ≤ 4*a*b*c) :
+    729*y^4 ≤ 1024*q := by
+  have squares := mul_self_le_mul_self (mul_nonneg hq.le (sq_nonneg y)) hw
+  have ab := mul_le_mul ha hb (by positivity) (by positivity)
+  have abc := mul_le_mul ab hc (by positivity) (by positivity)
+  apply le_of_mul_le_mul_left (a := q^2) _ (sq_pos_of_pos hq)
+  nlinarith only [mul_le_mul_of_nonneg_left squares (by decide : (0 : ℤ) ≤ 729),
+    mul_le_mul_of_nonneg_left abc (by decide : (0 : ℤ) ≤ 16)]
+
+end CohenLenstraWork.SmallIdealClassEquality

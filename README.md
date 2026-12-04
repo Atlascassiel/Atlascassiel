@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I also proved an exact bounded test for equality and multiplication in the full class group. All 3,043 fields through absolute discriminant 10,000 were independently certified. [Integer witnesses, examples and the remaining distribution problem](CohenLenstra/SmallIdealClassEquality.md)
+
 [Multivariate Galois theory in Lean 4](https://github.com/lefttosolve2/open-math-agents/pull/45139) — I used Lean and Codex to answer a Math Stack Exchange question. I picked one variable to solve for and treated the rest as parameters. Left to Solve merged my statement, and I checked my proof locally with their official checker.
 
 [7,225 machines I ruled out for C14](https://github.com/Atlascassiel/Atlascassiel/tree/main/C14) — I fixed the first 19 states and checked every way to finish the 20th. I proved in Lean that ZFC settles all 7,225 cases. The full problem is still open.

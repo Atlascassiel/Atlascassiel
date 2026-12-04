@@ -1,0 +1,254 @@
+"""Recover quadratic class groups by integer norm equations and compare with PARI/GP."""
+
+import argparse
+import json
+import math
+import subprocess
+from collections import Counter
+from functools import cache
+
+
+def fundamental(q):
+    d = -q
+    if d % 4 != 1:
+        if d % 4 or (d // 4) % 4 not in (2, 3):
+            return False
+        d //= 4
+    return all(d % (k * k) for k in range(2, math.isqrt(-d) + 1))
+
+
+def extended_gcd(a, b):
+    if b == 0:
+        return abs(a), (1 if a >= 0 else -1), 0
+    g, x, y = extended_gcd(b, a % b)
+    return g, y, x - (a // b) * y
+
+
+def primitive_product(u, v, left, right):
+    a, t = left
+    b, s = right
+    ab_gcd, i, j = extended_gcd(a, b)
+    content, k, l = extended_gcd(ab_gcd, t + s + u)
+    horizontal = k * (i*a*s + j*b*t) + l*(t*s - v)
+    n, rem = divmod(a*b, content**2)
+    assert rem == 0 and horizontal % content == 0
+    root = (horizontal // content) % n
+    assert (root**2 + u*root + v) % n == 0
+    return n, root
+
+
+def witness(q, u, v, left, right):
+    a, t = left
+    b, s = right
+    for y in range(math.isqrt(4*a*b // q) + 1):
+        radicand = 4*a*b - q*y*y
+        root = math.isqrt(radicand)
+        if root*root != radicand:
+            continue
+        for trace in (root, -root):
+            x, parity = divmod(trace - u*y, 2)
+            vertical = x + (s+u)*y
+            if (parity == 0 and (x-t*y) % a == 0 and vertical % b == 0
+                    and (s*x - v*y - t*vertical) % (a*b) == 0):
+                return x, y
+    return None
+
+
+def product_witness(q, u, v, left, right, target):
+    a, t = left
+    b, s = right
+    c, r = target
+    n = a*b
+    generators = ((n, 0), (a*s, a), (b*t, b), (t*s-v, t+s+u))
+    for y in range(math.isqrt(4*n*c // q)+1):
+        radicand = 4*n*c-q*y*y
+        root = math.isqrt(radicand)
+        if root*root != radicand:
+            continue
+        for trace in (root, -root):
+            x, parity = divmod(trace-u*y, 2)
+            if parity:
+                continue
+            for re, im in generators:
+                horizontal = x*re-v*y*im
+                vertical = y*re+(x+u*y)*im
+                if vertical % n or (horizontal-r*vertical) % (n*c):
+                    break
+            else:
+                return x, y
+    return None
+
+
+def reduced_form(q, u, ideal):
+    """Independent Gauss reduction, used solely to check each returned class."""
+    a, t = ideal
+    b = 2*t + u
+    while True:
+        b = a - ((a-b) % (2*a))
+        c, rem = divmod(q+b*b, 4*a)
+        assert rem == 0
+        if a <= c:
+            return a, (abs(b) if a == c else b), c
+        a, b = c, -b
+
+
+def primes(n):
+    result = []
+    p = 2
+    while p*p <= n:
+        if n % p == 0:
+            result.append(p)
+            while n % p == 0:
+                n //= p
+        p += 1
+    if n > 1:
+        result.append(n)
+    return result
+
+
+def primary_from_orders(orders):
+    h = len(orders)
+    primary = {}
+    for p in primes(h):
+        ranks, power, previous = [], 1, 1
+        while h % (power*p) == 0:
+            power *= p
+            killed = sum(power % n == 0 for n in orders)
+            rank, ratio = 0, killed // previous
+            assert killed % previous == 0
+            while ratio % p == 0:
+                rank += 1
+                ratio //= p
+            assert ratio == 1 and (not ranks or rank <= ranks[-1])
+            ranks.append(rank)
+            previous = killed
+        ranks.append(0)
+        primary[p] = sorted((p**k for k in range(1, len(ranks))
+                             for _ in range(ranks[k-1] - ranks[k])), reverse=True)
+    assert math.prod(n for group in primary.values() for n in group) == h
+    return primary
+
+
+def field(q):
+    u = q % 2
+    v = (q + u*u) // 4
+    bound = math.isqrt(4*q) // 3
+    ideals = [(a, t) for a in range(1, bound+1) for t in range(a)
+              if (t*t + u*t + v) % a == 0]
+    reps, by_ideal, known_forms = [], {}, {}
+    for ideal in ideals:
+        index = next((i for i, rep in enumerate(reps)
+                      if witness(q, u, v, ideal, rep) is not None), len(reps))
+        form = reduced_form(q, u, ideal)
+        assert known_forms.setdefault(form, index) == index
+        if index == len(reps):
+            reps.append(ideal)
+        else:
+            assert reduced_form(q, u, reps[index]) == form
+        by_ideal[ideal] = index
+    assert len(known_forms) == len(reps) and reps[0] == (1, 0)
+    @cache
+    def index_of(product):
+        if product in by_ideal:
+            return by_ideal[product]
+        matches = []
+        for i, rep in enumerate(reps):
+            answer = witness(q, u, v, product, rep)
+            if answer is not None:
+                matches.append(i)
+        assert len(matches) == 1 and known_forms[reduced_form(q, u, product)] == matches[0]
+        return matches[0]
+
+    h = len(reps)
+    max_y = 0
+    table = [[0]*h for _ in reps]
+    for i, left in enumerate(reps):
+        for j in range(i+1):
+            product = primitive_product(u, v, left, reps[j])
+            result = index_of(product)
+            certificate = product_witness(q, u, v, left, reps[j], reps[result])
+            assert certificate is not None
+            max_y = max(max_y, certificate[1])
+            table[i][j] = table[j][i] = result
+    assert table[0] == list(range(h))
+    for row in table:
+        assert len(set(row)) == h
+    for i, row in enumerate(table):
+        for j, ij in enumerate(row):
+            assert all(table[ij][k] == row[jk] for k, jk in enumerate(table[j]))
+    orders = []
+    for i, row in enumerate(table):
+        cur = 0
+        for order in range(1, h+1):
+            cur = row[cur]
+            if cur == 0:
+                break
+        else:
+            raise AssertionError((q, i, "missing order"))
+        assert h % order == 0
+        orders.append(order)
+    return h, primary_from_orders(orders), len(ideals), max_y
+
+
+def pari_groups(gp, qs):
+    program = ("default(parisizemax,500000000);\n"
+               + "ds=[" + ",".join(str(-q) for q in qs) + "];\n"
+               + 'for(i=1,#ds,D=ds[i];u=D%2;B=bnfinit(x^2-u*x+(u^2-D)/4);'
+                 'if(!bnfcertify(B),error("certification failed"));print([D,B.no,B.cyc]))\n')
+    run = subprocess.run([gp, "-qf"], input=program, text=True, capture_output=True, check=True)
+    rows = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("[")]
+    assert len(rows) == len(qs), run.stderr
+    expected = {}
+    for d, h, cyclic in rows:
+        primary = {}
+        for p in primes(h):
+            factors = []
+            for n in cyclic:
+                power = 1
+                while n % p == 0:
+                    n //= p
+                    power *= p
+                if power > 1:
+                    factors.append(power)
+            primary[p] = sorted(factors, reverse=True)
+        expected[-d] = h, primary
+    return expected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=10000)
+    parser.add_argument("--gp", help="also certify every maximal-order group with this GP executable")
+    args = parser.parse_args()
+    examples = [84, 3896, 3956, 4027, 12451]
+    qs = sorted(set(q for q in range(3, args.limit+1) if fundamental(q)) | set(examples))
+    assert all(fundamental(q) for q in qs)
+    expected = pari_groups(args.gp, qs) if args.gp else {}
+    stats = Counter()
+    distribution = {p: Counter() for p in (3, 5, 7)}
+    shown = {}
+    for q in qs:
+        h, primary, candidates, max_y = field(q)
+        if expected:
+            assert (h, primary) == expected[q], (q, h, primary, expected[q])
+        stats["fields"] += 1
+        stats["classes"] += h
+        stats["ideals"] += candidates
+        stats["table_entries"] += h*h
+        stats["max_product_y"] = max(stats["max_product_y"], max_y)
+        if q <= args.limit:
+            stats["fields_through_limit"] += 1
+            for p, counts in distribution.items():
+                kind = " x ".join(str(n) for n in primary.get(p, [])) or "1"
+                counts[kind] += 1
+        if q in examples:
+            shown[-q] = {"h": h, "primary": primary, "candidates": candidates}
+    assert all(sum(counts.values()) == stats["fields_through_limit"]
+               for counts in distribution.values())
+    print(json.dumps({"through": args.limit, "pari_certified": len(expected),
+                      "counts": stats, "primary_types_through_limit": distribution,
+                      "examples": shown}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
