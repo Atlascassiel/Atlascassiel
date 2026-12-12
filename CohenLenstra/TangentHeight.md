@@ -1,5 +1,7 @@
 # How often can a cubic have a short rational tangent?
 
+I later reduced the [frequency calculation to one direction](FrequencyRank.md) beyond the range of this signed estimate. The surviving sum still needs a bound.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I get the predicted signed main term through prime products of size $B^{5/2-\eta}$ for each fixed $0<\eta<1/2$.** This extends the [previous $B^{7/3}$ estimate](OutsideSquaresCount.md) in the same expansion, with the cuts adjusted to $\eta$. The new step is to remove a small set of coefficient tuples before counting large square divisors. Outside that set the discriminant sextic has **no** nonzero integer zeros of size $O(B^2)$.

@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "exact_zeros": 73,
+    "frequencies": 324,
+    "independent_pairs": 938,
+    "lattices": 66,
+    "nonzero_multiples": 251,
+    "pairs_with_zero_entry": 664,
+    "proportional_coordinate_forms": 258,
+    "zero_form_outside_size_hypothesis": 4,
+    "zero_product": 39
+  },
+  "exponents": {
+    "large_e_power": "-1/1000",
+    "max_exception": "497/125",
+    "planes": "1981/500",
+    "raw": "1009/250"
+  },
+  "height": 2,
+  "sign": "first nonzero coordinate positive",
+  "zero_product_example": {
+    "factors": [
+      0,
+      -7
+    ],
+    "frequency": [
+      0,
+      1,
+      -1
+    ],
+    "j": -1,
+    "primary": [
+      1,
+      1,
+      1,
+      6
+    ],
+    "r": 5,
+    "t": 1
+  }
+}
