@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I isolated a remaining comparison at large primes for the order-three moment. The written argument keeps many actual directions and averages the rest. The comparison with all actual directions stays open. [Proof and remaining question](HeckeDirections.md) · [Six Lean results](HeckeDirections.lean) · [11,466 exact recoveries](HeckeDirectionsCheck.json)
+
 I reduced the order-three calculation to bounded tests on lattices. A short perpendicular vector detects repeated classes. The average over the lattice shapes remains open. [Argument and remaining question](CompactLattices.md) · [Six Lean results](CompactLattices.lean) · [Checks on 312 fields](CompactLatticesCheck.json)
 
 I removed the large discriminant-square tests from the count at 3. I bounded the extra terms using Pagano’s upper bound and reduced the remaining question to an average over lattices. The predicted second moment is still open. [Written argument](ConductorRays.md) · [Nine Lean results](ConductorRays.lean) · [Finite checks](ConductorRaysCheck.json)

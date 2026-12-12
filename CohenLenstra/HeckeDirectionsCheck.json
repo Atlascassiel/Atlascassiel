@@ -1,0 +1,113 @@
+{
+  "census": {
+    "counts": {
+      "empty_modulus": 4517,
+      "genuine": 42181,
+      "no_common_column": 11760,
+      "outside_guarantee": 26198,
+      "plane_and_negative_control": 37664,
+      "recovered": 11466,
+      "recovered_no_common_column": 5725,
+      "recovered_nonprimitive": 92
+    },
+    "examples": {
+      "largest": {
+        "D": -3640387,
+        "matrix": [
+          [
+            2587157,
+            -1132319,
+            -1257652
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "r": 2587157,
+        "recovered": [
+          125,
+          -111,
+          112,
+          51
+        ],
+        "small": 1
+      },
+      "mixed": {
+        "D": -3299,
+        "matrix": [
+          [
+            901,
+            -364,
+            -73
+          ],
+          [
+            -17,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "r": 119,
+        "recovered": [
+          5,
+          1,
+          1,
+          6
+        ],
+        "small": 1
+      }
+    }
+  },
+  "compare": {
+    "centered": {
+      "1": "41476/323361",
+      "13": "746/35929",
+      "35": "1876/107787",
+      "455": "141586/35929",
+      "5": "-296/35929",
+      "65": "3346/35929",
+      "7": "2680/323361",
+      "91": "78938/323361"
+    },
+    "partial_means": {
+      "1": "41476/323361",
+      "13": "790/5301",
+      "35": "80/549",
+      "455": "40/9",
+      "5": "1252/10431",
+      "65": "40/171",
+      "7": "2324/17019",
+      "91": "112/279"
+    },
+    "patterns": 323361,
+    "primitive_points": 12016
+  },
+  "dual": {
+    "all_normals": 3996,
+    "boxes": 32,
+    "crt_vectors": 9760
+  },
+  "hecke": {
+    "K": 6,
+    "degree": 7581,
+    "distinct": 7581,
+    "retained": 5,
+    "varied": 77
+  },
+  "sieve": {
+    "determinant_residues": 46325,
+    "majorants": 3535,
+    "weight_systems": 35
+  }
+}

@@ -1,5 +1,7 @@
 # A bounded lattice test for the second moment at three
 
+I next [isolated a finite comparison at the last direction primes](HeckeDirections.md#a-finite-comparison-for-the-moment) and [evaluated a partial average for general compact tests](HeckeDirections.md#a-comparison-for-general-lattice-tests).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The remaining lattice comparison can use bounded functions on compact sets, with all cutoffs and congruence levels fixed before the discriminant grows.** In particular, one does not have to assume convergence of an unbounded point count. The condition that the three classes are distinct also disappears from the new test.
