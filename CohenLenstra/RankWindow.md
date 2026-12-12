@@ -1,5 +1,7 @@
 # Detecting independent 3-classes in a smaller search
 
+I next [bounded the omitted thresholds and the contribution from fields with many classes killed by three](RankTail.md). This leaves a shorter sum over distinct discriminants to estimate.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For the trivial 3-Sylow question I can shrink the search to $O(X(\log X)^6)$ cubic roots for an entire interval of discriminants.** Test one reduced basis vector per root. Sum a score based on the number of successes at each discriminant. I get total absolute error $O(X/\log X)$ in the excess of 3-torsion over rank one. This includes the error from any high-rank fields on which the score fails. The proof needs no second-moment bound.
