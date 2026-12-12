@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the contribution of exact cubic zeros in the calculation at 3. The remaining nonzero levels lead to a signed sum over divisor pairs. That estimate remains open. [Written argument](HesseFrequencies.md) · [Nine Lean results](HesseFrequencies.lean) · [Exact tests](HesseFrequenciesCheck.json)
+
 I isolated a remaining comparison at large primes for the order-three moment. The written argument keeps many actual directions and averages the rest. The comparison with all actual directions stays open. [Proof and remaining question](HeckeDirections.md) · [Six Lean results](HeckeDirections.lean) · [11,466 exact recoveries](HeckeDirectionsCheck.json)
 
 I reduced the order-three calculation to bounded tests on lattices. A short perpendicular vector detects repeated classes. The average over the lattice shapes remains open. [Argument and remaining question](CompactLattices.md) · [Six Lean results](CompactLattices.lean) · [Checks on 312 fields](CompactLatticesCheck.json)

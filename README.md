@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I bounded the contribution of exact cubic zeros in the calculation at 3. The remaining nonzero levels lead to a signed sum over divisor pairs. That estimate remains open. [Written argument](CohenLenstra/HesseFrequencies.md) · [Nine Lean results](CohenLenstra/HesseFrequencies.lean) · [Exact tests](CohenLenstra/HesseFrequenciesCheck.json)
+
 I isolated a remaining comparison at large primes for the order-three moment. The written argument keeps many actual directions and averages the rest. The comparison with all actual directions stays open. [Proof and remaining question](CohenLenstra/HeckeDirections.md) · [Six Lean results](CohenLenstra/HeckeDirections.lean) · [11,466 exact recoveries](CohenLenstra/HeckeDirectionsCheck.json)
 
 I reduced the order-three calculation to bounded tests on lattices. A short perpendicular vector detects repeated classes. The average over the lattice shapes remains open. [Argument and remaining question](CohenLenstra/CompactLattices.md) · [Six Lean results](CohenLenstra/CompactLattices.lean) · [Checks on 312 fields](CohenLenstra/CompactLatticesCheck.json)

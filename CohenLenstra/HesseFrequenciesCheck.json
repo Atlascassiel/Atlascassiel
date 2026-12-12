@@ -1,0 +1,228 @@
+{
+  "kernels": {
+    "counts": {
+      "cross_equations": 77034,
+      "independent_pairs": 22707,
+      "nontrivial_zero_rhs": 2670,
+      "pairs": 25678,
+      "points": 15288,
+      "primitive_w": 915,
+      "rank_1": 63,
+      "rank_2": 95,
+      "rank_3": 41,
+      "without_admissible": 716
+    },
+    "examples": {
+      "1": {
+        "basis": [
+          [
+            -4,
+            -5,
+            2,
+            -8
+          ]
+        ],
+        "count": 2,
+        "w": [
+          10,
+          8,
+          7
+        ]
+      },
+      "2": {
+        "basis": [
+          [
+            -7,
+            -8,
+            9,
+            4
+          ],
+          [
+            -9,
+            -9,
+            9,
+            9
+          ]
+        ],
+        "count": 72,
+        "w": [
+          5,
+          4,
+          1
+        ]
+      },
+      "3": {
+        "basis": [
+          [
+            -8,
+            -9,
+            -9,
+            -6
+          ],
+          [
+            -9,
+            -9,
+            -9,
+            -9
+          ],
+          [
+            -8,
+            -9,
+            -8,
+            -7
+          ]
+        ],
+        "count": 2286,
+        "w": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "local": {
+    "counts": {
+      "checks": 1407848,
+      "forms": 2260,
+      "no_root": 936,
+      "nonsplit": 856,
+      "off": 1351032,
+      "origin": 2260,
+      "smooth": 52296,
+      "split": 1404
+    },
+    "examples": {
+      "nonsplit": {
+        "lines": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "multiplicity": 0,
+        "p": 5,
+        "primary": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "w": [
+          1,
+          1,
+          1
+        ]
+      },
+      "smooth": {
+        "lines": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "multiplicity": 1,
+        "p": 5,
+        "primary": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "w": [
+          1,
+          0,
+          4
+        ]
+      },
+      "split": {
+        "lines": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            4,
+            2
+          ]
+        ],
+        "multiplicity": 2,
+        "p": 7,
+        "primary": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "w": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "shifted": {
+    "counts": {
+      "local_tests": 12096,
+      "nonunit_fail": 3789296,
+      "nonunit_pass": 2118688,
+      "recovered": 8352,
+      "singular": 1608,
+      "unit_first_divisor": 1118160,
+      "zero_product": 2928
+    },
+    "examples": {
+      "ordinary": [
+        1,
+        -4,
+        -4,
+        -4,
+        -3,
+        -3,
+        2,
+        2,
+        -1
+      ],
+      "second_required": [
+        1,
+        -4,
+        -3,
+        -3,
+        -2,
+        -4,
+        -6,
+        -7840,
+        1
+      ],
+      "zero_product": [
+        1,
+        -3,
+        -4,
+        -3,
+        -3,
+        -3,
+        2,
+        3,
+        -1
+      ]
+    }
+  },
+  "transform": {
+    "frequencies": 343000,
+    "multiplicity_0": 28,
+    "multiplicity_1": 3,
+    "multiplicity_3": 2,
+    "nonzero_coefficients": 12700,
+    "points": 33
+  }
+}

@@ -1,5 +1,7 @@
 # Which direction primes can still affect the second moment at three?
 
+I next [bounded the contribution of exact cubic zeros in the dual count](HesseFrequencies.md#an-estimate-for-exact-zeros) and [isolated the remaining signed divisor sum](HesseFrequencies.md#the-remaining-signed-count).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For the point count at 3 I get the predicted main term if I retain the actual directions at any product of primes up to $B^{5/2-\eta}$ and average the rest over all lines.** Here $B=X^{1/4}$ for a discriminant window $[X,2X)$ in absolute value and $0<\eta<1/2$ is fixed. The set of retained primes can depend on the four primary integers. The total multiplicity of allowed choices is unchanged. This comparison uses a modified count that removes zero vectors at the direction primes and removes a sparse set of primary tuples.
