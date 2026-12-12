@@ -1,5 +1,7 @@
 # Removing small shifted divisors in all four projections
 
+I next [reduced the comparison to a single prescribed line at one prime](OneDirection.md#one-prime-per-tuple) and [bounded the second moment over all lines](OneDirection.md#the-second-moment-over-all-lines).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **In the signed sum at 3, I can restrict all eight variables and all three shifted divisors to within any fixed small power of their natural sizes.** The discarded terms have a power saving even in absolute value. This also makes the [extra divisibility test](HesseFrequencies.md#only-the-shared-primes-need-the-second-test) small, including its full prime powers. The remaining signed average is open.

@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I reduced the remaining order-three comparison to a single prescribed line at one prime congruent to 2 modulo 3. I can bound the second moment over all lines. The correlation at the prescribed line is open. The analysis needs review. [Written reduction](CohenLenstra/OneDirection.md) · [Nine Lean results](CohenLenstra/OneDirection.lean) · [Exact tests](CohenLenstra/OneDirectionCheck.json)
+
 I narrowed the signed sum at 3 to terms where all eight variables and all three shifted divisors are large. The extra prime-power test is small. The estimate needs independent review, and cancellation on the remaining terms is open. [Argument](CohenLenstra/FourProjections.md) · [Nine Lean lemmas](CohenLenstra/FourProjections.lean) · [Exact tests](CohenLenstra/FourProjectionsCheck.json)
 
 I bounded the contribution of exact cubic zeros in the calculation at 3. The remaining nonzero levels lead to a signed sum over divisor pairs. That estimate remains open. [Written argument](CohenLenstra/HesseFrequencies.md) · [Nine Lean results](CohenLenstra/HesseFrequencies.lean) · [Exact tests](CohenLenstra/HesseFrequenciesCheck.json)

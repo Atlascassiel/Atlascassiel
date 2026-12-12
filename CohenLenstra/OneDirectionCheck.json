@@ -1,0 +1,236 @@
+{
+  "collisions": {
+    "independent_over_Q": 2824,
+    "parallel_over_Q": 4340,
+    "vectors": 1414
+  },
+  "directions": {
+    "at_seven": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        4,
+        2
+      ]
+    ],
+    "by_prime": {
+      "2": 1,
+      "5": 64,
+      "11": 1000,
+      "17": 4096,
+      "23": 10648,
+      "29": 21952,
+      "41": 64000,
+      "47": 97336,
+      "53": 140608
+    },
+    "total": 339705
+  },
+  "incidence": [
+    {
+      "C": "10082/121",
+      "T": 10082,
+      "Z": 0,
+      "actual": 1568,
+      "box": 7,
+      "d": 5,
+      "direct_points": 3374,
+      "energy": "3091682736/102487",
+      "lines": 133,
+      "mean": "10082/133",
+      "orbit_count": 931,
+      "p": 11,
+      "prescribed": [
+        1,
+        1,
+        1
+      ],
+      "prescribed_error": "179646/121",
+      "q": [
+        1,
+        1,
+        1,
+        56
+      ],
+      "retained_line": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "C": "22986/25",
+      "T": 22986,
+      "Z": 702,
+      "actual": 8712,
+      "box": 11,
+      "d": 11,
+      "direct_points": 12166,
+      "energy": "43408561776/19375",
+      "lines": 31,
+      "mean": "44046/31",
+      "orbit_count": 403,
+      "p": 5,
+      "prescribed": [
+        1,
+        1,
+        1
+      ],
+      "prescribed_error": "194814/25",
+      "q": [
+        1,
+        1,
+        1,
+        56
+      ],
+      "retained_line": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "C": "912/11",
+      "T": 10032,
+      "Z": 0,
+      "actual": 336,
+      "box": 7,
+      "d": 5,
+      "direct_points": 3374,
+      "energy": "384210696/16093",
+      "lines": 133,
+      "mean": "528/7",
+      "orbit_count": 931,
+      "p": 11,
+      "prescribed": [
+        1,
+        6,
+        2
+      ],
+      "prescribed_error": "2784/11",
+      "q": [
+        1,
+        1,
+        7,
+        8
+      ],
+      "retained_line": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "C": "22986/25",
+      "T": 22986,
+      "Z": 0,
+      "actual": 2400,
+      "box": 11,
+      "d": 11,
+      "direct_points": 12166,
+      "energy": "6898604776/19375",
+      "lines": 31,
+      "mean": "22986/31",
+      "orbit_count": 403,
+      "p": 5,
+      "prescribed": [
+        1,
+        3,
+        2
+      ],
+      "prescribed_error": "37014/25",
+      "q": [
+        1,
+        1,
+        7,
+        8
+      ],
+      "retained_line": [
+        1,
+        6,
+        2
+      ]
+    },
+    {
+      "C": "912/11",
+      "T": 10032,
+      "Z": 0,
+      "actual": 516,
+      "box": 7,
+      "d": 5,
+      "direct_points": 3374,
+      "energy": "384210696/16093",
+      "lines": 133,
+      "mean": "528/7",
+      "orbit_count": 931,
+      "p": 11,
+      "prescribed": [
+        1,
+        7,
+        3
+      ],
+      "prescribed_error": "4764/11",
+      "q": [
+        7,
+        4,
+        8,
+        9
+      ],
+      "retained_line": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "C": "22986/25",
+      "T": 22986,
+      "Z": 0,
+      "actual": 3264,
+      "box": 11,
+      "d": 11,
+      "direct_points": 12166,
+      "energy": "9763684776/19375",
+      "lines": 31,
+      "mean": "22986/31",
+      "orbit_count": 403,
+      "p": 5,
+      "prescribed": [
+        1,
+        3,
+        1
+      ],
+      "prescribed_error": "58614/25",
+      "q": [
+        7,
+        4,
+        8,
+        9
+      ],
+      "retained_line": [
+        1,
+        7,
+        3
+      ]
+    }
+  ],
+  "multiple": {
+    "difference_sum": "97943328/79475",
+    "full": 418,
+    "primes": [
+      5,
+      11,
+      17
+    ],
+    "relaxed_sum": "1718322/79475"
+  }
+}

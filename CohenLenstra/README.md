@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I reduced the remaining order-three comparison to a single prescribed line at one prime congruent to 2 modulo 3. I can bound the second moment over all lines. The correlation at the prescribed line is open. The analysis needs review. [Written reduction](OneDirection.md) · [Nine Lean results](OneDirection.lean) · [Exact tests](OneDirectionCheck.json)
+
 I narrowed the signed sum at 3 to terms where all eight variables and all three shifted divisors are large. The extra prime-power test is small. The estimate needs independent review, and cancellation on the remaining terms is open. [Argument](FourProjections.md) · [Nine Lean lemmas](FourProjections.lean) · [Exact tests](FourProjectionsCheck.json)
 
 I bounded the contribution of exact cubic zeros in the calculation at 3. The remaining nonzero levels lead to a signed sum over divisor pairs. That estimate remains open. [Written argument](HesseFrequencies.md) · [Nine Lean results](HesseFrequencies.lean) · [Exact tests](HesseFrequenciesCheck.json)
