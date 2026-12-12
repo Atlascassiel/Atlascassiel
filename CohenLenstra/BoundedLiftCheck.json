@@ -1,0 +1,354 @@
+{
+  "direct": [
+    {
+      "B": 25,
+      "M": 36275,
+      "Q": [
+        23,
+        41,
+        -28,
+        21
+      ],
+      "R": 2,
+      "U": 1451,
+      "X": 16384,
+      "s": 5,
+      "successes": [
+        {
+          "D": -19427,
+          "G": 25,
+          "Y": [
+            213,
+            197,
+            163
+          ],
+          "n": [
+            -530,
+            65,
+            -475
+          ],
+          "tag": [
+            5,
+            698,
+            2
+          ]
+        }
+      ],
+      "trials": 2
+    },
+    {
+      "B": 343,
+      "M": 18728143,
+      "Q": [
+        267,
+        -110,
+        -107,
+        26
+      ],
+      "R": 3,
+      "U": 54601,
+      "X": 3000000,
+      "s": 7,
+      "successes": [
+        {
+          "D": -3321607,
+          "G": 343,
+          "Y": [
+            5351,
+            3526,
+            3743
+          ],
+          "n": [
+            21077,
+            -10787,
+            15505
+          ],
+          "tag": [
+            7,
+            182027,
+            3
+          ]
+        }
+      ],
+      "trials": 27
+    }
+  ],
+  "sample": [
+    {
+      "D": -3299,
+      "R": 1,
+      "T": 9,
+      "actual": 6,
+      "examples": {},
+      "scores": {
+        "bounded": 0,
+        "one_root": 0,
+        "unrestricted": 0
+      },
+      "tests": {
+        "reductions": 120,
+        "triples": 82
+      }
+    },
+    {
+      "D": -19427,
+      "R": 2,
+      "T": 9,
+      "actual": 6,
+      "examples": {},
+      "scores": {
+        "bounded": 6,
+        "one_root": 0,
+        "unrestricted": 6
+      },
+      "tests": {
+        "bounded": 24,
+        "bounded_lifts": 24,
+        "max_square_root": 5,
+        "reductions": 360,
+        "triples": 486,
+        "unrestricted": 24
+      }
+    },
+    {
+      "D": -19427,
+      "R": 3,
+      "T": 9,
+      "actual": 6,
+      "examples": {},
+      "scores": {
+        "bounded": 6,
+        "one_root": 6,
+        "unrestricted": 6
+      },
+      "tests": {
+        "bounded": 192,
+        "bounded_lifts": 8,
+        "max_square_root": 5,
+        "one_root": 184,
+        "reductions": 1416,
+        "triples": 5798,
+        "unrestricted": 192
+      }
+    },
+    {
+      "D": -3321607,
+      "R": 2,
+      "T": 27,
+      "actual": 24,
+      "examples": {
+        "removed": {
+          "M": 2762875,
+          "Q": [
+            139,
+            174,
+            -148,
+            3
+          ],
+          "n": [
+            -4349,
+            4897,
+            -6587
+          ],
+          "s": 155,
+          "tag": [
+            1,
+            1333472,
+            0
+          ]
+        }
+      },
+      "scores": {
+        "bounded": 24,
+        "one_root": 24,
+        "unrestricted": 24
+      },
+      "tests": {
+        "bounded": 3000,
+        "bounded_lifts": 112,
+        "loss": 96,
+        "max_square_root": 473,
+        "one_root": 2936,
+        "reductions": 12720,
+        "triples": 6682,
+        "unrestricted": 3096
+      }
+    },
+    {
+      "D": -3321607,
+      "R": 3,
+      "T": 27,
+      "actual": 24,
+      "examples": {
+        "removed": {
+          "M": 18181837,
+          "Q": [
+            265,
+            -68,
+            -233,
+            27
+          ],
+          "n": [
+            16937,
+            8084,
+            15082
+          ],
+          "s": 701,
+          "tag": [
+            1,
+            3343947,
+            0
+          ]
+        }
+      },
+      "scores": {
+        "bounded": 24,
+        "one_root": 24,
+        "unrestricted": 24
+      },
+      "tests": {
+        "bounded": 8520,
+        "bounded_lifts": 344,
+        "loss": 24,
+        "max_square_root": 701,
+        "one_root": 8200,
+        "reductions": 25176,
+        "triples": 15218,
+        "unrestricted": 8544
+      }
+    },
+    {
+      "D": -3321607,
+      "R": 4,
+      "T": 27,
+      "actual": 24,
+      "examples": {},
+      "scores": {
+        "bounded": 24,
+        "one_root": 24,
+        "unrestricted": 24
+      },
+      "tests": {
+        "bounded": 17432,
+        "bounded_lifts": 824,
+        "max_square_root": 667,
+        "one_root": 16608,
+        "reductions": 46560,
+        "triples": 48098,
+        "unrestricted": 17432
+      }
+    }
+  ],
+  "small": [
+    {
+      "R": 1,
+      "bound": 12,
+      "examples": {
+        "cut": {
+          "M": 4,
+          "Q": [
+            1,
+            1,
+            1,
+            -3
+          ],
+          "labels": 1,
+          "s": 2
+        }
+      },
+      "tests": {
+        "all_labels": 6161,
+        "bounded_labels": 4515,
+        "inputs": 3267,
+        "lifts": 0,
+        "overlapping": 0,
+        "removed_inputs": 521
+      }
+    },
+    {
+      "R": 2,
+      "bound": 12,
+      "examples": {
+        "cut": {
+          "M": 1369,
+          "Q": [
+            9,
+            8,
+            8,
+            -10
+          ],
+          "labels": 6,
+          "s": 37
+        },
+        "shared": {
+          "M": 1715,
+          "Q": [
+            11,
+            6,
+            8,
+            -8
+          ],
+          "U": 5,
+          "Z": 343,
+          "s": 7,
+          "tags": [
+            [
+              1,
+              1417,
+              0
+            ],
+            [
+              1,
+              467,
+              0
+            ],
+            [
+              1,
+              517,
+              0
+            ],
+            [
+              7,
+              17,
+              3
+            ],
+            [
+              7,
+              17,
+              6
+            ],
+            [
+              7,
+              12,
+              5
+            ],
+            [
+              7,
+              12,
+              6
+            ],
+            [
+              7,
+              27,
+              3
+            ],
+            [
+              7,
+              27,
+              5
+            ]
+          ]
+        }
+      },
+      "tests": {
+        "all_labels": 6161,
+        "both": 385,
+        "bounded_labels": 6145,
+        "inputs": 3267,
+        "lifts": 295,
+        "overlapping": 6,
+        "removed_inputs": 5
+      }
+    }
+  ]
+}

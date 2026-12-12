@@ -1,5 +1,7 @@
 # A fixed-width count for the trivial 3-Sylow group
 
+I next [removed the ideal class calculation from the search](BoundedLift.md). A single cubic root at a squarefree modulus suffices together with extra root tests bounded in terms of the width.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can hold the width fixed while the discriminant bound tends to infinity.** The resulting error in the proportion is $O(1/R)$, where $R$ is the width. For the first threshold this bounds the cost of counting each discriminant once by testing a remainder, even if many witnesses give the same field. A weighted version gives an equivalent limit problem for the trivial group at 3. I have not evaluated that limit.

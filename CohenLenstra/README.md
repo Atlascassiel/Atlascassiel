@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I reduced the fixed-width search to one cubic congruence at a squarefree modulus and extra tests of bounded size. It works directly from integers. At discriminant −3,321,607 and width 2 it discarded 96 of 3,096 successes and kept the correct score of 24. The analytic estimates need independent review. The limiting average remains open. [Argument and tests](BoundedLift.md) · [Eleven Lean results](BoundedLift.lean) · [Exact data](BoundedLiftCheck.json)
+
 I obtained a written estimate for the error when counting each discriminant once at a fixed search width. It leads to a finite remainder test for the trivial 3-Sylow case. In a rank-three example the score missed 18 at width 3 and recovered it at width 4. The estimate needs independent review and the limiting mean is open. [Argument and example](FixedWidth.md) · [Detailed estimates](FixedWidthProof.md) · [Fifteen Lean results](FixedWidth.lean)
 
 I bounded the total error when choosing a search width separately for each discriminant. Combining widths 3 and 4 detected all 143 rank-two fields among 19,307 fields in two samples. Increasing the width alone lost some detections. These samples contained no higher ranks and the limiting frequency remains open. [Proof and comparison](RankWidths.md) · [Twelve Lean lemmas](RankWidths.lean) · [Counts by field](RankWidthsCheck.json)
