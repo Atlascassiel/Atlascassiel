@@ -1,0 +1,10 @@
+{
+  "actual": 1287,
+  "changed": 52461,
+  "pairs_mod_25": 25,
+  "pairs_mod_5": 5,
+  "product_identity": 823543,
+  "progression_steps": 24856,
+  "unit_cases": 53748,
+  "zero_equivalence": 53748
+}

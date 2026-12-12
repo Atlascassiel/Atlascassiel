@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I reduced the two missing equations in the order-three comparison to one divisibility test and checked how the next digit lifts. The local equation gives an equal count at every admissible first digit. The actual integer constraints remain. [Worked example and gap](CohenLenstra/MissingRowProduct.md) · [Two Lean identities](CohenLenstra/MissingRowProduct.lean) · [Exact tests](CohenLenstra/MissingRowProductCheck.json)
+
 I reduced the comparison at 3 to short lists starting at the required value. The new estimate works for most step sizes and any fixed positive exponent below one. The bias at the initial value is open. The analysis needs independent review. [Argument](CohenLenstra/ShortSlopeLists.md) · [Eight Lean results](CohenLenstra/ShortSlopeLists.lean) · [Exact tests](CohenLenstra/ShortSlopeListsCheck.json)
 
 I narrowed the single-prime average at 3 from $p^2+p+1$ lines to $p-1$ lines satisfying one of the required quadratic equations. The comparison at the prescribed slope is open. The analysis needs independent review. [Argument](CohenLenstra/OneConic.md) · [Eight Lean results](CohenLenstra/OneConic.lean) · [Exact checks](CohenLenstra/OneConicCheck.json)

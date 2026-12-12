@@ -1,5 +1,7 @@
 # Short progressions starting at the prescribed slope
 
+I next [tested the two missing rows at the next digit](MissingRowProduct.md#an-exact-equation-and-its-first-lift) and isolated a restriction from the original integer box.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **At one selected prime I can shorten the comparison to lists of order $p^\theta$ for any fixed $0<\theta<1$.** The lists start at the prescribed value. The estimate is in mean absolute error over step sizes. In particular it holds for most steps. It allows a thin set of exceptional primes, which have negligible weight in the original sum. It gives no bound at a preassigned step such as 1.
