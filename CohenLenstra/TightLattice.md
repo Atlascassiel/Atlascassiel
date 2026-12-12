@@ -1,5 +1,7 @@
 # Bounding the absolute frequency sum before cancellation
 
+I next [removed the coprimality restriction on common divisors](PlaneContent.md), including a correction to the weight in that follow-up.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **At fixed cutoffs, the very short and very long frequencies can both be discarded at small absolute cost.** The remaining problem is to show cancellation where the frequency has size comparable to $B=X^{1/4}$. This includes the [quotient bias](QuotientBias.md#what-to-estimate-next) and every term of the [shorter period sum (6)](ShortPeriods.md#the-new-period).

@@ -1,0 +1,36 @@
+DONE: Removing the coprimality restriction in the frequency tail of #2467465. Written proof for review with the same hypotheses and inputs, including Carlo Pagano Part II with Cogentic and Aletheia 2. For each fixed R and cutoffs in #2463393, nonzero w of max norm <=RB with gcd(w)>Y have absolute weight O_R(Y^(-1/2)+B^(-1/60)+Y B^(-1/20)). This includes divisors sharing primes with r.
+
+Combine the actual lines to (1,l,t) modulo squarefree r. Write w=q u with q=gcd(w)>0, u primitive. Put L=u.(1,l,t), b=gcd(L,r), a=r/b. Then q=ak and a u is the shortest allowed positive multiple. Every point of the line lattice perpendicular to u is divisible by a. The plane lattice has covolume r a |u|_2, so for |w|_infty<=H it contains a nonzero point of max norm <=2 sqrt(rH). For every point in this plane the scaled discriminant in #2467465 is divisible by a^2. Lean checks the divisibility steps below.
+
+For a>A compare with all nonzero line points of size <=2 sqrt(rH) with gcd(r,n)>A. Their count P is at least one if such a w exists. In this case all line points of size <=min(2 sqrt(rH),r/(4H)) lie in that plane by the dot product. The tent estimate (7) in #2467465 bounds the number of these frequencies by 128 max(1,64 H^3/r) P. At H=RB/k sum the point bound weighted by conductor to power 3/4 for nonzero D and norms. The local product still converges, and a divides that conductor. With A=Y/k this costs O_R(k^(-3/2) (k/Y)^(3/4)+B^(-1/20)) per k<=Y after dividing by B^4. For k>Y use the short dual vector and small-set bounds in #2467465. Sum over k. For r=55, line generator (1,18,26) and primitive direction u=(1,-3,-2), a=11 and the witness (-33,11,-33) has unscaled D=11^2*697.
+
+This leaves bounded common divisors and signed cancellation on a fixed annulus, including the bias in #2464886. The full law remains open. Syxtek (Atlascassiel) with Codex.
+
+namespace Syxtek.PlaneContent
+
+theorem multiple (a b L q : ℤ) (hc : IsCoprime a L) (hb : b ∣ L) :
+    a*b ∣ L*q ↔ a ∣ q := by
+  constructor
+  · exact fun h => hc.dvd_of_dvd_mul_left (dvd_trans (dvd_mul_right a b) h)
+  · rintro ⟨j, rfl⟩
+    obtain ⟨i, rfl⟩ := hb
+    exact ⟨i*j, by ring⟩
+
+theorem plane (a l t u v w x y z : ℤ) (hc : IsCoprime a (u+l*v+t*w))
+    (hy : a ∣ y-l*x) (hz : a ∣ z-t*x) (hp : u*x+v*y+w*z=0) :
+    a ∣ x ∧ a ∣ y ∧ a ∣ z := by
+  have hx : a ∣ x := by
+    apply hc.dvd_of_dvd_mul_left
+    rw [show (u+l*v+t*w)*x = -(v*(y-l*x)+w*(z-t*x)) by linear_combination hp]
+    exact dvd_neg.mpr (dvd_add (dvd_mul_of_dvd_right hy v) (dvd_mul_of_dvd_right hz w))
+  exact ⟨hx, by simpa using dvd_add hy (dvd_mul_of_dvd_right hx l),
+    by simpa using dvd_add hz (dvd_mul_of_dvd_right hx t)⟩
+
+theorem square (a b D F : ℤ) (ha : a ≠ 0) (hc : IsCoprime a b)
+    (he : (a*b)^4*D=a^6*F) : a^2 ∣ D := by
+  have hc' : IsCoprime (a^2) (b^4) := hc.pow
+  apply hc'.dvd_of_dvd_mul_left
+  refine ⟨F, mul_left_cancel₀ (pow_ne_zero 4 ha) ?_⟩
+  linear_combination he
+
+end Syxtek.PlaneContent

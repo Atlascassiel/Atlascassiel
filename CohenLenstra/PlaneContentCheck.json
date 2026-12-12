@@ -1,0 +1,62 @@
+{
+  "planes": {
+    "counts": {
+      "patterns": 180,
+      "directions": 52200,
+      "shared": 48896,
+      "multipliers": 3184200,
+      "basis_vectors": 104400,
+      "nonzero": 104137,
+      "proper_shared": 660
+    },
+    "example": {
+      "Q": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "m": 55,
+      "r": 55,
+      "line": [
+        1,
+        18,
+        26
+      ],
+      "u": [
+        1,
+        -3,
+        -2
+      ],
+      "L": -105,
+      "a": 11,
+      "b": 5,
+      "w": [
+        11,
+        -33,
+        -22
+      ],
+      "n": [
+        -33,
+        11,
+        -33
+      ],
+      "D_unscaled": 84337,
+      "field_unscaled": [
+        697,
+        11
+      ]
+    }
+  },
+  "transfer": {
+    "lattices": 198,
+    "large_radius": 1324,
+    "witnesses": 354188,
+    "inequalities": 9702,
+    "nonempty": 1576,
+    "proper_multiples": 65250,
+    "shared": 3552,
+    "nontrivial": 345,
+    "small_radius": 62
+  }
+}
