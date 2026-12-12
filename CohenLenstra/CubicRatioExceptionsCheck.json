@@ -1,0 +1,61 @@
+{
+  "forbidden_classes_modulo_49": 296352,
+  "bad_part_cutoff_power": "48/49",
+  "field": {
+    "discriminant": -45131,
+    "ordered_norms": [
+      111,
+      69,
+      87,
+      93
+    ],
+    "fourth_reduced": [
+      111,
+      71,
+      113
+    ],
+    "u": 780,
+    "v": 6,
+    "w": [
+      -431,
+      -1609,
+      -1003
+    ],
+    "q": [
+      5,
+      -1,
+      -7
+    ],
+    "n": [
+      -47,
+      -51,
+      -3
+    ],
+    "M": -181,
+    "pair_eliminants": [
+      -767078,
+      -726896,
+      -928530
+    ]
+  },
+  "collisions": [
+    {
+      "limit": 16,
+      "pairs": 256,
+      "represented_ratio_classes": 103,
+      "identity_and_maximum": 20
+    },
+    {
+      "limit": 64,
+      "pairs": 4096,
+      "represented_ratio_classes": 1573,
+      "identity_and_maximum": 92
+    },
+    {
+      "limit": 180,
+      "pairs": 32400,
+      "represented_ratio_classes": 12383,
+      "identity_and_maximum": 264
+    }
+  ]
+}

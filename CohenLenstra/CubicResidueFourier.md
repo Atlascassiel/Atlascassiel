@@ -1,5 +1,7 @@
 # Cancellation in the cubic-residue factor for two independent 3-classes
 
+A further bound now transfers a power saving in the number of primary tuples to a power saving for genuine field–subgroup pairs. It applies to rational cube ratios and large square divisors. [Actual field count and worked example](CubicRatioExceptions.md)
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 Carlo Pagano's parametrization describes two independent order-three ideal classes using four primary integers and three auxiliary integers. I computed the exact finite Fourier transform of the centered number of local directions in the three auxiliary coordinates. It gives a power saving when the four primary integers vary together in a smooth box, even after requiring each selected prime to divide the determinant exactly once. The estimate also holds when the three auxiliary coordinates range over actual integer triples in a smooth weight. The cutoff is on the **product** of the selected primes. [Pagano, Part II, Lemma 3.2 and Proposition 5.9](https://github.com/google-deepmind/superhuman/blob/cec5818b73529a492d37c2cdc09e45d21dd368a0/cohen_lenstra/second_moment_3_torsion.pdf)
