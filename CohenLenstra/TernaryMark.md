@@ -1,5 +1,7 @@
 # Shorter local periods and a cubic condition at prime squares
 
+I next [extended the restriction to odd prime cubes and isolated the remaining points at higher powers](CubeLifts.md#what-changes-in-the-signed-sum).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For the comparison at 3, I get a common Fourier scale proportional to the full determinant and can require a cubic congruence at every odd prime dividing that determinant exactly once or twice.** The square case includes points with all three coordinates divisible by the prime. The extra cancellation there takes place among lifts of a residue. Perpendicularity to a single point would miss it.

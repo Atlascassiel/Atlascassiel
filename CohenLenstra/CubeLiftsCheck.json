@@ -1,0 +1,352 @@
+{
+  "excluded_count": 395148,
+  "exclusion": {
+    "11^3": {
+      "integral_trace": 121,
+      "tuples": 14641
+    },
+    "11^4": {
+      "integral_trace": 121,
+      "tuples": 14641
+    },
+    "11^5": {
+      "integral_trace": 121,
+      "tuples": 14641
+    },
+    "11^8": {
+      "integral_trace": 121,
+      "tuples": 14641
+    },
+    "17^3": {
+      "integral_trace": 289,
+      "tuples": 83521
+    },
+    "17^4": {
+      "integral_trace": 289,
+      "tuples": 83521
+    },
+    "17^5": {
+      "integral_trace": 289,
+      "tuples": 83521
+    },
+    "17^8": {
+      "integral_trace": 289,
+      "tuples": 83521
+    },
+    "5^3": {
+      "integral_trace": 25,
+      "tuples": 625
+    },
+    "5^4": {
+      "integral_trace": 25,
+      "tuples": 625
+    },
+    "5^5": {
+      "integral_trace": 25,
+      "tuples": 625
+    },
+    "5^8": {
+      "integral_trace": 25,
+      "tuples": 625
+    }
+  },
+  "groups": {
+    "3": {
+      "compatible_frequencies": 52488,
+      "groups": 14580,
+      "lift_checks": 393660,
+      "moment_checks": 216,
+      "nonempty": 648,
+      "partial_unit": 54,
+      "scaled": 180,
+      "tuples": 20,
+      "unit": 468,
+      "zero_form": 432
+    },
+    "5": {
+      "compatible_frequencies": 2050,
+      "groups": 140,
+      "lift_checks": 17500,
+      "nonempty": 140,
+      "partial_scaled": 12,
+      "scaled": 131,
+      "tuples": 8,
+      "unit": 9,
+      "zero_form": 58
+    },
+    "7": {
+      "compatible_frequencies": 5300,
+      "groups": 258,
+      "lift_checks": 88494,
+      "moment_checks": 196,
+      "nonempty": 258,
+      "partial_scaled": 3,
+      "partial_unit": 21,
+      "scaled": 52,
+      "tuples": 13,
+      "unit": 206,
+      "zero_form": 46
+    },
+    "examples": [
+      {
+        "accepted": 18,
+        "digits": [
+          1,
+          2
+        ],
+        "form": [
+          2,
+          2,
+          2
+        ],
+        "p": 3,
+        "q": [
+          1,
+          1,
+          1,
+          28
+        ],
+        "s": [
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "accepted": 100,
+        "digits": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "form": [
+          2,
+          1,
+          1
+        ],
+        "p": 5,
+        "q": [
+          5,
+          5,
+          5,
+          10
+        ],
+        "s": [
+          33,
+          119,
+          0
+        ]
+      },
+      {
+        "accepted": 294,
+        "digits": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "form": [
+          2,
+          5,
+          1
+        ],
+        "p": 7,
+        "q": [
+          7,
+          7,
+          7,
+          14
+        ],
+        "s": [
+          219,
+          213,
+          93
+        ]
+      },
+      {
+        "accepted": 294,
+        "digits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "form": [
+          6,
+          5,
+          3
+        ],
+        "p": 7,
+        "q": [
+          1,
+          1,
+          1,
+          344
+        ],
+        "s": [
+          1,
+          15,
+          43
+        ]
+      },
+      {
+        "accepted": 2028,
+        "digits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "form": [
+          9,
+          1,
+          3
+        ],
+        "p": 13,
+        "q": [
+          1,
+          170,
+          508,
+          284935
+        ],
+        "s": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "higher": {
+      "compatible_frequencies": 6000,
+      "groups": 100,
+      "lift_checks": 142380,
+      "moment_checks": 100,
+      "nonempty": 100,
+      "partial_unit": 15,
+      "unit": 100
+    }
+  },
+  "polynomial_sizes": [
+    14,
+    [
+      158,
+      52,
+      52,
+      52
+    ],
+    [
+      49,
+      8,
+      8,
+      8
+    ]
+  ],
+  "scaled": {
+    "counts": {
+      "compatible_frequencies": 945,
+      "lift_checks": 5913,
+      "partial": 17,
+      "tuples": 35
+    },
+    "examples": {
+      "3": {
+        "form": [
+          1,
+          2,
+          1
+        ],
+        "hits": [
+          0,
+          2
+        ],
+        "q": [
+          0,
+          27,
+          3,
+          3
+        ],
+        "s": [
+          9,
+          7,
+          1
+        ]
+      },
+      "5": {
+        "form": [
+          3,
+          3,
+          4
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "q": [
+          5,
+          5,
+          5,
+          30
+        ],
+        "s": [
+          1,
+          1,
+          56
+        ]
+      },
+      "7": {
+        "form": [
+          1,
+          1,
+          5
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "q": [
+          7,
+          7,
+          7,
+          56
+        ],
+        "s": [
+          1,
+          1,
+          4523
+        ]
+      }
+    }
+  },
+  "totals": {
+    "compatible_frequencies": 65838,
+    "groups": 15078,
+    "lift_checks": 642034,
+    "moment_checks": 512,
+    "nonempty": 1146,
+    "partial_scaled": 15,
+    "partial_unit": 90,
+    "scaled": 363,
+    "tuples": 41,
+    "unit": 783,
+    "zero_form": 536
+  }
+}
