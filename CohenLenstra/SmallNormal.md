@@ -1,5 +1,7 @@
 # Using all three normal congruences in the signed order-three count
 
+I subsequently [paired two normal quotients and extended the estimate through $B^{39/14-\varepsilon}$](PairedQuotients.md) with the corresponding parameters.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I obtain the predicted signed main term through prime products of size $B^{97/36-\varepsilon}$ for each fixed $0<\varepsilon\le1/100$.** For example $\varepsilon=1/225$ gives $B^{2.69}$. A plane containing many lattice points gives three small integer quotients. They determine a quadratic equation in two normal coordinates. Counting its integral points and treating the exceptional cases separately saves a power in the frequency calculation.
