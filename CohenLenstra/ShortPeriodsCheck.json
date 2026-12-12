@@ -1,0 +1,203 @@
+{
+  "local": [
+    {
+      "p": 5,
+      "q": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "e": 0,
+      "points": 15625,
+      "correction_histogram": {
+        "0": 13400,
+        "1": 2225
+      },
+      "mass": {
+        "relaxed": 15625,
+        "original": 13400
+      },
+      "frequencies": 25,
+      "nonzero_corrections": 14
+    },
+    {
+      "p": 5,
+      "q": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "e": 0,
+      "points": 15625,
+      "correction_histogram": {
+        "1": 6025,
+        "0": 9600
+      },
+      "mass": {
+        "relaxed": 15625,
+        "original": 9600
+      },
+      "frequencies": 25,
+      "nonzero_corrections": 16
+    },
+    {
+      "p": 5,
+      "q": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "e": 1,
+      "points": 1953125,
+      "correction_histogram": {
+        "0": 1928500,
+        "1": 24625
+      },
+      "mass": {
+        "relaxed": 78125,
+        "original": 53500
+      },
+      "frequencies": 38,
+      "nonzero_corrections": 15
+    },
+    {
+      "p": 5,
+      "q": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "e": 1,
+      "points": 1953125,
+      "correction_histogram": {
+        "0": 1928500,
+        "1": 24625
+      },
+      "mass": {
+        "relaxed": 78125,
+        "original": 53500
+      },
+      "frequencies": 38,
+      "nonzero_corrections": 17
+    },
+    {
+      "p": 7,
+      "q": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "e": 0,
+      "points": 117649,
+      "correction_histogram": {
+        "0": 109368,
+        "1": 8281
+      },
+      "mass": {
+        "relaxed": 117649,
+        "original": 109368
+      },
+      "frequencies": 26,
+      "nonzero_corrections": 14
+    },
+    {
+      "p": 7,
+      "q": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "e": 0,
+      "points": 117649,
+      "correction_histogram": {
+        "1": 32977,
+        "0": 84672
+      },
+      "mass": {
+        "relaxed": 117649,
+        "original": 84672
+      },
+      "frequencies": 26,
+      "nonzero_corrections": 14
+    },
+    {
+      "p": 7,
+      "q": [
+        1,
+        1,
+        1,
+        8
+      ],
+      "e": 1,
+      "points": 40353607,
+      "correction_histogram": {
+        "0": 40087782,
+        "1": 148176,
+        "3": 117649
+      },
+      "mass": {
+        "relaxed": 2470629,
+        "original": 1969506
+      },
+      "frequencies": 38,
+      "nonzero_corrections": 15
+    },
+    {
+      "p": 7,
+      "q": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "e": 1,
+      "points": 40353607,
+      "correction_histogram": {
+        "0": 40353607
+      },
+      "mass": {},
+      "frequencies": 38,
+      "nonzero_corrections": 0
+    }
+  ],
+  "points": 84880012,
+  "frequencies": 254,
+  "joint": {
+    "stats": {
+      "cases": 2520,
+      "expanded_terms": 287280,
+      "nonzero_tails": 611,
+      "changed_after_truncation": 611
+    },
+    "largest_omitted_absolute_mass": 1506,
+    "example": {
+      "q": [
+        1,
+        1,
+        1,
+        8
+      ],
+      "n": [
+        35,
+        70,
+        -35
+      ],
+      "H": 7,
+      "unsplit": 0,
+      "truncated": -3,
+      "absolute_tail": 3,
+      "periods": {
+        "1": 84,
+        "7": 4116,
+        "5": 2100,
+        "35": 102900
+      }
+    }
+  }
+}

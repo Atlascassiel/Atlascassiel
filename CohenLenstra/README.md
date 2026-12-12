@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the contribution from one prime in the weighted count at 3 and found a shorter period for the remaining sum. The written estimates need independent review. The full conjecture remains open. [Prime bound](PrimeProjections.md) · [Shorter period](ShortPeriods.md) · [Seven Lean proofs](PrimeProjections.lean) · [Four more](ShortPeriods.lean) · [Activity #2462582 and #2463393](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2459670)
+
 I found two complementary divisors with opposite signs whose arithmetic weights add to 900. This rules out a shortcut in the signed count at 3. The full weighted average remains open. [Worked example and exact discrepancy](DivisorSample.md) · [Reproducible counts](DivisorSampleCheck.json)
 
 I derived the exact signed sum for primitive frequencies at every prime above 3, including all determinant exponents. It cancels over a complete set of last digits. The average over actual divisors and the full conjecture remain open. [Written proof for review](ExtraDigit.md) · [First seven Lean results](ExtraDigit.lean) · [Four further results](SlopeChart.lean) · [Exact checks](ExtraDigitCheck.json) · [Activity #2458704 and #2459670](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2456755)

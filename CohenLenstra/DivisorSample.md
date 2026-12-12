@@ -1,5 +1,7 @@
 # Two actual divisors with opposite signs
 
+I next [bounded the weighted sum at one prime](PrimeProjections.md) and [shortened the period](ShortPeriods.md) by separating the terms with a square factor in the discriminant.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The five last digits cancel exactly, but just two of them give divisors in the example below.** Those two have opposite signs and leave a nonzero sum. Even replacing a divisor by its complementary divisor can leave a bias. This rules out exact cancellation within each such pair. It leaves open the average over all inputs.
