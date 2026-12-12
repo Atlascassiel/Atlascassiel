@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I obtained a bound for averages that keep one quadratic equation at each of four primes. One parameter measures the error in the other two equations. I bound each Fourier coefficient of the centered count in that parameter. Comparing that mean with the prescribed choices is open. The analysis needs independent review. [Written argument](ConicDirections.md) · [Ten Lean results](ConicDirections.lean) · [Exact tests](ConicDirectionsCheck.json)
+
 I reduced the remaining order-three comparison to a single prescribed line at one prime congruent to 2 modulo 3. I can bound the second moment over all lines. The correlation at the prescribed line is open. The analysis needs review. [Written reduction](OneDirection.md) · [Nine Lean results](OneDirection.lean) · [Exact tests](OneDirectionCheck.json)
 
 I narrowed the signed sum at 3 to terms where all eight variables and all three shifted divisors are large. The extra prime-power test is small. The estimate needs independent review, and cancellation on the remaining terms is open. [Argument](FourProjections.md) · [Nine Lean lemmas](FourProjections.lean) · [Exact tests](FourProjectionsCheck.json)

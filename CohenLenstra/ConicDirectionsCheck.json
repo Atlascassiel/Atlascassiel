@@ -1,0 +1,51 @@
+{
+  "correlations": {
+    "complete_correlations": 480,
+    "examples": {
+      "107_simple": "-1/53",
+      "107_tangent": "105/106",
+      "11_simple": "-1/5",
+      "11_tangent": "9/10",
+      "17_simple": "-1/8",
+      "17_tangent": "15/16",
+      "23_simple": "-1/11",
+      "23_tangent": "21/22",
+      "53_simple": "-1/26",
+      "53_tangent": "51/52"
+    }
+  },
+  "finite_fourier": {
+    "crt_points": 256,
+    "local_points": 1028,
+    "product": 21505,
+    "through_actual": "1/880"
+  },
+  "odd_products": {
+    "linear": 1125347,
+    "nonsplit": 1125347,
+    "split": 1125347
+  },
+  "projective_row_tests": {
+    "projective_points": 1392456,
+    "unit_defects": 75792
+  },
+  "shared_cube": {
+    "at_one": 8,
+    "phase_bins": 129030,
+    "progression_mean": "778/487",
+    "progression_units": 974,
+    "unit_parameters": 14080
+  },
+  "shared_slope": {
+    "at_one": 8,
+    "phase_bins": 129030,
+    "progression_mean": "773/487",
+    "progression_units": 974,
+    "unit_parameters": 14080
+  },
+  "shift_configurations": 1728,
+  "tangent_tests": {
+    "simple": 179184,
+    "tangent": 19248
+  }
+}

@@ -1,5 +1,7 @@
 # It suffices to compare one prescribed line at one prime
 
+I next [estimated averages retaining a quadratic equation at each of four primes](ConicDirections.md#the-count-and-the-claim), with the actual slopes inside the progressions used for averaging.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For the second moment at 3, one can leave every direction unchanged except at a single prime $p\equiv2\bmod3$.** The prime can be required to be at most $B^{1/100}$, or any smaller fixed positive power of $B$. The allowed line there is unique and explicit. The new question is how much its count differs, on average, from the mean over all $p^2+p+1$ lines at that prime.
