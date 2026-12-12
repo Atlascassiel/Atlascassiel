@@ -1,0 +1,127 @@
+{
+  "rows": [
+    {
+      "primary": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "p": 7,
+      "projective_points": 57,
+      "tangents": 6,
+      "smooth": 3,
+      "singular": 3,
+      "checked_lifts": 6174,
+      "max_smooth_incidence": 2
+    },
+    {
+      "primary": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "p": 11,
+      "projective_points": 133,
+      "tangents": 18,
+      "smooth": 15,
+      "singular": 3,
+      "checked_lifts": 199650,
+      "max_smooth_incidence": 3
+    },
+    {
+      "primary": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "p": 13,
+      "projective_points": 183,
+      "tangents": 9,
+      "smooth": 9,
+      "singular": 0,
+      "checked_lifts": 237276,
+      "max_smooth_incidence": 3
+    },
+    {
+      "primary": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "p": 17,
+      "projective_points": 307,
+      "tangents": 21,
+      "smooth": 18,
+      "singular": 3,
+      "checked_lifts": 1414944,
+      "max_smooth_incidence": 3
+    },
+    {
+      "primary": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "p": 19,
+      "projective_points": 381,
+      "tangents": 18,
+      "smooth": 18,
+      "singular": 0,
+      "checked_lifts": 2222316,
+      "max_smooth_incidence": 3
+    },
+    {
+      "primary": [
+        15,
+        8,
+        8,
+        -20
+      ],
+      "p": 11,
+      "projective_points": 133,
+      "tangents": 9,
+      "smooth": 6,
+      "singular": 3,
+      "checked_lifts": 79860,
+      "max_smooth_incidence": 2
+    },
+    {
+      "primary": [
+        15,
+        8,
+        8,
+        -20
+      ],
+      "p": 13,
+      "projective_points": 183,
+      "tangents": 18,
+      "smooth": 15,
+      "singular": 3,
+      "checked_lifts": 395460,
+      "max_smooth_incidence": 3
+    },
+    {
+      "primary": [
+        15,
+        8,
+        8,
+        -20
+      ],
+      "p": 17,
+      "projective_points": 307,
+      "tangents": 12,
+      "smooth": 9,
+      "singular": 3,
+      "checked_lifts": 707472,
+      "max_smooth_incidence": 3
+    }
+  ],
+  "total_lifts": 5263152,
+  "smooth": 93,
+  "singular": 18
+}

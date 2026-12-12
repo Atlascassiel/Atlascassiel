@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I obtained the predicted signed main term through prime products of size $B^{7/3}$ in a new expansion of the order-three count. It uses interval lengths until all determinant primes are tested, then restores the exact middle-coefficient counts. The remaining tail still includes those integer boundary effects. [Proof and scope](OutsideSquaresCount.md) · [Large square divisors](OutsideSquares.md) · [Lean identities](OutsideSquares.lean)
+
 I bounded the remaining signed cubic-character sum on four integers in the restricted order-three count. My written proof uses the complementary divisor when the prime product is near $B^2$ and a Fourier estimate on either side. Two signed sums still stand between this calculation and the second moment. [Result and remaining sums](CentralProducts.md#what-remains-for-the-field-count) · [Central sieve and finite checks](CentralProductsSieve.md#finite-checks) · [Lean proof of the weighted inequality](CentralProducts.lean)
 
 I used cubic reciprocity and a Fourier transform to switch a product of size $G$ to a norm of scale $B^4/G$. My written argument bounds the signed primary sum above $B^{2+\delta}$ with a power saving. It leaves a band around $B^2$ and two other parts of the order-three count open. [Estimate and remaining terms](CubicSwitchAverage.md#effect-on-the-order-three-plane-count) · [Finite transform and checks](CubicSwitch.md)

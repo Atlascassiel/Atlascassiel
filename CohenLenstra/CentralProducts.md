@@ -1,5 +1,7 @@
 # Removing the signed primary term from the order-three count
 
+I subsequently handled the [outside-prime arithmetic tests](OutsideSquares.md) through $B^{7/3}$ using a [changed expansion](OutsideSquaresCount.md). Its remaining tail includes the integer middle-coefficient effects when all determinant primes are tested.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I obtain a logarithmic saving for the whole remaining four-variable sum in the restricted count.** This removes one of the [three sums left by the lattice argument](DualCubicCount.md#the-remaining-signed-sum). Two remain. One involves additional primes outside the determinant. The other is beyond the lattice range. The second moment at 3 and the [full odd-prime distribution](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) are open here.
