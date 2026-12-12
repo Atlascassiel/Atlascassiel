@@ -1,0 +1,121 @@
+{
+  "kernel": {
+    "odd_moduli": 179,
+    "shared": 17496,
+    "tests": 384492
+  },
+  "mobius": {
+    "128": {
+      "coefficients": 95,
+      "groups": 56,
+      "ordered_terms": 290
+    },
+    "256": {
+      "coefficients": 344,
+      "groups": 119,
+      "ordered_terms": 1022
+    },
+    "4096": {
+      "coefficients": 92787,
+      "groups": 3049,
+      "ordered_terms": 245266
+    },
+    "512": {
+      "coefficients": 1373,
+      "groups": 270,
+      "ordered_terms": 3698
+    },
+    "64": {
+      "coefficients": 20,
+      "groups": 23,
+      "ordered_terms": 80
+    }
+  },
+  "repeated": [
+    -4027,
+    -3896,
+    -3299
+  ],
+  "windows": [
+    {
+      "X": 64,
+      "Y": 1792,
+      "conductors": 21,
+      "cubics": 1,
+      "denominator": 3854114731892323840883092802972770369536000,
+      "direct_checked": true,
+      "dual": "9.54955982",
+      "energy": 10,
+      "exact_pairs_checked": true,
+      "fields": 10,
+      "numerator": 36805099193843827715777240503685819832215867,
+      "planes": 0,
+      "score": "9.54955982",
+      "tail_units": 3091623137
+    },
+    {
+      "X": 128,
+      "Y": 6224,
+      "conductors": 95,
+      "cubics": 5,
+      "denominator": 179747656412956546918607919916943042623956426417024000,
+      "direct_checked": true,
+      "dual": "19.99567883",
+      "energy": 20,
+      "exact_pairs_checked": true,
+      "fields": 20,
+      "numerator": 3594176407303545856799460569999197579762994686963041689,
+      "planes": 0,
+      "score": "19.99567883",
+      "tail_units": 8475577696
+    },
+    {
+      "X": 256,
+      "Y": 21632,
+      "conductors": 340,
+      "cubics": 10,
+      "denominator": 40744283544288909187691267483488953836795313529180139814912000,
+      "direct_checked": true,
+      "dual": "38.57857366",
+      "energy": 38,
+      "exact_pairs_checked": false,
+      "fields": 38,
+      "numerator": 1571856343794154260285582820045476050469768735915038498797584157,
+      "planes": 0,
+      "score": "38.57857366",
+      "tail_units": 16655563360
+    },
+    {
+      "X": 512,
+      "Y": 75296,
+      "conductors": 1339,
+      "cubics": 21,
+      "denominator": 37835578696132025542967771597329562230368428747317118427126986440704000,
+      "direct_checked": true,
+      "dual": "76.37675256",
+      "energy": 76,
+      "exact_pairs_checked": false,
+      "fields": 76,
+      "numerator": 2889758632002970912028508070428346726141710414797491149139758132706661633,
+      "planes": 0,
+      "score": "76.37675256",
+      "tail_units": 37748103316
+    },
+    {
+      "X": 4096,
+      "Y": 3178704,
+      "conductors": 88870,
+      "cubics": 220,
+      "denominator": 641800509178946537374851553173205665447010886516387442558089762110513634412873322039370750784000,
+      "direct_checked": false,
+      "dual": "759.42188519",
+      "energy": 764,
+      "exact_pairs_checked": false,
+      "fields": 620,
+      "numerator": 487397352598222426264800596723504210519454763732385214138916822206770993020512835810014182433596503,
+      "planes": 3,
+      "score": "759.42188519",
+      "tail_units": 512067630580
+    }
+  ]
+}

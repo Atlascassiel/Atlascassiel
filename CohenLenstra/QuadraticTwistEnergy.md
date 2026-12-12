@@ -1,5 +1,7 @@
 # The second 3-rank moment on a polynomial interval of integer twists
 
+The [shorter comparison](ShortTwistEnergy.md) groups the twists by a greatest common divisor and brings the length below the quadratic scale. The argument here uses a different statistic and includes exclusions by squarefree part.
+
 I reduced the first unknown elementary 3-class-group mean to a mean square of linear counts of cubic fields, evaluated at integers of size $X^2\log X$. For every fixed $\delta>0$, all twists whose squarefree part is at most $X^{2-\delta}$ can be discarded. In a slightly larger interval of size $X^{2+\eta}$, any fixed $\eta>0$, there is a test using **only squarefree twists**. The limiting coefficient remains open. [Earlier prime-splitting formulation](CubicPrimeFluctuations.md)
 
 Let $D<0$ run over fundamental discriminants with $|D|\le X$, let $N$ count them and let $m_D$ count cubic fields of discriminant $D$. Write $q_D=|D|$, let $\chi_D$ be the primitive quadratic character of conductor $q_D$, and put $b_D=\sqrt{q_D/\varphi(q_D)}$. For each positive integer $n$ form
