@@ -1,0 +1,118 @@
+{
+  "admission_cap": "3/760",
+  "automorphisms": 48,
+  "candidates": 70,
+  "clipped": 58,
+  "dependence": {
+    "discriminants": [
+      -24340,
+      -27991,
+      -31,
+      -14260
+    ],
+    "ideal_law_tests": 256,
+    "independent": "0.0126449855",
+    "inert_words": {
+      "0000": 46,
+      "0011": 23,
+      "0101": 27,
+      "0110": 37,
+      "1001": 21,
+      "1010": 32,
+      "1100": 36,
+      "1111": 33
+    },
+    "joint": "0.0116616173",
+    "square_root": 17354420
+  },
+  "empty_lower_units": 7746658656,
+  "empty_upper_units": 7817569920,
+  "examples": [
+    {
+      "D": -3299,
+      "eligible": "13/1764",
+      "group": [
+        9,
+        3
+      ],
+      "hits": 11,
+      "retained": "351/91960",
+      "split": 126,
+      "weight": "11907/22990"
+    },
+    {
+      "D": -3896,
+      "eligible": "81/11881",
+      "group": [
+        3,
+        3
+      ],
+      "hits": 9,
+      "retained": "3/760",
+      "split": 109,
+      "weight": "11881/20520"
+    },
+    {
+      "D": -4027,
+      "eligible": "4/441",
+      "group": [
+        3,
+        3
+      ],
+      "hits": 12,
+      "retained": "3/760",
+      "split": 126,
+      "weight": "1323/3040"
+    },
+    {
+      "D": -24340,
+      "eligible": "256/17689",
+      "group": [
+        3,
+        3
+      ],
+      "hits": 16,
+      "retained": "3/760",
+      "split": 133,
+      "weight": "2793/10240"
+    },
+    {
+      "D": -27991,
+      "eligible": "64/3721",
+      "group": [
+        3,
+        3
+      ],
+      "hits": 16,
+      "retained": "3/760",
+      "split": 122,
+      "weight": "11163/48640"
+    }
+  ],
+  "fields": 12160,
+  "ideal_mean": "0.2763157895",
+  "independent_pair_sum": "0.0330885761",
+  "intersection_checks": 3724,
+  "mean_fraction": "21722052314066269228173923525337495617/83821616741392382164326379194958128000",
+  "mean_surjections": "21/76",
+  "observed_mean": "0.2591461864",
+  "pair_count": 2415,
+  "pair_sum": "0.0409031784",
+  "poisson_at_moment": "0.7585733435",
+  "primes": 255,
+  "t": 2,
+  "target": [
+    3,
+    3
+  ],
+  "tested_rows": 90,
+  "triple_count": 54740,
+  "triple_exact_checks": 461,
+  "triple_lower": 70911263277939,
+  "triple_scale": 10000000000000000,
+  "triple_terms": 104550,
+  "triple_upper": 70911263349480,
+  "units": 10000000000,
+  "unthinned": "0.6296637503",
+  "variance": "0.2737957972"
+}
