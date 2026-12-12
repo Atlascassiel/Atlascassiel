@@ -1,0 +1,66 @@
+{
+  "complete": {
+    "diagonal": 156,
+    "moments": {
+      "11:3:4": 2094,
+      "11:4:6": 57440,
+      "17:3:4": 5460,
+      "17:4:6": 144008,
+      "23:3:4": 10242,
+      "23:4:6": 264704,
+      "31:3:4": 19002,
+      "31:4:6": 497040,
+      "5:3:4": 336,
+      "5:4:6": 7400,
+      "7:3:4": 786,
+      "7:4:6": 20208
+    },
+    "multisets": 594,
+    "off_diagonal": 438
+  },
+  "groupings": {
+    "counts": {
+      "base_normal": 9504,
+      "h_zero": 59548,
+      "other": 65600,
+      "point_scale_shift": 233808
+    },
+    "examples": [
+      {
+        "greatest_energy": 2041,
+        "least_energy": 791,
+        "p": 101,
+        "points": 189,
+        "shifts": 16
+      },
+      {
+        "greatest_energy": 1035,
+        "least_energy": 587,
+        "p": 103,
+        "points": 165,
+        "shifts": 6
+      },
+      {
+        "greatest_energy": 6537,
+        "least_energy": 2139,
+        "p": 211,
+        "points": 455,
+        "shifts": 34
+      }
+    ]
+  },
+  "incidences": {
+    "endpoint": 28500,
+    "interior": 215736,
+    "origin": 66
+  },
+  "planes": {
+    "by_rank": {
+      "0": 276,
+      "1": 2158,
+      "2": 2888,
+      "3": 2002
+    },
+    "primitive_normals": 1790
+  }
+}

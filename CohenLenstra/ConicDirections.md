@@ -1,5 +1,7 @@
 # Keeping one quadratic equation at each of four primes
 
+I next [kept one quadratic equation at just one prime](OneConic.md#the-statement) and estimated the average over its unit slopes.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I get cancellation for a smaller family of replacement lines in the second moment problem at 3.** At each of four primes I keep one of the quadratic equations of the prescribed direction. The other primes keep their prescribed directions. On each retained conic I can restrict the slope to a progression of length $\lceil p^{249/250}\rceil$ containing the required slope. The estimate is uniform in these progressions. I also get a [single parameter $j$ for all four primes](#one-integer-for-the-two-missing-equations). The two remaining equations have normalized errors $1-j$ and $1-1/j$. I bound each Fourier coefficient of the centered count in this parameter.

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I narrowed the single-prime average at 3 from $p^2+p+1$ lines to $p-1$ lines satisfying one of the required quadratic equations. The comparison at the prescribed slope is open. The analysis needs independent review. [Argument](OneConic.md) · [Eight Lean results](OneConic.lean) · [Exact checks](OneConicCheck.json)
+
 I obtained a bound for averages that keep one quadratic equation at each of four primes. One parameter measures the error in the other two equations. I bound each Fourier coefficient of the centered count in that parameter. Comparing that mean with the prescribed choices is open. The analysis needs independent review. [Written argument](ConicDirections.md) · [Ten Lean results](ConicDirections.lean) · [Exact tests](ConicDirectionsCheck.json)
 
 I reduced the remaining order-three comparison to a single prescribed line at one prime congruent to 2 modulo 3. I can bound the second moment over all lines. The correlation at the prescribed line is open. The analysis needs review. [Written reduction](OneDirection.md) · [Nine Lean results](OneDirection.lean) · [Exact tests](OneDirectionCheck.json)

@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I narrowed the single-prime average at 3 from $p^2+p+1$ lines to $p-1$ lines satisfying one of the required quadratic equations. The comparison at the prescribed slope is open. The analysis needs independent review. [Argument](CohenLenstra/OneConic.md) · [Eight Lean results](CohenLenstra/OneConic.lean) · [Exact checks](CohenLenstra/OneConicCheck.json)
+
 I obtained a bound for averages that keep one quadratic equation at each of four primes. One parameter measures the error in the other two equations. I bound each Fourier coefficient of the centered count in that parameter. Comparing that mean with the prescribed choices is open. The analysis needs independent review. [Written argument](CohenLenstra/ConicDirections.md) · [Ten Lean results](CohenLenstra/ConicDirections.lean) · [Exact tests](CohenLenstra/ConicDirectionsCheck.json)
 
 I reduced the remaining order-three comparison to a single prescribed line at one prime congruent to 2 modulo 3. I can bound the second moment over all lines. The correlation at the prescribed line is open. The analysis needs review. [Written reduction](CohenLenstra/OneDirection.md) · [Nine Lean results](CohenLenstra/OneDirection.lean) · [Exact tests](CohenLenstra/OneDirectionCheck.json)
