@@ -1,5 +1,7 @@
 # A cubic restriction at odd prime cubes and beyond
 
+I next [extended the cubic condition to all points at odd prime fourth powers](FourthPower.md) and [calculated the signed table at 3](FourthPower.md#the-count-at-three).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can now remove odd prime cubes from the remaining divisor in the signed sum.** When a prime occurs four or more times in the determinant, only the sum over points whose three coordinates are divisible by its square can still contribute outside the restriction.
