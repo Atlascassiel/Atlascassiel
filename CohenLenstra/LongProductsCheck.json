@@ -1,0 +1,94 @@
+{
+  "5": {
+    "regular": {
+      "primaries": 192,
+      "tested": 24000,
+      "roots": 4800,
+      "multiple_quadratics": 2496,
+      "singular": 2496,
+      "simple_lift_lines": 2304
+    },
+    "primitive": {
+      "primaries": 64,
+      "directions": 256,
+      "centered_sum": 0,
+      "lift_lines": 6400,
+      "lift_points": 32000,
+      "possible_failures": 19200
+    },
+    "exceptional": {
+      "tested": 40000,
+      "possible_x_zero_lifts": 8000,
+      "x_zero_lifts": 40000,
+      "x_unit": 1280
+    }
+  },
+  "7": {
+    "regular": {
+      "primaries": 1080,
+      "tested": 370440,
+      "roots": 55512,
+      "multiple_quadratics": 20520,
+      "singular": 20520,
+      "simple_lift_lines": 34992
+    },
+    "primitive": {
+      "primaries": 216,
+      "directions": 1296,
+      "centered_sum": 0,
+      "lift_lines": 63504,
+      "lift_points": 444528,
+      "possible_failures": 190512
+    },
+    "exceptional": {
+      "tested": 518616,
+      "possible_x_zero_lifts": 74088,
+      "x_zero_lifts": 518616,
+      "x_unit": 9072
+    }
+  },
+  "field": {
+    "discriminant": -3640387,
+    "tuple": [
+      15,
+      8,
+      8,
+      -20,
+      187,
+      377,
+      -445
+    ],
+    "determinant": -4655,
+    "norms": [
+      401,
+      601,
+      941
+    ],
+    "middle": [
+      123,
+      -305,
+      -751
+    ],
+    "UVH": {
+      "5": [
+        "0",
+        "24",
+        "0"
+      ],
+      "7": [
+        "337/6",
+        "-343/6",
+        "2401"
+      ],
+      "19": [
+        "6841/18",
+        "-361/18",
+        "0"
+      ]
+    },
+    "core_mixed": {
+      "cap_one": -8640,
+      "cap_seven": 20736000
+    }
+  }
+}

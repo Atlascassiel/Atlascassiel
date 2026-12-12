@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I extended the weighted count for two independent order-three ideal classes to sets of primes with product up to $B^{2-\eta}$ for each fixed $0<\eta<1$. The signed sum through that range has leading term $12X/\pi^2$ with $X=B^4$. The size restrictions now depend on $\eta$. The contribution from larger products remains open. [Argument and field example](LongProducts.md) · [Local calculation and Lean checks](LongProductsResidues.md)
+
 I extended the count of order-three planes to test every prime through any fixed power of the logarithm. I bounded the total effect of overlapping tests for further primes when their product is small. The remaining sum involves larger products. The worked example shows how the prime 23 eliminates candidates and the prime 181 changes the weight. [Estimate, checks and open step](DeterminantSieve.md)
 
 I recovered a plane of order-three ideal classes from seven integers and counted exactly 48 representations for each valid choice of three lines. I also proved that a weighted count testing a growing set of primes has leading term $12X/\pi^2$. The exact count still needs control of the other prime conditions. Lean checked six algebraic identities. The class-group comparison covered 312 fields and 55,968 representations. [Proof and example](RankTwoReconstruction.md) · [Prime factors and remaining gap](RankTwoMass.md)

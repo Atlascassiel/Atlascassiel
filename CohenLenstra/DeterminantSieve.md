@@ -1,5 +1,7 @@
 # Testing all prime powers through a power of the logarithm
 
+The [next estimate](LongProducts.md) reaches products through $B^{2-\eta}$ for a version with size cuts depending on $\eta$. The definitions and finite inversion below supply its starting point.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **The prime cutoff can be any fixed power of the logarithm.** I prove a weighted count with the predicted leading coefficient and full local tests at those primes. I also bound the number of actual order-three planes lost to the extra size restrictions. I further control the corrections from [groups of extra primes](#controlling-interactions-between-additional-primes) with product at most $B^{1/(8192A)}$. This isolates one signed sum over larger products. I do not know how to bound that sum by $o(X)$.
