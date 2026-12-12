@@ -1,5 +1,7 @@
 # Reading the 3-rank from cubic roots and short vectors
 
+For the 3-rank alone I next [removed step 4 and the shortest-vector search](PairRank.md). The signed count below still gives the more precise comparison for the second moment.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For every sufficiently large negative fundamental discriminant, a test with cubic congruences and shortest vectors detects whether 3 divides the class number.** The test needs only the first three steps below. Each congruence root needs one shortest vector up to sign. The fundamental discriminant forces its residue to generate the whole line. It also forces the three ideal tests from the [earlier reconstruction](RankTwoReconstruction.md#reconstruct-the-primitive-ideals) under the coprimality restriction below.

@@ -1,0 +1,483 @@
+{
+  "bounds": {
+    "N": 512,
+    "lower_millionths": 343381,
+    "primes": 97,
+    "product_lower_millionths": 202142,
+    "product_upper_millionths": 432090,
+    "upper_millionths": 753666
+  },
+  "lattices": {
+    "cases": [
+      {
+        "B": 7,
+        "D": -3299,
+        "counts": {
+          "above_15": 3,
+          "additional_by_class": 210,
+          "cauchy": 163,
+          "directions": 660,
+          "equal_miss": 45,
+          "ideals": 2210,
+          "independent_cut": 4,
+          "independent_miss": 19,
+          "remaining_hit": 596,
+          "remaining_miss": 64
+        }
+      },
+      {
+        "B": 7,
+        "D": -3896,
+        "counts": {
+          "above_15": 4,
+          "additional_by_class": 226,
+          "cauchy": 106,
+          "directions": 587,
+          "equal_miss": 28,
+          "ideals": 2470,
+          "independent_cut": 6,
+          "independent_miss": 15,
+          "remaining_hit": 544,
+          "remaining_miss": 43
+        }
+      },
+      {
+        "B": 8,
+        "D": -5703,
+        "counts": {
+          "above_15": 28,
+          "additional_by_class": 376,
+          "cauchy": 420,
+          "directions": 1413,
+          "equal_miss": 125,
+          "ideals": 4629,
+          "independent_cut": 27,
+          "independent_miss": 40,
+          "remaining_hit": 1248,
+          "remaining_miss": 165
+        }
+      },
+      {
+        "B": 9,
+        "D": -9748,
+        "counts": {
+          "above_15": 31,
+          "additional_by_class": 491,
+          "cauchy": 608,
+          "directions": 1962,
+          "equal_miss": 177,
+          "ideals": 6424,
+          "independent_cut": 42,
+          "independent_miss": 30,
+          "remaining_hit": 1755,
+          "remaining_miss": 207
+        }
+      },
+      {
+        "B": 14,
+        "D": -45131,
+        "counts": {
+          "above_15": 156,
+          "additional_by_class": 1379,
+          "cauchy": 2854,
+          "directions": 5895,
+          "equal_miss": 257,
+          "ideals": 15850,
+          "independent_cut": 408,
+          "independent_miss": 21,
+          "remaining_hit": 5617,
+          "remaining_miss": 278
+        }
+      },
+      {
+        "B": 16,
+        "D": -125848,
+        "counts": {
+          "above_15": 890,
+          "above_45_hit": 3,
+          "additional_by_class": 1708,
+          "cauchy": 3638,
+          "directions": 7424,
+          "equal_miss": 425,
+          "ideals": 24720,
+          "independent_cut": 1412,
+          "independent_miss": 70,
+          "remaining_hit": 6926,
+          "remaining_miss": 495
+        }
+      }
+    ],
+    "examples": {
+      "above_45_hit": {
+        "B": 16,
+        "D": -125848,
+        "M": 12708727895,
+        "Q": [
+          2219,
+          -2378,
+          902,
+          831
+        ],
+        "Y": [
+          5633,
+          5674,
+          5143
+        ],
+        "first": [
+          52377,
+          -170458,
+          -161591
+        ],
+        "k": 8374216272,
+        "l": 793916366,
+        "n": [
+          52377,
+          -170458,
+          -161591
+        ]
+      },
+      "remaining_hit": {
+        "B": 7,
+        "D": -3299,
+        "M": 307322,
+        "Q": [
+          113,
+          63,
+          103,
+          175
+        ],
+        "Y": [
+          247,
+          255,
+          309
+        ],
+        "first": [
+          809,
+          33,
+          -939
+        ],
+        "k": 200195,
+        "l": 254139,
+        "n": [
+          809,
+          33,
+          -939
+        ]
+      },
+      "remaining_miss": {
+        "B": 7,
+        "D": -3299,
+        "M": 58339,
+        "Q": [
+          88,
+          63,
+          63,
+          157
+        ],
+        "Y": [
+          247,
+          247,
+          345
+        ],
+        "first": [
+          63,
+          63,
+          88
+        ],
+        "k": 35190,
+        "l": 1,
+        "n": [
+          247,
+          247,
+          -581
+        ]
+      }
+    },
+    "totals": {
+      "above_15": 1112,
+      "above_45_hit": 3,
+      "additional_by_class": 4390,
+      "cauchy": 7789,
+      "directions": 17941,
+      "equal_miss": 1057,
+      "ideals": 56303,
+      "independent_cut": 1899,
+      "independent_miss": 195,
+      "remaining_hit": 16686,
+      "remaining_miss": 1252
+    }
+  },
+  "residues": {
+    "rows": [
+      {
+        "bad": [
+          9
+        ],
+        "p": 2,
+        "r": 2,
+        "totals": {
+          "forbidden": 9,
+          "models": 1,
+          "triples": 27
+        }
+      },
+      {
+        "bad": [
+          12
+        ],
+        "p": 2,
+        "r": 1,
+        "totals": {
+          "forbidden": 96,
+          "models": 8,
+          "triples": 216
+        }
+      },
+      {
+        "bad": [
+          9
+        ],
+        "p": 2,
+        "r": 0,
+        "totals": {
+          "forbidden": 243,
+          "models": 27,
+          "triples": 729
+        }
+      },
+      {
+        "bad": [
+          13
+        ],
+        "p": 3,
+        "r": 2,
+        "totals": {
+          "forbidden": 104,
+          "models": 8,
+          "triples": 512
+        }
+      },
+      {
+        "bad": [
+          19
+        ],
+        "p": 3,
+        "r": 1,
+        "totals": {
+          "forbidden": 513,
+          "models": 27,
+          "triples": 1728
+        }
+      },
+      {
+        "bad": [
+          13
+        ],
+        "p": 3,
+        "r": 0,
+        "totals": {
+          "forbidden": 832,
+          "models": 64,
+          "triples": 4096
+        }
+      },
+      {
+        "bad": [
+          21
+        ],
+        "p": 5,
+        "r": 2,
+        "totals": {
+          "forbidden": 1344,
+          "models": 64,
+          "triples": 13824
+        }
+      },
+      {
+        "bad": [
+          33
+        ],
+        "p": 5,
+        "r": 1,
+        "totals": {
+          "forbidden": 4125,
+          "models": 125,
+          "triples": 27000
+        }
+      },
+      {
+        "bad": [
+          18,
+          45
+        ],
+        "p": 5,
+        "r": 0,
+        "totals": {
+          "forbidden": 4536,
+          "models": 216,
+          "triples": 46656
+        }
+      },
+      {
+        "bad": [
+          20,
+          26,
+          65
+        ],
+        "p": 7,
+        "r": 2,
+        "totals": {
+          "forbidden": 783,
+          "models": 27,
+          "triples": 13824
+        }
+      },
+      {
+        "bad": [
+          47
+        ],
+        "p": 7,
+        "r": 1,
+        "totals": {
+          "forbidden": 47,
+          "models": 1,
+          "triples": 512
+        }
+      },
+      {
+        "bad": [
+          29
+        ],
+        "p": 7,
+        "r": 0,
+        "totals": {
+          "forbidden": 29,
+          "models": 1,
+          "triples": 512
+        }
+      },
+      {
+        "bad": [
+          45
+        ],
+        "p": 11,
+        "r": 2,
+        "totals": {
+          "forbidden": 45,
+          "models": 1,
+          "triples": 1728
+        }
+      },
+      {
+        "bad": [
+          75
+        ],
+        "p": 11,
+        "r": 1,
+        "totals": {
+          "forbidden": 75,
+          "models": 1,
+          "triples": 1728
+        }
+      },
+      {
+        "bad": [
+          36,
+          117
+        ],
+        "p": 11,
+        "r": 0,
+        "totals": {
+          "forbidden": 1215,
+          "models": 27,
+          "triples": 46656
+        }
+      },
+      {
+        "bad": [
+          38,
+          44,
+          137
+        ],
+        "p": 13,
+        "r": 2,
+        "totals": {
+          "forbidden": 1431,
+          "models": 27,
+          "triples": 74088
+        }
+      },
+      {
+        "bad": [
+          89
+        ],
+        "p": 13,
+        "r": 1,
+        "totals": {
+          "forbidden": 89,
+          "models": 1,
+          "triples": 2744
+        }
+      },
+      {
+        "bad": [
+          53
+        ],
+        "p": 13,
+        "r": 0,
+        "totals": {
+          "forbidden": 53,
+          "models": 1,
+          "triples": 2744
+        }
+      },
+      {
+        "bad": [
+          56,
+          62,
+          209
+        ],
+        "p": 19,
+        "r": 2,
+        "totals": {
+          "forbidden": 2079,
+          "models": 27,
+          "triples": 216000
+        }
+      },
+      {
+        "bad": [
+          131
+        ],
+        "p": 19,
+        "r": 1,
+        "totals": {
+          "forbidden": 131,
+          "models": 1,
+          "triples": 8000
+        }
+      },
+      {
+        "bad": [
+          77
+        ],
+        "p": 19,
+        "r": 0,
+        "totals": {
+          "forbidden": 77,
+          "models": 1,
+          "triples": 8000
+        }
+      }
+    ],
+    "totals": {
+      "forbidden": 17856,
+      "models": 656,
+      "triples": 471324
+    }
+  },
+  "thresholds": {
+    "comparisons": 20604,
+    "max_rank": 100
+  }
+}
