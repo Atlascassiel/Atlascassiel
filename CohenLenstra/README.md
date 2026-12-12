@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I replaced the three integer boundary tests by a positive weight on primitive ideal norms. Each ideal class has total weight one. A cubic test excludes repeated classes. The remaining signed sum at the determinant scale still needs a bound. [Written reduction](RadialIdeals.md) · [Seven Lean results](RadialIdeals.lean) · [Checks on 312 fields](RadialIdealsCheck.json)
+
 I put the three exact integer boundary tests on one common grid. The grid average recovers the real interval lengths with a power saving. The nonconstant modes and the large-product remainder still need cancellation. The formula matched 167,904 rows in 312 fields. [Reduction](MiddlePhases.md) · [Six Lean results](MiddlePhases.lean) · [Exact checks](MiddlePhasesCheck.json)
 
 My written order-three estimate now reaches every fixed cutoff $B^{3-\varepsilon}$ with $0<\varepsilon\le1/100$, including $B^{2.99}$. Three projections let me repeat the count in a smaller box. The determinant scale itself and the exact integer boundaries remain open. [Written argument](CubicDescent.md) · [Five Lean results](CubicDescent.lean) · [Finite checks](CubicDescentCheck.json)

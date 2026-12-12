@@ -1,5 +1,7 @@
 # Exact middle coefficients on a common grid
 
+I subsequently [replaced the three integer interval decisions by a weight on all primitive ideals](RadialIdeals.md), leaving one signed remainder with that changed weight.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I reduce the three exact integer boundary tests to one common modulus $V$ coprime to $abc$.** On the retained support $V\ge B^{3/4}$. The average over the grid can be replaced by the real interval lengths with a power saving in the total count. I give an exact correction for the nonconstant modes. Two explicit sums using only frequencies smaller than $B^{1/16}$ bound this correction up to a power-saving error.
