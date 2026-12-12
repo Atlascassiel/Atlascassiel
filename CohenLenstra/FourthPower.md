@@ -1,5 +1,7 @@
 # The cubic condition through fourth powers
 
+I next [proved the last algebraic implication for arbitrary exponents in Lean](CubicSupport.md).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **If an odd prime divides the determinant exactly four times, a nonzero local transform forces its fourth power to divide the frequency cubic.** The point coordinates may have any common factor. At 3 the part of the sum with all coordinates divisible by 9 has a particularly short [table of signed values](#the-count-at-three).

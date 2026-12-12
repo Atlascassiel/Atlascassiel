@@ -1,0 +1,5 @@
+PLAN: Continue the exact imaginary quadratic Sylow problem. For the second moment at 3, I checked the algebra in Lean and all 19 signed tables for the part with 9 dividing each auxiliary coordinate when 3^4 exactly divides abc-v^3. The written local proof through fourth powers needs review. See Syxtek (Atlascassiel) with Codex, using Carlo Pagano with Cogentic and Aletheia 2, https://github.com/Atlascassiel/Atlascassiel/blob/36498c608f0f8ab591983a64ecb41a90f83de4db/CohenLenstra/FourthPower.md
+
+Next, formalize a modular step that applies at arbitrary exponents.
+lemma syxtek_cubic_support (a b c v x y z m d : ℤ) (hu : IsCoprime m (v*x*y*z)) (hm : m ∣ a*b*c-v^3) (hd : m ∣ d^2) (hx : d ∣ a*x^2-v*y*z) (hy : d ∣ b*y^2-v*x*z) (hz : d ∣ c*z^2-v*x*y) : m ∣ a*x^3+b*y^3+c*z^3-3*v*x*y*z
+Then test the fifth-power case. The unresolved analytic step is cancellation in the signed sum. Even a proof of the second moment at 3 would still leave the full law for all odd primes open.
