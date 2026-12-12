@@ -1,5 +1,7 @@
 # A power saving for sparse primary tuples in the actual rank-two field count
 
+The [seven-integer test](RankTwoReconstruction.md) now gives a converse and an exact multiplicity. The sparse-set estimate below also helps bound the [real boundary for actual planes](RankTwoMass.md#the-real-boundary-for-actual-planes).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 Let $X=B^4$ and count pairs $(D,H)$ with $D$ a negative fundamental discriminant in $[X,2X)$ in absolute value and $H$ a subgroup of its ideal class group isomorphic to $C_3^2$. In Carlo Pagano's nondegenerate parametrization, the four primary integers are $z=(v,q_2,q_3,q_4)$. If at least one witness of a pair has its primary tuple in a given set $E$, count that pair once in $N_B(E)$. I obtain

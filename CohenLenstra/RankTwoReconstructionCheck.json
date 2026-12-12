@@ -1,0 +1,217 @@
+{
+  "absolute_discriminant_interval_open_closed": [
+    1024,
+    131072
+  ],
+  "small": {
+    "all_omissions": {
+      "auxiliary_zero": 28,
+      "canonical_nondegenerate": 1075,
+      "det_zero": 61,
+      "nondegenerate": 1075,
+      "raw_nondegenerate": 51600,
+      "v_zero": 76
+    },
+    "auxiliary_zero": 2,
+    "canonical_nondegenerate": 250,
+    "det_shares_prime_with_v": 104,
+    "det_zero": 23,
+    "fields": 310,
+    "least_norm_tie": 4,
+    "nondegenerate": 250,
+    "planes": 310,
+    "planes_by_nondegenerate_omission_count": {
+      "0": 13,
+      "2": 11,
+      "3": 91,
+      "4": 195
+    },
+    "ramified_norm_and_coordinate": 107,
+    "raw_nondegenerate": 12000,
+    "v_zero": 35
+  },
+  "extra_absolute_discriminants": [
+    3321607,
+    3640387
+  ],
+  "extra": {
+    "all_omissions": {
+      "auxiliary_zero": 2,
+      "canonical_nondegenerate": 91,
+      "det_zero": 9,
+      "nondegenerate": 91,
+      "raw_nondegenerate": 4368,
+      "v_zero": 2
+    },
+    "canonical_nondegenerate": 22,
+    "det_shares_prime_with_v": 7,
+    "det_zero": 3,
+    "fields": 2,
+    "nondegenerate": 22,
+    "planes": 26,
+    "planes_by_nondegenerate_omission_count": {
+      "0": 1,
+      "3": 9,
+      "4": 16
+    },
+    "raw_nondegenerate": 1056,
+    "v_zero": 1
+  },
+  "certified_by_pari": 312,
+  "examples": {
+    "-45131": {
+      "canonical": [
+        6,
+        5,
+        1,
+        7,
+        47,
+        -51,
+        -3
+      ],
+      "ordered_lines": [
+        [
+          69,
+          31
+        ],
+        [
+          87,
+          43
+        ],
+        [
+          93,
+          37
+        ],
+        [
+          111,
+          71
+        ]
+      ]
+    },
+    "-3321607": {
+      "canonical": [
+        2,
+        1,
+        1,
+        1,
+        3,
+        20,
+        -32
+      ],
+      "ordered_lines": [
+        [
+          94,
+          27
+        ],
+        [
+          128,
+          53
+        ],
+        [
+          284,
+          259
+        ],
+        [
+          367,
+          117
+        ]
+      ]
+    },
+    "-3640387": {
+      "canonical": [
+        3,
+        1,
+        1,
+        -5,
+        17,
+        -47,
+        83
+      ],
+      "ordered_lines": [
+        [
+          149,
+          117
+        ],
+        [
+          163,
+          113
+        ],
+        [
+          521,
+          19
+        ],
+        [
+          601,
+          305
+        ]
+      ]
+    }
+  },
+  "inverse_search": {
+    "visited": 6912000,
+    "matches": 27,
+    "all_omissions": 49,
+    "first": [
+      [
+        5703,
+        [
+          1,
+          2,
+          3,
+          -3,
+          13,
+          12,
+          -8
+        ]
+      ],
+      [
+        12131,
+        [
+          2,
+          1,
+          2,
+          3,
+          1,
+          4,
+          -7
+        ]
+      ],
+      [
+        16627,
+        [
+          1,
+          1,
+          1,
+          -1,
+          5,
+          1,
+          -9
+        ]
+      ],
+      [
+        17399,
+        [
+          2,
+          1,
+          1,
+          3,
+          6,
+          -9,
+          2
+        ]
+      ],
+      [
+        19427,
+        [
+          1,
+          1,
+          1,
+          -2,
+          4,
+          7,
+          -5
+        ]
+      ]
+    ]
+  }
+}
