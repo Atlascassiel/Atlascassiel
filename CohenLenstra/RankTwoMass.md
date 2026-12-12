@@ -1,5 +1,7 @@
 # The local factors in the second moment of 3-torsion
 
+The [stronger estimate](DeterminantSieve.md) extends the tests through any fixed power of the logarithm and bounds mixed corrections for additional sets of primes. The proof below supplies its local masses and boundary estimates.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I get the predicted coefficient for a count that checks a growing set of primes.** The real integral is $\pi^6/108$ and the normalized factor at each prime $p$, including 2 and 3, is $(1-p^{-2})^4$. Their product is $12/\pi^2$. The remaining problem is to control the change in the count when all other prime conditions are imposed with their weights.

@@ -1,0 +1,58 @@
+{
+  "sample": {
+    "tuple": [
+      6,
+      5,
+      1,
+      7,
+      47,
+      -51,
+      -3
+    ],
+    "D": -45131,
+    "primes": [
+      2,
+      3,
+      5
+    ],
+    "triples": 20677,
+    "weight": "1/677399197",
+    "total": "1/32761",
+    "added_primes": {
+      "23": {
+        "triples": 899,
+        "weight": "1/29452139",
+        "total": "1/32761"
+      },
+      "29": {
+        "triples": 31,
+        "weight": "1/1015591",
+        "total": "1/32761"
+      },
+      "31": {
+        "triples": 1,
+        "weight": "1/32761",
+        "total": "1/32761"
+      },
+      "181": {
+        "triples": 1,
+        "weight": "1",
+        "total": "1"
+      }
+    },
+    "subsets": 16,
+    "nonzero_corrections": {
+      "()": "1/32761",
+      "(181,)": "32760/32761"
+    }
+  },
+  "seed": 45131,
+  "draws": 1000000,
+  "real_candidates": 14285,
+  "inclusion_exclusion_checks": 2985,
+  "sieve_rejections": 2334,
+  "successful_local_tests": 651,
+  "successful_rows": 1953,
+  "with_fractional_norms": 651,
+  "with_tested_prime_dividing_m": 46
+}

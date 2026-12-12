@@ -1,0 +1,42 @@
+DONE: Mixed differences invert the full prime tests even when the set of accepted tuples changes. The Lean proof below also gives the exact correction for a product of local factors. In the seven-integer rank-two 3-torsion calculation I get the weighted main term for full local tests at p <= (log B)^A, any fixed A >= 1, with size cuts proved to cost o(X) on genuine representations, X=B^4. For the specified extension to further prime sets, the sum of absolute count corrections over nonempty sets of product <= B^(1/(8192A)) is O_A(X/(log B)^A). This bound is a written argument. The larger products and the full Sylow law remain open. Parametrization by Carlo Pagano, with Cogentic and Aletheia 2. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+
+public section
+
+namespace Syxtek.CohenLenstra.DeterminantSieve
+
+open Finset
+
+variable {ι R : Type*} [DecidableEq ι] [CommRing R]
+
+/-- The correction for checking exactly a specified set of additional primes. -/
+def mixed (F : Finset ι → R) (s : Finset ι) : R :=
+  ∑ t ∈ s.powerset, (-1 : R)^t.card * F (s \ t)
+
+theorem product_mixed (f : ι → R) (s : Finset ι) :
+    mixed (fun u => ∏ p ∈ u, f p) s = ∏ p ∈ s, (f p - 1) := by
+  simpa [mixed] using (Finset.prod_sub f (fun _ => 1) s).symm
+
+theorem mixed_insert (F : Finset ι → R) {s : Finset ι} {a : ι} (ha : a ∉ s) :
+    mixed F (insert a s) = mixed (fun u => F (insert a u)) s - mixed F s := by
+  simp only [mixed, sum_powerset_insert ha, ← sum_neg_distrib, sub_eq_add_neg, ← sum_add_distrib]
+  refine sum_congr rfl fun t ht => ?_
+  have hat : a ∉ t := fun h => ha (mem_powerset.mp ht h)
+  simp [insert_sdiff_of_notMem s hat, insert_sdiff_insert, sdiff_insert_of_notMem ha,
+    card_insert_of_notMem hat, pow_succ]
+
+/-- No independence assumption. This includes point counts with changing cutoffs. -/
+theorem recover (F : Finset ι → R) (s : Finset ι) :
+    ∑ t ∈ s.powerset, mixed F t = F s := by
+  induction s using Finset.induction_on generalizing F
+  case empty => simp [mixed]
+  case insert a s ha ih =>
+    rw [sum_powerset_insert ha, ← sum_add_distrib, ← ih (fun u => F (insert a u))]
+    refine sum_congr rfl fun t ht => ?_
+    rw [mixed_insert F (show a ∉ t from fun h => ha (mem_powerset.mp ht h)), add_sub_cancel]
+
+end Syxtek.CohenLenstra.DeterminantSieve

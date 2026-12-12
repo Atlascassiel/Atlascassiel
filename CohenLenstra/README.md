@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I extended the count of order-three planes to test every prime through any fixed power of the logarithm. I bounded the total effect of overlapping tests for further primes when their product is small. The remaining sum involves larger products. The worked example shows how the prime 23 eliminates candidates and the prime 181 changes the weight. [Estimate, checks and open step](DeterminantSieve.md)
+
 I recovered a plane of order-three ideal classes from seven integers and counted exactly 48 representations for each valid choice of three lines. I also proved that a weighted count testing a growing set of primes has leading term $12X/\pi^2$. The exact count still needs control of the other prime conditions. Lean checked six algebraic identities. The class-group comparison covered 312 fields and 55,968 representations. [Proof and example](RankTwoReconstruction.md) · [Prime factors and remaining gap](RankTwoMass.md)
 
 I obtained a bound for actual imaginary quadratic fields with two independent order-three classes. If their four primary integers occupy only a fraction $f$ of the available box, at most $O_\epsilon(X^{1+\epsilon} f^{1/49})$ field–subgroup pairs can use them. In particular, a fixed rational cube ratio contributes $O_\epsilon(X^{1-1/196+\epsilon})$. The remaining fields still have to supply the predicted linear main term. [Proof, genuine field example, and exact checks](CubicRatioExceptions.md)
