@@ -1,0 +1,722 @@
+{
+  "extra": {
+    "example": {
+      "D": -3321607,
+      "h": 567,
+      "samples": [
+        {
+          "count": 27,
+          "maps": 1,
+          "residue": 0,
+          "type": "0"
+        },
+        {
+          "count": 1053,
+          "maps": 27,
+          "residue": 0,
+          "type": "1"
+        },
+        {
+          "count": 45927,
+          "maps": 81,
+          "residue": 0,
+          "type": "2"
+        },
+        {
+          "count": 134379,
+          "maps": 729,
+          "residue": 0,
+          "type": "1.1"
+        },
+        {
+          "count": 20017611,
+          "maps": 81,
+          "residue": 0,
+          "type": "3"
+        },
+        {
+          "count": 588646359,
+          "maps": 2187,
+          "residue": 0,
+          "type": "2.1"
+        },
+        {
+          "count": 1096091595,
+          "maps": 19683,
+          "residue": 0,
+          "type": "1.1.1"
+        },
+        {
+          "count": 53022467205632403,
+          "maps": 59049,
+          "residue": 118098,
+          "type": "2.1.1"
+        }
+      ],
+      "shape": "2.1.1"
+    },
+    "tests": {
+      "comparisons": 8,
+      "groups": [
+        {
+          "fields": 1,
+          "p": 3,
+          "type": "2.1.1"
+        }
+      ],
+      "injective": 36561,
+      "maps": 81838,
+      "nonzero": 1,
+      "solutions": 53022468910569354,
+      "totals": [
+        {
+          "b": 1,
+          "coefficients": 1,
+          "k": 1,
+          "modulus": 3,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 1,
+          "total": 27,
+          "type": "0"
+        },
+        {
+          "b": 1,
+          "coefficients": 3,
+          "k": 1,
+          "modulus": 9,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 6,
+          "total": 1053,
+          "type": "1"
+        },
+        {
+          "b": 3,
+          "coefficients": 6,
+          "k": 4,
+          "modulus": 59049,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 34992,
+          "total": 107684295507,
+          "type": "1.1"
+        },
+        {
+          "b": 6,
+          "coefficients": 10,
+          "k": 9,
+          "modulus": 7625597484987,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 4351506932448,
+          "total": 1146098063869557038986671543645,
+          "type": "1.1.1"
+        },
+        {
+          "b": 1,
+          "coefficients": 5,
+          "k": 2,
+          "modulus": 81,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 54,
+          "total": 45927,
+          "type": "2"
+        },
+        {
+          "b": 2,
+          "coefficients": 11,
+          "k": 5,
+          "modulus": 177147,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 78732,
+          "total": 8217154028025,
+          "type": "2.1"
+        },
+        {
+          "b": 4,
+          "coefficients": 19,
+          "k": 10,
+          "modulus": 2541865828329,
+          "p": 3,
+          "recovered": 1,
+          "remainder": 1004193907488,
+          "scale": 1004193907488,
+          "total": 278268998512636656240295765244265,
+          "type": "2.1.1"
+        },
+        {
+          "b": 1,
+          "coefficients": 7,
+          "k": 3,
+          "modulus": 729,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 486,
+          "total": 20017611,
+          "type": "3"
+        }
+      ]
+    }
+  },
+  "fields": {
+    "examples": [
+      {
+        "D": -3,
+        "h": 1,
+        "samples": [
+          {
+            "count": 1,
+            "maps": 1,
+            "residue": 1,
+            "type": "0"
+          },
+          {
+            "count": 9,
+            "maps": 1,
+            "residue": 0,
+            "type": "1"
+          },
+          {
+            "count": 729,
+            "maps": 1,
+            "residue": 0,
+            "type": "2"
+          },
+          {
+            "count": 729,
+            "maps": 1,
+            "residue": 0,
+            "type": "1.1"
+          },
+          {
+            "count": 531441,
+            "maps": 1,
+            "residue": 0,
+            "type": "3"
+          },
+          {
+            "count": 14348907,
+            "maps": 1,
+            "residue": 0,
+            "type": "2.1"
+          },
+          {
+            "count": 14348907,
+            "maps": 1,
+            "residue": 0,
+            "type": "1.1.1"
+          },
+          {
+            "count": 3486784401,
+            "maps": 1,
+            "residue": 0,
+            "type": "4"
+          }
+        ],
+        "shape": "0"
+      },
+      {
+        "D": -23,
+        "h": 3,
+        "samples": [
+          {
+            "count": 3,
+            "maps": 1,
+            "residue": 0,
+            "type": "0"
+          },
+          {
+            "count": 33,
+            "maps": 3,
+            "residue": 6,
+            "type": "1"
+          },
+          {
+            "count": 2349,
+            "maps": 3,
+            "residue": 0,
+            "type": "2"
+          },
+          {
+            "count": 2835,
+            "maps": 9,
+            "residue": 0,
+            "type": "1.1"
+          },
+          {
+            "count": 1633689,
+            "maps": 3,
+            "residue": 0,
+            "type": "3"
+          },
+          {
+            "count": 44463897,
+            "maps": 9,
+            "residue": 0,
+            "type": "2.1"
+          },
+          {
+            "count": 47652543,
+            "maps": 27,
+            "residue": 0,
+            "type": "1.1.1"
+          },
+          {
+            "count": 10546446645,
+            "maps": 3,
+            "residue": 0,
+            "type": "4"
+          }
+        ],
+        "shape": "1"
+      },
+      {
+        "D": -3299,
+        "h": 27,
+        "samples": [
+          {
+            "count": 9,
+            "maps": 1,
+            "residue": 0,
+            "type": "0"
+          },
+          {
+            "count": 189,
+            "maps": 9,
+            "residue": 0,
+            "type": "1"
+          },
+          {
+            "count": 9963,
+            "maps": 27,
+            "residue": 0,
+            "type": "2"
+          },
+          {
+            "count": 19521,
+            "maps": 81,
+            "residue": 0,
+            "type": "1.1"
+          },
+          {
+            "count": 5530923,
+            "maps": 27,
+            "residue": 0,
+            "type": "3"
+          },
+          {
+            "count": 155321469,
+            "maps": 243,
+            "residue": 729,
+            "type": "2.1"
+          },
+          {
+            "count": 216139023,
+            "maps": 729,
+            "residue": 0,
+            "type": "1.1.1"
+          },
+          {
+            "count": 32959439379,
+            "maps": 27,
+            "residue": 0,
+            "type": "4"
+          }
+        ],
+        "shape": "2.1"
+      },
+      {
+        "D": -4027,
+        "h": 9,
+        "samples": [
+          {
+            "count": 9,
+            "maps": 1,
+            "residue": 0,
+            "type": "0"
+          },
+          {
+            "count": 153,
+            "maps": 9,
+            "residue": 0,
+            "type": "1"
+          },
+          {
+            "count": 8505,
+            "maps": 9,
+            "residue": 0,
+            "type": "2"
+          },
+          {
+            "count": 14769,
+            "maps": 81,
+            "residue": 27,
+            "type": "1.1"
+          },
+          {
+            "count": 5255361,
+            "maps": 9,
+            "residue": 0,
+            "type": "3"
+          },
+          {
+            "count": 146251251,
+            "maps": 81,
+            "residue": 0,
+            "type": "2.1"
+          },
+          {
+            "count": 185774715,
+            "maps": 729,
+            "residue": 0,
+            "type": "1.1.1"
+          },
+          {
+            "count": 32414180913,
+            "maps": 9,
+            "residue": 0,
+            "type": "4"
+          }
+        ],
+        "shape": "1.1"
+      }
+    ],
+    "fields": 12160,
+    "tests": {
+      "comparisons": 194560,
+      "groups": [
+        {
+          "fields": 7733,
+          "p": 3,
+          "type": "0"
+        },
+        {
+          "fields": 3016,
+          "p": 3,
+          "type": "1"
+        },
+        {
+          "fields": 53,
+          "p": 3,
+          "type": "1.1"
+        },
+        {
+          "fields": 1044,
+          "p": 3,
+          "type": "2"
+        },
+        {
+          "fields": 14,
+          "p": 3,
+          "type": "2.1"
+        },
+        {
+          "fields": 255,
+          "p": 3,
+          "type": "3"
+        },
+        {
+          "fields": 2,
+          "p": 3,
+          "type": "3.1"
+        },
+        {
+          "fields": 41,
+          "p": 3,
+          "type": "4"
+        },
+        {
+          "fields": 1,
+          "p": 3,
+          "type": "4.1"
+        },
+        {
+          "fields": 1,
+          "p": 3,
+          "type": "5"
+        },
+        {
+          "fields": 9558,
+          "p": 5,
+          "type": "0"
+        },
+        {
+          "fields": 2256,
+          "p": 5,
+          "type": "1"
+        },
+        {
+          "fields": 8,
+          "p": 5,
+          "type": "1.1"
+        },
+        {
+          "fields": 329,
+          "p": 5,
+          "type": "2"
+        },
+        {
+          "fields": 9,
+          "p": 5,
+          "type": "3"
+        },
+        {
+          "fields": 10449,
+          "p": 7,
+          "type": "0"
+        },
+        {
+          "fields": 1633,
+          "p": 7,
+          "type": "1"
+        },
+        {
+          "fields": 78,
+          "p": 7,
+          "type": "2"
+        }
+      ],
+      "injective": 101950,
+      "maps": 743284,
+      "nonzero": 36467,
+      "solutions": 76111125114292,
+      "totals": [
+        {
+          "b": 9,
+          "coefficients": 1,
+          "k": 9,
+          "modulus": 19683,
+          "p": 3,
+          "recovered": 7733,
+          "remainder": 7733,
+          "scale": 1,
+          "total": 27205200794,
+          "type": "0"
+        },
+        {
+          "b": 10,
+          "coefficients": 3,
+          "k": 10,
+          "modulus": 3486784401,
+          "p": 3,
+          "recovered": 3016,
+          "remainder": 356183568,
+          "scale": 118098,
+          "total": 851940688244276934738,
+          "type": "1"
+        },
+        {
+          "b": 12,
+          "coefficients": 6,
+          "k": 13,
+          "modulus": 450283905890997363,
+          "p": 3,
+          "recovered": 53,
+          "remainder": 718500740807664,
+          "scale": 13556617751088,
+          "total": 14194571302015907339095135470581366088,
+          "type": "1.1"
+        },
+        {
+          "b": 15,
+          "coefficients": 10,
+          "k": 18,
+          "modulus": 1144561273430837494885949696427,
+          "p": 3,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 33182840319978964103158176,
+          "total": 2475949541836436885224237685331909163090278040318663914490219116,
+          "type": "1.1.1"
+        },
+        {
+          "b": 10,
+          "coefficients": 5,
+          "k": 11,
+          "modulus": 617673396283947,
+          "p": 3,
+          "recovered": 1044,
+          "remainder": 21841217487864,
+          "scale": 20920706406,
+          "total": 26734654836137718731156014698102,
+          "type": "2"
+        },
+        {
+          "b": 10,
+          "coefficients": 11,
+          "k": 13,
+          "modulus": 328256967394537077627,
+          "p": 3,
+          "recovered": 14,
+          "remainder": 311307391727109288,
+          "scale": 22236242266222092,
+          "total": 203867405967073132293041410237918921906089180,
+          "type": "2.1"
+        },
+        {
+          "b": 10,
+          "coefficients": 7,
+          "k": 12,
+          "modulus": 109418989131512359209,
+          "p": 3,
+          "recovered": 255,
+          "remainder": 945040296314438910,
+          "scale": 3706040377703682,
+          "total": 7550642363883116568131576307048897925980486,
+          "type": "3"
+        },
+        {
+          "b": 10,
+          "coefficients": 9,
+          "k": 13,
+          "modulus": 19383245667680019896796723,
+          "p": 3,
+          "recovered": 41,
+          "remainder": 26917071326352040365414,
+          "scale": 656513934789074155254,
+          "total": 19192708106114981031702832758265181337542586842452921152,
+          "type": "4"
+        },
+        {
+          "b": 6,
+          "coefficients": 1,
+          "k": 6,
+          "modulus": 15625,
+          "p": 5,
+          "recovered": 9558,
+          "remainder": 9558,
+          "scale": 1,
+          "total": 1993665808,
+          "type": "0"
+        },
+        {
+          "b": 7,
+          "coefficients": 3,
+          "k": 7,
+          "modulus": 6103515625,
+          "p": 5,
+          "recovered": 2256,
+          "remainder": 705000000,
+          "scale": 312500,
+          "total": 299260207227267500000,
+          "type": "1"
+        },
+        {
+          "b": 9,
+          "coefficients": 6,
+          "k": 10,
+          "modulus": 37252902984619140625,
+          "p": 5,
+          "recovered": 8,
+          "remainder": 14648437500000000,
+          "scale": 1831054687500000,
+          "total": 11104073398259353978335872039794921875000,
+          "type": "1.1"
+        },
+        {
+          "b": 7,
+          "coefficients": 5,
+          "k": 8,
+          "modulus": 2384185791015625,
+          "p": 5,
+          "recovered": 329,
+          "remainder": 40161132812500,
+          "scale": 122070312500,
+          "total": 45663482618353509943115234375000,
+          "type": "2"
+        },
+        {
+          "b": 5,
+          "coefficients": 1,
+          "k": 5,
+          "modulus": 16807,
+          "p": 7,
+          "recovered": 10449,
+          "remainder": 10449,
+          "scale": 1,
+          "total": 28767226,
+          "type": "0"
+        },
+        {
+          "b": 6,
+          "coefficients": 3,
+          "k": 6,
+          "modulus": 13841287201,
+          "p": 7,
+          "recovered": 1633,
+          "remainder": 1152724902,
+          "scale": 705894,
+          "total": 2786366772509876458,
+          "type": "1"
+        },
+        {
+          "b": 8,
+          "coefficients": 6,
+          "k": 9,
+          "modulus": 1341068619663964900807,
+          "p": 7,
+          "recovered": 0,
+          "remainder": 0,
+          "scale": 66997588028315616,
+          "total": 533787222601871242765547048190963546736,
+          "type": "1.1"
+        },
+        {
+          "b": 6,
+          "coefficients": 5,
+          "k": 7,
+          "modulus": 11398895185373143,
+          "p": 7,
+          "recovered": 78,
+          "remainder": 45344056870476,
+          "scale": 581334062442,
+          "total": 1889774468145196730319023162578,
+          "type": "2"
+        }
+      ]
+    }
+  },
+  "partition_checks": [
+    {
+      "comparisons": 3819,
+      "p": 2,
+      "source_exponent_sum": 8,
+      "target_exponent_sum": 5
+    },
+    {
+      "comparisons": 2412,
+      "p": 3,
+      "source_exponent_sum": 8,
+      "target_exponent_sum": 4
+    },
+    {
+      "comparisons": 945,
+      "p": 5,
+      "source_exponent_sum": 7,
+      "target_exponent_sum": 3
+    },
+    {
+      "comparisons": 360,
+      "p": 7,
+      "source_exponent_sum": 6,
+      "target_exponent_sum": 2
+    },
+    {
+      "comparisons": 360,
+      "p": 11,
+      "source_exponent_sum": 6,
+      "target_exponent_sum": 2
+    }
+  ],
+  "sharpness_cases": 160
+}

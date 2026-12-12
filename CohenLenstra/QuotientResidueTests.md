@@ -1,5 +1,7 @@
 # Recovering quadratic class groups from short counts of extensions
 
+I next [recovered the entire numerator from one remainder](MapMarks.md). The new count allows an arbitrary number of fields per block and an arbitrary finite abelian target of prime power order.
+
 I found an exact way to count the imaginary quadratic fields with any prescribed Sylow group. For each block of four consecutive absolute discriminants, count at most three kinds of unramified extensions. A single residue gives the number of matching quadratic fields in the block. At the prime three, the total number of ordinary cubic fields in a suitably aligned block of eight even determines how many quadratic fields have each 3-rank. I tested this on 541,985 cubic fields through discriminant four million. The Cohen–Lenstra conjecture still requires the limiting frequencies as the cutoff grows. [Exact conjecture and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Lean identities](QuotientResidueTests.lean) · [Cubic count data](CubicBlockHistograms.txt)
 
 ## One cubic count recovers every rank in a short interval
