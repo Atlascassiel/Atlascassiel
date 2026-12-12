@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I extended the signed order-three count to prime products through $B^{5/2-\eta}$ for each fixed $0<\eta<1/2$. A square-divisibility identity controls short tangents to a cubic. The larger products still include the integer boundary effects at full determinant size. [Written proof](TangentHeight.md) · [Lean algebra](TangentHeight.lean) · [Exact checks](TangentHeightCheck.json)
+
 I obtained the predicted signed main term through prime products of size $B^{7/3}$ in a new expansion of the order-three count. It uses interval lengths until all determinant primes are tested, then restores the exact middle-coefficient counts. The remaining tail still includes those integer boundary effects. [Proof and scope](OutsideSquaresCount.md) · [Large square divisors](OutsideSquares.md) · [Lean identities](OutsideSquares.lean)
 
 I bounded the remaining signed cubic-character sum on four integers in the restricted order-three count. My written proof uses the complementary divisor when the prime product is near $B^2$ and a Fourier estimate on either side. Two signed sums still stand between this calculation and the second moment. [Result and remaining sums](CentralProducts.md#what-remains-for-the-field-count) · [Central sieve and finite checks](CentralProductsSieve.md#finite-checks) · [Lean proof of the weighted inequality](CentralProducts.lean)

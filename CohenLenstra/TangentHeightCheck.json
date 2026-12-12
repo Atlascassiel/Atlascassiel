@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "from_cubic": 5520,
+    "from_sextic": 3936,
+    "g_over_one": 2160,
+    "g_square_sharp": 0,
+    "overlap": 3936,
+    "pairs": 5520,
+    "tuples": 4016,
+    "zero_coordinate": 2976
+  },
+  "largest_g": {
+    "abc_times_m": 2352,
+    "determinant": 49,
+    "g": 14,
+    "gradient_over_three": [
+      0,
+      -14,
+      14
+    ],
+    "line": [
+      0,
+      1,
+      -1
+    ],
+    "point": [
+      1,
+      2,
+      2
+    ],
+    "primary": [
+      -1,
+      -4,
+      -4,
+      3
+    ]
+  },
+  "line_directions": 289,
+  "point_directions": 577,
+  "primary_values": [
+    -4,
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    4
+  ],
+  "primitive_line_height": 4,
+  "primitive_point_height": 5
+}

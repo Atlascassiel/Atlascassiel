@@ -1,5 +1,7 @@
 # The signed count through prime products of size $B^{7/3}$
 
+I subsequently [extended this estimate to $B^{5/2-\eta}$](TangentHeight.md) for each fixed $0<\eta<1/2$ using the same expansion with the corresponding parameter cuts.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **In the expansion defined here the signed sum through $B^{7/3}$ is $12X/\pi^2+O(X(\log B)^{-1/12})$.** This includes additional primes outside the determinant, without a cutoff on their product other than the overall bound. I use real interval lengths for the three middle coefficients while the determinant still has an untested prime. Once all determinant primes have been tested I use the original normalized integer counts. The fully tested count is unchanged.
