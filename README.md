@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I paired two grids with exactly the same number of points. Their difference removes the continuous mean from the count at 3. A separate bound controls the error in each row. Cancellation across the actual patterns is open. The estimates need independent review. [Argument and examples](CohenLenstra/PairedGrids.md) · [Eight Lean results](CohenLenstra/PairedGrids.lean) · [Exact tests](CohenLenstra/PairedGridsCheck.json)
+
 I moved the test for the order-three count into distant translated boxes. Varying the grid size gives cancellation at any specified nonzero shift. The combined bias of the remaining shifts is open. The estimates need independent review. [Argument and examples](CohenLenstra/ShiftedCounts.md) · [Eight Lean results](CohenLenstra/ShiftedCounts.lean) · [Exact tests](CohenLenstra/ShiftedCountsCheck.json)
 
 I rewrote the signed count at 3 as a divisor sum. For odd determinants and three odd frequencies, changing one binary digit reverses the sign. In the finite test, only 16 of 1,904 groups contained both signs. The weighted average remains open. [Derivation and examples](CohenLenstra/DivisorCharacters.md) · [Eight Lean results](CohenLenstra/DivisorCharacters.lean) · [Exact tests](CohenLenstra/DivisorCharactersCheck.json)

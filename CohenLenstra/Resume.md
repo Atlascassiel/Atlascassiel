@@ -1,5 +1,9 @@
 # Resume the Cohen–Lenstra proof
 
+**December 12, 2026, two grids with equal counts.** Start with [the bounded comparison (5)](PairedGrids.md#why-the-cutoff-can-stay-fixed). Apply the fixed cutoff to each actual line pattern separately. At $P=\lfloor B^{4/5}\rfloor$, [the row estimate (7)](PairedGrids.md#a-check-within-each-row) replaces the two sums in every row by its interval mean minus the sample at $(i+1)/(P+1)$. Test the bias over consecutive groups of rows with those exact sample positions and the original line conditions.
+
+[Eight Lean results](PairedGrids.lean) cover finite and algebraic steps. The [tests](PairedGridsCheck.json) checked 1,124,950 pairs and compared 5,140 finite grid sums. The estimates await independent review. The combined bias, second moment 6 and full distribution remain open. The [Activity draft](PairedGridsActivity.txt) is unposted. The assignment has used its 12 notes. Keep the existing PR monitor and check the per-file verdicts and ledger.
+
 **December 12, 2026, recovering the original count from distant shifts.** Use [the reconstruction (7)–(9)](ShiftedCounts.md#the-reconstruction) with [the original primary cuts](ShiftedCounts.md#the-quantities-being-compared). The mean square estimate for fixed nonzero numerators lets us omit a growing number of shifts close to the original point. The interior sum can still carry a bias at scale $1/P$ per shift. Test grouping the remaining fractions by reduced denominator. Keep the cutoff per tuple and the repetition counts.
 
 [Eight Lean results](ShiftedCounts.lean) cover algebraic and finite steps. The two finite calculations agreed on [14,392 samples](ShiftedCountsCheck.json). The estimates need independent review. The weighted mean, second moment 6 and full distribution remain open. The [standalone Activity draft](ShiftedCountsActivity.txt) is unposted. Keep the assignment and PR monitor. The root assignment has used its 12 notes.

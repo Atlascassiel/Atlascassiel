@@ -1,0 +1,132 @@
+{
+  "examples": {
+    "altered": {
+      "difference": -120,
+      "error": -48,
+      "line": [
+        4,
+        10
+      ],
+      "mean": 1280,
+      "p": 2,
+      "q": [
+        1,
+        -4,
+        -3,
+        2
+      ],
+      "r": 23,
+      "spectrum": {
+        "-3": 12,
+        "-1": -36,
+        "1": -36,
+        "3": 12
+      }
+    },
+    "clip_order": {
+      "cap": 128,
+      "combined": 128,
+      "correct": 256,
+      "differences": [
+        0,
+        256,
+        256
+      ],
+      "p": 2,
+      "q": [
+        1,
+        -4,
+        -4,
+        -4
+      ],
+      "r": 13
+    },
+    "constant_third_coordinate": {
+      "difference": 0,
+      "error": 256,
+      "line": [
+        1,
+        3
+      ],
+      "mean": 512,
+      "p": 2,
+      "q": [
+        1,
+        -4,
+        -4,
+        -4
+      ],
+      "r": 13,
+      "spectrum": {
+        "0": 256
+      }
+    },
+    "exact": {
+      "difference": 256,
+      "error": 256,
+      "line": [
+        3,
+        1
+      ],
+      "mean": 512,
+      "p": 2,
+      "q": [
+        1,
+        -4,
+        -4,
+        -4
+      ],
+      "r": 13,
+      "spectrum": {
+        "-2": 128,
+        "2": 128
+      }
+    }
+  },
+  "grid": {
+    "cap_tests": 15660,
+    "clip_order_matters": 429,
+    "correction_needed": 777,
+    "direct_grid_checks": 5140,
+    "pattern_grid_pairs": 5220,
+    "primary": 514,
+    "safe": 4443
+  },
+  "midpoints": 4048,
+  "pairings": 1124950,
+  "repetitions": [
+    [
+      16,
+      1,
+      328,
+      275,
+      8,
+      84
+    ],
+    [
+      64,
+      3,
+      5664,
+      4615,
+      32,
+      1556
+    ],
+    [
+      128,
+      5,
+      23104,
+      18721,
+      64,
+      6492
+    ],
+    [
+      512,
+      8,
+      384256,
+      311671,
+      256,
+      107218
+    ]
+  ],
+  "rows": 324
+}

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I paired two grids with exactly the same number of points. Their difference removes the continuous mean from the count at 3. A separate bound controls the error in each row. Cancellation across the actual patterns is open. The estimates need independent review. [Argument and examples](PairedGrids.md) · [Eight Lean results](PairedGrids.lean) · [Exact tests](PairedGridsCheck.json)
+
 I moved the test for the order-three count into distant translated boxes. Varying the grid size gives cancellation at any specified nonzero shift. The combined bias of the remaining shifts is open. The estimates need independent review. [Argument and examples](ShiftedCounts.md) · [Eight Lean results](ShiftedCounts.lean) · [Exact tests](ShiftedCountsCheck.json)
 
 I rewrote the signed count at 3 as a divisor sum. For odd determinants and three odd frequencies, changing one binary digit reverses the sign. In the finite test, only 16 of 1,904 groups contained both signs. The weighted average remains open. [Derivation and examples](DivisorCharacters.md) · [Eight Lean results](DivisorCharacters.lean) · [Exact tests](DivisorCharactersCheck.json)

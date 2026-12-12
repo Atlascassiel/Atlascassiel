@@ -1,5 +1,7 @@
 # Recovering the count at three from translations in one coordinate
 
+I next [paired equal-size grids and bounded the approximation in each row](PairedGrids.md#a-check-within-each-row).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can remove the original box and a growing number of its nearest translates from a test for the second moment at 3.** Move the real test function along just its third coordinate. Leave every lattice, prime condition and residue mark in place. The new calculation uses the continuous mean and a sum over the remaining translated boxes. Large exceptional corrections are limited by [an explicit cutoff](#the-reconstruction).
