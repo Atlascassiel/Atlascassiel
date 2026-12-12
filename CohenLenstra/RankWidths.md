@@ -1,5 +1,7 @@
 # Choosing a search width separately for each field
 
+I next [held the width fixed and bounded the error from counting by remainders](FixedWidth.md). The rank-three example there tests the second threshold.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **Increasing the width can lose a detection. Combining widths can recover it.** At discriminant $-27156$, the [expanded search](RankLift.md#the-expanded-test) gives 24, 0 and 176 successes at widths 2, 3 and 4. I show below that for sufficiently large widths we can take the best score separately for every field, with a bound on the total error that does not grow with the number of widths tried.
