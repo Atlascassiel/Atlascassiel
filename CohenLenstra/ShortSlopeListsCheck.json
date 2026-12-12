@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "lines": 722,
+    "list_checks": 8648,
+    "product_moments": 41,
+    "skip_zero": 2492
+  },
+  "examples": {
+    "107": {
+      "at_one": 164,
+      "common_origin": 0,
+      "h": 35,
+      "mean": "9",
+      "raw_max": 312,
+      "raw_min": 226,
+      "skipped": 35,
+      "trace_ratio": "169320043/321696484375",
+      "variance_ratio": "364919/18917675"
+    },
+    "11": {
+      "at_one": 34,
+      "common_origin": 2,
+      "h": 3,
+      "mean": "49/5",
+      "raw_max": 28,
+      "raw_min": 12,
+      "skipped": 3,
+      "trace_ratio": "1069/6561",
+      "variance_ratio": "19/84"
+    },
+    "47": {
+      "at_one": 92,
+      "common_origin": 2,
+      "h": 15,
+      "mean": "194/23",
+      "raw_max": 120,
+      "raw_min": 74,
+      "skipped": 15,
+      "trace_ratio": "398267/94921875",
+      "variance_ratio": "16271/413550"
+    }
+  }
+}

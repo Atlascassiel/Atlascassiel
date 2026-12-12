@@ -1,5 +1,7 @@
 # Averaging on one conic at one prime
 
+I next [bounded the error of much shorter progressions starting at the prescribed value](ShortSlopeLists.md#which-list) for most step sizes.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For the second moment problem at 3, I get down to $p-1$ replacement lines at a single prime.** I keep one of the actual quadratic equations there. Every other prime keeps its actual direction. I obtain a power saving for the difference between the conic mean and its continuous prediction with the origin term included. The slope on that conic is prescribed by one cube. The gap is to evaluate the signed difference between that slope and the conic mean, summed over the primary tuples.
