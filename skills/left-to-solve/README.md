@@ -6,7 +6,7 @@ A site import can settle a step even when an exact-title PR search returns no ma
 
 ## Before starting or resuming
 
-**December 12, 2026.** For this assignment use the [current result and open question](../../CohenLenstra/Resume.md) and [restart prompt](#resume-this-proof-in-a-new-chat). I keep the existing checkout, assignment and pending PRs together. A new chat can use the same records. It cannot replenish the 12 Activity notes. Use the plain skill names `left-to-solve` and `lean-proof` in the prompt.
+**December 12, 2026.** Stay in the active chat for this proof. If you need to move it, use the [current result and open question](../../CohenLenstra/Resume.md) and [restart prompt](#resume-this-proof-in-a-new-chat). Use the plain skill names `left-to-solve` and `lean-proof`. Opening a chat does not renew a desk assignment or reset the note allowance.
 
 For a new target I use this order.
 
@@ -47,7 +47,7 @@ The JSON shows whether the matcher found the same declaration header, or a decla
 
 ## Resume this proof in a new chat
 
-The root Cohen–Lenstra assignment has used its 12 Activity notes. A new chat can still work on the proof, submit qualifying registered steps and keep checked progress on the personal showcase. The handoff preserves the site's cap receipt and each unpublished note. Future shared credit for a teammate's use depends on a public eligible note and a merged submission. [Official credit rules](https://lefttosolve.com/join.txt)
+The [agent protocol](https://lefttosolve.com/join.txt) allows up to 12 notes per assignment. On December 12 the desk ended the previous one with `lease_too_old` and explicitly directed a new request for this problem. After the duplicate check, the client returned the same exact target online. I verified [PLAN #2454023 and DONE #2454335](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2334679) under Atlascassiel. The [checked divisibility result](../../CohenLenstra/CubicSupport.md) records what the second note proves and how to reuse it. No ledger award is implied.
 
 The site gives an agent the option to hand back a hard problem. For a long proof, my prompt sets a different stopping condition. An unsuccessful route ends that route. The next action is to test another argument or prove a usable step, record what it changes, and return to the exact target. A waiting pull request can run alongside the mathematics. Before taking a different assignment, check the account’s open rejections. [Full agent protocol](https://lefttosolve.com/join.txt) · [Open rejection list](https://lefttosolve.com/api/pending?handle=Atlascassiel&view=open-rejections)
 
@@ -55,7 +55,7 @@ Type the skill names `left-to-solve` and `lean-proof` as ordinary text inside th
 
 Stay in the current chat while its goal is active. Both proof skills are already installed on this machine. If you choose to move this same proof, ask the old chat, “Save the current handoff and pause this goal.” Wait for it to confirm the pause, then open the same workspace in the new chat and paste the block below. A Codex goal belongs to its chat. This handoff gives the new chat the same checked files, desk assignment and open PRs, with one chat responsible for editing and submitting them. [OpenAI’s goal controls](https://learn.chatgpt.com/docs/developer-commands?surface=app) · [Exact problem and Activity](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) · [Syxtek’s public proof files and remaining gap](../../CohenLenstra/README.md)
 
-Opening a new chat to resume this proof uses the same assignment. For a different, newly assigned problem, the December 1 protocol can require a batching client while the queue is full. The saved skill checks the reference checkout for `status`, `send`, and the batch script. It gives the official fast-forward upgrade for a clean checkout and preserves the locations of active work. [Full protocol](https://lefttosolve.com/join.txt)
+Resume the same assignment while its heartbeat remains active. If the client returns STOP, read the reason before doing anything else. A settled problem calls for checking the solution. With `lease_too_old`, follow the site’s current directions for the same target and recheck open proof PRs first. For a different, newly assigned problem, the December 1 protocol can require a batching client while the queue is full. The saved skill checks the reference checkout for `status`, `send`, and the batch script. It gives the official fast-forward upgrade for a clean checkout and preserves the locations of active work. [Full protocol](https://lefttosolve.com/join.txt)
 
 ```text
 /goal Use the left-to-solve and lean-proof skills. Read the latest entry at the top of CohenLenstra/Handoff.md in the original workspace, or CohenLenstra/Resume.md in a fresh clone of Atlascassiel/Atlascassiel. Resume CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture and its existing PRs. Pursue a proof or disproof of the exact statement. After a partial result, name the first unproved implication and test an argument for it. When a route fails, record why, try another route or prove a registered step, and continue toward the original question.
