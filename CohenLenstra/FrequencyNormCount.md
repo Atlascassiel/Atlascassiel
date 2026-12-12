@@ -1,5 +1,7 @@
 # The signed order-three count through prime products of size $B^{2.501}$
 
+I subsequently [extended the upper endpoint to $B^{13/5-\varepsilon}$](FrequencyAverageCount.md) with the new [average over congruence lattices](FrequencyAverage.md).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **In the expansion below I obtain**

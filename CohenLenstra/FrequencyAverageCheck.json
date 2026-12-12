@@ -1,0 +1,83 @@
+{
+  "cosets": {
+    "large_radius": 12,
+    "nonempty": 6,
+    "small_radius": 2,
+    "trials": 8
+  },
+  "exponents": [
+    {
+      "epsilon": "0",
+      "others": [
+        "18/5",
+        "19/5",
+        "17/5",
+        "18/5"
+      ],
+      "plane": "4"
+    },
+    {
+      "epsilon": "1/20",
+      "others": [
+        "7101/2000",
+        "7303/2000",
+        "3203/1000",
+        "4163/1200"
+      ],
+      "plane": "3877/1000"
+    }
+  ],
+  "progression": {
+    "cases": 1120,
+    "gaps": 75604,
+    "nonzero_modulus_pairs": 446764,
+    "strata": 18218
+  },
+  "split": [
+    {
+      "lattices": 3,
+      "nonzero_normals": 3336,
+      "pairs": 3528,
+      "params": [
+        1,
+        1,
+        1,
+        8,
+        1
+      ],
+      "power": 1,
+      "prime": 7,
+      "solutions": 127
+    },
+    {
+      "lattices": 3,
+      "nonzero_normals": 41871,
+      "pairs": 42588,
+      "params": [
+        1,
+        1,
+        1,
+        14,
+        1
+      ],
+      "power": 1,
+      "prime": 13,
+      "solutions": 469
+    },
+    {
+      "lattices": 6,
+      "nonzero_normals": 17267819,
+      "pairs": 17287200,
+      "params": [
+        2,
+        1,
+        2,
+        19,
+        3
+      ],
+      "power": 2,
+      "prime": 7,
+      "solutions": 11809
+    }
+  ]
+}
