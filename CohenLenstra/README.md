@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I found a cubic map that bounds the common factors in the count at 3. I also give a way to count the repeated lines by a binary quadratic form. The signed average remains open. [Argument and worked examples](QuarticPolar.md) · [Eight Lean results](QuarticPolar.lean) · [Exact tests](QuarticPolarCheck.json)
+
 I split the error at 3 into a comparison of binary digits and a comparison under doubling. Lean checked a local table for odd determinants. The full weighted average remains open. [Derivation and finite examples](DyadicMarks.md) · [Eight Lean results](DyadicMarks.lean) · [Exact tests](DyadicMarksCheck.json)
 
 I rewrote the error at 3 using two short intervals that miss the prescribed line. A second formula uses real plane integrals. The remaining step is cancellation across the original integer tuples. Both arguments need independent review. [Derivations](SlopePencils.md) · [Eight Lean results](SlopePencils.lean) · [Exact and numerical checks](SlopePencilsCheck.json)

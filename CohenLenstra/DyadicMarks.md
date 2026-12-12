@@ -1,5 +1,7 @@
 # Separating one binary digit from a change of scale
 
+I next [tested the parity signs with the actual cubic equation and line counts](QuarticPolar.md#the-parity-sign-with-the-quotient-retained).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The marked count at 3 splits exactly into two errors.** One compares frequencies that differ in a single binary digit of their three coordinates. The other compares counts at scales differing by two. The local weights in the first error sum to zero within sets of seven or eight possibilities. Their average with the actual lattice and real weights is still unknown.

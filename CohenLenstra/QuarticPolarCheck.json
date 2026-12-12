@@ -1,0 +1,136 @@
+{
+  "cone_family": 3312,
+  "even_mark_groups": {
+    "(0, 0)": {
+      "coefficient_times_64": 118272,
+      "patterns": 4824
+    },
+    "(0, 1)": {},
+    "(1, 0)": {
+      "coefficient_times_64": -133824,
+      "patterns": 9864
+    },
+    "(1, 1)": {
+      "coefficient_times_64": 2688,
+      "patterns": 9168
+    },
+    "(2, 0)": {
+      "coefficient_times_64": 4608,
+      "patterns": 6792
+    },
+    "(2, 1)": {
+      "coefficient_times_64": -29568,
+      "patterns": 6624
+    },
+    "(3, 0)": {
+      "coefficient_times_64": 3456,
+      "patterns": 960
+    },
+    "(3, 1)": {
+      "coefficient_times_64": -15552,
+      "patterns": 2640
+    }
+  },
+  "extra_cases": [
+    {
+      "g": 19,
+      "patterns": 2,
+      "q": [
+        2,
+        12,
+        7,
+        1
+      ],
+      "w": [
+        -3,
+        2,
+        8
+      ]
+    },
+    {
+      "g": 11,
+      "patterns": 0,
+      "q": [
+        3,
+        7,
+        7,
+        1
+      ],
+      "w": [
+        -1,
+        -1,
+        5
+      ]
+    },
+    {
+      "g": 91,
+      "patterns": 4,
+      "q": [
+        1,
+        1,
+        1,
+        92
+      ],
+      "w": [
+        1,
+        1,
+        92
+      ]
+    },
+    {
+      "g": 91,
+      "patterns": 6,
+      "q": [
+        1,
+        1,
+        1,
+        92
+      ],
+      "w": [
+        7,
+        7,
+        644
+      ]
+    },
+    {
+      "g": 91,
+      "patterns": 9,
+      "q": [
+        1,
+        1,
+        1,
+        92
+      ],
+      "w": [
+        91,
+        91,
+        91
+      ]
+    }
+  ],
+  "extra_stats": {
+    "composite_modulus": 3,
+    "inert_crossings": 1,
+    "lines_with_multiplicity": 21,
+    "origin_primes": 3,
+    "shared": 5,
+    "split_crossings": 4,
+    "tuples": 5
+  },
+  "integer_box": {
+    "composite_modulus": 264,
+    "inert_crossings": 1296,
+    "lines_with_multiplicity": 70896,
+    "odd_signs": 912,
+    "odd_signs_with_lines": 960,
+    "shared": 7872,
+    "split_crossings": 6624,
+    "tuples": 65520,
+    "unique_primes": 57864
+  },
+  "polynomials": {
+    "recovered": 2848,
+    "solutions": 24129,
+    "total": 390625
+  }
+}
