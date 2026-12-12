@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I found a way to detect divisibility of a quadratic class number by 3 using cubic congruences and shortest vectors. The written proof applies to sufficiently large negative fundamental discriminants and gives a count that recovers the 3-rank. The frequency of fields with no solution remains open. [Argument and worked example](UnitLines.md) · [Eleven Lean lemmas](UnitLines.lean) · [Exact tests](UnitLinesCheck.json)
+
 I counted the cyclic subgroups that pass the first three congruences at every prime power. The formula agreed with direct enumeration in 3,632 cases. The shortest-vector and discriminant tests still determine which candidates count. The full conjecture remains open. [Local formula](SubgroupCount.md) · [Lean identities](SubgroupCount.lean) · [Exact checks](SubgroupCountCheck.json)
 
 I reduced a second moment at 3 to an integer count that tests one shortest vector per cyclic subgroup, up to sign. All 11,067 examples meeting the separation condition passed. Outside it, 952 failed. The written comparison awaits review. The counting limit and the full conjecture remain open. [Proof and examples](OneVector.md) · [Nine Lean lemmas](OneVector.lean) · [Exact checks](OneVectorCheck.json)

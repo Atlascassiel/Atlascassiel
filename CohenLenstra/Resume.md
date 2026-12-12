@@ -1,5 +1,9 @@
 # Resume the Cohen–Lenstra proof
 
+**December 12, 2026, detecting 3-torsion.** For a sufficiently large negative fundamental discriminant, [steps 1–3](UnitLines.md#the-integer-test) detect a nontrivial 3-Sylow subgroup. Step 4 gives a uniform count for the 3-rank. The [written argument](UnitLines.md#the-comparison) awaits independent review. [Eleven Lean lemmas](UnitLines.lean) cover the lifted identities, the discriminant obstruction and the group calculations. In the [six-field test](UnitLinesCheck.json) 144 of 1,112 shortest pairs passed the residue rule for only one sign. Test the signs separately.
+
+Next bound the frequency of discriminants with **no** solution of steps 1–3. Equation (3) gives the precise target for the trivial 3-Sylow case. Equation (4) is a separate second-moment problem. A count of all residue roots without the length and discriminant tests cannot prove either estimate. The full conjecture remains open. The assignment with plan #2454023 has used all 12 notes. This work has no Activity ID.
+
 **December 12, 2026, counting candidate subgroups.** [Equations (1)–(5)](SubgroupCount.md) count the subgroups in step 2 of [the shortest-vector argument](OneVector.md#the-integer-count). They cover every prime power, including primes dividing the leading coefficient. The [direct enumeration](check-subgroup-count.py) checked 1,635,950 subgroup instances. [Four Lean theorems and a bijection](SubgroupCount.lean) support the written counting argument. Neither this result nor the preceding one has an Activity ID. All 12 notes are used on the assignment with plan #2454023.
 
 Next estimate the number of these actual subgroups for which the shortest pair has generating residue and passes the size cuts. Then impose the discriminant and row tests. At $R=B$ the final target for subgroups counted once is $324 B^7/\pi^5$. The local product alone does not give that count. The second moment at 3 and the full distribution remain open.

@@ -1,5 +1,7 @@
 # How many cyclic subgroups pass the first three congruences?
 
+I next [restricted the count to cubic roots modulo the full determinant](UnitLines.md). That test detects nontrivial 3-torsion for sufficiently large negative fundamental discriminants.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **At a fixed prime power, the three congruences reduce to a sum over coordinate valuations. Each term uses one unit cube test at most.** The formula also covers primes dividing $v$, the primes 2 and 3, and residues with a zero coordinate. For $p\nmid v$ it becomes [a single formula](#when-the-leading-coefficient-is-a-unit).
