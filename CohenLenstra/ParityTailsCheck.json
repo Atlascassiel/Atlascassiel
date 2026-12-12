@@ -1,0 +1,476 @@
+{
+  "all_mod9": {
+    "counts": {
+      "frequencies": 118098,
+      "lift_checks": 3188646,
+      "max_good": 20,
+      "primary_classes": 4374
+    },
+    "signs": {
+      "negative": 65388,
+      "positive": 39480,
+      "zero": 8856
+    },
+    "transforms": [
+      [
+        8,
+        -4,
+        180
+      ],
+      [
+        8,
+        -1,
+        552
+      ],
+      [
+        8,
+        2,
+        288
+      ],
+      [
+        8,
+        5,
+        72
+      ],
+      [
+        12,
+        -6,
+        432
+      ],
+      [
+        12,
+        0,
+        1944
+      ],
+      [
+        12,
+        3,
+        432
+      ],
+      [
+        14,
+        -7,
+        1008
+      ],
+      [
+        14,
+        -4,
+        1152
+      ],
+      [
+        14,
+        -1,
+        6336
+      ],
+      [
+        14,
+        2,
+        5184
+      ],
+      [
+        14,
+        5,
+        48
+      ],
+      [
+        16,
+        -8,
+        1296
+      ],
+      [
+        16,
+        -5,
+        432
+      ],
+      [
+        16,
+        -2,
+        8208
+      ],
+      [
+        16,
+        1,
+        11664
+      ],
+      [
+        16,
+        4,
+        864
+      ],
+      [
+        18,
+        -3,
+        10368
+      ],
+      [
+        18,
+        0,
+        6912
+      ],
+      [
+        18,
+        3,
+        5184
+      ],
+      [
+        20,
+        -4,
+        11808
+      ],
+      [
+        20,
+        -1,
+        23616
+      ],
+      [
+        20,
+        2,
+        15744
+      ]
+    ]
+  },
+  "cosine_model": [
+    [
+      6,
+      36,
+      2,
+      4,
+      6
+    ],
+    [
+      10,
+      100,
+      3,
+      8,
+      10
+    ],
+    [
+      20,
+      400,
+      4,
+      18,
+      20
+    ],
+    [
+      40,
+      1600,
+      6,
+      38,
+      40
+    ],
+    [
+      80,
+      6400,
+      8,
+      78,
+      80
+    ],
+    [
+      160,
+      25600,
+      12,
+      158,
+      160
+    ],
+    [
+      320,
+      102400,
+      17,
+      318,
+      320
+    ]
+  ],
+  "counts": {
+    "irrational": 232,
+    "large_none": 112,
+    "large_one": 516,
+    "large_several": 670,
+    "midpoint_none": 334,
+    "midpoint_one": 320,
+    "midpoint_several": 390,
+    "modular_checks": 3132,
+    "patterns": 1044,
+    "primary": 514,
+    "threshold_tests": 4176
+  },
+  "local_weights": {
+    "counts": {
+      "change": 1801,
+      "first_ninth_magnitude": 24,
+      "first_ninth_zero": 1937,
+      "first_third_magnitude": 24,
+      "first_third_zero": 1777,
+      "frequencies": 14154,
+      "primary": 410,
+      "third_ninth_flip": 1349,
+      "third_ninth_magnitude": 416,
+      "third_ninth_zero": 160,
+      "unit_and_divisor_checks": 127386
+    },
+    "examples": {
+      "first_ninth_magnitude": {
+        "dyadic": -4,
+        "frequency": [
+          -3,
+          -3,
+          3
+        ],
+        "line": [
+          1,
+          7,
+          8
+        ],
+        "mod9": [
+          27,
+          432,
+          432
+        ],
+        "q": [
+          1,
+          -3,
+          -2,
+          -2
+        ],
+        "r": 13
+      },
+      "first_ninth_zero": {
+        "dyadic": 8,
+        "frequency": [
+          -4,
+          -2,
+          2
+        ],
+        "line": [
+          1,
+          1,
+          3
+        ],
+        "mod9": [
+          0,
+          -27,
+          540
+        ],
+        "q": [
+          1,
+          -4,
+          -4,
+          -4
+        ],
+        "r": 13
+      },
+      "first_third_magnitude": {
+        "dyadic": -4,
+        "frequency": [
+          -3,
+          -3,
+          3
+        ],
+        "line": [
+          1,
+          7,
+          8
+        ],
+        "mod9": [
+          27,
+          432,
+          432
+        ],
+        "q": [
+          1,
+          -3,
+          -2,
+          -2
+        ],
+        "r": 13
+      },
+      "first_third_zero": {
+        "dyadic": 8,
+        "frequency": [
+          -4,
+          -2,
+          2
+        ],
+        "line": [
+          1,
+          1,
+          3
+        ],
+        "mod9": [
+          0,
+          -27,
+          540
+        ],
+        "q": [
+          1,
+          -4,
+          -4,
+          -4
+        ],
+        "r": 13
+      },
+      "third_ninth_flip": {
+        "dyadic": 8,
+        "frequency": [
+          -4,
+          -2,
+          2
+        ],
+        "line": [
+          1,
+          1,
+          3
+        ],
+        "mod9": [
+          0,
+          -27,
+          540
+        ],
+        "q": [
+          1,
+          -4,
+          -4,
+          -4
+        ],
+        "r": 13
+      },
+      "third_ninth_magnitude": {
+        "dyadic": -4,
+        "frequency": [
+          -4,
+          -4,
+          2
+        ],
+        "line": [
+          1,
+          1,
+          4
+        ],
+        "mod9": [
+          0,
+          54,
+          540
+        ],
+        "q": [
+          1,
+          -4,
+          -4,
+          -1
+        ],
+        "r": 17
+      },
+      "third_ninth_zero": {
+        "dyadic": -16,
+        "frequency": [
+          4,
+          -2,
+          4
+        ],
+        "line": [
+          1,
+          5,
+          17
+        ],
+        "mod9": [
+          0,
+          0,
+          486
+        ],
+        "q": [
+          1,
+          -4,
+          -4,
+          2
+        ],
+        "r": 31
+      }
+    }
+  },
+  "midpoint_examples": {
+    "one": {
+      "error": -96,
+      "four_times_D": [
+        768,
+        0
+      ],
+      "line": [
+        5,
+        17
+      ],
+      "mean": 2000,
+      "midpoint": -288,
+      "q": [
+        1,
+        -4,
+        -4,
+        2
+      ],
+      "r": 31,
+      "rays": [
+        [
+          2,
+          -1,
+          2
+        ]
+      ],
+      "spec": {
+        "-4": -48,
+        "4": -48
+      }
+    },
+    "several": {
+      "error": 1088,
+      "four_times_D": [
+        1664,
+        0
+      ],
+      "line": [
+        3,
+        1
+      ],
+      "mean": 1000,
+      "midpoint": 672,
+      "q": [
+        1,
+        -4,
+        -4,
+        -4
+      ],
+      "r": 13,
+      "rays": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "spec": {
+        "-4": 112,
+        "-2": 432,
+        "2": 432,
+        "4": 112
+      }
+    }
+  },
+  "ordered_pairs": 306342,
+  "same_line": {
+    "least_even": 6098,
+    "lists": 39235,
+    "multiple_hits": 1565,
+    "nonempty": 13345,
+    "ordered_checks": 33018
+  },
+  "slices": {
+    "direction_occurrences": 21030,
+    "field_prime": 97,
+    "nonprimitive": 3694,
+    "opposite_signs": 0,
+    "third_nonzero": 60,
+    "unique_inputs": 14836,
+    "weighted_tests_on_unique_inputs": 237376
+  }
+}

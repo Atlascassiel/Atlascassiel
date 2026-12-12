@@ -1,5 +1,7 @@
 # Two equal-size counts for the error at three
 
+I next [isolated the signed contribution of the largest differences](ParityTails.md#why-only-the-large-differences-matter) and [compared two sets of parallel planes](ParityTails.md#two-families-of-parallel-planes).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The error in the second moment comparison can be recovered by subtracting two sums of exactly $P(P-1)$ observations each.** Neither uses the unshifted point. The continuous means cancel. The difference needs a cutoff that can stay fixed as $B$ grows, provided it is applied separately to every pattern of lines.
