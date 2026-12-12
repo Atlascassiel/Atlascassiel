@@ -1,0 +1,140 @@
+{
+  "boundary": {
+    "accepted": 48006,
+    "equalities": 49140,
+    "rejected": 99414
+  },
+  "examples": {
+    "both_moduli": {
+      "D": -19187,
+      "V": 3,
+      "W": 2,
+      "Y": 63,
+      "bad": 1,
+      "good": 0,
+      "n": -7,
+      "q": -7,
+      "r": 7,
+      "root": 35,
+      "u": 84,
+      "v": 6
+    },
+    "nonunit": {
+      "D": -3299,
+      "V": 1,
+      "W": 2,
+      "Y": 27,
+      "bad": 1,
+      "good": 0,
+      "n": -12,
+      "q": -2,
+      "r": 1,
+      "root": -7,
+      "u": -68,
+      "v": 2
+    },
+    "ramified": {
+      "D": -3896,
+      "V": 1,
+      "W": 4,
+      "Y": 18,
+      "bad": 1,
+      "good": 0,
+      "n": 6,
+      "q": -2,
+      "r": 2,
+      "root": -8,
+      "u": -68,
+      "v": 4
+    },
+    "ramified_2": {
+      "D": -3896,
+      "V": 1,
+      "W": 4,
+      "Y": 18,
+      "bad": 1,
+      "good": 0,
+      "n": 6,
+      "q": -2,
+      "r": 2,
+      "root": -8,
+      "u": -68,
+      "v": 4
+    },
+    "shared_ramified": {
+      "D": -3896,
+      "V": 1,
+      "W": 4,
+      "Y": 18,
+      "bad": 1,
+      "good": 0,
+      "n": 6,
+      "q": -2,
+      "r": 2,
+      "root": -8,
+      "u": -68,
+      "v": 4
+    },
+    "trivial_good": {
+      "D": -3299,
+      "V": 1,
+      "W": 1,
+      "Y": 27,
+      "bad": 0,
+      "good": 0,
+      "n": -1,
+      "q": -2,
+      "r": 1,
+      "root": 7,
+      "u": -155,
+      "v": 1
+    }
+  },
+  "grid": {
+    "characteristic": 65537,
+    "entries": 6096,
+    "grids": 336
+  },
+  "stats": {
+    "both_moduli": 4608,
+    "fields": 312,
+    "nonunit": 37104,
+    "planes": 336,
+    "ramified": 31296,
+    "ramified_2": 17616,
+    "representations": 55968,
+    "rows": 167904,
+    "shared_ramified": 13920,
+    "shift_checks": 503712,
+    "trivial_good": 99072
+  },
+  "worked_example": [
+    [
+      69,
+      5,
+      47,
+      1,
+      0,
+      1,
+      31
+    ],
+    [
+      87,
+      1,
+      -51,
+      3,
+      0,
+      3,
+      -43
+    ],
+    [
+      93,
+      7,
+      -3,
+      3,
+      0,
+      3,
+      -37
+    ]
+  ]
+}

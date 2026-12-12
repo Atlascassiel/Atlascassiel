@@ -1,5 +1,7 @@
 # Three projections reach every fixed cutoff below the determinant scale
 
+I subsequently [separated the exact middle-coefficient correction into Fourier modes on a common grid](MiddlePhases.md#what-would-finish-the-moment).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I obtain the signed order-three main term through $B^{3-\varepsilon}$ for each fixed $0<\varepsilon\le1/100$.** For example, take $B^{2.99}$ at $\varepsilon=1/100$. The estimate has a fixed power gap from $B^3$. It does not justify sending $\varepsilon$ to zero with $B$.

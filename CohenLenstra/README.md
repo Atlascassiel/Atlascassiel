@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I put the three exact integer boundary tests on one common grid. The grid average recovers the real interval lengths with a power saving. The nonconstant modes and the large-product remainder still need cancellation. The formula matched 167,904 rows in 312 fields. [Reduction](MiddlePhases.md) · [Six Lean results](MiddlePhases.lean) · [Exact checks](MiddlePhasesCheck.json)
+
 My written order-three estimate now reaches every fixed cutoff $B^{3-\varepsilon}$ with $0<\varepsilon\le1/100$, including $B^{2.99}$. Three projections let me repeat the count in a smaller box. The determinant scale itself and the exact integer boundaries remain open. [Written argument](CubicDescent.md) · [Five Lean results](CubicDescent.lean) · [Finite checks](CubicDescentCheck.json)
 
 I extended the signed order-three estimate through $B^{39/14-\varepsilon}$ for each fixed $0<\varepsilon\le1/100$, including $B^{2.78}$. Pairing two quotients gives a congruence that survives common prime factors. The larger signed remainder still needs control. [Written argument](PairedQuotients.md) · [Six Lean results](PairedQuotients.lean) · [Exact checks](PairedQuotientsCheck.json)
