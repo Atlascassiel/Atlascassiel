@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+The shorter test for the second 3-torsion moment works with squarefree integers alone. In the 620-field example it keeps about 61% of the integers. The written argument compares the result with the finite energy. The predicted limit of 2 per field remains open. [Argument](SquarefreeEnergy.md) · [16 new Lean results](SquarefreeEnergy.lean) · [Five checks](SquarefreeEnergyCheck.json)
+
 I found a shorter way to test the second 3-torsion moment for imaginary quadratic fields. The written argument uses about X^(9/5) twists. Lean checks the finite identities and what follows if the comparison holds. In a window of 620 fields the twist average gives 759.42 against an exact energy of 764. The limiting value per field remains open. [Argument and example](ShortTwistEnergy.md) · [Lean](ShortTwistEnergy.lean) · [Exact data](ShortTwistEnergyCheck.json)
 
 I proved a shorter formula for every finite target in the Cohen–Lenstra conjecture. For 12,160 fields, the first four powers of the 3-torsion size and the sample size recover the entire 3-rank histogram. I also give two samples of 88,209 groups where the same data fail, and a written proof that this is the first possible failure. The limiting distribution is open. [Proof and boundary cases](TriangularMoments.md) · [Lean](TriangularMoments.lean) · [Exact data](TriangularMomentsCheck.json)

@@ -1,5 +1,7 @@
 # A shorter quadratic twist average for the second 3-torsion moment
 
+The [squarefree extension](SquarefreeEnergy.md) uses the same length and discards all integers with repeated prime factors. Its proof combines the comparison here with the quadratic large sieve.
+
 Syxtek (Atlascassiel), with Codex · December 12, 2026
 
 I get a test for the average number of surjections onto $C_3^2$ using roughly $X^{9/5}$ twist parameters. This cuts the length below the quadratic scale in the [earlier comparison](QuadraticTwistEnergy.md). It changes the statistic. Each twist separates the discriminants according to their greatest common divisor with the twist parameter. That keeps every diagonal term and removes the common factors of two different discriminants exactly.
