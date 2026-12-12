@@ -1,0 +1,144 @@
+{
+  "bounds": {
+    "last_gain": 2,
+    "rows": [
+      {
+        "coefficient": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "phase": 1,
+        "vector": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "coefficient": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "cost": 10,
+        "phase": 2,
+        "vector": [
+          0,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "coefficient": [
+          15,
+          6,
+          0,
+          0
+        ],
+        "cost": 14,
+        "phase": 3,
+        "vector": [
+          2,
+          5,
+          7,
+          7
+        ]
+      },
+      {
+        "coefficient": [
+          15,
+          6,
+          6,
+          0
+        ],
+        "cost": 18,
+        "phase": 4,
+        "vector": [
+          4,
+          7,
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "flex": {
+    "flex": 7168
+  },
+  "quartic": {
+    "candidates": 26873856,
+    "counts": {
+      "diagonal": 60544,
+      "higher_multiplicity": 39456,
+      "projected": 476928,
+      "quartics": 119232,
+      "second_branch": 32,
+      "shared_test": 213504,
+      "simultaneous_zero": 96,
+      "zero_modulus": 72192
+    },
+    "height": 4
+  },
+  "scale": {
+    "scaled": 103968
+  },
+  "slab": {
+    "line": 1344,
+    "plane": 3904,
+    "slab": 27648
+  },
+  "tangent": {
+    "counts": {
+      "integral_slope": 42864,
+      "nonintegral_slope": 512,
+      "rational_slope_parameter": 6304,
+      "tangents": 43376,
+      "transferred": 128592
+    },
+    "examples": {
+      "fraction": {
+        "a": [
+          -3,
+          -3,
+          3,
+          9
+        ],
+        "beta": "-1/3",
+        "roots": [
+          [
+            -3,
+            3,
+            3
+          ],
+          [
+            3,
+            -3,
+            3
+          ],
+          [
+            -3,
+            3,
+            3
+          ]
+        ],
+        "short": [
+          -3,
+          -3,
+          -3
+        ],
+        "x": [
+          -5,
+          -1,
+          -3,
+          -1
+        ]
+      }
+    }
+  }
+}

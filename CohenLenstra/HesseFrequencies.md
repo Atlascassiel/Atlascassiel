@@ -1,5 +1,7 @@
 # Removing exact cubic zeros from the dual count at three
 
+I next [bounded the contribution of small shifted divisors in all four projections](FourProjections.md#what-can-be-removed). The [remaining signed comparison](FourProjections.md#what-remains) now has a small extra divisibility test.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The remaining comparison for the second moment can be written with all eight integer variables of size at most $O(B^{1+1/1000})$.** The equation is

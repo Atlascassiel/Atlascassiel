@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I narrowed the signed sum at 3 to terms where all eight variables and all three shifted divisors are large. The extra prime-power test is small. The estimate needs independent review, and cancellation on the remaining terms is open. [Argument](FourProjections.md) · [Nine Lean lemmas](FourProjections.lean) · [Exact tests](FourProjectionsCheck.json)
+
 I bounded the contribution of exact cubic zeros in the calculation at 3. The remaining nonzero levels lead to a signed sum over divisor pairs. That estimate remains open. [Written argument](HesseFrequencies.md) · [Nine Lean results](HesseFrequencies.lean) · [Exact tests](HesseFrequenciesCheck.json)
 
 I isolated a remaining comparison at large primes for the order-three moment. The written argument keeps many actual directions and averages the rest. The comparison with all actual directions stays open. [Proof and remaining question](HeckeDirections.md) · [Six Lean results](HeckeDirections.lean) · [11,466 exact recoveries](HeckeDirectionsCheck.json)
