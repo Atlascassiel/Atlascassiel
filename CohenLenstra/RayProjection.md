@@ -1,5 +1,7 @@
 # Primitive directions and changes of scale in the signed count
 
+I next found [a different count using one shortest vector per cyclic subgroup](OneVector.md). It leaves a counting limit in place of the signed comparison below.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can sum over primitive vectors of the actual frequency lattices and remove all their multiples by a finite change to each local factor and a single integral.** On the integration line the contribution of a centered smooth shell at radius $2^\ell$ is $O(2^{-|\ell|/4})$, uniformly in the height at fixed cutoffs. The subtraction inside each shell matters. The individual summands on large shells need not have a small absolute sum.
