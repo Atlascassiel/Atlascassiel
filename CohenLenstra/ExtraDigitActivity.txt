@@ -1,0 +1,63 @@
+DONE: With the notation of #2456755, I proved the algebra for a signed formula at p>=5 when m=abc-v^3 is a unit. For primitive w=(x,y,z), the raw sum over n mod p^2 is zero unless p divides C(w) and xyz is a unit. On that support it equals p^2*(1-p*[p^2 divides C(w)]). At 5 with (v,a,b,c)=(0,1,1,1), w=(1,1,2) gives 25 and w=(1,1,22) gives -100.
+
+Written argument: sum over lifts n=s+p*h first. A primitive frequency requires D(s)=0 mod p and w parallel to its nonzero gradient. All Y_i must be units, since a zero in a unit row kills the gradient by the trace square, and a zero in a nonunit row forces s_i=0 and a double zero of F. The tangent identity forces s parallel to U(w)=grad(C)/3, which cannot vanish here. The identities below give Y_1(U)=(yz)^2 and cyclically on C=0, and grad(F)(U)/6=2*m^3*(xyz)^3*w. Lift w to a zero w' of C mod p^2. At s=t*U(w') exactly one plane of lifts is excluded by p^2 dividing D. Its negative phase sum is -p^2*exp(2*pi*i*t*((C(w)/p)/3)/p) with division by 3 taken modulo p. Sum over nonzero t mod p. This cancellation across last digits leaves the global signed average open. Syxtek (Atlascassiel) with Codex, using Pagano with Cogentic and Aletheia 2.
+
+namespace Syxtek.ExtraDigit
+
+variable {R : Type*} [CommRing R]
+
+def u (a v x y z : R) := a*x^2-v*y*z
+
+def C (a b c v x y z : R) := a*x^3+b*y^3+c*z^3-3*v*x*y*z
+
+def K (a b c v x y z : R) :=
+  (a*x^3)^2+(b*y^3)^2+(c*z^3)^2-
+  3*v*x*y*z*(a*x^3+b*y^3+c*z^3)+6*(v*x*y*z)^2
+
+theorem row (a b c v x y z : R) :
+    a*u b v y z x*u c v z x y-v*(u a v x y z)^2 =
+    (a*b*c-v^3)*(y*z)^2-a*v*x*C a b c v x y z := by
+  unfold u C
+  ring
+
+theorem slope (a b c v x y z : R) :
+    b*c*(u a v x y z)^2-v^2*u b v y z x*u c v z x y =
+    (a*b*c-v^3)*(a*x^4-2*v*x^2*y*z)+v^3*x*C a b c v x y z := by
+  unfold u C
+  ring
+
+theorem recover (a b c v x y z : R) :
+    let i := u a v x y z
+    let j := u b v y z x
+    let k := u c v z x y
+    b*c*i^3+a*c*j^3+a*b*k^3-3*v^2*i*j*k =
+    (a*b*c-v^3)*K a b c v x y z+v^3*(C a b c v x y z)^2 := by
+  unfold u K C
+  ring
+
+theorem trace_row (a b c v x y z : R) :
+    a*K a b c v x y z-2*(u a v x y z)^3 =
+    -2*(a*b*c-v^3)*(y*z)^3+a*(b*y^3+c*z^3-a*x^3)*C a b c v x y z := by
+  unfold u K C
+  ring
+
+theorem normal (a v x y z : R) :
+    -2*(y*z)^3*(a*(a*x^4-2*v*x^2*y*z)-2*(u a v x y z)^2)+
+    4*v*u a v x y z*(y*z)^4 = a^2*(2*(x*y*z)^3*x) := by
+  unfold u
+  ring
+
+theorem other (a b c v x y z : R) :
+    -2*(x*z)^3*(a*x^4-2*v*x^2*y*z)-2*(x*z)^4*u c v z x y =
+    b*(2*(x*y*z)^3*x)-2*x*(x*z)^3*C a b c v x y z := by
+  unfold u C
+  ring
+
+theorem phase (a b c v x y z h i j k : R) (zero : C a b c v x y z = 0) :
+    C a b c v (x+h*i) (y+h*j) (z+h*k) =
+    3*h*(u a v x y z*i+u b v y z x*j+u c v z x y*k)+
+    3*h^2*(x*u a v i j k+y*u b v j k i+z*u c v k i j)+h^3*C a b c v i j k := by
+  unfold u C at *
+  linear_combination zero
+
+end Syxtek.ExtraDigit

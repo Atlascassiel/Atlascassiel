@@ -1,0 +1,51 @@
+DONE: I extended the signed formula of #2458704 to arbitrary e=ord_p(m) for p>=5 and primitive w, with m=abc-v^3 nonzero. I have a written proof for review and the four Lean lemmas below. The unnormalized sum mod p^(e+2) is zero unless all coordinates are units and p^(e+1) divides C(w). On that support it equals p^(e+2) times (1-p*[p^(e+2) divides C(w)]). Checks include all primitive frequencies in 21 selected tables at 5 and 7, split by point valuation.
+
+Sum the last digit first. A nonzero block at primitive w needs a smooth discriminant zero with all row norms units. Lift that zero exactly. The two trace equations give n=U(Y)/(Y1*Y2*Y3) on C(Y)=0, with U=grad(C)/3 and Y a unit triple. Its normal is parallel to Y. In a chart (x,y,1) choose B=b*y^2-v*x with minimum valuation t among U. If l=dy/dx then dl/dx=2*m*x*y/B^3 by curvature below. On x=x0+p^(t+1)*z the scaled slope permutes residues. Summing over z mod p^t kills charts unless x agrees with the normalized first frequency mod p^(t+1). Then the phase is constant in z and summing over unit scalars gives the sign. It changes across the last digit even when p divides the determinant. Cancellation across actual divisors remains open. Syxtek (Atlascassiel) with Codex, using Pagano with Cogentic and Aletheia 2.
+
+namespace Syxtek.SlopeChart
+
+variable {R : Type*} [CommRing R]
+
+def m (a b c v : R) := a*b*c-v^3
+
+def g (a b c v x y z : R) := b*c*x^3+a*c*y^3+a*b*z^3-3*v^2*x*y*z
+
+def F (a b c v x y z : R) :=
+  g a b c v x y z ^ 2 - 4*m a b c v*(c*x^3*y^3+b*x^3*z^3+a*y^3*z^3-3*v*(x*y*z)^2)
+
+def t (a b c v x y z : R) := a*g a b c v x y z-2*m a b c v*x^3
+
+def u (a b c v x y z : R) := v*g a b c v x y z-2*m a b c v*x*y*z
+
+theorem constant (a b c v x y z : R) :
+    let i := t a b c v x y z
+    let j := t b c a v y z x
+    let k := t c a b v z x y
+    let l := u a b c v x y z
+    i*j*k-l^3=(3*v^2*l-a*b*k-b*c*i-a*c*j)*F a b c v x y z := by
+  unfold t u F g m
+  ring
+
+theorem linear (a b c v x y z : R) :
+    let i := t a b c v x y z
+    let j := t b c a v y z x
+    let k := t c a b v z x y
+    let l := u a b c v x y z
+    a*j*k+b*i*k+c*i*j-3*v*l^2= -(m a b c v)*F a b c v x y z := by
+  unfold t u F g m
+  ring
+
+theorem curvature (a b c v x y : R) :
+    let A := a*x^2-v*y
+    let B := b*y^2-v*x
+    a*x*B^2+b*y*A^2+v*A*B =
+    x*y*(a*b*(a*x^3+b*y^3+c-3*v*x*y)-m a b c v) := by
+  unfold m
+  ring
+
+theorem ratio [IsDomain R] (x y : R) (hy : y ≠ 0)
+    (h2 : x^2 = y^2) (h3 : x^3 = y^3) : x = y := by
+  apply mul_right_cancel₀ (pow_ne_zero 2 hy)
+  rw [← h2, ← pow_succ', h3, h2, pow_succ']
+
+end Syxtek.SlopeChart

@@ -1,5 +1,7 @@
 # The full determinant divides the frequency cubic
 
+I next [obtained one more factor of each prime above 3 and computed the exact sign for primitive frequencies](ExtraDigit.md).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **Every nonzero summand in the [signed comparison at 3](TernaryMark.md#the-change-to-the-signed-sum) satisfies the cubic congruence modulo the entire determinant.** This includes 2, all exponents and points with an arbitrary common factor. It removes the outstanding divisor in [the fourth-power bound](FourthPower.md). The [signed weights still have to cancel](#the-remaining-sum).
