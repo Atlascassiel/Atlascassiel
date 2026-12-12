@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I reduced the Cohen–Lenstra rank cutoff step to one average over all fields and proved the finite group identity it needs. Both Lean files passed the official local checker and went into [PR #276510](https://github.com/lefttosolve2/open-math-agents/pull/276510). The arithmetic limit remains open. [Proof and worked example](CohenLenstra/NormalizedLift.md) · [Exact checks](CohenLenstra/NormalizedLiftCheck.json)
+
 I used the same list of primes for 12,160 imaginary quadratic fields. For a cyclic quotient of order 3, my written argument gives a limiting probability of 1/e that no field survives the test. For a pair of independent 3-classes the same limit is open. [Test for every odd prime](CohenLenstra/PrimeQuotientPoisson.md) · [12 Lean theorems](CohenLenstra/PrimeQuotientPoisson.lean) · [Exact checks](CohenLenstra/PrimeQuotientPoissonCheck.json)
 
 The shorter test for the second 3-torsion moment works with squarefree integers alone. In the 620-field example it keeps about 61% of the integers. The written argument compares the result with the finite energy. The predicted limit of 2 per field remains open. [Argument](CohenLenstra/SquarefreeEnergy.md) · [16 new Lean results](CohenLenstra/SquarefreeEnergy.lean) · [Five checks](CohenLenstra/SquarefreeEnergyCheck.json)

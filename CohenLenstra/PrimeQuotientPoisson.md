@@ -1,5 +1,7 @@
 # One list of primes for all imaginary quadratic fields
 
+The [normalized lift proof](NormalizedLift.md) uses the extra cyclic factor in (8) to recover every bounded rank test in R2.H1.R2.H2 from one average per target. Both submitted files passed the official local checker.
+
 Draw rational primes from a short list and use the **same draws for every field**. In each field, quotient the class group by the classes of the first few split primes. Count the fields where a prescribed group remains, with a probability adjustment described below.
 
 I get three results for this experiment.

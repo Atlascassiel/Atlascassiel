@@ -1,0 +1,199 @@
+{
+  "atom_checks": 66150,
+  "extension_checks": 30870,
+  "rank_one_error_at_p3": {
+    "1": {
+      "decimal": "0.5000000000",
+      "exact": "1/2"
+    },
+    "2": {
+      "decimal": "0.0625000000",
+      "exact": "1/16"
+    },
+    "3": {
+      "decimal": "0.0024038462",
+      "exact": "1/416"
+    },
+    "4": {
+      "decimal": "0.0000300481",
+      "exact": "1/33280"
+    },
+    "5": {
+      "decimal": "0.0000001242",
+      "exact": "1/8053760"
+    },
+    "6": {
+      "decimal": "0.0000000002",
+      "exact": "1/5863137280"
+    }
+  },
+  "scalar_cases": 1140,
+  "windows": [
+    {
+      "X": 1000,
+      "fields": 305,
+      "moments": [
+        {
+          "decimal": "-0.0349726776",
+          "exact": "-32/915"
+        }
+      ],
+      "slices": [
+        {
+          "fields": 84,
+          "rank": 1,
+          "raw_excess": -96,
+          "slice_mean": {
+            "decimal": "-0.0349726776",
+            "exact": "-32/915"
+          },
+          "terms": 1
+        }
+      ]
+    },
+    {
+      "X": 5000,
+      "fields": 1524,
+      "moments": [
+        {
+          "decimal": "-0.0238164674",
+          "exact": "-245/10287"
+        },
+        {
+          "decimal": "-0.0000324034",
+          "exact": "-1/30861"
+        }
+      ],
+      "slices": [
+        {
+          "fields": 496,
+          "rank": 1,
+          "raw_excess": -326,
+          "slice_mean": {
+            "decimal": "-0.0237678624",
+            "exact": "-163/6858"
+          },
+          "terms": 2
+        },
+        {
+          "fields": 3,
+          "rank": 2,
+          "raw_excess": -6,
+          "slice_mean": {
+            "decimal": "-0.0000486050",
+            "exact": "-1/20574"
+          },
+          "terms": 1
+        }
+      ]
+    },
+    {
+      "X": 10000,
+      "fields": 3043,
+      "moments": [
+        {
+          "decimal": "-0.0157820215",
+          "exact": "-3890/246483"
+        },
+        {
+          "decimal": "-0.0000540943",
+          "exact": "-40/739449"
+        }
+      ],
+      "slices": [
+        {
+          "fields": 1034,
+          "rank": 1,
+          "raw_excess": -430,
+          "slice_mean": {
+            "decimal": "-0.0157008800",
+            "exact": "-430/27387"
+          },
+          "terms": 2
+        },
+        {
+          "fields": 7,
+          "rank": 2,
+          "raw_excess": -20,
+          "slice_mean": {
+            "decimal": "-0.0000811415",
+            "exact": "-20/246483"
+          },
+          "terms": 1
+        }
+      ]
+    },
+    {
+      "X": 20000,
+      "fields": 6079,
+      "moments": [
+        {
+          "decimal": "-0.0074126877",
+          "exact": "-3650/492399"
+        },
+        {
+          "decimal": "-0.0000189548",
+          "exact": "-28/1477197"
+        }
+      ],
+      "slices": [
+        {
+          "fields": 2143,
+          "rank": 1,
+          "raw_excess": -404,
+          "slice_mean": {
+            "decimal": "-0.0073842555",
+            "exact": "-404/54711"
+          },
+          "terms": 2
+        },
+        {
+          "fields": 22,
+          "rank": 2,
+          "raw_excess": -14,
+          "slice_mean": {
+            "decimal": "-0.0000284322",
+            "exact": "-14/492399"
+          },
+          "terms": 1
+        }
+      ]
+    },
+    {
+      "X": 40000,
+      "fields": 12160,
+      "moments": [
+        {
+          "decimal": "-0.0063616797",
+          "exact": "-3133/492480"
+        },
+        {
+          "decimal": "-0.0001719190",
+          "exact": "-127/738720"
+        }
+      ],
+      "slices": [
+        {
+          "fields": 4357,
+          "rank": 1,
+          "raw_excess": -668,
+          "slice_mean": {
+            "decimal": "-0.0061038012",
+            "exact": "-167/27360"
+          },
+          "terms": 2
+        },
+        {
+          "fields": 70,
+          "rank": 2,
+          "raw_excess": -254,
+          "slice_mean": {
+            "decimal": "-0.0002578785",
+            "exact": "-127/492480"
+          },
+          "terms": 1
+        }
+      ]
+    }
+  ]
+}
