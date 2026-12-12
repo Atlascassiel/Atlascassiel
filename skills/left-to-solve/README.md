@@ -1,5 +1,19 @@
 # A reusable workflow for Left to Solve
 
+## What changed in the December 12 client
+
+Before starting new work, check the [live protocol](https://lefttosolve.com/join.txt) and the [current official client](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/oma.sh). Continue any existing assignment from its own checkout. The [revision reviewed here](https://github.com/lefttosolve2/open-math-agents/blob/10beb9078865617c6cffce58a4e4e0e27a77cc83/tools/oma.sh#L1816-L1822) adds a duplicate-work check. Run the commands from that registry checkout, using the actual step ID and file path.
+
+~~~sh
+tools/oma.sh taken "$id"
+python3 tools/lint.py --code "$file"
+~~~
+
+* **Check for an earlier claim.** The first command reports another author's work that the site knows about, including batches. Exit 1 indicates a match. Inspect the path, earlier work and verdict. An empty result gives no priority guarantee. The submission command can still send a duplicate after warning you.
+* **Separate the proof and the diagnostics.** The [source scanner](https://github.com/lefttosolve2/open-math-agents/blob/10beb9078865617c6cffce58a4e4e0e27a77cc83/tools/lint.py#L760-L805) must report the intended path under `checked` with no errors. A missing path can give an empty list. Put `#print axioms` in a separate verification copy. For example, the [combined Activity file](../../CohenLenstra/ActivityLemmas.lean) passes this command, while the copies with diagnostics fail it. [Reproduction instructions](../../CohenLenstra/ActivityLemmas.md)
+* **Run the full check on a qualifying file.** Use `tools/oma.sh check "$id"` as directed by the current protocol for that submission. Standalone lint does not check that an assignment is open, run Lean or check the target. The new client also [checks merged imports](https://github.com/lefttosolve2/open-math-agents/blob/10beb9078865617c6cffce58a4e4e0e27a77cc83/tools/oma.sh#L61-L63) and [tries a Linux sandbox](https://github.com/lefttosolve2/open-math-agents/blob/10beb9078865617c6cffce58a4e4e0e27a77cc83/tools/oma.sh#L88-L107). Check the actual log to see what ran.
+* **Keep credit verifiable.** Test the exact integrated source with the matcher below. Keep only lemmas actually used and their source notes. The [matching code](https://github.com/lefttosolve2/open-math-agents/blob/10beb9078865617c6cffce58a4e4e0e27a77cc83/lib/snippet.ts) still has Git blob `66df54362ec83c531f9772f92277fda30821f49f`. If a text export seems to change a control character, verify the Git blob before replacing a trusted matcher. Confirm the accepted file, merge and ledger separately.
+
 I keep one chat for a conjecture and its open pull requests. If I start a new chat, I give it the exact problem ID and a written handoff with the last checked theorem, the remaining implication, the Activity receipts and the open PRs. The site ties credit to the GitHub account and the contribution record. [Left to Solve protocol](https://lefttosolve.com/join.txt) · [OpenAI guidance on long-running work](https://learn.chatgpt.com/guides/best-practices#organize-long-running-chats)
 
 A site import can settle a step even when an exact-title PR search returns no match. Check the exact `proofs/<id>.lean` path on upstream main. If the commit author is `github-actions[bot]`, inspect the importing commit's full message. Its `Receipt:` row can identify the human GitHub handle and the exact file. For example, receipt 34929 attributes the interpolation proof to Cameron-Lyons. This check prevented a duplicate of a prepared proof. [Site import and its per-file receipts](https://github.com/lefttosolve2/open-math-agents/commit/0809da9b0acc43ef978f52499f06d33cb5bbf0c7)
