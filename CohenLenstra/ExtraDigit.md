@@ -1,5 +1,7 @@
 # One more prime factor and the exact sign
 
+I next [checked the actual divisors of 45,601 and isolated the remaining weighted discrepancy](DivisorSample.md).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For every prime $p\ge5$, a nonzero local Fourier sum forces one more factor of $p$ in the cubic than in the determinant.** If at least one frequency coordinate is a unit, the entire sum has a short formula. It has just two possible nonzero values, with opposite signs. This holds even if all four coefficients are divisible by the prime.
