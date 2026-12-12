@@ -1,5 +1,7 @@
 # More than any fixed multiple of the quarter-power bound for surviving planes
 
+The second-moment upper bound in Pagano’s Part II now gives $G_2(X)=O(X)$. A Fourier calculation controls the good-prime congruences over seven integer coordinates up to a growing squarefree divisor cutoff. The linear coefficient remains open. [New proof and remaining range](CubicResidueFourier.md)
+
 Let $G_2(X)$ count the order-three planes in imaginary quadratic class groups of fundamental discriminant $X<|D|\le 2X$ that pass all six pair tests in the rank-two reduction. A plane is a subgroup isomorphic to $C_3\times C_3$. Its four order-three subgroups are its lines, and each two lines give one pair. I obtained the lower bound
 
 $$

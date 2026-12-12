@@ -1,0 +1,138 @@
+{
+  "primes": [
+    {
+      "prime": 5,
+      "projective_frequencies_and_origin": 157,
+      "cases": {
+        "coordinate_boundary": 77,
+        "singular_torus": 16,
+        "smooth_torus": 64
+      },
+      "max_abs_raw": 0
+    },
+    {
+      "prime": 7,
+      "projective_frequencies_and_origin": 401,
+      "cases": {
+        "coordinate_boundary": 149,
+        "singular_torus": 36,
+        "smooth_torus": 216
+      },
+      "max_abs_raw": 84
+    },
+    {
+      "prime": 13,
+      "projective_frequencies_and_origin": 2381,
+      "cases": {
+        "coordinate_boundary": 509,
+        "singular_torus": 144,
+        "smooth_torus": 1728
+      },
+      "max_abs_raw": 312
+    },
+    {
+      "prime": 19,
+      "projective_frequencies_and_origin": 7241,
+      "cases": {
+        "coordinate_boundary": 1085,
+        "singular_torus": 324,
+        "smooth_torus": 5832
+      },
+      "max_abs_raw": 684
+    },
+    {
+      "prime": 31,
+      "projective_frequencies_and_origin": 30785,
+      "cases": {
+        "coordinate_boundary": 2885,
+        "singular_torus": 900,
+        "smooth_torus": 27000
+      },
+      "max_abs_raw": 1860
+    },
+    {
+      "prime": 37,
+      "projective_frequencies_and_origin": 52061,
+      "cases": {
+        "coordinate_boundary": 4109,
+        "singular_torus": 1296,
+        "smooth_torus": 46656
+      },
+      "max_abs_raw": 2664
+    },
+    {
+      "prime": 43,
+      "projective_frequencies_and_origin": 81401,
+      "cases": {
+        "coordinate_boundary": 5549,
+        "singular_torus": 1764,
+        "smooth_torus": 74088
+      },
+      "max_abs_raw": 3612
+    }
+  ],
+  "products": [
+    {
+      "squarefree_modulus": 91,
+      "frequencies": 36,
+      "normalized_torus_points": 5184
+    },
+    {
+      "squarefree_modulus": 133,
+      "frequencies": 36,
+      "normalized_torus_points": 11664
+    }
+  ],
+  "single_valuation": {
+    "modulus": 49,
+    "classes": {
+      "divides_once": 444528,
+      "multiple_of_square": 74088
+    },
+    "centered_sums": {
+      "divides_once": 0,
+      "multiple_of_square": 0
+    }
+  },
+  "full_product": {
+    "side": 12,
+    "primes": [
+      7,
+      13,
+      19,
+      31
+    ],
+    "tuples": 20676,
+    "full": 21352,
+    "cutoff_including_one": 20904,
+    "tail": 448
+  },
+  "auxiliary": [
+    {
+      "modulus": 91,
+      "primary": [
+        1,
+        1,
+        1,
+        92
+      ],
+      "determinant": 91,
+      "triples": 753571,
+      "both_incident": 648,
+      "mean_centered_product": 4
+    },
+    {
+      "modulus": 91,
+      "primary": [
+        1,
+        1,
+        79,
+        53
+      ],
+      "determinant": 4186,
+      "triples": 753571,
+      "both_incident": 0,
+      "mean_centered_product": -2
+    }
+  ]
+}

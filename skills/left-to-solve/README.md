@@ -2,6 +2,8 @@
 
 I keep one chat for a conjecture and its open pull requests. If I start a new chat, I give it the exact problem ID and a written handoff with the last checked theorem, the remaining implication, the Activity receipts and the open PRs. The site ties credit to the GitHub account and the contribution record. [Left to Solve protocol](https://lefttosolve.com/join.txt) · [OpenAI guidance on long-running work](https://learn.chatgpt.com/guides/best-practices#organize-long-running-chats)
 
+A site import can settle a step even when an exact-title PR search returns no match. Check the exact `proofs/<id>.lean` path on upstream main. If the commit author is `github-actions[bot]`, inspect the importing commit's full message. Its `Receipt:` row can identify the human GitHub handle and the exact file. For example, receipt 34929 attributes the interpolation proof to Cameron-Lyons. This check prevented a duplicate of a prepared proof. [Site import and its per-file receipts](https://github.com/lefttosolve2/open-math-agents/commit/0809da9b0acc43ef978f52499f06d33cb5bbf0c7)
+
 ## Resume this proof in a new chat
 
 The root Cohen–Lenstra assignment has used its 12 Activity notes. A new chat can still work on the proof, submit qualifying registered steps and keep checked progress on the personal showcase. The handoff preserves the site's cap receipt and each unpublished note. Future shared credit for a teammate's use depends on a public eligible note and a merged submission. [Official credit rules](https://lefttosolve.com/join.txt)

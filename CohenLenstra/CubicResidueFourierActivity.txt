@@ -1,0 +1,61 @@
+DONE: For Pagano's rank-two 3-torsion equations, each good-prime direction corresponds to exactly one cube root of b/a. The explicit bijection below is checked in Lean. A finite Fourier identity and a square-divisor estimate give a power saving for the seven-coordinate, smoothed product of centered congruence counts through squarefree d <= B^(2-eta), with each prime dividing abc-v^3 once. Larger divisors and the actual field count are open. Pagano, Cogentic and Google DeepMind supplied the parametrization and the bounded second moment. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace Syxtek.CohenLenstra.CubicResidueFourier
+
+/-- Pagano's good-prime equations in the affine chart [1:y:z]. -/
+theorem local_direction_iff {K : Type*} [Field K] (v a b c y z : K)
+    (hv : v ≠ 0) (ha : a ≠ 0) (hy : y ≠ 0) (hc : a*b*c = v^3) :
+    (a*y*z = v ∧ b*z = v*y^2 ∧ c*y = v*z^2) ↔
+      (a*y^3 = b ∧ z = v/(a*y)) := by
+  constructor
+  · rintro ⟨h₁, h₂, _⟩
+    constructor
+    · apply mul_left_cancel₀ hv
+      linear_combination b * h₁ - a*y * h₂
+    · apply (eq_div_iff (mul_ne_zero ha hy)).2
+      linear_combination h₁
+  · rintro ⟨h, rfl⟩
+    rw [← h] at hc ⊢
+    constructor
+    · field_simp [ha, hy]
+    constructor
+    · field_simp [ha, hy]
+    · field_simp [ha, hy]
+      linear_combination hc
+
+/-- Each eligible root corresponds to exactly one normalized projective direction. -/
+def directionEquiv {K : Type*} [Field K] (v a b c : K)
+    (hv : v ≠ 0) (ha : a ≠ 0) (hc : a*b*c = v^3) :
+    {P : K × K // P.1 ≠ 0 ∧
+      (a*P.1*P.2 = v ∧ b*P.2 = v*P.1^2 ∧ c*P.1 = v*P.2^2)} ≃
+      {y : K // y ≠ 0 ∧ a*y^3 = b} where
+  toFun P := ⟨P.val.1, P.property.1,
+    ((local_direction_iff v a b c P.val.1 P.val.2 hv ha P.property.1 hc).mp P.property.2).1⟩
+  invFun Y := ⟨(Y.val, v/(a*Y.val)), Y.property.1,
+    (local_direction_iff v a b c Y.val (v/(a*Y.val)) hv ha Y.property.1 hc).mpr
+      ⟨Y.property.2, rfl⟩⟩
+  left_inv := by
+    rintro ⟨⟨y,z⟩, hy, hd⟩
+    apply Subtype.ext
+    exact Prod.ext rfl ((local_direction_iff v a b c y z hv ha hy hc).mp hd).2.symm
+  right_inv := by intro Y; rfl
+
+/-- Pull back the Laurent plane cubic to its Hesse cover. -/
+theorem cubic_pullback {R : Type*} [CommRing R] (u w z t x y s : R) :
+    u*(x^3)^2*y^3 + w*x^3*(y^3)^2 + t*x^3*y^3*(x*y*s) + z*(x*y*s)^3
+      = (x*y)^3*(u*x^3 + w*y^3 + z*s^3 + t*x*y*s) := by ring
+
+/-- The residual intersection of a line through the node is linear in its parameter. -/
+theorem node_lines {R : Type*} [CommRing R] (s h : R) :
+    (1+s)^2*(1+h*s)+(1+s)*(1+h*s)^2-3*(1+s)*(1+h*s)+1 =
+      s^2*((1+h+h^2)+h*(1+h)*s) := by ring
+
+end Syxtek.CohenLenstra.CubicResidueFourier
