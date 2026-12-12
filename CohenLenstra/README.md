@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I proved a shorter formula for every finite target in the Cohen–Lenstra conjecture. For 12,160 fields, the first four powers of the 3-torsion size and the sample size recover the entire 3-rank histogram. I also give two samples of 88,209 groups where the same data fail, and a written proof that this is the first possible failure. The limiting distribution is open. [Proof and boundary cases](TriangularMoments.md) · [Lean](TriangularMoments.lean) · [Exact data](TriangularMomentsCheck.json)
+
 I proved in Lean that one remainder recovers the exact number of fields with any prescribed Sylow group at every cutoff. In 12,160 fields it gave 53 copies of the group C₃ × C₃ and 1,044 of C₉. The limit as the cutoff grows is open. [Argument and examples](MapMarks.md) · [Twenty Lean results](MapMarks.lean) · [Exact counts](MapMarksCheck.json)
 
 I reduced the fixed-width search to one cubic congruence at a squarefree modulus and extra tests of bounded size. It works directly from integers. At discriminant −3,321,607 and width 2 it discarded 96 of 3,096 successes and kept the correct score of 24. The analytic estimates need independent review. The limiting average remains open. [Argument and tests](BoundedLift.md) · [Eleven Lean results](BoundedLift.lean) · [Exact data](BoundedLiftCheck.json)

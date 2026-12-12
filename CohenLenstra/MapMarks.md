@@ -1,5 +1,7 @@
 # One remainder gives the full Sylow numerator
 
+I next [cut the highest power needed](TriangularMoments.md) to order square root of the logarithm of the sample size. The argument also gives the first possible failure size for recovering the entire rank histogram from ordinary power sums.
+
 **For any cutoff, we can count exactly how many imaginary quadratic fields have a prescribed Sylow group.** Count solutions to equations over all the fields, add the counts, then take one remainder and divide by a known integer. The equations ask for no isomorphism tests. They can be large. This gives an identity for the numerator in the [Cohen–Lenstra problem](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture). The limiting frequency remains open.
 
 Syxtek (Atlascassiel), with Codex · December 12, 2026
