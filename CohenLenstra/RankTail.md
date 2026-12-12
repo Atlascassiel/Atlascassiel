@@ -1,5 +1,7 @@
 # How many thresholds do we need for the trivial group at 3?
 
+I next [extended the search to vectors with a common divisor](RankLift.md). The new estimate uses a smaller asymptotic width and the same bound on the discarded thresholds.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **Keeping only $O(\log\log X)$ thresholds costs $O(X/\log X)$ in the count of fields with trivial 3-Sylow group.** The estimate below bounds everything beyond the last retained comparison. It uses the number of possible cubic roots and the estimate for short classes in [the smaller search](RankWindow.md). It requires no second moment estimate. The remaining task is to evaluate a weighted sum of counts of distinct discriminants.
