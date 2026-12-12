@@ -1,5 +1,7 @@
 # Counting order-three planes by a weight on ideal norms
 
+I subsequently [bounded the extra mass from conductors and reduced the question to one average over full lattices](ConductorRays.md#the-remaining-discrepancy).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can remove all three integer middle-coefficient intervals at the same time.** I sum over the primitive ideals in each class using a positive weight that depends only on the norm and the discriminant. The weights add to one in every class. A cubic test in the seven input integers excludes different ideals representing the same class.

@@ -1,0 +1,154 @@
+{
+  "box": {
+    "box": 4499456,
+    "conductor_rows": 1920,
+    "extra_tuples": 620,
+    "extra_with_line_multiplicity": 620,
+    "fundamental_both_accept": 558,
+    "fundamental_both_reject": 174,
+    "integral_distinct_test": 7092,
+    "norm_and_real_window": 15753,
+    "repeated_determinant_prime": 8,
+    "simple_determinant_prime": 1350
+  },
+  "directions": {
+    "charts": 53,
+    "loss_tests": 9880,
+    "one_direction": 30,
+    "scalar_cubes": 7950,
+    "split_pairs": 3165,
+    "three_directions": 23,
+    "units": 568942
+  },
+  "examples": {
+    "181": {
+      "D": -1586888474229492611,
+      "D0": -45131,
+      "conductor": 5929741,
+      "input": [
+        6,
+        5,
+        1,
+        7,
+        8507,
+        -9231,
+        -543
+      ],
+      "line_multiplicity": 3,
+      "rows_p_s_r_c_k": [
+        [
+          181,
+          3,
+          2,
+          3,
+          2
+        ],
+        [
+          181,
+          3,
+          2,
+          3,
+          2
+        ],
+        [
+          181,
+          3,
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    "5": {
+      "D": -705171875,
+      "D0": -45131,
+      "conductor": 125,
+      "input": [
+        6,
+        5,
+        1,
+        7,
+        235,
+        -255,
+        -15
+      ],
+      "line_multiplicity": 1,
+      "rows_p_s_r_c_k": [
+        [
+          5,
+          3,
+          2,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    "first": {
+      "D": -931,
+      "D0": -19,
+      "conductor": 7,
+      "input": [
+        1,
+        1,
+        1,
+        2,
+        8,
+        9,
+        11
+      ],
+      "line_multiplicity": 1,
+      "rows_p_s_r_c_k": [
+        [
+          7,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "lifts": {
+    "integral": 6608,
+    "origins": 592,
+    "origins_without_a_line": 240,
+    "shared": 463816,
+    "unit": 463816
+  },
+  "scaled": {
+    "conductor_rows": 6,
+    "extra_tuples": 2,
+    "extra_with_line_multiplicity": 4,
+    "integral_distinct_test": 2,
+    "norm_and_real_window": 2,
+    "simple_determinant_prime": 2
+  }
+}

@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I removed the large discriminant-square tests from the count at 3. I bounded the extra terms using Pagano’s upper bound and reduced the remaining question to an average over lattices. The predicted second moment is still open. [Written argument](CohenLenstra/ConductorRays.md) · [Nine Lean results](CohenLenstra/ConductorRays.lean) · [Finite checks](CohenLenstra/ConductorRaysCheck.json)
+
 I replaced the three integer boundary tests by a positive weight on primitive ideal norms. Each ideal class has total weight one. A cubic test excludes repeated classes. The remaining signed sum at the determinant scale still needs a bound. [Written reduction](CohenLenstra/RadialIdeals.md) · [Seven Lean results](CohenLenstra/RadialIdeals.lean) · [Checks on 312 fields](CohenLenstra/RadialIdealsCheck.json)
 
 I put the three exact integer boundary tests on one common grid. The grid average recovers the real interval lengths with a power saving. The nonconstant modes and the large-product remainder still need cancellation. The formula matched 167,904 rows in 312 fields. [Reduction](CohenLenstra/MiddlePhases.md) · [Six Lean results](CohenLenstra/MiddlePhases.lean) · [Exact checks](CohenLenstra/MiddlePhasesCheck.json)
