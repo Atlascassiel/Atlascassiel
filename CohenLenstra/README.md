@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I used a cubic equation to average three integer variables when a product of primes reaches $B^{5/2-\eta}$, past the side length $B^2$ of their box. For the weighted count this covers the part where the extra primes outside the determinant have product at most $B^{\eta/10000}$. Large products of primes congruent to one modulo three still need cancellation on four integers. [Proof and remaining terms](DualCubicCount.md) · [Five Lean checks and field example](DualCubicFrequencies.md#a-field-calculation-and-checks)
+
 I extended the weighted count for two independent order-three ideal classes to sets of primes with product up to $B^{2-\eta}$ for each fixed $0<\eta<1$. The signed sum through that range has leading term $12X/\pi^2$ with $X=B^4$. The size restrictions now depend on $\eta$. The contribution from larger products remains open. [Argument and field example](LongProducts.md) · [Local calculation and Lean checks](LongProductsResidues.md)
 
 I extended the count of order-three planes to test every prime through any fixed power of the logarithm. I bounded the total effect of overlapping tests for further primes when their product is small. The remaining sum involves larger products. The worked example shows how the prime 23 eliminates candidates and the prime 181 changes the weight. [Estimate, checks and open step](DeterminantSieve.md)

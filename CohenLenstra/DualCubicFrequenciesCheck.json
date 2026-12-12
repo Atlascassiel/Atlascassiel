@@ -1,0 +1,109 @@
+{
+  "unit": [
+    {
+      "prime": 5,
+      "primary_inputs": 16,
+      "primary_inputs_without_roots": 0,
+      "nonzero_points": 64,
+      "coefficients": 2000,
+      "orthogonal_pairs": 400
+    },
+    {
+      "prime": 7,
+      "primary_inputs": 36,
+      "primary_inputs_without_roots": 24,
+      "nonzero_points": 216,
+      "coefficients": 12348,
+      "orthogonal_pairs": 1764
+    },
+    {
+      "prime": 13,
+      "primary_inputs": 144,
+      "primary_inputs_without_roots": 96,
+      "nonzero_points": 1728,
+      "coefficients": 316368,
+      "orthogonal_pairs": 24336
+    },
+    {
+      "prime": 19,
+      "primary_inputs": 1,
+      "primary_inputs_without_roots": 0,
+      "nonzero_points": 54,
+      "coefficients": 6859,
+      "orthogonal_pairs": 1083
+    }
+  ],
+  "shared": [
+    {
+      "prime": 5,
+      "first_digit_triples": 2000,
+      "passing_at_chosen_lift": 80,
+      "orthogonal_pairs": 400
+    },
+    {
+      "prime": 7,
+      "first_digit_triples": 12348,
+      "passing_at_chosen_lift": 252,
+      "orthogonal_pairs": 1764
+    },
+    {
+      "prime": 13,
+      "first_digit_triples": 316368,
+      "passing_at_chosen_lift": 1872,
+      "orthogonal_pairs": 24336
+    }
+  ],
+  "field": {
+    "discriminant": -3640387,
+    "primary": [
+      15,
+      8,
+      8,
+      -20
+    ],
+    "auxiliary": [
+      187,
+      377,
+      -445
+    ],
+    "determinant": -4655,
+    "coefficients_at_19": {
+      "(0, 0, 0)": "2",
+      "(1, -1, 0)": "8/9",
+      "(1, 0, 0)": "-1/6"
+    },
+    "selected_line_at_19": [
+      1,
+      1,
+      9
+    ],
+    "mixed_modulus": 665,
+    "mixed_checks": [
+      {
+        "zero_product": 1,
+        "changed_line_at_7": false,
+        "frequency_count": 27,
+        "difference_pairs": 729,
+        "forced_exact_nonzero_differences": 0
+      },
+      {
+        "zero_product": 7,
+        "changed_line_at_7": false,
+        "frequency_count": 185,
+        "difference_pairs": 34225,
+        "forced_exact_nonzero_differences": 344
+      },
+      {
+        "zero_product": 1,
+        "changed_line_at_7": true,
+        "frequency_count": 45,
+        "difference_pairs": 2025,
+        "forced_exact_nonzero_differences": 162
+      }
+    ],
+    "lift_classes": 6859,
+    "bad_unit_lifts": 1242,
+    "bad_including_zero_first_digit": 1603,
+    "polynomial_upper_bound": 5054
+  }
+}

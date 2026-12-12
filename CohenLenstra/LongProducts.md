@@ -1,5 +1,7 @@
 # The full weighted count through products of size $B^{2-\eta}$
 
+I extended the auxiliary average to $B^{5/2-\eta}$ on a restricted part of the larger products. The [new calculation](DualCubicCount.md#the-remaining-signed-sum) separates the primary character sum, the contribution from primes outside the determinant and the remaining larger products.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I can bound the combined effect of the extra prime tests when the product of their primes is at most $B^{2-\eta}$, for every fixed $0<\eta<1$.** This includes all tested prime powers, the fundamental discriminant condition, primitive ideals and the actual integer middle coefficients for reduction. I make the auxiliary size cuts depend on $\eta$. Their cost on genuine representations is a power saving. The [signed sum through this threshold](#step-5-recover-the-main-term-with-a-power-saving) has leading term $12X/\pi^2$ with a power-saving error.
