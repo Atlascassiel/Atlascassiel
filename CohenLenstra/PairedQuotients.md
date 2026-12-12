@@ -1,5 +1,7 @@
 # Pairing two quotients in the order-three frequency count
 
+I subsequently [used three projections to reach every fixed $B^{3-\varepsilon}$ with $0<\varepsilon\le1/100$](CubicDescent.md).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I obtain the signed main term through prime products $B^{39/14-\varepsilon}$ for each fixed $0<\varepsilon\le1/100$.** This includes $B^{2.78}$ at $\varepsilon=1/175$. The new restriction puts the product of two integer quotients in a single residue class for each of a short list of divisors. It can lose a square factor of the modulus. Counting moduli with such a factor first pays for that loss.
