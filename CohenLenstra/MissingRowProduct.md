@@ -1,5 +1,7 @@
 # The two missing rows at the next digit
 
+I next [recovered the signed error from two intervals away from the prescribed line](SlopePencils.md#statement-and-coordinates).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **One congruence tests both missing rows, and the next digit of their joint equation has the same number of possibilities for every admissible first digit.** This is a local calculation. The weights and the integer size restrictions are still essential to the [signed comparison at 3](ShortSlopeLists.md#one-step-shared-by-all-primary-tuples). The predicted second moment 6 and the [full Cohen–Lenstra conjecture](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture) remain open.

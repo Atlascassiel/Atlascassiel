@@ -1,0 +1,87 @@
+{
+  "exact": {
+    "divisors": {
+      "gcd_6": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          -2
+        ],
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          6,
+          3,
+          1
+        ]
+      ],
+      "integers": 100000
+    },
+    "marks": {
+      "failed_without_scale": 520,
+      "identities": 1022
+    },
+    "planes": {
+      "exact_phase_differences": 360,
+      "on_line": 526,
+      "weighted_points": 49368
+    },
+    "spectra": {
+      "retained_multiples": 10886,
+      "vectors": 6908
+    },
+    "wrap": {
+      "after": [
+        -194,
+        101,
+        0
+      ],
+      "before": [
+        -101,
+        1,
+        0
+      ],
+      "multiplier": 101,
+      "p": 10007
+    }
+  },
+  "numerical_sections": {
+    "direct_gap": 0.418269224,
+    "real_section_sum": 0.418269224,
+    "vectors": 616
+  },
+  "numerical_windows": [
+    {
+      "absolute_error": 0.0370921,
+      "alias_shift": 7.7072e-06,
+      "density_gap": 14,
+      "estimate": 14.0370921,
+      "prime": 10007,
+      "residues": 1005
+    },
+    {
+      "absolute_error": 0.0008914,
+      "alias_shift": 0.0,
+      "density_gap": 14,
+      "estimate": 14.0008914,
+      "prime": 1000037,
+      "residues": 15924
+    },
+    {
+      "absolute_error": 0.0001411,
+      "alias_shift": 0.0,
+      "density_gap": 14,
+      "estimate": 14.0001411,
+      "prime": 10000019,
+      "residues": 63396
+    }
+  ]
+}

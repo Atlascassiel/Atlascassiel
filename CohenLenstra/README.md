@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I rewrote the error at 3 using two short intervals that miss the prescribed line. A second formula uses real plane integrals. The remaining step is cancellation across the original integer tuples. Both arguments need independent review. [Derivations](SlopePencils.md) · [Eight Lean results](SlopePencils.lean) · [Exact and numerical checks](SlopePencilsCheck.json)
+
 I reduced the two missing equations in the order-three comparison to one divisibility test and checked how the next digit lifts. The local equation gives an equal count at every admissible first digit. The actual integer constraints remain. [Worked example and gap](MissingRowProduct.md) · [Two Lean identities](MissingRowProduct.lean) · [Exact tests](MissingRowProductCheck.json)
 
 I reduced the comparison at 3 to short lists starting at the required value. The new estimate works for most step sizes and any fixed positive exponent below one. The bias at the initial value is open. The analysis needs independent review. [Argument](ShortSlopeLists.md) · [Eight Lean results](ShortSlopeLists.lean) · [Exact tests](ShortSlopeListsCheck.json)
