@@ -1,0 +1,182 @@
+{
+  "affine_endpoints": [
+    {
+      "costs": {
+        "exact_a": "133/36",
+        "exact_b": "61/18",
+        "exact_c": "37/12",
+        "first_zero": "34/9",
+        "full": "34/9",
+        "line": "104/27",
+        "ordinary": "4",
+        "other_zero": "139/36",
+        "small_box": "4",
+        "small_modulus_a": "59/18",
+        "small_modulus_b": "4",
+        "zero_coordinate": "37/12",
+        "zero_discriminant": "35/9",
+        "zero_dividend": "34/9"
+      },
+      "epsilon": "0"
+    },
+    {
+      "costs": {
+        "exact_a": "331609/90000",
+        "exact_b": "151609/45000",
+        "exact_c": "91609/30000",
+        "first_zero": "168227/45000",
+        "full": "168227/45000",
+        "line": "206587/54000",
+        "ordinary": "18819/5000",
+        "other_zero": "342181/90000",
+        "small_box": "19951/5000",
+        "small_modulus_a": "582917/180000",
+        "small_modulus_b": "79803/20000",
+        "zero_coordinate": "18323/6000",
+        "zero_discriminant": "135041/36000",
+        "zero_dividend": "632183/180000"
+      },
+      "epsilon": "1/100"
+    }
+  ],
+  "normals": {
+    "admitted": 345984,
+    "counts": {
+      "first_zero": 11216,
+      "ordinary": 183344,
+      "other_zero": 20032,
+      "zero_coordinate": 122544,
+      "zero_discriminant": 784,
+      "zero_dividend": 8064
+    },
+    "examples": {
+      "first_zero": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -3,
+          1
+        ],
+        "normal": [
+          2,
+          -2,
+          -2
+        ],
+        "quotients": [
+          0,
+          1,
+          1
+        ],
+        "signed_modulus": -8
+      },
+      "ordinary": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -3,
+          -1
+        ],
+        "normal": [
+          3,
+          -1,
+          -1
+        ],
+        "quotients": [
+          -3,
+          1,
+          1
+        ],
+        "signed_modulus": -10
+      },
+      "other_zero": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -3,
+          -2
+        ],
+        "normal": [
+          2,
+          3,
+          3
+        ],
+        "quotients": [
+          -3,
+          0,
+          0
+        ],
+        "signed_modulus": -17
+      },
+      "zero_coordinate": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -3,
+          2
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quotients": [
+          0,
+          0,
+          -2
+        ],
+        "signed_modulus": -1
+      },
+      "zero_discriminant": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -1,
+          2
+        ],
+        "normal": [
+          2,
+          1,
+          3
+        ],
+        "quotients": [
+          -3,
+          4,
+          4
+        ],
+        "signed_modulus": 5
+      },
+      "zero_dividend": {
+        "h": 3,
+        "jtabz": [
+          -3,
+          -3,
+          -3,
+          -3,
+          2
+        ],
+        "normal": [
+          2,
+          3,
+          3
+        ],
+        "quotients": [
+          -3,
+          -36,
+          -36
+        ],
+        "signed_modulus": -1
+      }
+    },
+    "tested": 864576
+  }
+}

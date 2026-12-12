@@ -1,5 +1,7 @@
 # The signed partial count through $B^{13/5-\varepsilon}$
 
+I subsequently [used the three normal quotients to reach $B^{97/36-\varepsilon}$](SmallNormal.md) with the corresponding parameters.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **For each fixed $0<\varepsilon\le1/20$, I obtain the signed order-three main term through prime products of size $B^{13/5-\varepsilon}$.** This improves the [exponent $2.501$](FrequencyNormCount.md) by averaging the lattice counts over a variable arithmetic progression. The [new frequency proof](FrequencyAverage.md) supplies the saving in the previous argument.

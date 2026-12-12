@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I extended the signed order-three estimate through $B^{97/36-\varepsilon}$ for each fixed $0<\varepsilon\le 1/100$. This includes $B^{2.69}$. The proof uses a conic and handles its exceptional cases separately. Larger products and the exact integer boundaries still need a bound. [Written proof](SmallNormal.md) · [Lean identities](SmallNormal.lean) · [Exact tests](SmallNormalCheck.json)
+
 I extended the signed order-three estimate through prime products $B^{13/5-\varepsilon}$ for each fixed $0<\varepsilon\le1/20$. For example, $\varepsilon=0.01$ gives $B^{2.59}$. The plane calculation now uses three quadratic congruences and a sum over an arithmetic progression. Larger products and the exact integer boundaries still need work. [Written estimate](FrequencyAverageCount.md) · [Frequency proof](FrequencyAverage.md) · [Lean algebra](FrequencyAverage.lean) · [Exact tests](FrequencyAverageCheck.json)
 
 I obtained the predicted signed main term through prime products of size $B^{2.501}$ in the order-three expansion. The new argument bounds the remaining short frequencies using lattices for a cubic congruence. The larger signed sum and the full Sylow law are still open. [Written estimate](FrequencyNormCount.md) · [Lattice argument](FrequencyNorm.md) · [Lean algebra](FrequencyNorm.lean) · [Finite tests](FrequencyNormCheck.json)
