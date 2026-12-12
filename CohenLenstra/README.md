@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I reduced the number of digits needed in the local tests and found a cubic restriction at odd prime squares. At 3 I calculated the full transform when the determinant contains exactly one factor of 3. The global signed sum remains open. The written arguments need independent review. [Derivation and examples](TernaryMark.md) · [Seventeen Lean results](TernaryMark.lean) · [Exact checks](TernaryMarkCheck.json)
+
 I reduced the error in the count at 3 to rare large differences between odd and even shifts. The full average can be zero while these large terms still carry a bias. I also computed the local factor at 3 for unit determinants. The signed average remains open and the estimates need independent review. [Argument and examples](ParityTails.md) · [Nine Lean results](ParityTails.lean) · [Exact tests](ParityTailsCheck.json)
 
 I paired two grids with exactly the same number of points. Their difference removes the continuous mean from the count at 3. A separate bound controls the error in each row. Cancellation across the actual patterns is open. The estimates need independent review. [Argument and examples](PairedGrids.md) · [Eight Lean results](PairedGrids.lean) · [Exact tests](PairedGridsCheck.json)

@@ -1,5 +1,7 @@
 # The error at three in the largest odd and even differences
 
+I next [computed the local transform when the determinant has one factor of 3](TernaryMark.md#the-table-at-three) and [proved a restriction at odd prime squares](TernaryMark.md#a-cubic-condition-at-odd-prime-squares).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can recover the error under study from a signed sum over rare large observations.** The measurements are translated lattice counts. Compare the odd translates with the even translates, with the weights below. Use only the first and last $O(\sqrt B)$ sample positions out of about $B^{4/5}$ positions. There is no measurement at zero.
