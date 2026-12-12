@@ -1,5 +1,7 @@
 # Lifting a second cubic root to recover more 3-classes
 
+I next [combined widths and bounded the errors simultaneously](RankWidths.md). The two samples include a field that loses its detection at an intermediate width and regains it later.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The new test recovers a field missed by the earlier one and allows a smaller asymptotic search width.** I get an interval count with $O(X(\log\log X)^6)$ candidate lattices and error $O(X/\log\log X)$ in counting fields with trivial 3-Sylow group. The [previous width](RankWindow.md) gives a smaller error of $O(X/\log X)$ using $O(X(\log X)^6)$ candidates. These are counts of tests. They omit the cost of finding roots and reducing lattices.

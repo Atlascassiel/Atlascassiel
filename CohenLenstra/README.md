@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the total error when choosing a search width separately for each discriminant. Combining widths 3 and 4 detected all 143 rank-two fields among 19,307 fields in two samples. Increasing the width alone lost some detections. These samples contained no higher ranks and the limiting frequency remains open. [Proof and comparison](RankWidths.md) · [Twelve Lean lemmas](RankWidths.lean) · [Counts by field](RankWidthsCheck.json)
+
 I recovered a previously missed rank-two field by lifting a second cubic root. Across 9,338 fields the expanded test found 44 of 52 rank-two fields at width 2. The written argument also allows a smaller asymptotic search width. The limiting frequency of trivial 3-Sylow groups remains open. [Proof and two examples](RankLift.md) · [Twelve Lean lemmas](RankLift.lean) · [Exact report](RankLiftCheck.json)
 
 I bounded the contribution of large 3-ranks to the count of fields with trivial 3-Sylow group. The remaining estimate counts how many distinct discriminants cross each of a short list of thresholds. In a finite test, the same two totals allowed scores from 258 to 330. The actual score was 258. The limit remains open. [Bound and worked example](RankTail.md) · [Twelve Lean results](RankTail.lean) · [Exact tests](RankTailCheck.json)
