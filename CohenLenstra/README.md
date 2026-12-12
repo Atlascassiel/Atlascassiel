@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I rewrote the signed count at 3 as a divisor sum. For odd determinants and three odd frequencies, changing one binary digit reverses the sign. In the finite test, only 16 of 1,904 groups contained both signs. The weighted average remains open. [Derivation and examples](DivisorCharacters.md) · [Eight Lean results](DivisorCharacters.lean) · [Exact tests](DivisorCharactersCheck.json)
+
 I found a cubic map that bounds the common factors in the count at 3. I also give a way to count the repeated lines by a binary quadratic form. The signed average remains open. [Argument and worked examples](QuarticPolar.md) · [Eight Lean results](QuarticPolar.lean) · [Exact tests](QuarticPolarCheck.json)
 
 I split the error at 3 into a comparison of binary digits and a comparison under doubling. Lean checked a local table for odd determinants. The full weighted average remains open. [Derivation and finite examples](DyadicMarks.md) · [Eight Lean results](DyadicMarks.lean) · [Exact tests](DyadicMarksCheck.json)

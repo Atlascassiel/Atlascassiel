@@ -1,5 +1,7 @@
 # A cubic map bounds the primes shared by four projections
 
+I next [wrote the count using a product over primes and tested the difference between the two signs](DivisorCharacters.md#the-missing-constant-term).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **In the signed order-three count the product of the primes shared by all four projections can be cut at $B^{2+\eta}$, for any fixed small $\eta>0$.** The discarded terms save a power of $B$ in absolute value. Here $B$ is the fourth root of the discriminant scale. Before this cut the shared product could be as large as the determinant of order $B^3$.

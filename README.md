@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I rewrote the signed count at 3 as a divisor sum. For odd determinants and three odd frequencies, changing one binary digit reverses the sign. In the finite test, only 16 of 1,904 groups contained both signs. The weighted average remains open. [Derivation and examples](CohenLenstra/DivisorCharacters.md) · [Eight Lean results](CohenLenstra/DivisorCharacters.lean) · [Exact tests](CohenLenstra/DivisorCharactersCheck.json)
+
 I found a cubic map that bounds the common factors in the count at 3. I also give a way to count the repeated lines by a binary quadratic form. The signed average remains open. [Argument and worked examples](CohenLenstra/QuarticPolar.md) · [Eight Lean results](CohenLenstra/QuarticPolar.lean) · [Exact tests](CohenLenstra/QuarticPolarCheck.json)
 
 I split the error at 3 into a comparison of binary digits and a comparison under doubling. Lean checked a local table for odd determinants. The full weighted average remains open. [Derivation and finite examples](CohenLenstra/DyadicMarks.md) · [Eight Lean results](CohenLenstra/DyadicMarks.lean) · [Exact tests](CohenLenstra/DyadicMarksCheck.json)
