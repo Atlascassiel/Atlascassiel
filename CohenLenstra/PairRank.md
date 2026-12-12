@@ -1,5 +1,7 @@
 # A factor of two suffices to read the 3-rank
 
+I next [reduced the box for counting independent classes](RankWindow.md). The smaller search controls the sum of the errors across fields and permits exceptional fields.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **There is a simpler test for the 3-rank of every sufficiently large negative fundamental discriminant.** For each cubic congruence root, test just the first vector of a reduced lattice basis. Count a success once. There is no extra residue selection, no distinction between signs and no need to find a shortest vector. Even an estimate of this count within a factor of two determines the rank.

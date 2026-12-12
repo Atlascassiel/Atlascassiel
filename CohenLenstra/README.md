@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I reduced the search for independent 3-classes to a smaller range of cubic congruences. The new estimate bounds the total error when reading the rank contribution over an interval of discriminants. At a deliberately small search width the test found 43 of 52 rank-two fields among 9,338 fields. The weighted limit for the trivial group at 3 is still open. [Argument and a missed field](RankWindow.md) · [Twelve Lean results](RankWindow.lean) · [Tests](RankWindowCheck.json)
+
 I simplified the 3-rank test to one vector from a reduced basis per cubic root. For sufficiently large negative fundamental discriminants, even a factor of two error in the count still gives the right rank. The written argument explains why 1,252 missed vectors in the finite tests do not imply a failure of the rank bound. The density of trivial 3-Sylow groups remains open. [Counting rule and proof](PairRank.md) · [Lean thresholds](PairRank.lean) · [Exact checks](PairRankCheck.json)
 
 I found a way to detect divisibility of a quadratic class number by 3 using cubic congruences and shortest vectors. The written proof applies to sufficiently large negative fundamental discriminants and gives a count that recovers the 3-rank. The frequency of fields with no solution remains open. [Argument and worked example](UnitLines.md) · [Eleven Lean lemmas](UnitLines.lean) · [Exact tests](UnitLinesCheck.json)

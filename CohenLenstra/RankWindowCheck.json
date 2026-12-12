@@ -1,0 +1,635 @@
+{
+  "local": {
+    "local_norm_cases": 65830,
+    "models": 690345,
+    "primes": 17,
+    "thresholds": 297
+  },
+  "search": {
+    "box": {
+      "counts": {
+        "Q": 15932,
+        "residues": 32031548,
+        "roots": 18444
+      },
+      "first": [
+        [
+          4,
+          -13,
+          -19,
+          33
+        ],
+        3401,
+        -3299
+      ],
+      "matched": 4
+    },
+    "extra": [
+      {
+        "D": -3299,
+        "R": 7,
+        "X": 2048,
+        "actual": 6,
+        "example": {
+          "M": 387512,
+          "Q": [
+            71,
+            117,
+            -253,
+            1
+          ],
+          "Y": [
+            355,
+            377,
+            213
+          ],
+          "first": [
+            -2783,
+            3479,
+            1013
+          ],
+          "k": 352701,
+          "l": 79367
+        },
+        "pair_count": 88,
+        "rank": 2,
+        "read": 6,
+        "stats": {
+          "equal_recovered": 1632,
+          "ideal_triples": 15340,
+          "independent_cut": 18624,
+          "separation": 17424,
+          "signed": 176
+        }
+      },
+      {
+        "D": -11651,
+        "R": 3,
+        "X": 8192,
+        "actual": 6,
+        "example": {
+          "M": 69787,
+          "Q": [
+            9,
+            73,
+            -43,
+            22
+          ],
+          "Y": [
+            293,
+            195,
+            291
+          ],
+          "first": [
+            1104,
+            -827,
+            157
+          ],
+          "k": 60242,
+          "l": 58724
+        },
+        "pair_count": 32,
+        "rank": 2,
+        "read": 6,
+        "stats": {
+          "equal_recovered": 32,
+          "ideal_triples": 2790,
+          "independent_cut": 2688,
+          "separation": 1344,
+          "signed": 64
+        }
+      },
+      {
+        "D": -125848,
+        "R": 2,
+        "X": 65536,
+        "actual": 6,
+        "example": {
+          "M": 76535,
+          "Q": [
+            63,
+            -92,
+            -41,
+            46
+          ],
+          "Y": [
+            673,
+            431,
+            473
+          ],
+          "first": [
+            -1061,
+            428,
+            -493
+          ],
+          "k": 66653,
+          "l": 16807
+        },
+        "pair_count": 392,
+        "rank": 2,
+        "read": 6,
+        "stats": {
+          "ideal_triples": 1126,
+          "independent_cut": 48,
+          "signed": 784
+        }
+      },
+      {
+        "D": -3321607,
+        "R": 2,
+        "X": 2097152,
+        "actual": 24,
+        "example": {
+          "M": 2762875,
+          "Q": [
+            139,
+            174,
+            -148,
+            3
+          ],
+          "Y": [
+            2983,
+            2741,
+            2206
+          ],
+          "first": [
+            -4349,
+            4897,
+            -6587
+          ],
+          "k": 2590713,
+          "l": 1333472
+        },
+        "pair_count": 2936,
+        "rank": 3,
+        "read": 24,
+        "stats": {
+          "ideal_triples": 6682,
+          "separation": 528,
+          "signed": 5872
+        }
+      },
+      {
+        "D": -3640387,
+        "R": 2,
+        "X": 2097152,
+        "actual": 24,
+        "example": {
+          "M": 1675325,
+          "Q": [
+            161,
+            -141,
+            -103,
+            172
+          ],
+          "Y": [
+            2707,
+            2441,
+            3637
+          ],
+          "first": [
+            -1388,
+            5499,
+            5449
+          ],
+          "k": 358477,
+          "l": 737477
+        },
+        "pair_count": 3216,
+        "rank": 3,
+        "read": 24,
+        "stats": {
+          "ideal_triples": 7042,
+          "separation": 288,
+          "signed": 6432
+        }
+      }
+    ],
+    "totals": {
+      "fields": 9338,
+      "ideal_triples": 189558,
+      "independent_cut": 21600,
+      "read": 258,
+      "roots": 3696,
+      "separation": 1968,
+      "signed": 7392,
+      "true": 312
+    },
+    "windows": [
+      {
+        "R": 2,
+        "X": 2048,
+        "examples": [
+          {
+            "D": -2051,
+            "R": 2,
+            "X": 2048,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 1,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 16
+            }
+          },
+          {
+            "D": -2055,
+            "R": 2,
+            "X": 2048,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 0,
+            "read": 0,
+            "stats": {}
+          },
+          {
+            "D": -3299,
+            "R": 2,
+            "X": 2048,
+            "actual": 6,
+            "example": {
+              "M": 8087,
+              "Q": [
+                4,
+                -13,
+                -19,
+                33
+              ],
+              "Y": [
+                87,
+                83,
+                97
+              ],
+              "first": [
+                -157,
+                -215,
+                287
+              ],
+              "k": 7158,
+              "l": 3401
+            },
+            "pair_count": 8,
+            "rank": 2,
+            "read": 6,
+            "stats": {
+              "ideal_triples": 594,
+              "independent_cut": 304,
+              "separation": 96,
+              "signed": 16
+            }
+          }
+        ],
+        "groups": [
+          [
+            0,
+            0,
+            409
+          ],
+          [
+            1,
+            0,
+            208
+          ],
+          [
+            2,
+            6,
+            3
+          ]
+        ],
+        "misses": [],
+        "totals": {
+          "fields": 620,
+          "ideal_triples": 11740,
+          "independent_cut": 1968,
+          "read": 18,
+          "roots": 40,
+          "separation": 144,
+          "signed": 80,
+          "true": 18
+        }
+      },
+      {
+        "R": 2,
+        "X": 4096,
+        "examples": [
+          {
+            "D": -4099,
+            "R": 2,
+            "X": 4096,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 1,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 128
+            }
+          },
+          {
+            "D": -4115,
+            "R": 2,
+            "X": 4096,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 0,
+            "read": 0,
+            "stats": {}
+          },
+          {
+            "D": -5703,
+            "R": 2,
+            "X": 4096,
+            "actual": 6,
+            "example": {
+              "M": 8707,
+              "Q": [
+                3,
+                31,
+                -28,
+                10
+              ],
+              "Y": [
+                112,
+                109,
+                79
+              ],
+              "first": [
+                275,
+                -239,
+                101
+              ],
+              "k": 222,
+              "l": 854
+            },
+            "pair_count": 40,
+            "rank": 2,
+            "read": 6,
+            "stats": {
+              "ideal_triples": 594,
+              "independent_cut": 288,
+              "signed": 80
+            }
+          }
+        ],
+        "groups": [
+          [
+            0,
+            0,
+            798
+          ],
+          [
+            1,
+            0,
+            444
+          ],
+          [
+            2,
+            6,
+            2
+          ]
+        ],
+        "misses": [],
+        "totals": {
+          "fields": 1244,
+          "ideal_triples": 22558,
+          "independent_cut": 768,
+          "read": 12,
+          "roots": 56,
+          "separation": 48,
+          "signed": 112,
+          "true": 12
+        }
+      },
+      {
+        "R": 2,
+        "X": 8192,
+        "examples": [
+          {
+            "D": -8195,
+            "R": 2,
+            "X": 8192,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 0,
+            "read": 0,
+            "stats": {}
+          },
+          {
+            "D": -8196,
+            "R": 2,
+            "X": 8192,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 1,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 2
+            }
+          },
+          {
+            "D": -8751,
+            "R": 2,
+            "X": 8192,
+            "actual": 6,
+            "example": {
+              "M": 8917,
+              "Q": [
+                2,
+                -17,
+                -21,
+                25
+              ],
+              "Y": [
+                106,
+                102,
+                136
+              ],
+              "first": [
+                -208,
+                -255,
+                238
+              ],
+              "k": 942,
+              "l": 5360
+            },
+            "pair_count": 24,
+            "rank": 2,
+            "read": 6,
+            "stats": {
+              "ideal_triples": 278,
+              "independent_cut": 192,
+              "signed": 48
+            }
+          },
+          {
+            "D": -11651,
+            "R": 2,
+            "X": 8192,
+            "actual": 6,
+            "pair_count": 0,
+            "rank": 2,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 412,
+              "independent_cut": 384
+            }
+          }
+        ],
+        "groups": [
+          [
+            0,
+            0,
+            1564
+          ],
+          [
+            1,
+            0,
+            919
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            6,
+            6
+          ]
+        ],
+        "misses": [
+          -11651
+        ],
+        "totals": {
+          "fields": 2490,
+          "ideal_triples": 45146,
+          "independent_cut": 1824,
+          "read": 36,
+          "roots": 296,
+          "separation": 288,
+          "signed": 592,
+          "true": 42
+        }
+      },
+      {
+        "R": 2,
+        "X": 16384,
+        "examples": [
+          {
+            "D": -16387,
+            "R": 2,
+            "X": 16384,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 1,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 16
+            }
+          },
+          {
+            "D": -16388,
+            "R": 2,
+            "X": 16384,
+            "actual": 0,
+            "pair_count": 0,
+            "rank": 0,
+            "read": 0,
+            "stats": {}
+          },
+          {
+            "D": -16627,
+            "R": 2,
+            "X": 16384,
+            "actual": 6,
+            "pair_count": 0,
+            "rank": 2,
+            "read": 0,
+            "stats": {
+              "ideal_triples": 424,
+              "independent_cut": 192,
+              "separation": 48
+            }
+          },
+          {
+            "D": -17131,
+            "R": 2,
+            "X": 16384,
+            "actual": 6,
+            "example": {
+              "M": 49913,
+              "Q": [
+                35,
+                23,
+                -51,
+                6
+              ],
+              "Y": [
+                173,
+                229,
+                247
+              ],
+              "first": [
+                -62,
+                -617,
+                599
+              ],
+              "k": 44268,
+              "l": 815
+            },
+            "pair_count": 48,
+            "rank": 2,
+            "read": 6,
+            "stats": {
+              "ideal_triples": 594,
+              "independent_cut": 192,
+              "separation": 48,
+              "signed": 96
+            }
+          }
+        ],
+        "groups": [
+          [
+            0,
+            0,
+            3153
+          ],
+          [
+            1,
+            0,
+            1791
+          ],
+          [
+            2,
+            0,
+            8
+          ],
+          [
+            2,
+            6,
+            32
+          ]
+        ],
+        "misses": [
+          -16627,
+          -19427,
+          -19651,
+          -26760,
+          -28031,
+          -28279,
+          -29399,
+          -31271
+        ],
+        "totals": {
+          "fields": 4984,
+          "ideal_triples": 110114,
+          "independent_cut": 17040,
+          "read": 192,
+          "roots": 3304,
+          "separation": 1488,
+          "signed": 6608,
+          "true": 240
+        }
+      }
+    ]
+  }
+}
