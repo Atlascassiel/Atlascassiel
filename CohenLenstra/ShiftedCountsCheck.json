@@ -1,0 +1,110 @@
+{
+  "determinant": {
+    "groups": 35436,
+    "maximum": 3,
+    "pairs": 1436
+  },
+  "energy": {
+    "aggregate": 445192746,
+    "cross": -185241884,
+    "diagonal": 630434630,
+    "primes": [
+      17,
+      19,
+      23,
+      29,
+      31
+    ]
+  },
+  "grid": {
+    "examples": {
+      "deficit": {
+        "P": 2,
+        "actual": 2304,
+        "mean": 1536,
+        "q": [
+          1,
+          -4,
+          -4,
+          -4
+        ],
+        "r": 13,
+        "reconstruction": 768,
+        "spectrum": {
+          "-2": 256,
+          "0": 256,
+          "2": 256
+        },
+        "surviving": 768
+      },
+      "excess": {
+        "P": 2,
+        "actual": 4352,
+        "mean": 4608,
+        "q": [
+          1,
+          -4,
+          -3,
+          -3
+        ],
+        "r": 37,
+        "reconstruction": 4864,
+        "spectrum": {
+          "-2": -128,
+          "2": -128
+        },
+        "surviving": -256
+      },
+      "negative": {
+        "P": 4,
+        "actual": 1536,
+        "mean": 1024,
+        "q": [
+          1,
+          -4,
+          -4,
+          -2
+        ],
+        "r": 11,
+        "reconstruction": -512,
+        "spectrum": {
+          "0": 512
+        },
+        "surviving": 512
+      },
+      "unbiased": {
+        "P": 3,
+        "actual": 4352,
+        "mean": 4608,
+        "q": [
+          1,
+          -4,
+          -3,
+          -3
+        ],
+        "r": 37,
+        "reconstruction": 4352,
+        "spectrum": {
+          "-2": -128,
+          "2": -128
+        },
+        "surviving": 0
+      }
+    },
+    "totals": {
+      "composite": 10,
+      "grids": 3084,
+      "negative": 96,
+      "nonzero_correction": 987,
+      "patterns": 1044,
+      "primary": 514,
+      "recovery_exact": 2097,
+      "shifted_samples_including_origin": 14392
+    },
+    "trimmed": {
+      "clipped": 2300,
+      "tests": 5140,
+      "unchanged_under_hypotheses": 2044
+    }
+  }
+}

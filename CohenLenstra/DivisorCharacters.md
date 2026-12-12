@@ -1,5 +1,7 @@
 # A divisor sum with a missing constant term
 
+I next [bounded the effect of changing the factorization and obtained a comparison using only distant translates](ShiftedCounts.md#the-reconstruction).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For odd determinant and three odd frequencies, only characters of full conductor at 2 can contribute.** A character is a multiplicative function on the invertible residue classes. Here full conductor at 2 means that even the last binary digit of a residue can change the character. In particular the constant character drops out. This cancellation applies to the coefficients in a divisor sum. The divisors themselves can be very unevenly distributed.
