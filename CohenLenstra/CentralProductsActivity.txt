@@ -1,0 +1,36 @@
+DONE: A finite weighted fourth-power inequality for the central prime products in the order-three plane count. The Lean proof below applies on the nonzero terms after weights are absorbed. For primes not dividing the rough complementary divisor, replace the small split factor 2 by 8/3, since 2^4 <= (8/3)^3. The resulting local means are 1-1/p for inert primes and 1+5*(p-1)^3/(9*p^4) for split primes. My written sieve gives a logarithmic saving on a central interval. Combined with uniform estimates on both sides, this removes the signed primary term in the restricted mixed count. Primes outside the determinant and products past the lattice range remain open. Next estimate the discriminant-square failures beyond the small-period range. Parametrization by Carlo Pagano with Cogentic and Aletheia 2. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace Syxtek.CohenLenstra.CentralProducts
+
+theorem fourth_identity (x y : ℝ) :
+    3*x^4 + y^4 - 4*x^3*y = (x-y)^2*((x+y)^2+2*x^2) := by ring
+
+theorem linear_bound (x p q u v : ℝ) (hp : 0 < p) (h : x^4 ≤ p^3*q) :
+    4*u^3*v*x ≤ 3*u^4*p + v^4*q := by
+  apply le_of_mul_le_mul_left _ (pow_pos hp 3)
+  linarith only [fourth_identity (u*p) (v*x),
+    mul_le_mul_of_nonneg_left h (show 0 ≤ v^4 by positivity),
+    show 0 ≤ (u*p-v*x)^2*((u*p+v*x)^2+2*(u*p)^2) by positivity]
+
+/-- The central estimate uses this on the nonzero terms with weights absorbed. -/
+theorem sum_fourth {ι : Type*} (s : Finset ι) (x p q : ι → ℝ)
+    (hp : ∀ i ∈ s, 0 < p i) (h : ∀ i ∈ s, x i ^ 4 ≤ p i ^ 3 * q i)
+    (hP : 0 < ∑ i ∈ s, p i) :
+    (∑ i ∈ s, x i)^4 ≤ (∑ i ∈ s, p i)^3 * ∑ i ∈ s, q i := by
+  have ht := Finset.sum_le_sum (s := s) fun i hi =>
+    linear_bound (x i) (p i) (q i) (∑ j ∈ s, x j) (∑ j ∈ s, p j) (hp i hi) (h i hi)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum] at ht
+  apply le_of_mul_le_mul_left _ hP
+  linarith only [ht]
+
+end Syxtek.CohenLenstra.CentralProducts

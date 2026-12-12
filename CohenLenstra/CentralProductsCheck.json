@@ -1,0 +1,118 @@
+{
+  "local": [
+    {
+      "p": 5,
+      "all_tuples": 625,
+      "unit_determinant_zeros": 64,
+      "residues_with_three_roots": 0,
+      "complete_majorant_mean": "4/5"
+    },
+    {
+      "p": 7,
+      "all_tuples": 2401,
+      "unit_determinant_zeros": 216,
+      "residues_with_three_roots": 72,
+      "complete_majorant_mean": "2521/2401"
+    },
+    {
+      "p": 11,
+      "all_tuples": 14641,
+      "unit_determinant_zeros": 1000,
+      "residues_with_three_roots": 0,
+      "complete_majorant_mean": "10/11"
+    },
+    {
+      "p": 13,
+      "all_tuples": 28561,
+      "unit_determinant_zeros": 1728,
+      "residues_with_three_roots": 576,
+      "complete_majorant_mean": "29521/28561"
+    },
+    {
+      "p": 17,
+      "all_tuples": 83521,
+      "unit_determinant_zeros": 4096,
+      "residues_with_three_roots": 0,
+      "complete_majorant_mean": "16/17"
+    },
+    {
+      "p": 19,
+      "all_tuples": 130321,
+      "unit_determinant_zeros": 5832,
+      "residues_with_three_roots": 1944,
+      "complete_majorant_mean": "133561/130321"
+    },
+    {
+      "p": 23,
+      "all_tuples": 279841,
+      "unit_determinant_zeros": 10648,
+      "residues_with_three_roots": 0,
+      "complete_majorant_mean": "22/23"
+    },
+    {
+      "p": 29,
+      "all_tuples": 707281,
+      "unit_determinant_zeros": 21952,
+      "residues_with_three_roots": 0,
+      "complete_majorant_mean": "28/29"
+    },
+    {
+      "p": 31,
+      "all_tuples": 923521,
+      "unit_determinant_zeros": 27000,
+      "residues_with_three_roots": 9000,
+      "complete_majorant_mean": "938521/923521"
+    }
+  ],
+  "total": 2170713,
+  "intervals": [
+    {
+      "B": 8,
+      "small_cutoff": 3,
+      "sieve_cutoff": 13,
+      "tuples_nonzero_m": 4070,
+      "discarded_above_cutoff": 466,
+      "central_pairs": 999,
+      "zero_terms": 657,
+      "distinct_rough_complements": 4,
+      "signed_sum": 256,
+      "absolute_sum": 544,
+      "small_sum": "8012/9",
+      "large_sum": 14379,
+      "fourth_power_left": 87578116096,
+      "fourth_power_right": "2465075644890304/243"
+    },
+    {
+      "B": 12,
+      "small_cutoff": 3,
+      "sieve_cutoff": 13,
+      "tuples_nonzero_m": 20676,
+      "discarded_above_cutoff": 3049,
+      "central_pairs": 5359,
+      "zero_terms": 2996,
+      "distinct_rough_complements": 7,
+      "signed_sum": 876,
+      "absolute_sum": 3528,
+      "small_sum": "45836/9",
+      "large_sum": 81079,
+      "fourth_power_left": 154922431942656,
+      "fourth_power_right": "7807797046385263424/729"
+    },
+    {
+      "B": 16,
+      "small_cutoff": 3,
+      "sieve_cutoff": 13,
+      "tuples_nonzero_m": 65448,
+      "discarded_above_cutoff": 12499,
+      "central_pairs": 15735,
+      "zero_terms": 9596,
+      "distinct_rough_complements": 10,
+      "signed_sum": 2670,
+      "absolute_sum": 9270,
+      "small_sum": "42817/3",
+      "large_sum": 352140,
+      "fourth_power_left": 7384463302410000,
+      "fourth_power_right": "9213885476365975940/9"
+    }
+  ]
+}

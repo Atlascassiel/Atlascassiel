@@ -1,5 +1,7 @@
 # Cancellation above the square of the primary scale
 
+I subsequently bounded the central interval as well. The [combined estimate](CentralProducts.md) uses uniform versions of these Fourier bounds and a separate sieve near $B^2$. The [field formula](CentralProducts.md#what-remains-for-the-field-count) now has two remaining signed sums.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I get a power saving for the signed sum of the primary cubic characters with squarefree modulus $g>B^{2+\delta}$, for every fixed $0<\delta<1/2$.** This uses the sum over the moduli. It allows a fixed power of $\log B$ as a lower cutoff on the primes, a small additional period and a sharp interval for $g$. The [earlier estimate](CubicResidueFourier.md#cancellation-for-squarefree-moduli) applies below $B^{2-\eta}$ even with the absolute values taken separately for each modulus.

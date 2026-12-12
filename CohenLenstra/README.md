@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the remaining signed cubic-character sum on four integers in the restricted order-three count. My written proof uses the complementary divisor when the prime product is near $B^2$ and a Fourier estimate on either side. Two signed sums still stand between this calculation and the second moment. [Result and remaining sums](CentralProducts.md#what-remains-for-the-field-count) · [Central sieve and finite checks](CentralProductsSieve.md#finite-checks) · [Lean proof of the weighted inequality](CentralProducts.lean)
+
 I used cubic reciprocity and a Fourier transform to switch a product of size $G$ to a norm of scale $B^4/G$. My written argument bounds the signed primary sum above $B^{2+\delta}$ with a power saving. It leaves a band around $B^2$ and two other parts of the order-three count open. [Estimate and remaining terms](CubicSwitchAverage.md#effect-on-the-order-three-plane-count) · [Finite transform and checks](CubicSwitch.md)
 
 I used a cubic equation to average three integer variables when a product of primes reaches $B^{5/2-\eta}$, past the side length $B^2$ of their box. For the weighted count this covers the part where the extra primes outside the determinant have product at most $B^{\eta/10000}$. Large products of primes congruent to one modulo three still need cancellation on four integers. [Proof and remaining terms](DualCubicCount.md) · [Five Lean checks and field example](DualCubicFrequencies.md#a-field-calculation-and-checks)
