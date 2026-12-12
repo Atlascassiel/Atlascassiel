@@ -1,0 +1,35 @@
+DONE: In the primary sum for order-three planes, I obtained an exact transform on the Eisenstein norm equation v^3+h*N(z)=0. The written proof uses a cubic root count on trace fibers and completes two split axes. The identities below check the cubic, discriminant and trace coordinates in Lean. I compared the transform with 60,372 projective frequency or origin cases at eight primes. Combined with cubic reciprocity and Poisson summation, it switches a product of size G to a norm of scale B^4/G. My written estimate saves a power for a signed sum over rough squarefree products above B^(2+delta) with a small extra period. The range around B^2, the outside-determinant primes and larger lattice products remain open. Next test whether the central range has small mass as its relative width shrinks. Parametrization by Carlo Pagano with Cogentic and Aletheia 2. Syxtek / @Atlascassiel.
+
+module
+
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace Syxtek.CohenLenstra.CubicSwitch
+
+variable {R : Type*} [CommRing R]
+
+/-- The trace of a cube root and its partner solves the required cubic. -/
+theorem cardano (a b : R) :
+    (-(a+b))^3 - 3*(a*b)*(-(a+b)) = -(a^3+b^3) := by ring
+
+/-- The two discriminants have ratio -27 times a square. -/
+theorem discriminants (s t : R) :
+    -4*(-3*s)^3-27*(s*t)^2 = -27*s^2*(t^2-4*s) := by ring
+
+/-- With omega^2 + omega + 1 = 0, this gives the trace-dual lattice. -/
+theorem trace_pairing (r k x y : R) :
+    2*((r-k)*x-(-r-2*k)*y) -
+      ((r-k)*y+(-r-2*k)*x-(-r-2*k)*y) = 3*(r*x+k*y) := by ring
+
+/-- The factor of three in the norm turns 27 into 9 in the dual congruence. -/
+theorem trace_norm (r k : R) :
+    (r-k)^2-(r-k)*(-r-2*k)+(-r-2*k)^2 = 3*(r^2+r*k+k^2) := by ring
+
+/-- Multiplication in the basis (1, omega) respects the quadratic norm. -/
+theorem mul_norm (x y r k : R) :
+    (x*r-y*k)^2 - (x*r-y*k)*(x*k+y*r-y*k) + (x*k+y*r-y*k)^2 =
+    (x^2-x*y+y^2)*(r^2-r*k+k^2) := by ring
+
+end Syxtek.CohenLenstra.CubicSwitch

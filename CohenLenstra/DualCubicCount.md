@@ -1,5 +1,7 @@
 # Which larger prime products still need cancellation?
 
+I now have a [power saving for the signed upper portion of the first remaining sum](CubicSwitchAverage.md#effect-on-the-order-three-plane-count). It uses the [Eisenstein norm transform](CubicSwitch.md). The new restriction on the parameters and the remaining central interval are given there.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **For products up to $B^{5/2-\eta}$ I can now eliminate three more integer sums when the extra primes outside the determinant have product at most $B^\tau$.** After subtracting the local model, this gives a power saving when the primes congruent to $1\bmod3$ have product at most $B^{2-\eta}$. In the rest of this range I get an explicit sum on just the four primary integers. The result retains the two middle-coefficient congruences, the reduction inequalities and the fundamental discriminant tests.

@@ -1,0 +1,136 @@
+{
+  "local": [
+    {
+      "p": 5,
+      "split": false,
+      "tested_trace_fibers": 20,
+      "projective_support": 30,
+      "frequencies_including_origin": 157,
+      "nonzero_at_unit": 30,
+      "nonzero_at_axis": 0,
+      "zero": 127
+    },
+    {
+      "p": 7,
+      "split": true,
+      "tested_trace_fibers": 42,
+      "projective_support": 54,
+      "frequencies_including_origin": 401,
+      "nonzero_at_unit": 42,
+      "nonzero_at_axis": 12,
+      "zero": 347
+    },
+    {
+      "p": 11,
+      "split": false,
+      "tested_trace_fibers": 110,
+      "projective_support": 132,
+      "frequencies_including_origin": 1465,
+      "nonzero_at_unit": 132,
+      "nonzero_at_axis": 0,
+      "zero": 1333
+    },
+    {
+      "p": 13,
+      "split": true,
+      "tested_trace_fibers": 156,
+      "projective_support": 180,
+      "frequencies_including_origin": 2381,
+      "nonzero_at_unit": 156,
+      "nonzero_at_axis": 24,
+      "zero": 2201
+    },
+    {
+      "p": 17,
+      "split": false,
+      "tested_trace_fibers": 272,
+      "projective_support": 306,
+      "frequencies_including_origin": 5221,
+      "nonzero_at_unit": 306,
+      "nonzero_at_axis": 0,
+      "zero": 4915
+    },
+    {
+      "p": 19,
+      "split": true,
+      "tested_trace_fibers": 342,
+      "projective_support": 378,
+      "frequencies_including_origin": 7241,
+      "nonzero_at_unit": 342,
+      "nonzero_at_axis": 36,
+      "zero": 6863
+    },
+    {
+      "p": 23,
+      "split": false,
+      "tested_trace_fibers": 506,
+      "projective_support": 552,
+      "frequencies_including_origin": 12721,
+      "nonzero_at_unit": 552,
+      "nonzero_at_axis": 0,
+      "zero": 12169
+    },
+    {
+      "p": 31,
+      "split": true,
+      "tested_trace_fibers": 930,
+      "projective_support": 990,
+      "frequencies_including_origin": 30785,
+      "nonzero_at_unit": 930,
+      "nonzero_at_axis": 60,
+      "zero": 29795
+    }
+  ],
+  "reciprocity": {
+    "upper_norm": 500,
+    "primary_generators": 130,
+    "prime_comparisons": 2504,
+    "ratios": 2528,
+    "examples_at_91": [
+      {
+        "a": 1,
+        "b": 1,
+        "local_factors": [
+          2,
+          2
+        ],
+        "phase_counts": [
+          4,
+          0,
+          0
+        ],
+        "value": 4
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "local_factors": [
+          -1,
+          -1
+        ],
+        "phase_counts": [
+          2,
+          1,
+          1
+        ],
+        "value": 1
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "local_factors": [
+          2,
+          -1
+        ],
+        "phase_counts": [
+          0,
+          2,
+          2
+        ],
+        "value": -2
+      }
+    ]
+  },
+  "trace_fibers": 2378,
+  "frequencies": 60372
+}
