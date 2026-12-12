@@ -1,5 +1,7 @@
 # One shortest vector for the second moment at 3
 
+I next [counted the cyclic subgroups passing the three norm congruences](SubgroupCount.md), including primes dividing the leading coefficient.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I obtain an unweighted count with one candidate up to sign per cyclic subgroup.** It uses all prime powers of the determinant. It needs no estimate for a sum over competing vectors in the same lattice. If the shortest pair fails the integer tests, that subgroup contributes zero.
