@@ -1,5 +1,7 @@
 # Removing the large square tests from the order-three count
 
+I subsequently [replaced the remaining unbounded comparison by bounded tests at fixed congruence levels](CompactLattices.md#what-would-finish-this-moment).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **For primes above the cutoff, only the determinant needs to be factored.** At a prime dividing the determinant once, sum the indicators of a few lines, including their origins with multiplicity. At a prime outside the determinant do nothing. Keep the full local test at the small primes and at the prime squares dividing the determinant.

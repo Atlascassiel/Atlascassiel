@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I reduced the order-three calculation to bounded tests on lattices. A short perpendicular vector detects repeated classes. The average over the lattice shapes remains open. [Argument and remaining question](CompactLattices.md) · [Six Lean results](CompactLattices.lean) · [Checks on 312 fields](CompactLatticesCheck.json)
+
 I removed the large discriminant-square tests from the count at 3. I bounded the extra terms using Pagano’s upper bound and reduced the remaining question to an average over lattices. The predicted second moment is still open. [Written argument](ConductorRays.md) · [Nine Lean results](ConductorRays.lean) · [Finite checks](ConductorRaysCheck.json)
 
 I replaced the three integer boundary tests by a positive weight on primitive ideal norms. Each ideal class has total weight one. A cubic test excludes repeated classes. The remaining signed sum at the determinant scale still needs a bound. [Written reduction](RadialIdeals.md) · [Seven Lean results](RadialIdeals.lean) · [Checks on 312 fields](RadialIdealsCheck.json)

@@ -1,0 +1,157 @@
+{
+  "counts": {
+    "all_identical": 8162,
+    "degenerate": 1125,
+    "fields": 312,
+    "genuine": 42181,
+    "nonprimitive_auxiliary": 12568,
+    "nontrivial_modulus": 37917,
+    "nonzero_hesse_vector": 28258,
+    "planes": 336,
+    "repeated_nondegenerate": 27978,
+    "repeated_perpendicular": 27978,
+    "repeated_triples": 36420,
+    "shortest_nonorthogonal": 33157,
+    "shortest_orthogonal": 9024,
+    "shortest_vector_controls": 6930,
+    "three_distinct_ideals": 6646,
+    "unit_perpendicular": 21736
+  },
+  "cutoff": 3,
+  "examples": {
+    "largest_r": {
+      "D": -3640387,
+      "Y": [
+        2509,
+        2657,
+        2287
+      ],
+      "Y1": 433,
+      "dot": 0,
+      "gcd": 1,
+      "m": -2587157,
+      "n": [
+        -4789,
+        5381,
+        6068
+      ],
+      "primary": [
+        125,
+        -111,
+        112,
+        51
+      ],
+      "r": 2587157,
+      "w": [
+        41,
+        41,
+        -4
+      ]
+    },
+    "largest_repeated_r": {
+      "D": -3640387,
+      "auxiliary": [
+        19,
+        -4701,
+        -4739
+      ],
+      "dot": 0,
+      "h": [
+        2,
+        -1,
+        1
+      ],
+      "ideals": [
+        [
+          1747,
+          -19
+        ],
+        [
+          2249,
+          1023
+        ],
+        [
+          2287,
+          -1061
+        ]
+      ],
+      "m": -905423,
+      "primary": [
+        92,
+        -71,
+        35,
+        51
+      ],
+      "r": 905423
+    },
+    "orthogonal_content": {
+      "D": -3299,
+      "Y": [
+        85,
+        83,
+        51
+      ],
+      "Y1": 23,
+      "dot": 0,
+      "gcd": 11,
+      "m": -10043,
+      "n": [
+        88,
+        -187,
+        -143
+      ],
+      "primary": [
+        17,
+        -27,
+        19,
+        10
+      ],
+      "r": 83,
+      "w": [
+        1,
+        2,
+        -2
+      ]
+    },
+    "three_distinct": {
+      "D": -3299,
+      "auxiliary": [
+        10,
+        -74,
+        -64
+      ],
+      "dot": 0,
+      "h": [
+        1,
+        1,
+        -1
+      ],
+      "ideals": [
+        [
+          11,
+          1
+        ],
+        [
+          75,
+          -1
+        ],
+        [
+          85,
+          21
+        ]
+      ],
+      "m": -476,
+      "primary": [
+        5,
+        -1,
+        13,
+        27
+      ]
+    }
+  },
+  "marks": {
+    "levels": 12,
+    "residue_columns": 21616,
+    "unit_triples": 12936
+  }
+}
