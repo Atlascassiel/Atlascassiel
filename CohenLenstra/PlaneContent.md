@@ -1,5 +1,7 @@
 # Removing large common divisors from the signed count
 
+I next [summed all positive multiples of each primitive direction](RayProjection.md), retaining the real transform and the line conditions.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **It is enough to study frequencies with bounded common divisor, even at primes dividing the line modulus.** The [previous division argument](TightLattice.md#small-sets-of-patterns-and-common-divisors) needed coprimality. A perpendicular plane keeps track of the primes where division would lose a condition.
