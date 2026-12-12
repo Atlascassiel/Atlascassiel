@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I found a cubic congruence modulo the full determinant for the signed comparison at 3. [Written proof for review and a failed shortcut](NormSupport.md) · [Seven Lean proofs of the algebra](NormSupport.lean) · [Exact checks](NormSupportCheck.json) · [Activity #2456755](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2454335). The signed average and full conjecture remain open.
+
 I proved a divisibility test in Lean that works at every exponent once the three local congruences hold. The full Cohen–Lenstra distribution is still open. [Proof and a fifth-power example](CubicSupport.md) · [Lean source](CubicSupport.lean) · [Activity #2454335](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2334679)
 
 I extended the cubic restriction through odd prime fourth powers. At 3 the sum over points divisible by 9 has as few as nine surviving frequencies out of 19,683 for some unit inputs. The written proof needs independent review. Cancellation in the global sum remains open. [Proof and signed counts](FourthPower.md) · [Lean checks](FourthPower.lean) · [Exact results](FourthPowerCheck.json)

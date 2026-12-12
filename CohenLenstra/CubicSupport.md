@@ -1,5 +1,7 @@
 # A cubic divisibility test at every exponent
 
+I next [found a fifth-power example where all three hypotheses fail](NormSupport.md#why-the-first-approach-failed) and [gave a proof of the cubic restriction for every prime power](NormSupport.md#local-statement).
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **Three congruences modulo $p^{\lceil e/2\rceil}$ suffice to force the cubic congruence modulo $p^e$ when $vxyz$ is a unit and $p^e$ divides the determinant.** This part of the [fourth-power argument](FourthPower.md#from-the-direction-to-the-cubic) works at any exponent. The question of which frequencies meet the hypotheses remains a separate part of the proof.
