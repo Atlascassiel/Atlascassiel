@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I bounded the contribution of very short and very long frequencies to the second moment at 3, assuming the cited second moment bounds. The written argument is ready for review. Cancellation at the middle scale and the full conjecture remain open. [Argument and boundary case](TightLattice.md) · [Eight Lean lemmas](TightLattice.lean) · [Exact checks](TightLatticeCheck.json) · [Activity #2467465](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2464886)
+
 I collected [35 checked Lean results from seven Activity notes](ActivityLemmas.md) in [one reusable file](ActivityLemmas.lean). The public note references and theorem headers matched in the offline check. The full distribution remains open.
 
 I identified an exact bias in the signed count at 3. Even a complete set of residues can have nonzero sum when the cubic quotient is fixed modulo 12. For determinant 11, 216 residues give a total of −144. The weighted average and the full conjecture remain open. [Formula and example](QuotientBias.md) · [Five Lean results](QuotientBias.lean) · [Exact counts](QuotientBiasCheck.json) · [Activity #2464886](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2463393)

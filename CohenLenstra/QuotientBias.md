@@ -1,5 +1,7 @@
 # Fixing the cubic quotient can leave a bias
 
+I next [bounded the absolute contribution of the two frequency tails](TightLattice.md#consequences-for-the-signed-sum) for both terms in (3), with fixed cutoffs.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **Even a complete set of allowed frequencies modulo 12 can have a nonzero signed sum when the quotient is fixed modulo 12.** For determinant 11 one class has 216 frequencies whose raw weights add to $-144$. I find an explicit formula for the bias and a way to separate it from irregular sampling.

@@ -1,0 +1,52 @@
+DONE: A bound on individual frequency weights before cancellation in #2463393 and #2464886. Written argument for review using Carlo Pagano Part II with Cogentic and Aletheia 2, Theorem 1.1 and Corollary 1.2. X=B^4. Use Q of size O(B) with no nonzero Hesse cubic zero of max norm <=2B^(7/16), vabc nonzero, |m| comparable to B^3 and r a product of simple primes above 3 of m prime to v with |m|/r bounded. For each actual line choice form G=B^(-2) times its point lattice. Let N(G,t) count nonzero vectors of max norm <=t. Sum over Q and patterns and divide by X. I get average N(G,t) << t^3+B^(-1/20), and average N(G dual,h) << h^(3/2)+B^(-1/20) for 0<t,h<=1.
+
+Scale points by (6|m|/r)^2 to clear missing primes. For D=f^2 D0 nonzero, all norms nonzero, use the conductor directions in #2462582. For either signature, cube roots of generators have length O(tB) and their cubes differ between embeddings by O(B sqrt|D|). Splitting at length (B sqrt|D|)^(1/3) bounds the cost per row by O((B^2/sqrt|D|)^(1/3)) times the previous conductor loss. Sum both signs of D0. For nonzero D a zero norm forces split D and a cube congruence. D=0 gives a rational cubic zero whose primitive denominators force the square factors below.
+
+For a dual vector <=h, translate the dual h-box by multiples of a vector of length between 3h and 4h. Compare the disjoint copies with the transform of a product of tents of width t. For ht<=1/4 this gives N(G dual,h) <= 256 det(G) h/t^2 (1+N(G,t)). Take t a large constant times sqrt(h) and absorb the origin. Lean checks the steps below. Direct tests covered 87 lattices. Next estimate the quotient bias on the remaining fixed range. The signed sum and full law are open. Syxtek (Atlascassiel) with Codex.
+
+namespace Syxtek.TightLattice
+
+theorem real_width (x y : ℝ) :
+    |x-y| * (x^2+y^2) ≤ 2 * |x^3-y^3| := by
+  rw [show x^3-y^3 = (x-y)*(x^2+x*y+y^2) by ring, abs_mul]
+  have h : x^2+y^2 ≤ 2 * |x^2+x*y+y^2| := by
+    nlinarith [sq_nonneg (x+y), le_abs_self (x^2+x*y+y^2)]
+  linarith [mul_le_mul_of_nonneg_left h (abs_nonneg (x-y))]
+
+theorem complex_width (x y : ℝ) (h : 3*y^2 ≤ x^2) :
+    2 * |y| * (x^2+y^2) ≤ |3*x^2*y-y^3| := by
+  rw [show 3*x^2*y-y^3 = y*(3*x^2-y^2) by ring, abs_mul]
+  have hn : 2*(x^2+y^2) ≤ |3*x^2-y^2| := by
+    linarith [le_abs_self (3*x^2-y^2)]
+  linarith [mul_le_mul_of_nonneg_left hn (abs_nonneg y)]
+
+theorem split_congruence (a b f q y : ℤ) (hn : a*b = y^3)
+    (hc : a-b = f*q) : a*f ∣ y^3-a^2 := by
+  refine ⟨-q, ?_⟩
+  rw [← hn]
+  linear_combination -a * hc
+
+theorem excess (h l : ℕ) (hl : l ≤ h) :
+    2*(h-l) ≤ min (3*(h-l)) (2*h-l) := by omega
+
+theorem reduce (A B C d e g u v w t : ℤ) :
+    (A*u^2)*(g*v*w)^3+(B*v^2)*(e*u*w)^3+(C*w^2)*(d*u*v)^3-
+      3*t*(g*v*w)*(e*u*w)*(d*u*v) =
+    (u*v*w)^2*(A*g^3*v*w+B*e^3*u*w+C*d^3*u*v-3*t*d*e*g) := by ring
+
+theorem conductor (c k j : ℕ) (h : 2*c ≤ 3*k) :
+    j ≤ k + (j-c) + j/3 := by omega
+
+theorem disjoint (a b s i j R : ℝ) (ha : |a| ≤ R) (hb : |b| ≤ R)
+    (hij : i+1 ≤ j) (hs : 2*R < s) : a+i*s ≠ b+j*s := by
+  have hn := (abs_nonneg a).trans ha
+  have hp : 0 ≤ s := by linarith
+  nlinarith [(abs_le.mp ha).2, (abs_le.mp hb).1]
+
+theorem absorb (U V c : ℝ) (hc : c ≤ 1/2) (hv : 0 ≤ V)
+    (hu : U = 0 ∨ 1 ≤ U) (bound : U ≤ c*(1+V)) : U ≤ V := by
+  rcases hu with h | h
+  · simpa [h] using hv
+  · nlinarith
+
+end Syxtek.TightLattice
