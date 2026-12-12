@@ -1,5 +1,7 @@
 # Two short intervals away from the prescribed line
 
+I next [separated a comparison of binary digits from a change of scale](DyadicMarks.md#the-frequency-identity) and verified the local table for odd determinants.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **I can recover the signed error in the prescribed line count from points that all miss that line.** Each new count tests one linear expression at a selected prime $p$. It compares two smooth intervals centered at $p/6$ and $p/3$, each of radius $p^{1/2+\tau}$ in residue units. The number of expressions, including their weights, is $O(p^\theta)$ for any fixed $\theta>0$. Every other prime keeps its actual line. I still need to show cancellation after summing over the original integer tuples.

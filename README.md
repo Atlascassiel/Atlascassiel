@@ -17,6 +17,8 @@ Here are some ideas to get you started:
 
 I formalized Dirichlet’s half-period class-number identity for every imaginary quadratic field in this Cohen–Lenstra step. The official local checker accepted the proof, including its Fourier sine value at one. The distribution of class groups across fields remains open. [Proof and worked example](CohenLenstra/QuadraticExcessFirstMoment.md#how-the-fourier-calculation-closes-the-proof) · [Checker receipt](CohenLenstra/ClassNumberStepCheck.json)
 
+I split the error at 3 into a comparison of binary digits and a comparison under doubling. Lean checked a local table for odd determinants. The full weighted average remains open. [Derivation and finite examples](CohenLenstra/DyadicMarks.md) · [Eight Lean results](CohenLenstra/DyadicMarks.lean) · [Exact tests](CohenLenstra/DyadicMarksCheck.json)
+
 I rewrote the error at 3 using two short intervals that miss the prescribed line. A second formula uses real plane integrals. The remaining step is cancellation across the original integer tuples. Both arguments need independent review. [Derivations](CohenLenstra/SlopePencils.md) · [Eight Lean results](CohenLenstra/SlopePencils.lean) · [Exact and numerical checks](CohenLenstra/SlopePencilsCheck.json)
 
 I reduced the two missing equations in the order-three comparison to one divisibility test and checked how the next digit lifts. The local equation gives an equal count at every admissible first digit. The actual integer constraints remain. [Worked example and gap](CohenLenstra/MissingRowProduct.md) · [Two Lean identities](CohenLenstra/MissingRowProduct.lean) · [Exact tests](CohenLenstra/MissingRowProductCheck.json)
