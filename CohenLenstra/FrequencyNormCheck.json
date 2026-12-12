@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "P": 16,
+      "alpha": 1,
+      "cover_size": 640,
+      "lists": 325,
+      "min_coefficient_sixths": 0,
+      "min_index": 16,
+      "modulus": 16,
+      "p": 2,
+      "parameters": [
+        1,
+        1,
+        1,
+        17,
+        1
+      ],
+      "solutions": 640,
+      "triples": 4096
+    },
+    {
+      "P": 27,
+      "alpha": 1,
+      "cover_size": 3645,
+      "lists": 190,
+      "min_coefficient_sixths": 0,
+      "min_index": 9,
+      "modulus": 27,
+      "p": 3,
+      "parameters": [
+        1,
+        1,
+        1,
+        28,
+        1
+      ],
+      "solutions": 3645,
+      "triples": 19683
+    },
+    {
+      "P": 25,
+      "alpha": 1,
+      "cover_size": 1225,
+      "lists": 91,
+      "min_coefficient_sixths": 0,
+      "min_index": 25,
+      "modulus": 25,
+      "p": 5,
+      "parameters": [
+        1,
+        1,
+        1,
+        26,
+        1
+      ],
+      "solutions": 1225,
+      "triples": 15625
+    },
+    {
+      "P": 49,
+      "alpha": 1,
+      "cover_size": 11809,
+      "lists": 91,
+      "min_coefficient_sixths": 0,
+      "min_index": 49,
+      "modulus": 49,
+      "p": 7,
+      "parameters": [
+        1,
+        1,
+        1,
+        50,
+        1
+      ],
+      "solutions": 11809,
+      "triples": 117649
+    },
+    {
+      "P": 8,
+      "alpha": 2,
+      "cover_size": 512,
+      "lists": 1,
+      "min_coefficient_sixths": 6,
+      "min_index": 1,
+      "modulus": 8,
+      "p": 2,
+      "parameters": [
+        2,
+        1,
+        2,
+        4,
+        2
+      ],
+      "solutions": 96,
+      "triples": 512
+    },
+    {
+      "P": 4088,
+      "alpha": 4,
+      "cover_size": 512,
+      "lists": 1,
+      "min_coefficient_sixths": -6,
+      "min_index": 1,
+      "modulus": 8,
+      "p": 2,
+      "parameters": [
+        1,
+        1,
+        64,
+        64,
+        2
+      ],
+      "solutions": 224,
+      "triples": 512
+    },
+    {
+      "P": 8,
+      "alpha": "cube_root_2",
+      "cover_size": 128,
+      "lists": 91,
+      "min_coefficient_sixths": 0,
+      "min_index": 4,
+      "modulus": 8,
+      "p": 2,
+      "parameters": [
+        1,
+        1,
+        2,
+        8,
+        2
+      ],
+      "solutions": 128,
+      "triples": 512
+    },
+    {
+      "P": 49,
+      "alpha": "cube_root_2",
+      "cover_size": 343,
+      "lists": 91,
+      "min_coefficient_sixths": 0,
+      "min_index": 343,
+      "modulus": 49,
+      "p": 7,
+      "parameters": [
+        1,
+        1,
+        2,
+        25,
+        1
+      ],
+      "solutions": 343,
+      "triples": 117649
+    }
+  ],
+  "exponents": {
+    "full": "76/125",
+    "index": "349/250",
+    "level": "827/500",
+    "normal": "329/200",
+    "plane": "963/1000",
+    "raw": "1009/250",
+    "ray": "229/500",
+    "small_factor": "1991/500",
+    "total": "799/200"
+  },
+  "totals": {
+    "cover_size": 18814,
+    "lists": 881,
+    "solutions": 18110,
+    "triples": 276238
+  }
+}

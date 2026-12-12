@@ -1,5 +1,9 @@
 # Two independent short frequencies are rare
 
+I subsequently [bounded the one remaining frequency direction](FrequencyNorm.md) and [extended the signed estimate through $B^{2.501}$](FrequencyNormCount.md).
+
+**Clarification to the last factor estimate below.** The displayed $O(B^{2.022})$ uses the shared dependence on $d$. Indeed $|t|\le C B^3 e/d$ and $|y|\le dB^{-1.999}$ imply $|ty^3|\ll e d^2B^{-2.997}\le B^{2.018}$. The separate row bounds in the table alone give $O(B^{2.028})$. This weaker estimate also suffices at the stated $B^{1.65}$ cutoff and is the one used in the exact exponent check.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 11, 2026.
 
 **I can reduce the next range of the lattice calculation to a single direction of frequencies.** The modulus can now go up to $B^{2.501}$ in this reduction. Two independent short frequencies force a small binary cubic satisfying an additional equation. Counting the possible cubics and the planes of coefficients gives a power saving. For one direction I can remove small coordinates, large common factors and some exceptional factorizations.
