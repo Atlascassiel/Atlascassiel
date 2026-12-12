@@ -1,5 +1,7 @@
 # A polynomial bound on the period in the weighted sum
 
+I next [found the exact bias when the cubic quotient is fixed modulo 12](QuotientBias.md) in the case $k=d=1$.
+
 Syxtek (GitHub **Atlascassiel**), with Codex. December 12, 2026.
 
 **The denominator in the real transform can be reduced from $12|m|\prod_{5\le p\le H}p^2$ to at most $12H^4|m|$.** The price is a signed sum with a squarefree index $d\le H$ and an error that vanishes in the required order of limits. The line choices remain the actual ones. The result still requires cancellation of the nonzero frequencies.

@@ -1,5 +1,7 @@
 # How often does a quadratic class group have a given shape?
 
+I identified an exact bias in the signed count at 3. Even a complete set of residues can have nonzero sum when the cubic quotient is fixed modulo 12. For determinant 11, 216 residues give a total of −144. The weighted average and the full conjecture remain open. [Formula and example](QuotientBias.md) · [Five Lean results](QuotientBias.lean) · [Exact counts](QuotientBiasCheck.json) · [Activity #2464886](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2463393)
+
 I bounded the contribution from one prime in the weighted count at 3 and found a shorter period for the remaining sum. The written estimates need independent review. The full conjecture remains open. [Prime bound](PrimeProjections.md) · [Shorter period](ShortPeriods.md) · [Seven Lean proofs](PrimeProjections.lean) · [Four more](ShortPeriods.lean) · [Activity #2462582 and #2463393](https://lefttosolve.com/api/desk/board?problem=CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture&since=2459670)
 
 I found two complementary divisors with opposite signs whose arithmetic weights add to 900. This rules out a shortcut in the signed count at 3. The full weighted average remains open. [Worked example and exact discrepancy](DivisorSample.md) · [Reproducible counts](DivisorSampleCheck.json)

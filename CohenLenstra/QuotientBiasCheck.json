@@ -1,0 +1,381 @@
+{
+  "two": {
+    "p": 2,
+    "stats": {
+      "primary_classes": 128,
+      "active": 48,
+      "frequency_transforms": 8192
+    },
+    "table": [
+      {
+        "pattern": [
+          0,
+          0
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          20,
+          16,
+          12,
+          16
+        ],
+        "multiplicity": 16
+      },
+      {
+        "pattern": [
+          1,
+          0
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          20,
+          20,
+          4,
+          20
+        ],
+        "multiplicity": 24
+      },
+      {
+        "pattern": [
+          1,
+          1
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          12,
+          20,
+          12,
+          20
+        ],
+        "multiplicity": 24
+      },
+      {
+        "pattern": [
+          2,
+          0
+        ],
+        "sums": [
+          -16,
+          0,
+          16,
+          0
+        ],
+        "counts": [
+          32,
+          12,
+          8,
+          12
+        ],
+        "multiplicity": 12
+      },
+      {
+        "pattern": [
+          2,
+          1
+        ],
+        "sums": [
+          -16,
+          0,
+          16,
+          0
+        ],
+        "counts": [
+          24,
+          12,
+          16,
+          12
+        ],
+        "multiplicity": 24
+      },
+      {
+        "pattern": [
+          2,
+          2
+        ],
+        "sums": [
+          -16,
+          0,
+          16,
+          0
+        ],
+        "counts": [
+          16,
+          12,
+          24,
+          12
+        ],
+        "multiplicity": 12
+      },
+      {
+        "pattern": [
+          3,
+          0
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          44,
+          4,
+          12,
+          4
+        ],
+        "multiplicity": 2
+      },
+      {
+        "pattern": [
+          3,
+          1
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          36,
+          4,
+          20,
+          4
+        ],
+        "multiplicity": 6
+      },
+      {
+        "pattern": [
+          3,
+          2
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          28,
+          4,
+          28,
+          4
+        ],
+        "multiplicity": 6
+      },
+      {
+        "pattern": [
+          3,
+          3
+        ],
+        "sums": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          20,
+          4,
+          36,
+          4
+        ],
+        "multiplicity": 2
+      }
+    ]
+  },
+  "three": {
+    "p": 3,
+    "stats": {
+      "primary_classes": 4374,
+      "active": 2160,
+      "frequency_transforms": 118098
+    },
+    "table": [
+      {
+        "pattern": [
+          0
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          9,
+          9,
+          9
+        ],
+        "multiplicity": 432
+      },
+      {
+        "pattern": [
+          0
+        ],
+        "sums": [
+          18,
+          -9,
+          -9
+        ],
+        "counts": [
+          9,
+          9,
+          9
+        ],
+        "multiplicity": 864
+      },
+      {
+        "pattern": [
+          1
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          9,
+          9,
+          9
+        ],
+        "multiplicity": 648
+      },
+      {
+        "pattern": [
+          1
+        ],
+        "sums": [
+          18,
+          -9,
+          -9
+        ],
+        "counts": [
+          9,
+          9,
+          9
+        ],
+        "multiplicity": 1296
+      },
+      {
+        "pattern": [
+          2
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          9,
+          9,
+          9
+        ],
+        "multiplicity": 972
+      },
+      {
+        "pattern": [
+          3
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          27,
+          0,
+          0
+        ],
+        "multiplicity": 162
+      }
+    ]
+  },
+  "joint": {
+    "coefficient_classes": 559872,
+    "active": 103680,
+    "quotient_classes": 6718464,
+    "nonzero_sums": 622080
+  },
+  "direct": {
+    "q": [
+      1,
+      1,
+      2,
+      6
+    ],
+    "m": 11,
+    "points": 504,
+    "classes": [
+      144,
+      108,
+      216,
+      108,
+      144,
+      108,
+      216,
+      108,
+      144,
+      108,
+      216,
+      108
+    ],
+    "sums": [
+      -288,
+      0,
+      -144,
+      0,
+      144,
+      0,
+      288,
+      0,
+      144,
+      0,
+      -144,
+      0
+    ],
+    "examples": [
+      {
+        "w": [
+          -1,
+          -5,
+          -1
+        ],
+        "j": -22,
+        "V": 12
+      },
+      {
+        "w": [
+          3,
+          -1,
+          -5
+        ],
+        "j": -70,
+        "V": -12
+      },
+      {
+        "w": [
+          2,
+          1,
+          3
+        ],
+        "j": 14,
+        "V": 0
+      }
+    ]
+  }
+}
